@@ -12,7 +12,7 @@
         v-for="(row, index) in rows"
         :key="index"
         class="row"
-        :class="[row.kind, { isBig: row.title && index === current }]"
+        :class="row.kind"
         :data-index="index"
         data-row
       >
@@ -42,7 +42,7 @@
 
 <script setup>
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
-import { nextTick, reactive, ref, useTemplateRef } from 'vue'
+import { reactive, ref, useTemplateRef } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import Card from './Card.vue'
@@ -65,8 +65,6 @@ const emit = defineEmits(['row-end', 'page-end'])
 const { t, te } = useI18n()
 const page = useTemplateRef('page')
 
-/** The row with the focus, -1: what stands above the rows */
-const current = ref(-1)
 /** The card with the focus in each row */
 const positions = reactive({})
 const offset = ref(0)
@@ -78,10 +76,9 @@ function translateTitle(title) {
 }
 
 /** The page and the row move so that the focus stays in the same place */
-async function followFocus({ target }) {
+function followFocus({ target }) {
   const row = target.closest('.row')
   if (!row) {
-    current.value = -1
     offset.value = 0
     return
   }
@@ -89,12 +86,9 @@ async function followFocus({ target }) {
   const index = Number(row.dataset.index)
   const { items, continuation } = props.rows[index]
   positions[index] = [...target.parentElement.children].indexOf(target)
-  current.value = index
   if (continuation && positions[index] >= items.length - 4) { emit('row-end', props.rows[index]) }
   if (index >= props.rows.length - 3) { emit('page-end') }
 
-  // The cards of the row have their new size now
-  await nextTick()
   // The first row stays where it is, what stands above it stays visible
   const first = page.value.querySelector('.row')
   offset.value = row.offsetTop - Math.min(first.offsetTop, first.offsetTop < innerHeight / 2 ? Infinity : innerHeight / 9)
@@ -119,10 +113,6 @@ async function followFocus({ target }) {
   --card: 52.8rem;
 
   margin-block-end: 6.6rem;
-}
-
-.row.isBig {
-  --card: 72rem;
 }
 
 .row.short {
