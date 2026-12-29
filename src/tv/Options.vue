@@ -10,6 +10,7 @@
       class="option"
       type="button"
       :aria-checked="isChosen ?? null"
+      :aria-haspopup="hasMore || null"
       @focus="$event.target.scrollIntoView({ block: 'nearest' })"
       @click="choose"
     >

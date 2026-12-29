@@ -3,6 +3,7 @@
     class="panel"
     data-column
     data-trap
+    @keydown="followArrow"
   >
     <h2 dir="auto">
       {{ title }}
@@ -40,6 +41,14 @@ const emit = defineEmits(['close'])
 /** Gets the focus back */
 let opener
 let closed
+
+/** Left goes back as the Back key does, right opens what has more. @param {KeyboardEvent} event */
+function followArrow(event) {
+  if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) { return }
+  event.preventDefault()
+  if (event.repeat) { return }
+  if (event.key === 'ArrowLeft') { emit('close') } else if (event.target.ariaHasPopup) { event.target.click() }
+}
 
 onMounted(() => {
   opener = document.activeElement

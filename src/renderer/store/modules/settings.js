@@ -266,13 +266,14 @@ const state = {
     color: 'Green',
     skip: 'autoSkip'
   },
+  // The TV has one switch for all advertising, so all that it marks is skipped
   sponsorBlockSelfPromo: {
     color: 'Yellow',
-    skip: 'showInSeekBar'
+    skip: 'autoSkip'
   },
   sponsorBlockInteraction: {
     color: 'Pink',
-    skip: 'showInSeekBar'
+    skip: 'doNothing'
   },
   sponsorBlockIntro: {
     color: 'Cyan',

@@ -823,7 +823,7 @@ Video:
       Volume: 'Громкость: {volumePercentage}%'
       Bandwidth: 'Пропускная способность: {bandwidth} кбит/с'
     You appear to be offline: Похоже, вы Оффлайн.
-    Skipped segment: Пропущен {segmentCategory} сегмент
+    Skipped segment: 'Пропущено: {segmentCategory}'
     Playback will resume automatically when your connection comes back: Воспроизведение будет возобновлено автоматически, когда соединение будет восстановлено.
     Audio Tracks: Аудиодорожки
     Theatre Mode: Широкий экран
@@ -1463,6 +1463,12 @@ App:
     Erase: "Стереть"
     Signs: "Цифры и знаки"
     Alphabet: "Алфавит"
+    More: "Ещё"
+    Voice search: "Голосовой поиск"
+    Listening: "Говорите…"
+    Voice permission: "Для голосового поиска нужен микрофон. Разрешите его в настройках телевизора: «Приложения» → TiviTube → «Разрешения»"
+    Voice silence: "Ничего не слышно. Нажмите на микрофон и говорите"
+    Voice error: "Голосовой поиск сейчас не работает (ошибка {error}). Можно набрать текст"
     Rows:
       Recommended: "Рекомендации"
       Recommended for you: "Рекомендации для вас"

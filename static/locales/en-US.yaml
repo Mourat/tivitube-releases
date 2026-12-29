@@ -1557,6 +1557,12 @@ App:
     Erase: "Erase"
     Signs: "Numbers and signs"
     Alphabet: "Alphabet"
+    More: "More"
+    Voice search: "Voice search"
+    Listening: "Listening…"
+    Voice permission: "Voice search needs the microphone. Allow it in the settings of the TV: Apps → TiviTube → Permissions"
+    Voice silence: "Nothing was heard. Press the microphone and speak"
+    Voice error: "Voice search does not work now (error {error}). You can type the text"
     Rows:
       Recommended: "Recommended"
       Recommended for you: "Recommended for you"

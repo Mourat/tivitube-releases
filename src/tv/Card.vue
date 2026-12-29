@@ -15,7 +15,7 @@
         :src="picture"
         loading="lazy"
         alt=""
-        @load="kind === 'short' && replaceGreyPicture($event)"
+        @load="replaceGreyPicture"
       >
       <span
         v-if="badge"
@@ -80,7 +80,7 @@ const router = useRouter()
 const picture = computed(() => {
   const { videoId, thumbnail } = props.item
   if (props.kind === 'short') { return getShortPicture(videoId) }
-  // Sharp enough for a card on a big screen, and there for every video
+  // Sharp enough for a card on a big screen
   return videoId ? `https://i.ytimg.com/vi/${videoId}/hq720.jpg` : thumbnail
 })
 

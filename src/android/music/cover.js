@@ -4,6 +4,14 @@ import { resizePicture } from './parse'
 
 const COLOR_SIZE = 32
 
+/** @param {HTMLImageElement | HTMLVideoElement} source @returns {string} the hue and the saturation for hsl() */
+export function colorOf(source) {
+  const canvas = new OffscreenCanvas(COLOR_SIZE, COLOR_SIZE).getContext('2d')
+  canvas.drawImage(source, 0, 0, COLOR_SIZE, COLOR_SIZE)
+  const { hue, saturation } = mainColor(canvas.getImageData(0, 0, COLOR_SIZE, COLOR_SIZE).data)
+  return `${hue} ${saturation}%`
+}
+
 /** @param {string} picture @returns {Promise<string>} the hue and the saturation for hsl(), grey when there is no answer */
 export async function colorOfCover(picture) {
   try {
@@ -17,10 +25,7 @@ export async function colorOfCover(picture) {
       image.src = `data:${type.split(';')[0]};base64,${body}`
     }
     await image.decode()
-    const canvas = new OffscreenCanvas(COLOR_SIZE, COLOR_SIZE).getContext('2d')
-    canvas.drawImage(image, 0, 0, COLOR_SIZE, COLOR_SIZE)
-    const { hue, saturation } = mainColor(canvas.getImageData(0, 0, COLOR_SIZE, COLOR_SIZE).data)
-    return `${hue} ${saturation}%`
+    return colorOf(image)
   } catch (error) {
     console.warn('No colour of the cover', error)
     return '0 0%'

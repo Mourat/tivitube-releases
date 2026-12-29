@@ -177,12 +177,12 @@ export function getShortPicture(videoId) {
 }
 
 /**
- * For the `load` event of a picture. Not every short has an upright one:
+ * For the `load` event of a picture. Not every short has an upright one, and not every video a big one:
  * YouTube answers with a grey one, 120 pixels wide, that loads without an error
  * @param {Event} event
  */
 export function replaceGreyPicture({ target }) {
-  const url = target.src.replace('oardefault', 'hqdefault')
+  const url = target.src.replace(/oardefault|hq720/, 'hqdefault')
   if (target.naturalWidth <= 120 && target.src !== url) { target.src = url }
 }
 

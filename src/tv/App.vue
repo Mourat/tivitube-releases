@@ -47,6 +47,8 @@ const { t } = useI18n()
 const isReady = ref(false)
 
 document.body.className = 'dark mainRed secBlue'
+// The place of the messages depends on it
+document.body.dir = 'ltr'
 
 onMounted(async () => {
   followRemote()

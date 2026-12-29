@@ -84,13 +84,17 @@
       :is-paused="isPaused"
       :title="videoTitle"
       :channel="channel"
-      :facts="shortFacts"
+      :likes="shortLikes"
+      :get-video="() => $refs.player?.hasLoaded && $refs.player.getVideo()"
       :like-status="likeStatus"
       :progress="time.duration ? time.position / time.duration : 0"
       :video-id="videoId"
       @toggle="togglePlay"
       @move="moveShort"
       @rate="rate"
+      @describe="panel = 'description'"
+      @more="panel = 'more'"
+      @look="likeStatus === null && readLikeStatus()"
     />
     <div
       v-else
@@ -223,6 +227,10 @@
           @click="panel = 'settings'"
         >
           <FontAwesomeIcon :icon="['fas', 'yt-gear']" />
+          <span
+            v-if="mark"
+            class="mark"
+          >{{ mark }}</span>
         </button>
       </div>
       <div
@@ -275,13 +283,13 @@ import Panel from './Panel.vue'
 import ShortsControls from './ShortsControls.vue'
 import SubscribeButton from './SubscribeButton.vue'
 
-import { getLikeStatus, setLikeStatus } from '../renderer/helpers/api/account'
+import { blockChannel, canBlockChannel, getLikeStatus, markNotInterested, setLikeStatus } from '../renderer/helpers/api/account'
 import { connectToShort, getShortPicture, replaceGreyPicture } from '../renderer/helpers/api/shorts'
 import { findShort } from '../renderer/helpers/api/shorts-feed'
-import { qualityOf } from '../renderer/helpers/player/shown-quality'
+import { qualityMark, qualityOf } from '../renderer/helpers/player/shown-quality'
 import { deduplicateAudioTracks } from '../renderer/helpers/player/utils'
 import { useVoiceOver } from '../renderer/helpers/player/voice-over'
-import { formatDurationAsTimestamp, showToast } from '../renderer/helpers/utils'
+import { formatDurationAsTimestamp, formatNumber, showToast } from '../renderer/helpers/utils'
 import { focusIn } from './focus'
 import { closeWithBack } from './navigation'
 import { loadLists } from './playlists'
@@ -311,10 +319,12 @@ export default {
     isList: false,
     nextLine: 0,
     isPaused: false,
-    /** @type {null | 'settings' | 'quality' | 'captions' | 'audio' | 'voice' | 'speed' | 'description' | 'lists'} */
+    /** @type {null | 'settings' | 'quality' | 'captions' | 'audio' | 'voice' | 'speed' | 'description' | 'lists' | 'more'} */
     panel: null,
     lists: [],
     time: { position: 0, duration: 0, buffered: 0 },
+    /** The quality of the picture right now */
+    mark: '',
     /** Only for this video: many videos are in Russian already @type {'off' | 'yandex' | 'live'} */
     voiceMode: 'off',
     /** Of the player, asked again when a panel opens */
@@ -326,6 +336,7 @@ export default {
   computed: {
     hasNoVideo() { return !this.isLoading && !!(this.errorMessage || (this.isUpcoming && this.playabilityStatus !== 'OK')) },
     channel() { return { id: this.channelId, name: this.channelName, thumbnail: this.channelThumbnail } },
+    shortLikes() { return this.videoLikeCount ? formatNumber(this.videoLikeCount, { notation: 'compact' }) : '' },
     rates() {
       return [
         { status: 'LIKE', icon: 'yt-thumb-up', label: this.t('App.Like') },
@@ -341,7 +352,8 @@ export default {
         voice: this.t('App.Voice-over'),
         speed: this.t('App.TV.Speed'),
         description: this.t('App.Description'),
-        lists: this.t('App.Save to')
+        lists: this.t('App.Save to'),
+        more: this.t('App.TV.More')
       }[this.panel]
     },
     panelOptions() {
@@ -391,6 +403,13 @@ export default {
           return voiceOptions(this.voiceMode, voiceStatus(this.voice.state), (mode) => { this.voiceMode = mode })
         case 'lists':
           return this.lists
+        case 'more':
+          return [
+            { label: this.t('App.Dislike'), icon: this.likeStatus === 'DISLIKE' ? 'yt-thumb-down-filled' : 'yt-thumb-down', choose: () => { this.panel = null; this.rate('DISLIKE') } },
+            { label: this.t('App.Save to'), icon: 'yt-bookmark', hasMore: true, choose: this.openLists },
+            { label: this.t('App.Not interested'), icon: 'yt-not-interested', choose: () => this.leaveShort(markNotInterested) },
+            canBlockChannel(this.videoId) && { label: this.t('App.Do not recommend channel'), icon: 'circle-xmark', choose: () => this.leaveShort(blockChannel) }
+          ].filter(Boolean)
         default:
           return []
       }
@@ -529,6 +548,7 @@ export default {
       if (!video) { return }
 
       this.isPaused = video.paused
+      this.mark = qualityMark(video)
       this.time = {
         position: this.target ?? video.currentTime,
         duration: Number.isFinite(video.duration) ? video.duration : 0,
@@ -623,6 +643,19 @@ export default {
         if (next && videoId === this.videoId) { this.preloadShort(next) }
       } catch (error) {
         console.error(error)
+      }
+    },
+
+    /** YouTube shows fewer of these, and the next short comes. @param {(videoId: string) => Promise<void>} tell */
+    async leaveShort(tell) {
+      this.panel = null
+      try {
+        await tell(this.videoId)
+        showToast(this.t('App.Not interested taken'))
+        await this.moveShort(1)
+      } catch (error) {
+        console.error(error)
+        showToast(this.t('App.Account error'))
       }
     },
 

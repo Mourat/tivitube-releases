@@ -449,8 +449,8 @@ function picture(pathname) {
 
   const number = Number(pathname.match(/test(?:vid|sho)(\d{4})/)?.[1]) || 0
   const isUpright = pathname.includes('oardefault')
-  // As YouTube: a small grey picture where a short has no upright one
-  const isMissing = isUpright && number % 3 === 0
+  // As YouTube: a small grey picture where a short has no upright one, or a video no big one
+  const isMissing = number % 3 === 0 && (isUpright || pathname.includes('hq720'))
   const [width, height] = isMissing ? [120, 90] : isUpright ? [405, 720] : pathname.startsWith('/vi') ? [480, 270] : [88, 88]
   const color = isMissing ? '#ccc' : `hsl(${number * 47 % 360} 45% 45%)`
 

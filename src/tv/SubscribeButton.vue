@@ -4,6 +4,7 @@
     type="button"
     @click="change"
   >
+    <slot :is-subscribed="isSubscribed" />
     {{ isSubscribed ? t('App.TV.Subscribed') : t('App.TV.Subscribe') }}
   </button>
 </template>

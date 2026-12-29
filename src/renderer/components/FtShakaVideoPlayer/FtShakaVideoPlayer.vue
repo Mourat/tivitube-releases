@@ -1588,8 +1588,9 @@ async function responseFilter(type, response, context) {
  * @param {number} quality
  * @param {number | undefined} audioBandwidth
  * @param {string | undefined} label
+ * @param {boolean} isNow drops what is loaded already, or it plays to its end in the old quality, up to 3 minutes
  */
-function setDashQuality(quality, audioBandwidth, label) {
+function setDashQuality(quality, audioBandwidth, label, isNow = false) {
   let variants = player.getVariantTracks()
 
   if (label) {
@@ -1635,7 +1636,8 @@ function setDashQuality(quality, audioBandwidth, label) {
     chosenVariant = matches.find(({ active, height }) => active && height === matches[0].height) ?? matches[0]
   }
 
-  player.selectVariantTrack(chosenVariant)
+  // The seconds that stay hide the change
+  player.selectVariantTrack(chosenVariant, isNow, isNow ? 5 : 0)
 }
 
 /**
@@ -3581,7 +3583,7 @@ defineExpose({
   /** @param {number} quality as qualityOf() counts it, 0: YouTube's choice for the speed of the connection */
   setQuality: (quality) => {
     player.configure({ abr: { enabled: quality === 0 } })
-    if (quality > 0) { setDashQuality(quality, undefined, player.getVariantTracks().find(track => track.active)?.label) }
+    if (quality > 0) { setDashQuality(quality, undefined, player.getVariantTracks().find(track => track.active)?.label, true) }
   },
   getSponsorSegments: () => sponsorBlockSegments
 })

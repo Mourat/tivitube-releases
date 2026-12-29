@@ -23,6 +23,7 @@ class MainActivity : Activity() {
     private lateinit var tokens: TokenMaker
     private lateinit var updater: Updater
     private lateinit var mediaKeys: MediaKeys
+    private lateinit var voice: Voice
     private val requests = Executors.newFixedThreadPool(6)
 
     private var toPage: JavaScriptReplyProxy? = null
@@ -37,6 +38,7 @@ class MainActivity : Activity() {
         tokens = TokenMaker(this)
         updater = Updater(this)
         mediaKeys = MediaKeys(this) { name, seconds -> tell("media", JSONObject().put("action", name).put("seconds", seconds)) }
+        voice = Voice(this) { tell("words", it) }
         setContentView(FrameLayout(this).apply { addView(page) })
 
         page.setBackgroundColor(getColor(R.color.background))
@@ -66,6 +68,7 @@ class MainActivity : Activity() {
 
     override fun onStop() {
         super.onStop()
+        voice.stop()
         tell("shown", false)
     }
 
@@ -98,6 +101,9 @@ class MainActivity : Activity() {
             "mint" -> tokens.mint(message.getString("video")) { answer(id, it) }
             "awake" -> if (message.getBoolean("on")) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) else window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
             "playback" -> mediaKeys.show(message.optJSONObject("state"))
+            "hasVoice" -> answer(id, Result.success(voice.isAvailable()))
+            "hearVoice" -> voice.hear { answer(id, it) }
+            "stopVoice" -> voice.stop()
             "update" -> inBackground(id) { updater.install(message.getString("url")) }
         }
     }
@@ -125,6 +131,11 @@ class MainActivity : Activity() {
     @Deprecated("Used before Android 13")
     @SuppressLint("GestureBackNavigation", "MissingSuperCall")
     override fun onBackPressed() = goBack()
+
+    override fun onRequestPermissionsResult(code: Int, permissions: Array<out String>, results: IntArray) {
+        super.onRequestPermissionsResult(code, permissions, results)
+        if (code == VOICE_REQUEST) voice.onPermission(results)
+    }
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 
-import { differentQuality, qualityOf } from '../src/renderer/helpers/player/shown-quality.js'
+import { differentQuality, qualityMark, qualityOf } from '../src/renderer/helpers/player/shown-quality.js'
 
 const picture = (videoWidth, videoHeight) => ({ videoWidth, videoHeight })
 
@@ -22,4 +22,8 @@ test('tells the quality only when the picture has another one', () => {
 test('says nothing before the first picture, and always without a chosen quality', () => {
   assert.equal(differentQuality(picture(0, 0), { width: 1920, height: 1080 }), '')
   assert.equal(differentQuality(picture(640, 360), undefined), '360p')
+})
+
+test('marks HD and more, also upright and a few lines off', () => {
+  assert.deepEqual([[3840, 2160], [2560, 1440], [1906, 1072], [720, 1280], [854, 480], [0, 0]].map(size => qualityMark(picture(...size))), ['4K', '2K', 'HD', 'HD', '', ''])
 })

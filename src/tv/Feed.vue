@@ -28,12 +28,13 @@
 </template>
 
 <script setup>
-import { ref, shallowRef, watch } from 'vue'
+import { nextTick, ref, shallowRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import Rows from './Rows.vue'
 
 import { getTvRows } from '../renderer/helpers/api/account'
+import { focusIn } from './focus'
 import { toLines } from './lines'
 
 const props = defineProps({
@@ -78,7 +79,11 @@ async function load() {
     console.error(error)
     if (id === props.id) { hasFailed.value = true }
   }
-  if (id === props.id) { isLoading.value = false }
+  if (id !== props.id) { return }
+  isLoading.value = false
+  await nextTick()
+  // The search had the focus only while there was no video
+  if (document.activeElement?.matches('main .search')) { focusIn(document.querySelector('main .row')) }
 }
 
 /** One request at a time for each part. An error is tried again with the next key */

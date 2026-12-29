@@ -5,37 +5,48 @@
   >
     <div
       class="top"
-      data-row
+      data-column
     >
+      <button
+        v-if="hasVoice"
+        class="mic"
+        :class="{ isListening }"
+        type="button"
+        :aria-label="t('App.TV.Voice search')"
+        @click="toggleVoice"
+      >
+        <FontAwesomeIcon :icon="['fas', 'microphone']" />
+      </button>
       <p
         class="box"
-        :class="{ isEmpty: !text }"
+        :class="{ isEmpty: !text, hasVoice }"
       >
         <FontAwesomeIcon :icon="['fas', 'search']" />
-        <span dir="auto">{{ text || t('App.Search') }}</span>
+        <span dir="auto">{{ text || (isListening ? t('App.TV.Listening') : t('App.Search')) }}</span>
       </p>
-      <div
-        class="suggestions"
-        data-column
-      >
-        <button
-          v-for="suggestion in suggestions"
-          :key="suggestion"
-          class="listButton"
-          type="button"
-          @click="search(suggestion)"
+      <div data-row>
+        <div
+          class="suggestions"
+          data-column
         >
-          <FontAwesomeIcon :icon="['fas', history.includes(suggestion) ? 'yt-history' : 'search']" />
-          <span dir="auto">{{ suggestion }}</span>
-        </button>
+          <button
+            v-for="suggestion in suggestions"
+            :key="suggestion"
+            class="listButton"
+            type="button"
+            @click="search(suggestion)"
+          >
+            <FontAwesomeIcon :icon="['fas', history.includes(suggestion) ? 'yt-history' : 'search']" />
+            <span dir="auto">{{ suggestion }}</span>
+          </button>
+        </div>
+        <Keyboard
+          @type="text += $event"
+          @erase="text = text.slice(0, -1)"
+          @clear="text = ''"
+          @search="search(text)"
+        />
       </div>
-      <Keyboard
-        ref="keyboard"
-        @type="text += $event"
-        @erase="text = text.slice(0, -1)"
-        @clear="text = ''"
-        @search="search(text)"
-      />
     </div>
     <span
       v-if="isLoading"
@@ -62,8 +73,10 @@ import Rows from './Rows.vue'
 import store from '../renderer/store/index'
 import { getInvidiousSearchResults, getInvidiousSearchSuggestions } from '../renderer/helpers/api/invidious'
 import { getLocalSearchContinuation, getLocalSearchResults, getLocalSearchSuggestions } from '../renderer/helpers/api/local'
+import { showToast } from '../renderer/helpers/utils'
 import { focusIn } from './focus'
 import { toResultRows } from './lines'
+import { hasVoice, isListening, listenToVoice, stopVoice } from './voice'
 
 /** Every pause while typing costs a request */
 const PAUSE = 500
@@ -96,7 +109,7 @@ const rows = computed(() => toResultRows(results.value))
 watch(text, (value) => {
   clearTimeout(timer)
   found.value = []
-  if (!value.trim()) { return }
+  if (!value.trim() || isListening.value) { return }
   timer = setTimeout(async () => {
     try {
       const list = isInvidious.value ? (await getInvidiousSearchSuggestions(value)).suggestions : await getLocalSearchSuggestions(value)
@@ -115,6 +128,7 @@ const type = ({ key, ctrlKey, altKey, metaKey }) => {
 onActivated(() => window.addEventListener('keydown', type))
 onDeactivated(() => {
   window.removeEventListener('keydown', type)
+  stopVoice()
   clearTimeout(timer)
 })
 
@@ -123,6 +137,24 @@ function search(value) {
   const query = value.trim()
   if (!query) { return }
   if (query === props.query) { load() } else { router.replace(`/search/${encodeURIComponent(query)}`) }
+}
+
+/** OK again stops it without a search */
+async function toggleVoice() {
+  if (isListening.value) {
+    stopVoice()
+    return
+  }
+  const before = text.value
+  text.value = ''
+  try {
+    const words = await listenToVoice(value => { text.value = value })
+    text.value = words || before
+    search(words)
+  } catch ({ message }) {
+    text.value = before
+    showToast(message === 'permission' ? t('App.TV.Voice permission') : message === 'silence' ? t('App.TV.Voice silence') : t('App.TV.Voice error', { error: message }), 6000)
+  }
 }
 
 const settings = () => store.getters.getSearchSettings
@@ -182,6 +214,33 @@ async function loadMore() {
   position: relative;
 }
 
+/* Left of the box, as on YouTube for TV */
+.mic {
+  background: #272727 !important;
+  block-size: 7.2rem;
+  border-radius: 50% !important;
+  inline-size: 7.2rem;
+  inset: 0 auto auto 0;
+  position: absolute;
+  text-align: center !important;
+}
+
+.mic:focus {
+  background: #f1f1f1 !important;
+  color: #0f0f0f !important;
+}
+
+.mic.isListening {
+  background: #f03 !important;
+  color: #fff !important;
+}
+
+.mic svg {
+  block-size: 3.6rem;
+  inline-size: 3.6rem;
+  vertical-align: middle;
+}
+
 .box {
   align-items: center;
   background: #272727;
@@ -194,6 +253,11 @@ async function loadMore() {
   inline-size: 107.4rem;
   margin: 0;
   padding-inline: 3rem;
+}
+
+.box.hasVoice {
+  inline-size: 98.4rem;
+  margin-inline-start: 9rem;
 }
 
 .box.isEmpty {

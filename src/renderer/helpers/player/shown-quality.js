@@ -21,3 +21,14 @@ export function differentQuality({ videoWidth, videoHeight }, chosen) {
   const expected = chosen ? qualityOf(chosen.width, chosen.height) : 0
   return Math.abs(shown - expected) > expected * 0.05 ? `${shown}p` : ''
 }
+
+/**
+ * The mark on the button of the settings, as on YouTube
+ * @param {{ videoWidth: number, videoHeight: number }} video
+ * @returns {string} empty for less than HD
+ */
+export function qualityMark({ videoWidth, videoHeight }) {
+  // The sizes can be a few lines off
+  const quality = qualityOf(videoWidth, videoHeight) * 1.05
+  return [[4320, '8K'], [2160, '4K'], [1440, '2K'], [720, 'HD']].find(([least]) => quality >= least)?.[1] ?? ''
+}
