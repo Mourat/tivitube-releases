@@ -22,7 +22,7 @@ const isPlayer = { isPlayer: true }
 /** Named late for the same reason @param {keyof typeof TV_PAGES} name */
 const feed = (name) => ({ component: FeedPage, props: () => ({ id: TV_PAGES[name], hasSearch: name === 'HOME' }) })
 
-export default createRouter({
+const router = createRouter({
   history: createWebHashHistory(),
   routes: [
     ...['HOME', 'MUSIC', 'LIVE', 'GAMING', 'SPORTS', 'NEWS'].map(name => ({ path: `/${name.toLowerCase()}`, ...feed(name), meta: isRoot })),
@@ -41,3 +41,9 @@ export default createRouter({
     { path: '/:rest(.*)', redirect: '/home' }
   ]
 })
+
+// A video opened from a video takes its place, so that Back leads to the page where the first one was found
+const { push } = router
+router.push = (to) => router.currentRoute.value.meta.isPlayer && router.resolve(to).meta.isPlayer ? router.replace(to) : push(to)
+
+export default router

@@ -105,7 +105,7 @@
       data-column
       @focusin="isList = !!$event.target.closest('.next')"
     >
-      <header>
+      <header v-if="!isLoading">
         <h1 dir="auto">
           {{ videoTitle }}
         </h1>
@@ -460,7 +460,7 @@ export default {
 
       if (step) {
         event.preventDefault()
-        this.seek(step * (event.repeat ? 2 : 1))
+        this.seek(step)
       } else if (['ArrowUp', 'ArrowDown', 'Enter'].includes(event.key)) {
         event.preventDefault()
         if (event.repeat) { return }

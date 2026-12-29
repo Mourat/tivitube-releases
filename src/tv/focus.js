@@ -101,6 +101,15 @@ export function followRemote() {
     }
   })
 
+  // The web view of Android gives a held key as many new presses: mark them before anyone reads `repeat`
+  const held = new Set()
+  window.addEventListener('keydown', (event) => {
+    if (held.has(event.key)) { Object.defineProperty(event, 'repeat', { value: true }) }
+    held.add(event.key)
+  }, { capture: true })
+  window.addEventListener('keyup', ({ key }) => held.delete(key), { capture: true })
+  window.addEventListener('blur', () => held.clear())
+
   window.addEventListener('keydown', (event) => {
     if (event.defaultPrevented) { return }
 
