@@ -30,7 +30,7 @@ const HISTORY_HEADERS = {
 }
 const ALLOWED_ENDPOINTS = [
   'browse',
-  'like/like', 'like/removelike', 'like/dislike', 'like/removedislike',
+  'like/like', 'like/removelike', 'like/dislike',
   'subscription/subscribe', 'subscription/unsubscribe',
   'playlist/get_add_to_playlist', 'playlist/create', 'browse/edit_playlist',
   'comment/create_comment', 'comment/create_comment_reply', 'comment/perform_comment_action',

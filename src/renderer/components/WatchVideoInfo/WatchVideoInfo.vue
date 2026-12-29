@@ -636,7 +636,7 @@ async function rate(status) {
   likeStatus.value = to
 
   try {
-    await setLikeStatus(props.id, from, to)
+    await setLikeStatus(props.id, to)
   } catch (error) {
     console.error(error)
     likeStatus.value = from

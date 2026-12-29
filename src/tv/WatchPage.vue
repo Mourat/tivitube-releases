@@ -613,7 +613,7 @@ export default {
       const from = this.likeStatus ?? 'INDIFFERENT'
       this.likeStatus = from === status ? 'INDIFFERENT' : status
       try {
-        await setLikeStatus(this.videoId, from, this.likeStatus)
+        await setLikeStatus(this.videoId, this.likeStatus)
       } catch (error) {
         console.error(error)
         this.likeStatus = from

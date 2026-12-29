@@ -92,11 +92,11 @@ function convert(data) {
 
 /**
  * @param {string} videoId
- * @param {'LIKE' | 'DISLIKE' | 'INDIFFERENT'} from
  * @param {'LIKE' | 'DISLIKE' | 'INDIFFERENT'} to
  */
-export async function setLikeStatus(videoId, from, to) {
-  const action = { LIKE: 'like', DISLIKE: 'dislike', INDIFFERENT: from === 'LIKE' ? 'removelike' : 'removedislike' }[to]
+export async function setLikeStatus(videoId, to) {
+  // YouTube takes back a dislike with the same request as a like
+  const action = { LIKE: 'like', DISLIKE: 'dislike', INDIFFERENT: 'removelike' }[to]
   await window.ftElectron.accountRequest(`like/${action}`, { target: { videoId } })
 }
 
