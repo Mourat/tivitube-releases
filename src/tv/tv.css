@@ -1,0 +1,127 @@
+/* 1rem is 10 points of a screen that is 1920 wide, whatever the density of the TV */
+html {
+  font-size: calc(100vi / 192);
+}
+
+body {
+  background: #0f0f0f;
+  color: #f1f1f1;
+  font-family: Roboto, sans-serif;
+  margin: 0;
+  overflow: hidden;
+}
+
+.tv {
+  block-size: 100vb;
+  inline-size: 100vi;
+  overflow: hidden;
+  position: relative;
+}
+
+.tv button {
+  background: none;
+  border: 0;
+  color: inherit;
+  font-family: inherit;
+  outline: none;
+  padding: 0;
+  text-align: start;
+}
+
+.tv main {
+  block-size: 100%;
+  inset: 0;
+  position: absolute;
+  transition: translate 0.25s ease-out;
+}
+
+/* The open drawer moves the page aside */
+.tv .drawer:focus-within + main {
+  translate: 37.8rem 0;
+}
+
+.tv .pageTitle {
+  font: 700 4.4rem/5.2rem Roboto, sans-serif;
+  inset-block: 7.6rem auto;
+  inset-inline: 17.2rem auto;
+  margin: 0;
+  position: absolute;
+}
+
+/* A choice in a list: white with the focus, as everywhere on YouTube for TV */
+.tv .listButton {
+  align-items: center;
+  block-size: 7.8rem;
+  border-radius: 1.8rem;
+  box-sizing: border-box;
+  display: flex;
+  flex: none;
+  font: 500 3rem/3.8rem Roboto, sans-serif;
+  gap: 2.4rem;
+  inline-size: 100%;
+  overflow: hidden;
+  padding-inline: 2.4rem;
+  white-space: nowrap;
+}
+
+.tv .listButton[aria-current='page'],
+.tv .listButton[aria-checked='true'].onlyMark {
+  background: #272727;
+}
+
+.tv .pill {
+  background: rgb(255 255 255 / 10%);
+  block-size: 7.2rem;
+  border-radius: 3.6rem;
+  font: 500 2.8rem/7.2rem Roboto, sans-serif;
+  padding-inline: 3.6rem;
+  white-space: nowrap;
+}
+
+.tv .listButton:focus,
+.tv .pill:focus {
+  background: #f1f1f1;
+  color: #0f0f0f;
+}
+
+.tv .hint {
+  align-items: flex-start;
+  display: flex;
+  flex-direction: column;
+  font: 400 3.2rem/4.4rem Roboto, sans-serif;
+  gap: 3.6rem;
+  inset-block: 36rem auto;
+  inset-inline: 17.2rem 20rem;
+  margin: 0;
+  position: absolute;
+}
+
+.tv .spinner {
+  animation: tv-turn 0.9s linear infinite;
+  block-size: 9.6rem;
+  border: 0.8rem solid rgb(255 255 255 / 20%);
+  border-block-start-color: #f1f1f1;
+  border-radius: 50%;
+  box-sizing: border-box;
+  inline-size: 9.6rem;
+  inset-block: calc(50vb - 4.8rem) auto;
+  inset-inline: calc(50vi - 4.8rem) auto;
+  position: absolute;
+}
+
+@keyframes tv-turn {
+  to { rotate: 360deg; }
+}
+
+/* Messages, to be read from the sofa */
+.tv .toast.toast,
+.tv .skippedSegment.skippedSegment {
+  background: #f1f1f1;
+  border-radius: 1.6rem;
+  color: #0f0f0f;
+  font: 500 2.8rem/3.8rem Roboto, sans-serif;
+  margin: 1rem;
+  max-inline-size: 110rem;
+  padding-block: 2rem;
+  padding-inline: 3rem;
+}

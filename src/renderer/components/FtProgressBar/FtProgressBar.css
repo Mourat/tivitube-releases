@@ -1,0 +1,8 @@
+.progressBar {
+  position: fixed;
+  block-size: 3px;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  background-color: #f03;
+  z-index: 5;
+}

@@ -1,0 +1,1981 @@
+/* These rules stand above the ones of the components, so all of them start with the id of the page */
+/* stylelint-disable selector-max-id, no-descending-specificity, no-duplicate-selectors, selector-max-compound-selectors */
+
+/*
+ * The look of YouTube's app for phones, over the styles of the desktop app.
+ * The sizes were measured on a phone with a screen of 384x856.
+ * `#app` makes these rules stronger than those of the components.
+ */
+
+:root {
+  --nav-size: 48px;
+
+  /* Below the video in the corner */
+  --mini-space: 37px;
+  --bar-size: 48px;
+  --inset-top: 0;
+  --inset-right: 0;
+  --inset-bottom: 0;
+  --inset-left: 0;
+}
+
+body {
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-block: none;
+  -webkit-touch-callout: none;
+}
+
+*::-webkit-scrollbar {
+  display: none;
+}
+
+#app .app {
+  display: block;
+  overflow-inline: clip;
+  padding-inline: var(--inset-left) var(--inset-right);
+}
+
+#app .app > .routerView {
+  margin-block: calc(var(--inset-top) + var(--bar-size)) calc(var(--inset-bottom) + var(--nav-size) + 8px);
+}
+
+#app .flexBox .routerView {
+  margin-block: 0;
+}
+
+/* #region Header */
+
+#app .topNav {
+  block-size: calc(var(--bar-size) + var(--inset-top));
+  display: flex;
+  gap: 0;
+  inset-inline: 0;
+  padding-block: var(--inset-top) 0;
+  padding-inline: 0;
+  position: fixed;
+}
+
+.shortsPage #app .topNav {
+  display: none;
+}
+
+#app .topNav .side {
+  flex: 1;
+  flex-direction: row-reverse;
+  gap: 0;
+  justify-content: space-between;
+}
+
+#app .topNav .side.end,
+#app .topNav .menuButton {
+  display: none;
+}
+
+#app .topNav .menuStart {
+  gap: 0;
+  padding-inline-start: 16px;
+}
+
+#app .logoFull {
+  aspect-ratio: 83 / 20;
+}
+
+#app .topNav .logo {
+  block-size: 22px;
+  inline-size: 91.3px;
+}
+
+#app .topNav .country {
+  margin-inline-start: 4px;
+}
+
+#app .topNav .navButton {
+  block-size: 48px;
+  inline-size: 48px;
+}
+
+/* Below the main pages: an arrow and the name of the page */
+#app .topNav:has(.back) .menuStart {
+  display: none;
+}
+
+#app .topNav:has(.back) .side {
+  flex: none;
+}
+
+#app .topNav .back {
+  order: -2;
+}
+
+#app .topNav .pageTitle {
+  flex: 1;
+  font-size: 18px;
+  font-weight: 500;
+  margin: 0;
+  order: -1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#app .topNav .searchField {
+  background-color: var(--tonal-color);
+  block-size: 32px;
+  border: 0;
+  border-radius: 16px;
+  color: inherit;
+  flex: 1;
+  font: 16px/32px Roboto, sans-serif;
+  margin-inline-end: 12px;
+  order: -1;
+  overflow: hidden;
+  padding-inline: 16px;
+  text-align: start;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#app .topNav:has(.searchField) .side {
+  display: none;
+}
+
+/* #endregion */
+
+/* #region Search */
+
+#app .topNav.searchOpen {
+  background-color: var(--bg-color);
+  block-size: auto;
+  inset-block-end: var(--inset-bottom);
+  align-items: flex-start;
+  z-index: 8;
+}
+
+#app .topNav.searchOpen .side {
+  display: none;
+}
+
+#app .topNav .middle {
+  display: contents;
+}
+
+#app .topNav .searchContainer {
+  background: none;
+  flex: 1;
+  inset: auto;
+  padding-block: 8px 0;
+  padding-inline: 0 12px;
+  position: static;
+}
+
+#app .topNav .searchContainer:has(.listenOpen) {
+  align-items: center;
+  display: flex;
+  padding-block-start: 0;
+  padding-inline-end: 0;
+}
+
+#app .topNav .searchContainer:has(.listenOpen) .searchInput {
+  flex: 1;
+}
+
+#app .topNav .ft-input-component.search .ft-input {
+  background-color: var(--tonal-color);
+  block-size: 32px;
+  border: 0;
+  border-radius: 16px;
+  padding-inline: 16px 40px;
+}
+
+#app .topNav .inputAction {
+  display: none;
+}
+
+#app .topNav .ft-input-component.search .clearInputTextButton {
+  block-size: 32px;
+  font-size: 20px;
+  inset-inline: auto 4px;
+}
+
+#app .topNav .search .list {
+  background: none;
+  border-radius: 0;
+  box-shadow: none;
+  inline-size: 100vi;
+  inset-block: calc(var(--inset-top) + var(--bar-size)) 0;
+  inset-inline: 0;
+  overflow-block: auto;
+  padding-block: 4px;
+  position: fixed;
+}
+
+#app .topNav .search .list li {
+  align-items: center;
+  block-size: 48px;
+  line-height: 24px;
+  padding-inline: 16px;
+}
+
+#app .topNav .search .searchResultIcon {
+  padding-inline-end: 20px;
+}
+
+#app .topNav .search .hover {
+  background: none;
+}
+
+/* #endregion */
+
+/* #region Bottom bar */
+
+#app .sideNav {
+  background-color: var(--bg-color);
+  block-size: calc(var(--nav-size) + var(--inset-bottom));
+  border-block-start: 1px solid var(--outline-color);
+  box-sizing: border-box;
+  inset-block: auto 0;
+  inset-inline: 0;
+  inline-size: auto;
+  position: fixed;
+  z-index: 4;
+}
+
+.keyboardOpen #app .sideNav,
+#app .navDrawer {
+  display: none;
+}
+
+#app .sideNav .panel {
+  background: none;
+  padding: 0;
+}
+
+#app .sideNav .section {
+  border: 0;
+  padding: 0;
+}
+
+#app .sideNav .entry {
+  background: none;
+  block-size: 47px;
+  border-radius: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  justify-content: center;
+  margin: 0;
+  min-inline-size: 0;
+  padding: 0;
+}
+
+#app .sideNav .entry .label {
+  display: block;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 14px;
+  margin: 0;
+  max-inline-size: 100%;
+  opacity: 1;
+}
+
+#app .sideNav .accountPhoto {
+  border-radius: 50%;
+}
+
+#app .sideNav [aria-current] .accountPhoto {
+  outline: 1.5px solid var(--primary-text-color);
+}
+
+.shortsPage #app .sideNav {
+  background-color: #000;
+  border-color: transparent;
+}
+
+.shortsPage #app .sideNav .entry {
+  color: #fff;
+}
+
+/* #endregion */
+
+/* #region Lists of videos */
+
+#app .chips {
+  gap: 8px;
+  inset-block-start: calc(var(--inset-top) + var(--bar-size));
+  padding-block: 8px;
+  padding-inline: 12px;
+}
+
+#app .tvFeed,
+#app .chips + .tvFeed {
+  padding-block: 0 16px;
+  padding-inline: 0;
+}
+
+#app .tvFeed .feedTitle {
+  display: none;
+}
+
+#app .rows,
+#app .tvFeed .grid,
+#app .routerView .grid:has(> *) {
+  gap: 0;
+}
+
+#app .ft-list-video.grid.result {
+  block-size: auto;
+  padding-block-end: 20px;
+}
+
+#app .ft-list-video.grid.result .thumbnailLink {
+  border-radius: 0;
+}
+
+#app .ft-list-video.grid.result .preview {
+  border-radius: 0;
+}
+
+#app .ft-list-video.grid.result .watchedProgressBar {
+  block-size: 3px;
+  border-radius: 0;
+}
+
+#app .ft-list-video.grid.result .info {
+  padding-inline: 12px 4px;
+}
+
+#app .ft-list-video.grid.result .title {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 21px;
+}
+
+/* Everything about the video is in one line that can wrap */
+#app .ft-list-video .infoLine,
+#app .ft-list-video.grid .infoLine {
+  font-size: 12px;
+  line-height: 17px;
+  margin-block-start: 3px;
+}
+
+#app .ft-list-video .infoLine .channelName {
+  display: inline;
+}
+
+#app .ft-list-video .infoLine .channelName:not(:last-child)::after {
+  content: ' • ';
+}
+
+/* These are in the menu */
+#app .addToPlaylistIcon,
+#app .quickBookmarkVideoIcon {
+  display: none;
+}
+
+#app .optionsButton .iconButton {
+  font-size: 18px !important;
+  padding-block: 4px 12px !important;
+  padding-inline: 12px !important;
+}
+
+/* The results of a search look like the feed */
+#app .shortsShelf {
+  margin-block: 4px 24px;
+  padding-inline: 12px;
+}
+
+#app .shortsShelf .heading {
+  margin-block-end: 12px;
+}
+
+#app .shortsShelf .shorts {
+  gap: 8px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+#app .shortsShelf .short {
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+}
+
+#app .shortsShelf .picture {
+  aspect-ratio: 2 / 3;
+  border-radius: 0;
+}
+
+#app .shortsShelf .title {
+  color: #fff;
+  font-size: 14px;
+  inset-block: auto 8px;
+  inset-inline: 8px;
+  line-height: 19px;
+  margin: 0;
+  position: absolute;
+  z-index: 1;
+}
+
+#app .shortsShelf .short::after {
+  background: linear-gradient(transparent, rgb(0 0 0 / 60%));
+  block-size: 40%;
+  content: '';
+  inset-block: auto 0;
+  inset-inline: 0;
+  position: absolute;
+}
+
+#app .shortsShelf .views {
+  display: none;
+}
+
+/* On Home the shorts stand together in one block as wide as the screen */
+#app .tvFeed .shortsShelf {
+  border-radius: 12px;
+  margin-block: 0 16px;
+  overflow: hidden;
+  padding: 0;
+}
+
+#app .tvFeed .shortsShelf .shorts {
+  gap: 2px;
+}
+
+#app .tvFeed .shortsShelf .short {
+  border-radius: 0;
+}
+
+#app .tvFeed .single .shorts {
+  grid-template-columns: 1fr;
+}
+
+#app .tvFeed .single .picture {
+  aspect-ratio: 4 / 5;
+}
+
+/* #endregion */
+
+/* #region You */
+
+#app .library {
+  padding: 0;
+}
+
+#app .library .owner {
+  gap: 16px;
+  margin-block: 12px 8px;
+  padding-inline: 16px;
+}
+
+#app .library .owner h1 {
+  flex: 1;
+  font-size: 24px;
+  line-height: 30px;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#app .library .photo {
+  block-size: 72px;
+}
+
+#app .library .heading {
+  font-size: 20px;
+  line-height: 48px;
+  margin: 0;
+  padding-inline: 16px;
+}
+
+#app .library .row {
+  gap: 12px;
+  grid-auto-columns: 148px;
+  overflow-inline: auto;
+  padding-inline: 16px;
+}
+
+#app .library .row .ft-list-item {
+  padding-block: 0 8px;
+  padding-inline: 0;
+}
+
+#app .library .row .ft-list-video.grid.result .info {
+  min-inline-size: 0;
+  padding: 0;
+}
+
+/* There is room for the name of the channel only */
+#app .library .row :is(.viewCount, .uploadedTime),
+#app .library .row .infoLine .channelName::after {
+  display: none;
+}
+
+#app .library .row .videoThumbnail {
+  padding-block-end: 8px;
+}
+
+#app .library .row .ft-list-video.grid.result .thumbnailLink {
+  border-radius: 8px;
+}
+
+#app .library .row > *,
+#app .library .row .ft-list-video.grid.result {
+  min-block-size: 140px;
+}
+
+#app .library .row .avatarLink {
+  display: none;
+}
+
+#app .library .row .ft-list-video.grid.result .title {
+  font-size: 14px;
+  line-height: 18px;
+}
+
+#app .library .row .optionsButton .iconButton {
+  padding-block: 0 8px !important;
+  padding-inline: 4px 0 !important;
+}
+
+#app .library .empty {
+  margin: 0;
+  padding-block: 0 8px;
+  padding-inline: 16px;
+}
+
+#app .library .rows {
+  border-block-start: 1px solid var(--outline-color);
+  display: block;
+  margin-block-start: 8px;
+  padding-block: 8px;
+}
+
+#app .menuRow {
+  align-items: center;
+  background: none;
+  block-size: 48px;
+  border: 0;
+  color: inherit;
+  display: flex;
+  font: 16px/24px Roboto, sans-serif;
+  gap: 20px;
+  inline-size: 100%;
+  padding-inline: 16px;
+  text-align: start;
+  text-decoration: none;
+}
+
+#app .menuRow svg {
+  block-size: 24px;
+  inline-size: 24px;
+}
+
+/* #endregion */
+
+/* #region Menus from the bottom of the screen */
+
+#app .prompt {
+  animation: sheet-fade 0.2s;
+  background-color: rgb(0 0 0 / 32%);
+  justify-content: flex-end;
+  padding: 0;
+}
+
+
+/* The sizes, the handle and the movement are those of the sheets of Android (Material 3) */
+#app .prompt .promptCard,
+#app :is(.voiceOver, .videoDownload) .menu,
+#app :is(.shaka-overflow-menu, .shaka-settings-menu) {
+  animation: sheet-up 0.3s cubic-bezier(0.05, 0.7, 0.1, 1);
+  background-color: var(--menu-color);
+  border-radius: 28px 28px 0 0;
+  box-sizing: border-box;
+  color: var(--primary-text-color);
+  inline-size: auto;
+  inset-block: auto 0 !important;
+  inset-inline: 0 !important;
+  margin: 0;
+  max-block-size: calc(100% - 72px - var(--inset-top)) !important;
+  max-inline-size: 640px;
+  overflow-block: auto;
+  overscroll-behavior: contain;
+  padding-block: 0 calc(12px + var(--inset-bottom));
+  padding-inline: 0;
+}
+
+#app :is(.voiceOver, .videoDownload) .menu,
+#app :is(.shaka-overflow-menu, .shaka-settings-menu) {
+  animation-name: sheet-up, sheet-shade;
+  box-shadow: 0 0 0 100vmax rgb(0 0 0 / 32%);
+  margin-inline: auto;
+  position: fixed;
+  z-index: 30;
+}
+
+#app .prompt .promptCard {
+  align-self: center;
+  inline-size: 100%;
+  position: static;
+}
+
+#app :is(.voiceOver, .videoDownload) .menu {
+  padding-inline: 24px;
+}
+
+/* The handle */
+#app .prompt .promptCard::before,
+#app :is(.voiceOver, .videoDownload) .menu::before,
+#app :is(.shaka-overflow-menu, .shaka-settings-menu)::before {
+  background-color: var(--secondary-text-color);
+  block-size: 4px;
+  border-radius: 2px;
+  content: '';
+  display: block;
+  flex: none;
+  inline-size: 32px;
+  margin-block: 22px;
+  margin-inline: auto;
+  opacity: 0.6;
+}
+
+/* Its shade lies above the video too */
+#app .watchLayer .infoArea:has(:is(.voiceOver, .videoDownload) .menu) {
+  position: relative;
+  z-index: 6;
+}
+
+#app :is(.shaka-overflow-menu, .shaka-settings-menu) {
+  transition: transform 0.2s cubic-bezier(0.3, 0, 0.8, 0.15), box-shadow 0.2s, display 0.2s allow-discrete;
+}
+
+#app :is(.shaka-overflow-menu, .shaka-settings-menu).shaka-hidden {
+  box-shadow: 0 0 0 100vmax transparent;
+  pointer-events: none;
+  transform: translateY(100%);
+}
+
+@keyframes sheet-up {
+  from { transform: translateY(100%); }
+}
+
+@keyframes sheet-fade {
+  from { background-color: transparent; }
+}
+
+@keyframes sheet-shade {
+  from { box-shadow: 0 0 0 100vmax transparent; }
+}
+
+#app .prompt h2 {
+  font-size: 16px;
+  font-weight: 500;
+  margin-block: 4px 8px;
+  padding-inline: 16px;
+}
+
+/* A list of actions needs no title */
+#app .promptCard:has(.list):not(:has(.saveMenu)) h2 {
+  block-size: 1px;
+  margin: -1px;
+  overflow: hidden;
+}
+
+#app .prompt .ftIconButton .list,
+#app .promptCard > .list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+#app .promptCard .listItem {
+  font-size: 16px;
+  line-height: 24px;
+  padding-block: 12px;
+  padding-inline: 24px;
+  text-align: start;
+}
+
+#app .promptCard .listItem.active {
+  font-weight: 600;
+}
+
+/* The menu of a video in the lists. Measured in the YouTube app */
+#app .prompt:has(.popup) {
+  animation: none;
+  background: none;
+}
+
+#app .prompt .promptCard:has(.popup) {
+  animation: popup-in 0.12s ease-out;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 30%);
+  inline-size: auto;
+  inset-block: var(--popup-top) auto !important;
+  inset-inline: auto 24px !important;
+  max-inline-size: calc(100vi - 48px);
+  padding-block: 8px;
+  position: fixed;
+}
+
+@keyframes popup-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+
+#app .promptCard:has(.popup)::before {
+  display: none;
+}
+
+#app .promptCard .popup .listItem {
+  align-items: center;
+  display: flex;
+  font-weight: 500;
+  gap: 12px;
+  min-block-size: 48px;
+  box-sizing: border-box;
+  padding-block: 0;
+  padding-inline: 16px;
+}
+
+#app .popup .optionIcon {
+  block-size: 24px;
+  flex: none;
+  inline-size: 24px;
+}
+
+#app .toast-holder {
+  inset-block-end: calc(var(--nav-size) + var(--inset-bottom) + 8px);
+}
+
+/* #endregion */
+
+/* #region Watch page */
+
+.watchLayer {
+  background-color: var(--bg-color);
+  inset: 0;
+  overflow-block: auto;
+  overflow-inline: hidden;
+  overscroll-behavior: contain;
+  padding-block-start: var(--inset-top);
+  position: fixed;
+  transform-origin: 0 0;
+  z-index: 6;
+}
+
+/* The place of the status bar */
+.watchLayer::before {
+  background-color: #000;
+  block-size: var(--inset-top);
+  content: '';
+  inset-block: 0 auto;
+  inset-inline: 0;
+  position: fixed;
+  z-index: 4;
+}
+
+#app .watchLayer .videoLayout:not(.shorts) {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding-block: 0 calc(24px + var(--inset-bottom));
+  padding-inline: 0;
+}
+
+#app .watchLayer .videoLayout.isLoading {
+  min-block-size: 60vb;
+}
+
+#app .watchLayer .videoArea {
+  align-self: stretch;
+  background-color: #000;
+  inset-block-start: 0;
+  min-block-size: 56.25vi;
+  position: sticky;
+
+  /* The page scrolls with a finger that goes up. Down belongs to followDrag(), else Android takes it for a scroll and cancels it */
+  touch-action: pan-down;
+  transform-origin: 0 0;
+  z-index: 3;
+}
+
+#app .flying .videoArea {
+  overflow: clip;
+}
+
+.watchLayer.flying {
+  --scrim-color: #f2f2f2;
+
+  overflow: hidden;
+}
+
+:is(.dark, .black, .system[data-system-theme*='dark']) .watchLayer.flying {
+  --scrim-color: #202020;
+}
+
+/* The background of the page below the picture. Always here: an animation cannot begin on what is not here yet */
+.watchLayer::after {
+  background-color: var(--bg-color);
+  content: '';
+  inset-block: var(--content-top, 100%) 0;
+  inset-inline: 0;
+  opacity: 0;
+  position: fixed;
+  z-index: -1;
+}
+
+#app .watchLayer .videoAreaMargin {
+  margin: 0;
+}
+
+#app .watchLayer .videoPlayer,
+#app .watchLayer .ftVideoPlayer {
+  border-radius: 0;
+  max-inline-size: none;
+}
+
+#app .watchLayer .ftVideoPlayer:not(:fullscreen) .player {
+  max-block-size: 60vb;
+}
+
+#app .watchLayer .infoArea {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  padding-block-start: 12px;
+}
+
+#app .watchLayer .infoArea > .watchVideo {
+  background: none;
+  margin: 0;
+}
+
+#app .watchLayer .watchVideoInfo:not(.short) {
+  display: contents;
+}
+
+#app .watchLayer .watchVideoInfo:not(.short) .titleBlock {
+  order: 1;
+  padding-inline: 12px;
+}
+
+#app .watchLayer .watchVideoInfo:not(.short) .videoTitle {
+  -webkit-box-orient: vertical;
+  display: -webkit-box;
+  font-size: 18px;
+  -webkit-line-clamp: 2;
+  line-height: 24px;
+  overflow: hidden;
+}
+
+#app .watchLayer .videoDescription {
+  border-radius: 0;
+  display: flex;
+  gap: 6px;
+  order: 2;
+  padding-block: 4px 0;
+  padding-inline: 12px;
+}
+
+#app .infoArea > .videoDescription > .description {
+  display: none;
+}
+
+#app .infoArea > .videoDescription .metrics,
+#app .infoArea > .videoDescription .descriptionStatus {
+  color: var(--secondary-text-color);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+  margin: 0;
+  padding: 0;
+}
+
+#app .infoArea > .videoDescription .descriptionStatus {
+  color: var(--primary-text-color);
+  font-weight: 500;
+}
+
+/* The channel, and the buttons in a line that goes to the side */
+#app .watchVideoInfo:not(.short) .videoButtons {
+  align-items: stretch;
+  flex-flow: column nowrap;
+  gap: 12px;
+  order: 3;
+  padding-block: 12px;
+}
+
+#app .watchVideoInfo:not(.short) .profileRow {
+  padding-inline: 12px;
+}
+
+#app .watchVideoInfo:not(.short) .channelThumbnail {
+  block-size: 32px;
+  inline-size: 32px;
+}
+
+#app .watchVideoInfo:not(.short) .channel {
+  flex: 1;
+  margin-inline: 12px;
+  min-inline-size: 0;
+}
+
+#app .watchVideoInfo:not(.short) .channelName {
+  font-size: 14px;
+}
+
+#app .watchVideoInfo:not(.short) .videoOptions {
+  flex-wrap: nowrap;
+  overflow-inline: auto;
+  padding-inline: 12px;
+}
+
+#app .watchVideoInfo:not(.short) .videoOptions > * {
+  flex: none;
+}
+
+#app .watchVideoInfo:not(.short) :is(.tonalButton, .iconButton) {
+  block-size: 36px;
+}
+
+#app .watchVideoInfo .download {
+  display: none;
+}
+
+
+#app .commentsCard {
+  background-color: var(--tonal-color);
+  border: 0;
+  border-radius: 12px;
+  color: var(--secondary-text-color);
+  font: 14px/20px Roboto, sans-serif;
+  margin-block: 0 16px;
+  margin-inline: 12px;
+  order: 4;
+  padding: 12px;
+  text-align: start;
+}
+
+#app .commentsCard strong {
+  color: var(--primary-text-color);
+  font-weight: 500;
+  margin-inline-end: 6px;
+}
+
+#app .watchLayer .infoArea > .watchVideo:not(.watchVideoInfo, .videoDescription) {
+  margin-block: 0 16px;
+  margin-inline: 12px;
+  order: 5;
+}
+
+#app .watchLayer .sidebarArea {
+  align-self: stretch;
+}
+
+#app .watchLayer .watchVideoPlaylist {
+  margin-block: 0 16px;
+  margin-inline: 12px;
+}
+
+/* The next videos look like those of the feed */
+#app .watchVideoRecommendations {
+  background: none;
+  padding: 0;
+}
+
+#app .watchVideoRecommendations .ft-list-video {
+  display: block;
+  margin: 0;
+  padding-block: 0 20px;
+  padding-inline: 0;
+}
+
+#app .watchVideoRecommendations .videoThumbnail {
+  margin-block: 0 12px;
+  margin-inline: 0;
+}
+
+#app .watchVideoRecommendations .thumbnailLink {
+  border-radius: 0;
+}
+
+#app .watchVideoRecommendations .thumbnailImage {
+  block-size: auto;
+  inline-size: 100%;
+}
+
+#app .watchVideoRecommendations .info {
+  padding-inline: 12px 4px;
+}
+
+#app .watchVideoRecommendations .title {
+  font-size: 16px;
+  line-height: 21px;
+}
+
+/* Comments and the description: a sheet below the video */
+#app .shortsPanel {
+  background-color: var(--bg-color);
+  border: 0;
+  border-radius: 12px 12px 0 0;
+  inline-size: auto;
+  inset-block: calc(var(--inset-top) + 56.25vi) 0;
+  inset-inline: 0;
+  margin: 0;
+  padding-block-end: var(--inset-bottom);
+  position: fixed;
+  z-index: 5;
+}
+
+#app .shortsPanel:not([inert]) {
+  animation: sheet-up 0.25s cubic-bezier(0, 0, 0.2, 1);
+}
+
+#app .shortsPanel .header {
+  padding-block: 20px 8px;
+  padding-inline: 16px 8px;
+  position: relative;
+}
+
+#app .shortsPanel .header::before {
+  background-color: var(--field-border-color);
+  block-size: 4px;
+  border-radius: 2px;
+  content: '';
+  inline-size: 40px;
+  inset-block: 8px auto;
+  inset-inline: calc(50% - 20px) auto;
+  position: absolute;
+}
+
+#app .shortsPanel .body {
+  overscroll-behavior: contain;
+}
+
+/* Part of a pixel of the comments showed below it */
+#app .shortsPanel .composer.atBottom {
+  inset-block-end: -1px;
+}
+
+#app .shortsPanel .close {
+  block-size: 40px;
+  inline-size: 40px;
+}
+
+#app .shortsPanel .videoDescription {
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.panelVideoTitle {
+  font-size: 18px;
+  line-height: 24px;
+  margin-block: 0 16px;
+}
+
+/* #endregion */
+
+/* #region Playlist */
+
+#app .playlistPage.routerView:is(.list, .grid),
+#app .playlistPage:is(.list, .grid) {
+  display: block;
+}
+
+#app .playlistPage .playlistInfoContainer {
+  background: none;
+  block-size: auto;
+  box-shadow: none;
+  box-sizing: border-box;
+  inline-size: 100%;
+  margin: 0;
+  padding: 0;
+  position: static;
+}
+
+#app .playlistPage .playlistInfo {
+  box-sizing: border-box;
+  inline-size: 100%;
+  padding: 16px;
+}
+
+#app .playlistPage .playlistItemsCard {
+  inline-size: auto;
+  margin: 0;
+  padding: 0;
+}
+
+/* #endregion */
+
+/* #region Video in the corner */
+
+.watchLayer.mini {
+  background-color: #000;
+  block-size: 108px;
+  border-radius: 8px;
+  box-shadow: 0 2px 12px rgb(0 0 0 / 40%);
+  inline-size: 192px;
+  inset-block: auto calc(var(--nav-size) + var(--inset-bottom) + var(--mini-space));
+  inset-inline: auto calc(8px + var(--inset-right));
+  overflow: hidden;
+  padding: 0;
+
+  /* The finger moves it */
+  touch-action: none;
+  z-index: 5;
+}
+
+.watchLayer.mini.atTop {
+  inset-block: calc(var(--inset-top) + 8px) auto;
+}
+
+.watchLayer.mini.atStart {
+  inset-inline: calc(8px + var(--inset-left)) auto;
+}
+
+/* ::after is as large as the page of the video, and would take the touches of the page below */
+.watchLayer.mini::before,
+.watchLayer.mini::after,
+#app .mini :is(.infoArea, .sidebarArea, .shaka-controls-container, .shaka-text-container, .skippedSegmentsWrapper, .endScreen) {
+  display: none;
+}
+
+#app .mini .videoLayout:not(.shorts) {
+  min-block-size: 0;
+  padding: 0;
+}
+
+#app .mini .videoArea {
+  block-size: 108px;
+  min-block-size: 0;
+}
+
+#app .mini :is(.videoAreaMargin, .videoPlayer, .player) {
+  aspect-ratio: auto;
+  block-size: 100%;
+  max-block-size: none;
+}
+
+.miniControls,
+.miniOpen {
+  inset: 0;
+  position: absolute;
+}
+
+.miniControls {
+  animation: mini-controls 150ms;
+  z-index: 5;
+}
+
+@keyframes mini-controls {
+  from { opacity: 0; }
+}
+
+/* The rest of the time */
+.miniControls::before {
+  background-color: rgb(255 255 255 / 40%);
+  block-size: 2px;
+  content: '';
+  inset-block: auto 0;
+  inset-inline: 0;
+  position: absolute;
+}
+
+.miniControls button {
+  background: none;
+  border: 0;
+  color: #fff;
+  font-size: 24px;
+}
+
+.miniPlay,
+.miniClose {
+  block-size: 48px;
+  inline-size: 48px;
+  inset-block-start: 0;
+  padding: 0;
+  position: absolute;
+}
+
+.miniPlay::before,
+.miniClose::before {
+  background-color: rgb(0 0 0 / 60%);
+  border-radius: 50%;
+  content: '';
+  inset: 6px;
+  position: absolute;
+  z-index: -1;
+}
+
+.miniPlay {
+  inset-inline-start: 0;
+}
+
+.miniClose {
+  inset-inline-end: 0;
+}
+
+.miniProgress {
+  background-color: #f03;
+  block-size: 2px;
+  inset-block: auto 0;
+  inset-inline: 0 auto;
+  position: absolute;
+}
+
+/* Android shows the whole app in its small window: only the picture is left */
+.pictureInPicture #app :is(.topNav, .sideNav, .infoArea, .sidebarArea, .shaka-controls-container, .endScreen, .miniControls, .shortsPanel, .shortsNavigation),
+.pictureInPicture #app .app:has(.watchLayer) > .routerView {
+  display: none !important;
+}
+
+.pictureInPicture .watchLayer {
+  background-color: #000;
+  block-size: auto;
+  border-radius: 0;
+  inline-size: auto;
+  inset: 0;
+  overflow: hidden;
+  padding: 0;
+}
+
+.pictureInPicture #app .watchLayer :is(.videoArea, .videoAreaMargin, .videoPlayer, .ftVideoPlayer, .player) {
+  aspect-ratio: auto;
+  block-size: 100vb;
+  max-block-size: none !important;
+}
+
+/* #endregion */
+
+/* #region Player */
+
+#app .ftVideoPlayer .shaka-controls-container {
+  --shaka-controls-w: 100%;
+  --shaka-icon-size: 48px;
+}
+
+#app .ftVideoPlayer .shaka-scrim-container {
+  background: rgb(0 0 0 / 40%);
+  block-size: 100%;
+}
+
+#app .shaka-controls-top-button-panel {
+  align-items: center;
+  display: flex;
+  padding: 0;
+}
+
+#app .shaka-controls-top-button-panel > button {
+  background: none;
+  block-size: 48px;
+  border: 0;
+  color: #fff;
+  font-size: 24px;
+  inline-size: 48px;
+  margin: 0;
+  opacity: 1;
+  padding: 12px;
+}
+
+/* An arrow down */
+.shrinkButton::before {
+  border: solid currentcolor;
+  border-block-width: 0 2px;
+  border-inline-width: 0 2px;
+  content: '';
+  display: block;
+  block-size: 10px;
+  inline-size: 10px;
+  margin-block: -4px 0;
+  margin-inline: auto;
+  transform: rotate(45deg);
+}
+
+/* Beside the arrow */
+#app .playerFullscreenTitleOverlay {
+  background: none;
+  font-size: 16px;
+  inset-block-start: 0;
+  inset-inline: 48px auto;
+  line-height: 48px;
+  max-inline-size: calc(100% - 176px);
+}
+
+#app .shaka-big-buttons-container {
+  gap: 36px;
+}
+
+#app .shaka-big-buttons-container button {
+  background-color: rgb(0 0 0 / 30%);
+  block-size: 40px;
+  color: #fff;
+  flex: none;
+  inline-size: 40px;
+}
+
+#app .shaka-big-buttons-container [class].shaka-play-button {
+  block-size: 56px;
+  inline-size: 56px;
+}
+
+#app .shaka-bottom-controls {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+}
+
+/* The line is at the edge of the picture, and a finger near the buttons means the buttons */
+#app .ftVideoPlayer:not(.short) .shaka-seek-bar-container {
+  order: 1;
+}
+
+#app .ftVideoPlayer:not(.short) .shaka-controls-button-panel {
+  position: relative;
+  z-index: 2;
+}
+
+#app .ftVideoPlayer:not(.short) .shaka-controls-button-panel {
+  padding-inline: 12px 0;
+}
+
+#app .shaka-controls-button-panel > .shaka-current-time {
+  block-size: 28px;
+  border-radius: 14px;
+  font-size: 12px;
+  inline-size: auto;
+  padding-inline: 10px;
+}
+
+#app .shaka-controls-button-panel > .shaka-fullscreen-button {
+  background: none;
+  inline-size: 48px;
+}
+
+#app .shaka-seek-bar-container {
+  margin: 0;
+}
+
+/* Half of the round handle is below the edge of the picture */
+#app .ftVideoPlayer:not(.short) {
+  overflow: clip;
+  overflow-clip-margin: 10px;
+}
+
+/* There is nothing below the edge of the screen */
+#app .ftVideoPlayer:not(.short):fullscreen .shaka-bottom-controls {
+  padding-block-end: 16px;
+}
+
+/* White on the white page below it would look cut in half */
+#app .ftVideoPlayer:not(.short) .shaka-seek-bar::-webkit-slider-thumb {
+  background: var(--primary-color);
+}
+
+#app :is(.shaka-overflow-menu, .shaka-settings-menu) button {
+  color: inherit;
+  font-size: 16px;
+  min-block-size: 48px;
+}
+
+/* #endregion */
+
+/* #region Shorts */
+
+/* The picture of the short is there at once, and the bar would lie under the status bar */
+.shortsPage #app .pageLoadingBar {
+  display: none;
+}
+
+.shortsPage #app .app > .routerView {
+  background-color: #000;
+  margin-block: 0;
+  min-block-size: 100vb;
+  padding-block-start: var(--inset-top);
+}
+
+#app .videoLayout.shorts,
+#app .videoLayout.shorts.panelOpen {
+  --short-block-size: calc(100vb - var(--inset-top) - var(--nav-size) - var(--inset-bottom));
+
+  /* With a unit: calc() cannot add a bare 0 to 100%, and the next picture would cover the video */
+  --short-gap: 0%;
+
+  background-color: #000;
+  block-size: var(--short-block-size);
+  color: #fff;
+  display: grid;
+  gap: 0;
+  grid-template: 'video actions' 1fr 'profile actions' auto 'title actions' auto / minmax(0, 1fr) 64px;
+  margin: 0;
+  overflow: clip;
+  padding: 0;
+  touch-action: none;
+}
+
+#app .shorts :is(.videoArea, .shortPicture) {
+  align-self: start;
+  block-size: var(--short-block-size);
+  border-radius: 0;
+  box-sizing: border-box;
+  grid-area: 1 / 1 / -1 / -1;
+  inline-size: 100%;
+}
+
+#app .shorts .shortPicture {
+  aspect-ratio: auto;
+}
+
+#app .shorts .videoArea::after {
+  background: linear-gradient(transparent, rgb(0 0 0 / 50%));
+  border-radius: 0;
+}
+
+#app .shorts :is(.videoAreaMargin, .videoPlayer, .player) {
+  aspect-ratio: auto;
+  block-size: 100%;
+  border-radius: 0;
+  inline-size: 100%;
+}
+
+/* A tall video fills the screen, as in the original */
+#app .shorts .player.tall {
+  object-fit: cover;
+}
+
+#app .shortsNavigation {
+  display: none;
+}
+
+#app .short .profileRow,
+#app .short .titleBlock {
+  color: #fff;
+  grid-column: 1;
+  inline-size: auto;
+  min-inline-size: 0;
+  padding-inline: 12px 0;
+}
+
+#app .short .profileRow {
+  grid-row: 2;
+}
+
+#app .short .titleBlock {
+  grid-row: 3;
+  padding-block: 10px 18px;
+}
+
+#app .short .channel {
+  margin-inline: 8px;
+}
+
+#app .short .videoOptions {
+  color: #fff;
+  gap: 12px;
+  grid-area: 1 / 2 / -1 / 3;
+  inline-size: 64px;
+  padding-block-end: 18px;
+}
+
+#app .short :is(.like, .comments) .optionIcon,
+#app .short [data-label] > * > button,
+#app .short [data-label] > button {
+  background: none;
+  block-size: 40px;
+  color: #fff;
+  filter: drop-shadow(0 0 2px rgb(0 0 0 / 60%));
+  inline-size: 40px;
+  min-inline-size: 40px;
+  padding: 6px !important;
+}
+
+#app .short :is(.like, .comments) {
+  color: #fff;
+  gap: 0;
+}
+
+#app .short [data-label]::after {
+  font-size: 11px;
+  margin: 0;
+}
+
+#app .short .subscribeButton {
+  background-color: #fff !important;
+  color: #0f0f0f !important;
+}
+
+#app .short .like[aria-pressed='true'] .optionIcon {
+  color: #f03;
+}
+
+#app .ftVideoPlayer.short .shaka-scrim-container {
+  display: none;
+}
+
+#app .ftVideoPlayer.short .shaka-top-controls {
+  opacity: 1;
+}
+
+#app .ftVideoPlayer.short .shaka-overflow-menu-button {
+  background: none;
+}
+
+#app .ftVideoPlayer.short .shaka-bottom-controls {
+  z-index: 3;
+}
+
+/* Above the bottom bar */
+#app .app > .routerView:has(.shorts :is(.shaka-overflow-menu, .shaka-settings-menu):not(.shaka-hidden)),
+#app .app > .routerView:has(.shorts .voiceOver .menu) {
+  position: relative;
+  z-index: 10;
+}
+
+#app .shorts .videoArea:has(:is(.shaka-overflow-menu, .shaka-settings-menu):not(.shaka-hidden)) {
+  z-index: 6;
+}
+
+/* Comments of a short: the video shrinks above them */
+#app .shorts .shortsPanel {
+  background-color: var(--bg-color);
+  color: var(--primary-text-color);
+  block-size: auto;
+  inset-block-start: 35vb;
+  touch-action: pan-y;
+  z-index: 7;
+}
+
+#app .shorts :is(.videoArea, .shortPicture) {
+  transition: block-size 0.25s cubic-bezier(0, 0, 0.2, 1);
+}
+
+#app .shorts.panelOpen .videoArea {
+  block-size: calc(35vb - var(--inset-top));
+}
+
+#app .shorts.panelOpen .player.tall {
+  object-fit: contain;
+}
+
+#app .shorts.panelOpen :is(.profileRow, .titleBlock, .videoOptions, .shaka-top-controls, .shaka-bottom-controls) {
+  visibility: hidden;
+}
+
+/* #endregion */
+
+/* #region A TV plays */
+
+/* Beside the search. The row runs from the end to the start */
+#app .topNav .castButton {
+  margin-inline-start: auto;
+}
+
+.castPlayer {
+  aspect-ratio: 16 / 9;
+  color: #fff;
+  inline-size: 100%;
+  position: relative;
+}
+
+.castPlayer > img {
+  block-size: 100%;
+  inline-size: 100%;
+  inset: 0;
+  object-fit: contain;
+  position: absolute;
+}
+
+.castControls {
+  background-color: rgb(0 0 0 / 60%);
+  display: flex;
+  flex-direction: column;
+  inset: 0;
+  justify-content: space-between;
+  position: absolute;
+}
+
+#app .mini .castPlayer {
+  aspect-ratio: auto;
+  block-size: 100%;
+}
+
+#app .mini .castControls {
+  display: none;
+}
+
+.castTop,
+.castButtons {
+  align-items: center;
+  display: flex;
+}
+
+.castTop p {
+  flex: 1;
+  font-size: 14px;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.castControls button {
+  background: none;
+  block-size: 48px;
+  border: 0;
+  color: inherit;
+  font-size: 24px;
+  inline-size: 48px;
+  padding: 0;
+}
+
+.castButtons {
+  gap: 36px;
+  justify-content: center;
+}
+
+.castControls .castPlay {
+  background-color: rgb(0 0 0 / 30%);
+  block-size: 56px;
+  border-radius: 50%;
+  font-size: 32px;
+  inline-size: 56px;
+}
+
+.castPlay.loading {
+  animation: cast-loading 1s ease-in-out infinite alternate;
+}
+
+@keyframes cast-loading {
+  to { opacity: 0.4; }
+}
+
+.castBottom {
+  font-size: 12px;
+  padding-block-end: 4px;
+  padding-inline: 12px;
+}
+
+.castSeek {
+  appearance: none;
+  background: linear-gradient(to right, #f03 var(--done), rgb(255 255 255 / 30%) var(--done)) center / 100% 3px no-repeat;
+  block-size: 24px;
+  display: block;
+  inline-size: 100%;
+  margin: 0;
+}
+
+[dir='rtl'] .castSeek {
+  background-image: linear-gradient(to left, #f03 var(--done), rgb(255 255 255 / 30%) var(--done));
+}
+
+.castSeek::-webkit-slider-thumb {
+  appearance: none;
+  background-color: #f03;
+  block-size: 14px;
+  border-radius: 50%;
+  inline-size: 14px;
+}
+
+.castSheet {
+  padding-block-end: 16px;
+}
+
+.castSheet p,
+.castSheet label,
+.castSheet form {
+  display: block;
+  box-sizing: border-box;
+  font-size: 14px;
+  line-height: 20px;
+  margin: 0;
+  padding-block: 8px;
+  padding-inline: 24px;
+}
+
+.castSheet p {
+  color: var(--tertiary-text-color);
+}
+
+.castSheet .castError[role] {
+  color: var(--destructive-color);
+}
+
+.castTv {
+  align-items: center;
+  background: none;
+  border: 0;
+  color: inherit;
+  display: flex;
+  font-size: 16px;
+  gap: 16px;
+  inline-size: 100%;
+  min-block-size: 56px;
+  padding-block: 4px;
+  padding-inline: 24px;
+  text-align: start;
+}
+
+.castTv svg {
+  block-size: 24px;
+  flex: none;
+  inline-size: 24px;
+}
+
+.castTv small {
+  color: var(--tertiary-text-color);
+  display: block;
+  font-size: 14px;
+}
+
+.castSheet form {
+  display: flex;
+  gap: 8px;
+}
+
+.castSheet form input {
+  background-color: var(--tonal-color);
+  block-size: 40px;
+  border: 0;
+  border-radius: 20px;
+  box-sizing: border-box;
+  color: inherit;
+  flex: 1;
+  font-size: 16px;
+  min-inline-size: 0;
+  padding-inline: 16px;
+}
+
+.castSheet label input {
+  accent-color: var(--primary-text-color);
+  block-size: 40px;
+  display: block;
+  inline-size: 100%;
+  margin: 0;
+}
+
+.castAction {
+  background-color: var(--primary-text-color);
+  block-size: 40px;
+  border: 0;
+  border-radius: 20px;
+  color: var(--menu-color);
+  font-size: 14px;
+  font-weight: 500;
+  padding-inline: 16px;
+}
+
+.castAction:disabled {
+  opacity: 0.4;
+}
+
+.castSheet > .castAction {
+  display: block;
+  inline-size: calc(100% - 48px);
+  margin-block: 8px;
+  margin-inline: 24px;
+}
+
+/* #endregion */
+
+/* #region Other pages */
+
+#app .settingsPage .settingsMenu {
+  block-size: auto;
+  font-size: 16px;
+  inline-size: auto;
+  margin: 0;
+  max-block-size: none;
+}
+
+#app .settingsMenu .header,
+#app .settingsPage .returnToMenuMobileButton {
+  display: none;
+}
+
+#app .settingsMenu .title {
+  block-size: 48px;
+  color: var(--primary-text-color);
+  inline-size: auto;
+  margin: 0;
+  padding-inline: 16px;
+}
+
+#app .settingsMenu .titleIcon {
+  block-size: 24px;
+  inline-size: 24px;
+  margin-inline-end: 20px;
+}
+
+#app .settingsSearchMobileCard {
+  padding-block: 8px;
+  padding-inline: 16px;
+}
+
+/* The results of a search: the chips, then cards from edge to edge */
+#app .routerView .card:has(> .toolbar) {
+  max-inline-size: none;
+  padding: 0;
+}
+
+#app .card > .toolbar {
+  gap: 8px;
+  margin: 0;
+  overflow-inline: auto;
+  padding-block: 8px;
+  padding-inline: 12px;
+}
+
+#app .toolbar > * {
+  flex: none;
+}
+
+#app .routerView .card {
+  background: none;
+  inline-size: auto;
+  margin: 0;
+}
+
+/* #endregion */
+
+@media (prefers-reduced-motion: reduce) {
+  #app :is(.promptCard, .shortsPanel, .shaka-overflow-menu, .shaka-settings-menu) {
+    animation: none !important;
+  }
+}
+
+/* #region Saved videos */
+
+#app .promptCard .offlineSwitch {
+  padding-inline: 16px;
+}
+
+#app .offlineNote {
+  color: var(--secondary-text-color);
+  font-size: 14px;
+  line-height: 20px;
+  margin: 0;
+  padding-block: 8px;
+  padding-inline: 16px;
+}
+
+.downloadsPage h1,
+.downloadsPage h2 {
+  font-size: 24px;
+  line-height: 32px;
+  margin: 0;
+  padding-block: 12px;
+  padding-inline: 16px;
+}
+
+.downloadsPage h2 {
+  font-size: 18px;
+  line-height: 24px;
+}
+
+.savedPlaylist {
+  align-items: center;
+  color: inherit;
+  display: flex;
+  gap: 16px;
+  min-block-size: 56px;
+  padding-inline: 16px;
+  text-decoration: none;
+}
+
+.savedPlaylist svg {
+  block-size: 24px;
+  flex: none;
+  inline-size: 24px;
+}
+
+.savedPlaylist .savedTitle {
+  flex: 1;
+}
+
+.savedVideo {
+  display: flex;
+}
+
+.savedMain {
+  color: inherit;
+  display: flex;
+  flex: 1;
+  gap: 12px;
+  min-inline-size: 0;
+  padding-block: 8px;
+  padding-inline-start: 16px;
+  text-decoration: none;
+}
+
+.savedPicture {
+  align-self: start;
+  aspect-ratio: 16 / 9;
+  background-color: var(--tonal-color);
+  border-radius: 8px;
+  flex: none;
+  inline-size: 160px;
+  overflow: hidden;
+  position: relative;
+}
+
+.savedPicture img {
+  block-size: 100%;
+  inline-size: 100%;
+  object-fit: cover;
+}
+
+.savedLength {
+  background-color: rgb(0 0 0 / 60%);
+  border-radius: 4px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  inset-block-end: 6px;
+  inset-inline-end: 6px;
+  line-height: 18px;
+  padding-inline: 4px;
+  position: absolute;
+}
+
+.savedTexts {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-inline-size: 0;
+}
+
+.savedTitle {
+  -webkit-box-orient: vertical;
+  display: -webkit-box;
+  font-size: 14px;
+  font-weight: 500;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  line-height: 20px;
+  overflow: hidden;
+}
+
+.savedText {
+  color: var(--secondary-text-color);
+  font-size: 12px;
+  line-height: 18px;
+  overflow-wrap: anywhere;
+}
+
+.savedMore {
+  background: none;
+  block-size: 48px;
+  border: 0;
+  color: inherit;
+  flex: none;
+  font-size: 16px;
+  inline-size: 48px;
+}
+
+/* #endregion */
+
+/* A small video waits here while the user is in the music */
+#app .watchLayer.mini.away {
+  visibility: hidden;
+}

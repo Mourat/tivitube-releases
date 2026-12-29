@@ -1,0 +1,79 @@
+/* Times and curve were measured from a recording of the site */
+.sideNav {
+  block-size: calc(100vb - 56px);
+  flex: none;
+  inline-size: 72px;
+  inset-block-start: 56px;
+  position: sticky;
+  transition: inline-size 0.25s cubic-bezier(0, 0, 0.2, 1);
+  user-select: none;
+  z-index: 3;
+}
+
+.sideNav.expanded {
+  inline-size: 240px;
+}
+
+/* Above the header too: only the menu stays bright */
+.navDrawer {
+  background-color: rgb(0 0 0 / 50%);
+  inset: 0;
+  position: fixed;
+  transition: background-color 0.2s;
+  user-select: none;
+  z-index: 6;
+}
+
+.drawer {
+  background-color: var(--side-nav-color);
+  block-size: 100%;
+  display: flex;
+  flex-direction: column;
+  inline-size: 240px;
+  transition: transform 0.2s cubic-bezier(0, 0, 0.2, 1);
+}
+
+.drawerHeader {
+  block-size: 56px;
+  flex: none;
+  padding-inline-start: 16px;
+}
+
+.drawerPanel {
+  flex: 1;
+  min-block-size: 0;
+}
+
+.drawer-enter-from,
+.drawer-leave-to {
+  background-color: transparent;
+}
+
+.drawer-enter-from .drawer,
+.drawer-leave-to .drawer {
+  transform: translateX(-100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sideNav,
+  .navDrawer,
+  .drawer {
+    transition: none;
+  }
+}
+
+@media only screen and (width > 680px) {
+  .sideNav.onWatchPage {
+    display: none;
+  }
+}
+
+@media only screen and (width <= 680px) {
+  .sideNav {
+    block-size: 56px;
+    inline-size: 100%;
+    inset-block: auto 0;
+    position: fixed;
+    transition: none;
+  }
+}

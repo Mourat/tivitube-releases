@@ -1,0 +1,96 @@
+.settingsSection {
+  margin-block: 0;
+
+  @media only screen and (width <= 800px) {
+    inline-size: 100%;
+  }
+}
+
+/* Every setting starts at the left edge or in the middle of the section */
+.sectionBody {
+  background-color: var(--card-bg-color);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-block: 10px;
+  padding-inline: 20px;
+
+  > :deep(*) {
+    margin-block: 0;
+  }
+}
+
+.sectionTitle {
+  user-select: none;
+}
+
+:deep(.groupTitle) {
+  padding-block-start: 8px;
+}
+
+%settings-grid {
+  display: grid;
+  gap: 16px 32px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  @media only screen and (width <= 680px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.sectionBody > :deep(:is(.switchGrid, .switchColumnGrid)),
+.sectionBody > :deep(.ft-flex-box:has(> :is(.select, .pure-material-slider, .switch-ctn, .ft-input-component))) {
+  @extend %settings-grid;
+}
+
+.sectionBody > :deep(:is(.switchColumnGrid, .ft-flex-box:has(> .switch-ctn))) {
+  row-gap: 0;
+}
+
+.sectionBody > :deep(.ft-flex-box:has(> .sponsorBlockCategory)) {
+  display: grid;
+  gap: 24px 32px;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+}
+
+.sectionBody > :deep(.ft-flex-box) {
+  justify-content: flex-start;
+}
+
+/* The buttons have a margin of 5px */
+.sectionBody > :deep(.ft-flex-box:has(> .btn):not(:has(> .ft-input-component))) {
+  margin-inline: -5px;
+}
+
+:deep(.switchColumn) {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+}
+
+.sectionBody :deep(.switch-ctn) {
+  margin: 0;
+}
+
+.sectionBody :deep(:is(.select, .pure-material-slider, .ft-input-component)) {
+  inline-size: 100%;
+  max-inline-size: 420px;
+}
+
+/* A label of two lines does not move the fields beside it */
+.sectionBody > :deep(.ft-flex-box > :is(.select, .pure-material-slider, .ft-input-component)) {
+  align-self: end;
+}
+
+.sectionBody :deep(.ft-input) {
+  border: 1px solid var(--outline-color);
+  border-radius: 8px;
+  margin-block: 4px 0;
+}
+
+@media only screen and (width <= 680px) {
+  .sectionBody :deep(.text.bottom) {
+    inset-inline-start: -85px;
+  }
+}

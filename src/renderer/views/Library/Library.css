@@ -1,0 +1,56 @@
+.library {
+  padding-block: 24px 40px;
+  padding-inline: 24px;
+}
+
+.owner {
+  align-items: center;
+  display: flex;
+  gap: 24px;
+  margin-block-end: 32px;
+}
+
+.owner h1 {
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 50px;
+  margin: 0;
+}
+
+.photo {
+  block-size: 120px;
+  border-radius: 50%;
+}
+
+.heading {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 28px;
+  margin-block: 24px 16px;
+}
+
+.heading a {
+  align-items: center;
+  color: inherit;
+  display: inline-flex;
+  gap: 8px;
+  text-decoration: none;
+}
+
+.arrow {
+  block-size: 20px;
+}
+
+.row {
+  display: grid;
+  gap: 16px;
+  grid-auto-columns: 210px;
+  grid-auto-flow: column;
+  overflow-inline: auto;
+  scrollbar-width: thin;
+}
+
+.empty {
+  color: var(--secondary-text-color);
+  font-size: 14px;
+}

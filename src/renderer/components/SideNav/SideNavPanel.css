@@ -1,0 +1,123 @@
+.panel {
+  background-color: var(--side-nav-color);
+  block-size: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+  padding-inline: 12px;
+  scrollbar-width: none;
+}
+
+/* As on the site: a thin scroll bar, only under the mouse. Its place is kept, so nothing moves */
+.panel.open {
+  overflow-block: auto;
+  padding-inline-end: 4px;
+  scrollbar-gutter: stable;
+  scrollbar-width: auto;
+}
+
+.panel::-webkit-scrollbar {
+  background-color: transparent;
+  inline-size: 8px;
+}
+
+.panel::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 4px;
+}
+
+.panel:hover::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-color) content-box;
+  border: 2px solid transparent;
+}
+
+.section {
+  border-block-end: 1px solid transparent;
+  padding-block: 12px;
+}
+
+.section:last-child {
+  border: 0;
+}
+
+.entry {
+  align-items: center;
+  background: none;
+  block-size: 40px;
+  border: 0;
+  border-radius: 10px;
+  box-sizing: border-box;
+  color: var(--primary-text-color);
+  cursor: pointer;
+  display: flex;
+  font: 14px/20px Roboto, sans-serif;
+  inline-size: 100%;
+  margin-block-end: 2px;
+  padding-inline: 12px;
+  text-align: start;
+  text-decoration: none;
+  -webkit-user-drag: none;
+}
+
+.entry:hover {
+  background-color: var(--tonal-hover-color);
+}
+
+.entry[aria-current] {
+  background-color: var(--tonal-color);
+  font-weight: 500;
+}
+
+.icon,
+.channelThumbnail {
+  block-size: 24px;
+  flex: none;
+  inline-size: 24px;
+}
+
+.channelThumbnail {
+  border-radius: 50%;
+}
+
+/* The names go at once and come softly */
+.label {
+  margin-inline-start: 24px;
+  opacity: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.section + .section {
+  opacity: 0;
+  transition: opacity 0.15s, visibility 0.15s;
+  visibility: hidden;
+}
+
+.open {
+  .section {
+    border-color: var(--outline-color);
+  }
+
+  .label,
+  .section + .section {
+    opacity: 1;
+    transition: opacity 0.2s 0.03s;
+    visibility: visible;
+  }
+}
+
+@media only screen and (width <= 680px) {
+  .section {
+    display: flex;
+    padding-block: 8px;
+  }
+
+  .section + .section,
+  .label {
+    display: none;
+  }
+
+  .entry {
+    justify-content: center;
+  }
+}

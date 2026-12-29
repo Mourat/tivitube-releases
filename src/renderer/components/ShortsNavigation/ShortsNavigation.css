@@ -1,0 +1,31 @@
+.shortPicture {
+  aspect-ratio: 9 / 16;
+  background-color: var(--tonal-color);
+  block-size: var(--short-block-size);
+  border-radius: 12px;
+  grid-area: video;
+  object-fit: cover;
+  pointer-events: none;
+  transform: translateY(calc(var(--place) * (100% + var(--short-gap))));
+  z-index: 1;
+}
+
+.shortsNavigation {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  inset-block-start: 50%;
+  inset-inline-end: 24px;
+  position: fixed;
+  transform: translateY(-50%);
+  z-index: 3;
+}
+
+.shortsNavigation button {
+  block-size: 56px;
+  border-radius: 50%;
+  font-size: 24px;
+  inline-size: 56px;
+  justify-content: center;
+  padding: 0;
+}

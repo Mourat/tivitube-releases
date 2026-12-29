@@ -1,0 +1,78 @@
+.card {
+  padding: 0;
+}
+
+.getCommentsTitle,
+.commentsTitle,
+.getMoreComments {
+  margin: 0;
+}
+
+.getCommentsTitle {
+  padding-block: 8px;
+  text-align: center;
+  font-weight: 500;
+  cursor: pointer;
+  color: var(--yt-link-color);
+}
+
+.noCommentMsg {
+  padding-block: 1em;
+  text-align: center;
+}
+
+.commentsTitle {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 28px;
+  padding-block: 12px 24px;
+  display: inline-block;
+}
+
+.count {
+  margin-inline-start: 4px;
+}
+
+.commentSort {
+  color: var(--primary-text-color);
+  display: inline-flex;
+}
+
+.commentSort.withLabel {
+  margin-inline-start: 24px;
+}
+
+.commentSort.withLabel :deep(.iconButton) {
+  align-items: center;
+  border-radius: 18px;
+  display: inline-flex;
+  font: 500 14px/20px Roboto, sans-serif;
+  gap: 8px;
+}
+
+.commentSort.withLabel :deep(.icon) {
+  font-size: 24px;
+}
+
+.composer {
+  margin-block-end: 24px;
+}
+
+.composer.atBottom {
+  background-color: var(--card-bg-color);
+  border-block-start: 1px solid var(--outline-color);
+  inset-block-end: 0;
+  margin-block: auto 0;
+  margin-inline: -16px;
+  padding: 16px;
+  position: sticky;
+  z-index: 1;
+}
+
+.getMoreComments {
+  padding-block-end: 1em;
+  text-align: center;
+  font-weight: 500;
+  cursor: pointer;
+  color: var(--yt-link-color);
+}

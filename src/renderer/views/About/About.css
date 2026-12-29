@@ -1,0 +1,27 @@
+.card {
+  margin-inline: auto;
+  max-inline-size: 640px;
+}
+
+.logo {
+  max-inline-size: 280px;
+}
+
+.update {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.projects {
+  display: grid;
+  gap: 12px;
+  list-style: none;
+  padding: 0;
+}
+
+.license {
+  color: var(--secondary-text-color);
+  margin-inline-start: 12px;
+}

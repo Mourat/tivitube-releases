@@ -1,0 +1,45 @@
+/* A list on the left, and what is chosen there on the right */
+.split {
+  block-size: 100%;
+}
+
+.split .list {
+  display: flex;
+  flex-direction: column;
+  inline-size: 41.8rem;
+  inset-block: 17rem 0;
+  inset-inline: 14.8rem auto;
+  overflow: hidden;
+  padding-block-end: 4.8rem;
+  position: absolute;
+}
+
+.split .list img {
+  block-size: 4.8rem;
+  border-radius: 50%;
+  flex: none;
+  inline-size: 4.8rem;
+}
+
+.split .list span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.split .side {
+  --start: 3rem;
+  --grid-card: 39.4rem;
+
+  border-inline-start: 0.2rem solid #272727;
+  inset-block: 0;
+  inset-inline: 59rem 0;
+  position: absolute;
+}
+
+.split .side .hint {
+  inset-inline-start: 3rem;
+}
+
+.split .side .spinner {
+  inset-inline-start: 60rem;
+}

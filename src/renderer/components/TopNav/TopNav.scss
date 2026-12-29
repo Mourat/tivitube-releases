@@ -1,0 +1,75 @@
+.topNav {
+  align-items: center;
+  background-color: var(--bg-color);
+  block-size: 56px;
+  box-sizing: border-box;
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 1fr minmax(0, 652px) 1fr;
+  inline-size: 100%;
+  inset-block-start: 0;
+  inset-inline: 0;
+  padding-inline: 16px;
+  position: sticky;
+  z-index: 4;
+
+  @media only screen and (width <= 680px) {
+    grid-template-columns: 1fr auto;
+    position: fixed;
+  }
+}
+
+.navButton {
+  align-items: center;
+  background-color: transparent;
+  block-size: 40px;
+  border: 0;
+  border-radius: 50%;
+  color: var(--primary-text-color);
+  cursor: pointer;
+  display: flex;
+  flex: none;
+  font-size: 24px;
+  inline-size: 40px;
+  justify-content: center;
+  padding: 0;
+
+  &:hover {
+    background-color: var(--tonal-hover-color);
+  }
+}
+
+.side {
+  align-items: center;
+  display: flex;
+  gap: 16px;
+
+  &.end {
+    justify-content: flex-end;
+  }
+}
+
+.navSearchButton {
+  @media only screen and (width >= 681px) {
+    display: none;
+  }
+}
+
+.middle {
+  .searchContainer {
+    display: flex;
+    justify-content: center;
+
+    @media only screen and (width <= 680px) {
+      background-color: var(--bg-color);
+      inset-block-start: 56px;
+      inset-inline: 0;
+      padding: 8px;
+      position: fixed;
+    }
+  }
+
+  .searchInput {
+    flex: 1;
+  }
+}

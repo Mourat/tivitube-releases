@@ -1,0 +1,356 @@
+// The player leaves a place for the title below it, as on youtube.com
+$player-inline-size: calc((100vb - 216px) * 1.7778);
+
+@mixin dual-column-template {
+  grid-template: 'video sidebar' auto 'info sidebar' 1fr / minmax(0, max(#{$player-inline-size}, 640px)) clamp(320px, 27vi, 432px);
+  justify-content: center;
+}
+
+@mixin theatre-mode-template {
+  grid-template: 'video video' auto 'info sidebar' auto / minmax(0, 1fr) clamp(320px, 27vi, 432px);
+}
+
+@mixin single-column-template {
+  grid-template: 'video' auto 'info' auto 'sidebar' auto / minmax(0, 1fr);
+}
+
+// Without room beside the video, or with a panel open, as on youtube.com
+@mixin short-title-over-video {
+  .videoArea::after {
+    background: linear-gradient(transparent, rgb(0 0 0 / 60%));
+    block-size: 200px;
+    border-radius: 0 0 12px 12px;
+    content: '';
+    inset-block-end: 0;
+    inset-inline: 0;
+    pointer-events: none;
+    position: absolute;
+  }
+
+  :deep(.profileRow),
+  :deep(.titleBlock) {
+    box-sizing: border-box;
+    color: #fff;
+    grid-column: video-start / video-end;
+    // A long title must not make the video's column wider
+    inline-size: 0;
+    min-inline-size: 100%;
+    padding-inline: 16px;
+  }
+
+  // Above the progress line of the player
+  :deep(.titleBlock) {
+    padding-block-end: 20px;
+  }
+
+  :deep(.titleButton) {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+  }
+}
+
+.ageRestricted {
+  @include single-column-template;
+
+  display: inline-block;
+  max-inline-size: calc(80vb * 1.78);
+
+  @media only screen and (width >= 1051px) {
+    inline-size: 300%;
+  }
+}
+
+.premiereDate {
+  align-items: center;
+  background-color: rgb(0 0 0 / 80%);
+  border-radius: 5px;
+  inset-block-end: 12px;
+  color: #fff;
+  display: flex;
+  block-size: 60px;
+  inset-inline-start: 12px;
+  padding-block: 0;
+  padding-inline: 12px;
+  position: absolute;
+
+  .premiereIcon {
+    float: inline-start;
+    font-size: 25px;
+    margin-block: 0;
+    margin-inline: 12px;
+  }
+
+  .premiereText {
+    margin-block: 0;
+    margin-inline: 12px;
+    min-inline-size: 200px;
+
+    .premiereTextTimestamp {
+      font-size: 0.85em;
+      font-weight: bold;
+    }
+  }
+}
+
+.premiereDate.trailer {
+  margin-block-start: 8px;
+  position: static;
+}
+
+.videoLayout {
+  @include dual-column-template;
+
+  align-items: start;
+  column-gap: 16px;
+  display: grid;
+  padding-block: 12px 40px;
+  padding-inline: 16px;
+
+  &.isLoading,
+  &.noSidebar {
+    @include single-column-template;
+  }
+
+  .videoArea {
+    grid-area: video;
+
+    .videoAreaMargin {
+      margin-block: 0 12px;
+      margin-inline: 0;
+    }
+
+    .videoPlayer {
+      grid-column: 1;
+      margin-block: 0;
+      margin-inline: auto;
+      max-inline-size: max(#{$player-inline-size}, 640px);
+      position: relative;
+
+      .videoThumbnail {
+        inline-size: 100%;
+
+        &.videoThumbnailBorder {
+          box-shadow: 0 0 0 1px var(--accent-color-opacity3);
+          box-sizing: border-box;
+        }
+      }
+
+      .errorContainer {
+        position: absolute;
+        inset: 30px;
+        display: grid;
+        place-content: center;
+      }
+
+      .errorWrapper {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 20px;
+        padding: 10px;
+        border-radius: 20px;
+        background-color: rgb(0 0 0 / 90%);
+        color: #fff;
+      }
+
+      .errorIcon {
+        font-size: 80px;
+      }
+
+      .errorMessage {
+        margin: 0;
+      }
+
+      @media only screen and (width <= 680px) {
+        .errorContainer {
+          inset: 10px;
+        }
+
+        .errorWrapper {
+          gap: 10px;
+        }
+
+        .errorIcon {
+          font-size: 60px;
+        }
+      }
+    }
+  }
+
+  .watchVideo {
+    grid-column: 1;
+    margin-block: 0 16px;
+    margin-inline: 0;
+  }
+
+  .infoArea {
+    grid-area: info;
+    position: relative;
+    z-index: 2;
+  }
+
+  .sidebarArea {
+    grid-area: sidebar;
+
+    @at-root .noSidebar#{&} {
+      grid-area: auto;
+    }
+  }
+
+  .watchVideoPlaylist,
+  .watchVideoSidebar,
+  .theatrePlaylist {
+    margin-block: 0 16px;
+    margin-inline: 0;
+  }
+
+  .watchVideoSidebar,
+  .watchVideoPlaylist {
+    block-size: 500px;
+  }
+
+  .watchVideoPlaylist {
+    &.isCollapsed {
+      block-size: auto;
+    }
+
+    :deep(.videoThumbnail) {
+      margin-block: auto;
+    }
+
+    @media (width <= 1050px) {
+      block-size: auto;
+      margin-inline: 0;
+    }
+  }
+
+  .watchVideoRecommendations,
+  .theatreRecommendations {
+    margin: 0;
+  }
+
+  @media only screen and (width >= 1051px) {
+    &.useTheatreMode {
+      @include theatre-mode-template;
+    }
+  }
+
+  @media only screen and (width <= 1050px) {
+    @include single-column-template;
+  }
+
+  @media only screen and (width >= 1051px) {
+    .infoArea {
+      scroll-margin-block-start: 76px;
+    }
+  }
+
+  &.shorts {
+    // Below the video there is a gap and the top of the next one
+    --short-block-size: calc(100vb - 96px);
+    --short-gap: 16px;
+
+    box-sizing: border-box;
+    column-gap: 12px;
+    grid-template:
+      '. video actions panel' 1fr
+      'profile video actions panel' auto
+      'title video actions panel' auto
+      / minmax(0, 1fr) auto 48px minmax(0, 1fr);
+    // The buttons that turn the page are on this side
+    block-size: calc(100vb - 56px);
+    overflow: clip;
+    padding-block: 8px 32px;
+    padding-inline: 16px 96px;
+
+    .videoAreaMargin {
+      margin: 0;
+    }
+
+    .videoArea {
+      anchor-name: --short-video;
+      position: relative;
+    }
+
+    .videoPlayer {
+      aspect-ratio: 9 / 16;
+      block-size: var(--short-block-size);
+      max-inline-size: none;
+    }
+
+    .infoArea {
+      display: contents;
+    }
+
+    .shortsPanel {
+      block-size: var(--short-block-size);
+      grid-area: panel;
+      margin-inline-start: 24px;
+    }
+
+    &.panelOpen {
+      grid-template-columns: 0 auto 48px minmax(0, 504px);
+
+      @include short-title-over-video;
+    }
+
+    @media only screen and (width <= 1000px) {
+      @include short-title-over-video;
+    }
+
+    @media only screen and (width <= 900px) {
+      &,
+      &.panelOpen {
+        grid-template-columns: minmax(0, 1fr) auto 48px minmax(0, 1fr);
+      }
+
+      .shortsPanel {
+        inline-size: min(400px, 100vi - 32px);
+        inset-block-start: 68px;
+        inset-inline-end: 16px;
+        position: fixed;
+        z-index: 4;
+      }
+    }
+  }
+}
+
+.commentsOff {
+  text-align: center;
+}
+
+.shortChannel {
+  align-items: center;
+  color: inherit;
+  display: flex;
+  font-size: 14px;
+  font-weight: 500;
+  gap: 8px;
+  text-decoration: none;
+
+  img {
+    block-size: 36px;
+    border-radius: 50%;
+    inline-size: 36px;
+  }
+}
+
+.shortFacts {
+  color: var(--secondary-text-color);
+  display: flex;
+  font-size: 12px;
+  justify-content: space-around;
+  line-height: 18px;
+  list-style: none;
+  margin-block: 16px;
+  padding: 0;
+  text-align: center;
+
+  strong {
+    color: var(--primary-text-color);
+    display: block;
+    font-size: 18px;
+    line-height: 26px;
+  }
+}

@@ -1,0 +1,13 @@
+.proxy-warning {
+  border-radius: 8px;
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 12px;
+  background-color: var(--accent-color);
+  color: var(--text-with-accent-color);
+  font-weight: bold;
+}
+
+.warning-icon {
+  font-size: large;
+}

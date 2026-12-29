@@ -1,0 +1,16 @@
+.chips {
+  background-color: var(--bg-color);
+  display: flex;
+  gap: 12px;
+  inset-block-start: 56px;
+  overflow-inline: auto;
+  padding-block: 12px;
+  padding-inline: 24px;
+  position: sticky;
+  scrollbar-width: none;
+  z-index: 2;
+}
+
+.chips + .tvFeed {
+  padding-block-start: 12px;
+}

@@ -1,0 +1,81 @@
+.videoDescription {
+  background-color: var(--tonal-color);
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 20px;
+  padding: 12px;
+}
+
+.videoDescription.short {
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+}
+
+.videoDescription.short:hover {
+  background-color: var(--tonal-hover-color);
+}
+
+.metrics {
+  font-weight: 500;
+  margin: 0;
+}
+
+.description {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.videoDescription.short .description {
+  max-block-size: 3lh;
+  overflow: hidden;
+}
+
+.descriptionStatus {
+  cursor: pointer;
+  display: block;
+  font-weight: 500;
+}
+
+.videoDescription:not(.short) .descriptionStatus {
+  margin-block-start: 20px;
+}
+
+.videoDescription.short .descriptionStatus {
+  order: 1;
+}
+
+.license {
+  margin-block: 1em;
+}
+
+.contentDisclosureSection {
+  margin-block-start: 1.5em;
+}
+
+.contentDisclosureTitle {
+  font-size: 20px;
+  font-weight: 600;
+  margin-block-end: 12px;
+}
+
+.contentDisclosureHeader {
+  font-weight: 600;
+  font-size: 15px;
+  margin-block-end: 4px;
+}
+
+.contentDisclosureBody,
+.contentDisclosureAttribution {
+  font-size: 15px;
+  line-height: 1.4;
+  opacity: 0.9;
+}
+
+.contentDisclosureAttribution {
+  margin-block-start: 6px;
+}
+
+.contentDisclosureItem + .contentDisclosureItem {
+  margin-block-start: 12px;
+}

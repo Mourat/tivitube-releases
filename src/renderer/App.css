@@ -1,0 +1,44 @@
+@font-face {
+  font-family: Roboto;
+  font-weight: 100 900;
+  src: url('assets/font/Roboto.ttf');
+}
+
+.app {
+  display: flex;
+  flex-wrap: wrap;
+  font-family: Roboto, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  block-size: 100%;
+}
+
+.routerView {
+  /* With 0 the page would stay in the line of the header when the side menu is at the bottom */
+  flex: 1 1 1px;
+  margin: 0;
+  min-inline-size: 0;
+}
+
+.flexBox {
+  display: block;
+  user-select: unset;
+}
+
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.15s;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+@media only screen and (width <= 680px) {
+  .app > .routerView {
+    margin-block: 56px 60px;
+  }
+
+  .flexBox {
+    margin-block: 60px -75px;
+  }
+}

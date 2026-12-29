@@ -1,0 +1,47 @@
+.menuStart {
+  align-items: center;
+  display: flex;
+  gap: 16px;
+}
+
+.menuButton {
+  align-items: center;
+  background-color: transparent;
+  block-size: 40px;
+  border: 0;
+  border-radius: 50%;
+  color: var(--primary-text-color);
+  cursor: pointer;
+  display: flex;
+  flex: none;
+  font-size: 24px;
+  inline-size: 40px;
+  justify-content: center;
+  padding: 0;
+}
+
+.menuButton:hover {
+  background-color: var(--tonal-hover-color);
+}
+
+.logo {
+  background: var(--logo-image) center / contain no-repeat;
+  block-size: 20px;
+  inline-size: 105px;
+}
+
+.country {
+  color: var(--secondary-text-color);
+  font-size: 10px;
+  inset-block-start: -10px;
+  line-height: 10px;
+  margin-inline-start: -12px;
+  position: relative;
+}
+
+/* The menu is at the bottom of a narrow window */
+@media only screen and (width <= 680px) {
+  .menuButton {
+    display: none;
+  }
+}

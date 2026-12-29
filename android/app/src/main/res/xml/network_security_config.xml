@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- From SDK 37 on Android asks each server for the proof of its certificate (Certificate Transparency),
+         and Yandex answers such a greeting with 403. The certificate itself is still checked -->
+    <domain-config>
+        <domain includeSubdomains="false">api.browser.yandex.ru</domain>
+        <certificateTransparency enabled="false" />
+    </domain-config>
+</network-security-config>

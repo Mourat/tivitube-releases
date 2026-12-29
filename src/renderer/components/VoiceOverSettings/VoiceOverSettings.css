@@ -1,0 +1,77 @@
+.voiceOverSettings {
+  accent-color: var(--primary-text-color);
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+  gap: 8px;
+  line-height: 20px;
+  max-inline-size: 420px;
+}
+
+.mode {
+  align-items: center;
+  cursor: pointer;
+  display: flex;
+  gap: 12px;
+  min-block-size: 32px;
+}
+
+.volume {
+  display: grid;
+  gap: 4px;
+  grid-template-columns: 1fr auto;
+}
+
+.volume input {
+  margin: 0;
+  grid-column: 1 / -1;
+}
+
+.account,
+.codeForm {
+  align-items: flex-start;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.account {
+  border-block-start: 1px solid var(--outline-color);
+  margin-block-start: 8px;
+  padding-block-start: 16px;
+}
+
+.hint {
+  color: var(--secondary-text-color);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.code {
+  background: none;
+  block-size: 40px;
+  border: 1px solid var(--field-border-color);
+  border-radius: 8px;
+  box-sizing: border-box;
+  color: inherit;
+  font-size: 16px;
+  inline-size: 100%;
+  padding-inline: 12px;
+}
+
+.error {
+  color: var(--destructive-color, #f33);
+}
+
+.refused {
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.refused summary {
+  cursor: pointer;
+}
+
+.refused .codeForm {
+  margin-block-start: 12px;
+}

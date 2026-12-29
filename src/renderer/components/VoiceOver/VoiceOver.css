@@ -1,0 +1,45 @@
+.voiceOver {
+  position: relative;
+}
+
+.icon {
+  block-size: 24px;
+  inline-size: 24px;
+}
+
+.voiceOver > .tonalButton {
+  padding-inline: 12px 16px;
+}
+
+.menu {
+  background-color: var(--menu-color);
+  border-radius: 12px;
+  box-shadow: 0 4px 32px 0 rgb(0 0 0 / 20%);
+  box-sizing: border-box;
+  inline-size: 300px;
+  max-block-size: 60vb;
+  overflow-block: auto;
+  inset-block-end: 48px;
+  inset-inline-start: 0;
+  padding: 16px;
+  position: absolute;
+  z-index: 3;
+}
+
+.status {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  margin-block: 0 12px;
+}
+
+/* Over the video, in the place of the player's menu */
+.short {
+  position: absolute;
+}
+
+.short .menu {
+  inset-block: calc(anchor(--short-video top) + 72px) auto;
+  inset-inline: auto calc(anchor(--short-video right) + 16px);
+  position: fixed;
+}

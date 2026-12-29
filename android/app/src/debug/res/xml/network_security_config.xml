@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- For tests/offline/android.mjs, which stands in for YouTube with a certificate of its own -->
+<network-security-config>
+    <debug-overrides>
+        <trust-anchors>
+            <certificates src="@raw/offline_ca" />
+        </trust-anchors>
+    </debug-overrides>
+</network-security-config>

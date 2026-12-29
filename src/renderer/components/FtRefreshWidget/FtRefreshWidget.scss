@@ -1,0 +1,13 @@
+.floatingRefreshSection {
+  align-items: center;
+  color: var(--secondary-text-color);
+  display: flex;
+  font-size: 14px;
+  gap: 8px;
+  justify-content: flex-end;
+  padding-inline: 24px;
+}
+
+.lastRefreshTimestamp {
+  margin-block: 0;
+}

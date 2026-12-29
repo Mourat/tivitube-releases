@@ -1,0 +1,80 @@
+.accountMenu {
+  position: relative;
+}
+
+.buttonIcon {
+  block-size: 24px;
+}
+
+.avatarButton {
+  background: none;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  padding: 0;
+}
+
+.avatar {
+  block-size: 32px;
+  border-radius: 50%;
+  inline-size: 32px;
+}
+
+.menu {
+  background-color: var(--menu-color);
+  border-radius: 12px;
+  box-shadow: 0 4px 32px 0 rgb(0 0 0 / 10%);
+  inline-size: 300px;
+  inset-block-start: 40px;
+  inset-inline-end: 0;
+  padding-block: 8px;
+  position: absolute;
+}
+
+.menu hr {
+  border: 0;
+  border-block-start: 1px solid var(--outline-color);
+  margin-block: 8px;
+}
+
+.owner {
+  align-items: center;
+  display: flex;
+  font-size: 16px;
+  gap: 16px;
+  line-height: 22px;
+  padding-block: 8px;
+  padding-inline: 16px;
+}
+
+.photo {
+  block-size: 40px;
+  border-radius: 50%;
+}
+
+.menuItem {
+  align-items: center;
+  background: none;
+  block-size: 40px;
+  border: 0;
+  box-sizing: border-box;
+  color: inherit;
+  cursor: pointer;
+  display: flex;
+  font: 14px/20px Roboto, sans-serif;
+  gap: 16px;
+  inline-size: 100%;
+  padding-inline: 16px;
+  text-align: start;
+  text-decoration: none;
+}
+
+.menuItem:hover {
+  background-color: var(--tonal-hover-color);
+}
+
+.menuItem svg {
+  block-size: 24px;
+  inline-size: 24px;
+}

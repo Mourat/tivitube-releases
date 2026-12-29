@@ -1,0 +1,58 @@
+.videoDownload {
+  position: relative;
+}
+
+.icon {
+  block-size: 24px;
+  inline-size: 24px;
+}
+
+.videoDownload > .tonalButton {
+  min-inline-size: 40px;
+  padding-inline: 8px;
+}
+
+.menu {
+  background-color: var(--menu-color);
+  border-radius: 12px;
+  box-shadow: 0 4px 32px 0 rgb(0 0 0 / 20%);
+  inline-size: 240px;
+  inset-block-end: 48px;
+  inset-inline-end: 0;
+  padding-block: 8px;
+  position: absolute;
+  z-index: 3;
+}
+
+.status {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  margin: 0;
+  padding-block: 8px;
+  padding-inline: 16px;
+}
+
+.item {
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  display: flex;
+  font: inherit;
+  font-size: 14px;
+  inline-size: 100%;
+  justify-content: space-between;
+  line-height: 20px;
+  padding-block: 8px;
+  padding-inline: 16px;
+}
+
+.item:hover,
+.item:focus-visible {
+  background-color: var(--tonal-color);
+}
+
+.size {
+  color: var(--secondary-text-color);
+}

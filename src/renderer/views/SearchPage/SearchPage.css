@@ -1,0 +1,21 @@
+.getNextPage {
+  block-size: 1px;
+  overflow: hidden;
+}
+
+.card {
+  margin-inline: auto;
+  max-inline-size: 1280px;
+  padding-block: 12px 60px;
+}
+
+.toolbar {
+  display: flex;
+  gap: 12px;
+  margin-block-end: 24px;
+}
+
+.filters {
+  background: none;
+  margin-inline-start: auto;
+}

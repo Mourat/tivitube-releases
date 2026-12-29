@@ -1,0 +1,130 @@
+.buttonList {
+  block-size: fit-content;
+  display: flex;
+  flex-wrap: nowrap;
+}
+
+.ftSubscribeButton {
+  position: relative;
+  text-align: start;
+  inline-size: fit-content;
+}
+
+.subscribeButton {
+  white-space: nowrap;
+}
+
+.subscribeButton,
+.profileDropdownToggle {
+  align-self: center;
+  margin-block: 0;
+  margin-inline: 0;
+}
+
+.profileDropdownToggle {
+  margin-inline-start: 1px;
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+  display: inline-block;
+  min-inline-size: 1em;
+  padding-inline: 10px;
+  box-sizing: content-box;
+}
+
+.subscribeButton.hasProfileDropdownToggle {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+  box-sizing: content-box;
+}
+
+.profileDropdown {
+  background-color: var(--menu-color);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 50%);
+  border-radius: 12px;
+  color: var(--secondary-text-color);
+  display: inline;
+  font-size: 12px;
+  max-block-size: min(60vb, 500px);
+  margin-block: -7px 0;
+  margin-inline: 5px 0;
+  overflow-block: auto;
+  position: absolute;
+  text-align: center;
+  user-select: none;
+  z-index: 3;
+
+  /* accounts for parent's left and right margins */
+  inline-size: max(calc(100% - 10px), 250px);
+}
+
+.profileList {
+  list-style-type: none;
+  margin: 0;
+  padding-inline: 0;
+}
+
+.profile {
+  cursor: pointer;
+  display: flex;
+  gap: 0.5em;
+  padding-inline-start: 0.5em;
+  block-size: 50px;
+  align-items: center;
+  transition: background 0.2s ease-out;
+}
+
+.profile:hover {
+  background-color: var(--side-nav-hover-color);
+  color: var(--side-nav-hover-text-color);
+  transition: background 0.2s ease-in;
+}
+
+.colorOption {
+  inline-size: 40px;
+  block-size: 40px;
+  cursor: pointer;
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+
+.initial {
+  font-size: 20px;
+  line-height: 1em;
+  text-align: center;
+  user-select: none;
+}
+
+.profileName {
+  padding-inline-end: 1em;
+  text-align: start;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media only screen and (width <= 680px) {
+  .profileDropdown {
+    inline-size: max(calc(100% - 10px), 180px);
+  }
+
+  .profileName {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .profile {
+    block-size: auto;
+    min-block-size: 50px;
+  }
+}
+
+.profile.subscribed {
+  background-color: var(--primary-color);
+}
+
+.profile.subscribed > .profileName {
+  color: var(--text-with-main-color);
+}

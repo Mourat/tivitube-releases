@@ -1,0 +1,201 @@
+.comment {
+  --comment-thumb-size: 40px;
+  --comment-thumb-font-size: 16px;
+
+  font-size: 14px;
+  line-height: 20px;
+  padding-block-end: 16px;
+}
+
+.commentReplies {
+  margin-block-start: 8px;
+  margin-inline-start: 56px;
+}
+
+.commentReplies .comment {
+  --comment-thumb-size: 24px;
+  --comment-thumb-font-size: 12px;
+}
+
+.commentThumbnail {
+  float: inline-start;
+  block-size: var(--comment-thumb-size);
+  inline-size: var(--comment-thumb-size);
+  border-radius: 200px;
+}
+
+.commentThumbnailHidden {
+  float: inline-start;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  block-size: var(--comment-thumb-size);
+  inline-size: var(--comment-thumb-size);
+  font-size: var(--comment-thumb-font-size);
+  line-height: 1em;
+  color: rgb(0 0 0);
+  background-color: rgb(235 160 172);
+  border-radius: 50%;
+}
+
+.commentAuthorWrapper {
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 18px;
+  margin-block: 0 2px;
+  margin-inline-start: calc(var(--comment-thumb-size) + 16px);
+  overflow-wrap: break-word;
+}
+
+.commentAuthor.commentOwner {
+  background-color: #888;
+  border-radius: 12px;
+  color: #fff;
+  padding-block: 1px;
+  padding-inline: 6px;
+}
+
+.commentAuthor {
+  color: inherit;
+  text-decoration: none;
+}
+
+.commentText {
+  white-space: pre-wrap;
+  font-size: 14px;
+  margin-block: 0;
+  margin-inline-start: calc(var(--comment-thumb-size) + 16px);
+  overflow-wrap: anywhere;
+}
+
+.commentPinned {
+  font-weight: normal;
+  font-size: 12px;
+  margin-block: 0 5px;
+  margin-inline-start: calc(var(--comment-thumb-size) + 16px);
+}
+
+.commentDate {
+  font-weight: normal;
+  margin-inline-start: 5px;
+  font-size: 12px;
+}
+
+.commentMemberIcon {
+  margin-inline-start: 5px;
+  inline-size: 14px;
+  block-size: 14px;
+}
+
+.commentSubscribedIcon {
+  content: url('../../../../_icons/icon.svg');
+  block-size: 14px;
+  inline-size: 14px;
+  vertical-align: middle;
+  margin-inline: 0.25em;
+}
+
+.commentLikeCount {
+  align-items: center;
+  color: var(--secondary-text-color);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 12px;
+  gap: 6px;
+  margin-block: 6px 0;
+  margin-inline-start: calc(var(--comment-thumb-size) + 16px);
+}
+
+.commentHeartBadge {
+  display: inline-block;
+  position: relative;
+  inline-size: 25px;
+  block-size: 20px;
+}
+
+.commentHeartBadgeImg {
+  position: absolute;
+  inset-inline-start: 0;
+  inline-size: 15px;
+  block-size: 15px;
+  border-radius: 50%;
+}
+
+.commentHeartBadgeWhite {
+  position: absolute;
+  inset-inline-start: 9px;
+  inset-block-end: 1px;
+  inline-size: 11px;
+  block-size: 11px;
+  z-index: 1;
+}
+
+.commentHeartBadgeRed {
+  position: absolute;
+  color: var(--red-500);
+  inset-inline-start: 10px;
+  inset-block-end: 2px;
+  inline-size: 9px;
+  block-size: 9px;
+  z-index: 2;
+}
+
+.replyButton {
+  background: none;
+  block-size: 32px;
+  color: var(--primary-text-color);
+  font-size: 12px;
+  margin-inline-start: 8px;
+}
+
+.replyComposer {
+  margin-block-start: 8px;
+  margin-inline-start: calc(var(--comment-thumb-size) + 16px);
+}
+
+.replyComposer :deep(.photo) {
+  block-size: 24px;
+  inline-size: 24px;
+}
+
+.commentMenu {
+  color: var(--primary-text-color);
+  float: inline-end;
+}
+
+.commentMoreReplies {
+  background: none;
+  color: var(--primary-text-color);
+  margin-block-start: 8px;
+  margin-inline-start: 40px;
+}
+
+.ownerReplied {
+  block-size: 24px;
+  border-radius: 50%;
+  inline-size: 24px;
+}
+
+/* The line from the photo to the replies */
+.hasThread {
+  position: relative;
+}
+
+.hasThread::before {
+  border-block-end: 1px solid var(--outline-color);
+  border-end-start-radius: 12px;
+  border-inline-start: 1px solid var(--outline-color);
+  content: '';
+  inline-size: 18px;
+  inset-block: calc(var(--comment-thumb-size) + 8px) 34px;
+  inset-inline-start: calc(var(--comment-thumb-size) / 2);
+  position: absolute;
+}
+
+.showMoreReplies,
+.loadingMoreReplies {
+  color: var(--yt-link-color);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+}

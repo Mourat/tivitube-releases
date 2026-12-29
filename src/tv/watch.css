@@ -1,0 +1,257 @@
+/* stylelint-disable no-descending-specificity, selector-max-compound-selectors, selector-no-qualifying-type */
+
+/* Not scoped: the player of the phone inside has its own classes */
+.watch {
+  background: #000;
+  block-size: 100vb;
+  inline-size: 100vi;
+  overflow: hidden;
+  position: relative;
+}
+
+.watch .screen {
+  block-size: 100%;
+  inline-size: 100%;
+  inset-block: 0 auto;
+  inset-inline: 0 auto;
+  overflow: hidden;
+  position: absolute;
+  transition: all 0.25s ease-out;
+}
+
+.watch .screen .ftVideoPlayer,
+.watch .screen video.player {
+  block-size: 100%;
+  border-radius: 0;
+  inline-size: 100%;
+  max-block-size: none;
+  max-inline-size: none;
+  position: static;
+}
+
+.watch .screen video.player {
+  background: #000;
+  object-fit: contain;
+}
+
+/* The video stays visible beside the settings */
+.watch.hasPanel {
+  background: #0f0f0f;
+}
+
+.watch.hasPanel:not(.shorts) .screen {
+  block-size: 64.5rem;
+  border-radius: 3rem;
+  inline-size: 114.6rem;
+  inset-block: 21.9rem auto;
+  inset-inline: 5.4rem auto;
+}
+
+.watch .message {
+  font: 400 3.6rem/5rem Roboto, sans-serif;
+  inset-block: 40vb auto;
+  inset-inline: 20vi;
+  margin: 0;
+  position: absolute;
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 4.8rem;
+  text-align: center;
+}
+
+.watch .controls {
+  background: linear-gradient(rgb(0 0 0 / 70%), transparent 40%, rgb(0 0 0 / 85%) 85%);
+  inset: 0;
+  position: absolute;
+}
+
+.watch .controls > * {
+  position: absolute;
+  transition: translate 0.25s ease-out, opacity 0.25s;
+}
+
+.watch header {
+  inset-block: 7rem auto;
+  inset-inline: 9.6rem;
+}
+
+.watch h1 {
+  -webkit-box-orient: vertical;
+  display: -webkit-box;
+  font: 700 4rem/4.8rem Roboto, sans-serif;
+  -webkit-line-clamp: 2;
+  margin-block: 0 1.2rem;
+  margin-inline: 0;
+  max-inline-size: 120rem;
+  overflow: hidden;
+}
+
+.watch header p {
+  color: #ccc;
+  font: 400 2.6rem/3.6rem Roboto, sans-serif;
+  margin: 0;
+}
+
+.watch .times {
+  display: flex;
+  font: 500 2.6rem/3.6rem Roboto, sans-serif;
+  inset-block: 65.6rem auto;
+  inset-inline: 9.6rem;
+  justify-content: space-between;
+}
+
+.watch .bar {
+  background: rgb(255 255 255 / 30%);
+  block-size: 0.8rem;
+  border-radius: 0.4rem;
+  inset-block: 71rem auto;
+  inset-inline: 9.6rem;
+  inline-size: 172.8rem;
+}
+
+.watch .bar span {
+  block-size: 100%;
+  border-radius: inherit;
+  inset-block: 0 auto;
+  inset-inline: 0 auto;
+  position: absolute;
+}
+
+.watch .bar .loaded { background: rgb(255 255 255 / 35%); }
+.watch .bar .played { background: #f03; }
+.watch .bar .sponsor { background: #00d400; }
+
+.watch .bar .knob {
+  background: #f03;
+  block-size: 1.6rem;
+  border-radius: 50%;
+  inline-size: 1.6rem;
+  inset-block-start: 50%;
+  translate: -50% -50%;
+}
+
+.watch .bar:focus .knob {
+  background: #fff;
+  block-size: 3.2rem;
+  inline-size: 3.2rem;
+}
+
+.watch .buttons {
+  align-items: center;
+  display: flex;
+  gap: 1.8rem;
+  inset-block: 76rem auto;
+  inset-inline: 9.6rem;
+}
+
+.watch .space {
+  flex: 1;
+}
+
+.watch .round {
+  align-items: center;
+  background: rgb(255 255 255 / 10%);
+  block-size: 7.2rem;
+  border-radius: 50%;
+  display: flex;
+  flex: none;
+  inline-size: 7.2rem;
+  justify-content: center;
+  position: relative;
+}
+
+.watch .round.play {
+  block-size: 9.6rem;
+  inline-size: 9.6rem;
+}
+
+.watch .round svg {
+  block-size: 3.6rem;
+  inline-size: 3.6rem;
+}
+
+.watch .round img {
+  block-size: 100%;
+  border-radius: 50%;
+  inline-size: 100%;
+}
+
+.watch .round:focus {
+  background: #f1f1f1;
+  color: #0f0f0f;
+  outline: 0.4rem solid #f1f1f1;
+}
+
+.watch .round:focus::after {
+  color: #f1f1f1;
+  content: attr(aria-label);
+  font: 500 2.2rem/3rem Roboto, sans-serif;
+  inset-block: calc(100% + 1rem) auto;
+  inset-inline: 50% auto;
+  position: absolute;
+  translate: -50% 0;
+  white-space: nowrap;
+}
+
+.watch .next {
+  --card: 55.2rem;
+
+  display: grid;
+  gap: 4.8rem 3.6rem;
+  grid-template-columns: repeat(3, var(--card));
+  inset-block: 89.7rem auto;
+  inset-inline: 9.6rem auto;
+}
+
+.watch .next .card .title { font-size: 3rem; }
+
+/* Down in the list the buttons leave their place to the videos */
+.watch .controls.isList {
+  background: linear-gradient(rgb(0 0 0 / 30%), rgb(0 0 0 / 85%) 60%);
+}
+
+.watch .controls.isList > :not(.next) {
+  opacity: 0;
+  translate: 0 -40rem;
+}
+
+.watch .controls.isList .next {
+  translate: 0 calc(-41rem - var(--line) * 53rem);
+}
+
+.watch .description {
+  display: flex;
+  flex-direction: column;
+  font: 400 2.8rem/4rem Roboto, sans-serif;
+  gap: 2.4rem;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.watch .description strong {
+  font: 700 3.2rem/4rem Roboto, sans-serif;
+}
+
+/* A short stands in the middle, its words right of it */
+.watch.shorts {
+  background: #0f0f0f;
+}
+
+.watch.shorts .screen {
+  block-size: 100.8rem;
+  border-radius: 3rem;
+  inline-size: 56.7rem;
+  inset-block: 3.6rem auto;
+  inset-inline: 67.6rem auto;
+}
+
+.watch .cover {
+  block-size: 100%;
+  inline-size: 100%;
+  inset: 0;
+  object-fit: cover;
+  position: absolute;
+  z-index: 1;
+}

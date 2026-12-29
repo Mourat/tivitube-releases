@@ -1,0 +1,28 @@
+/* As on youtube.com: it slows down near the end, and runs to the end when the page is there */
+.pageLoadingBar {
+  background: linear-gradient(to right, #f03 80%, #ff2791);
+  block-size: 3px;
+  inset-block-start: 0;
+  inset-inline: 0;
+  opacity: 0;
+  pointer-events: none;
+  position: fixed;
+  transform-origin: left;
+  transition: transform 0.2s, opacity 0.2s 0.2s;
+  z-index: 5;
+}
+
+.pageLoadingBar:dir(rtl) {
+  transform-origin: right;
+}
+
+.pageLoadingBar.loading {
+  animation: load 10s cubic-bezier(0.1, 0.7, 0.3, 1) forwards;
+  opacity: 1;
+  transition: none;
+}
+
+@keyframes load {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(0.9); }
+}

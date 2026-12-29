@@ -1,0 +1,49 @@
+.composer {
+  align-items: start;
+  column-gap: 16px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+}
+
+.photo {
+  block-size: 40px;
+  border-radius: 50%;
+  inline-size: 40px;
+}
+
+.text {
+  background: none;
+  border: 0;
+  border-block-end: 1px solid var(--outline-color);
+  border-radius: 0;
+  color: inherit;
+  field-sizing: content;
+  font: 400 14px/20px Roboto, sans-serif;
+  inline-size: 100%;
+  margin-block-start: 6px;
+  max-block-size: 200px;
+  outline: none;
+  padding-block: 0 5px;
+  padding-inline: 0;
+  resize: none;
+}
+
+.text:focus {
+  border-block-end-color: var(--primary-text-color);
+}
+
+.text::placeholder {
+  color: var(--secondary-text-color);
+}
+
+.buttons {
+  display: flex;
+  gap: 8px;
+  grid-column: 2;
+  justify-content: end;
+  margin-block-start: 8px;
+}
+
+.cancel:not(:hover) {
+  background: none;
+}

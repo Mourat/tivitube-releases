@@ -1,0 +1,38 @@
+.card {
+  position: relative;
+  box-sizing: border-box;
+  margin-inline: auto;
+  max-inline-size: 1332px;
+}
+
+.channelDetails {
+  padding-block-end: 0;
+}
+
+.select-container {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+  align-items: baseline;
+  gap: 10px;
+  margin-block-end: 10px;
+}
+
+.elementListLoading {
+  margin-block-start: 200px;
+}
+
+.message {
+  color: var(--tertiary-text-color);
+}
+
+.getNextPage {
+  block-size: 1px;
+  overflow: hidden;
+}
+
+@media only screen and (width <= 800px) {
+  .communityPanel {
+    margin-block-start: 1rem;
+  }
+}

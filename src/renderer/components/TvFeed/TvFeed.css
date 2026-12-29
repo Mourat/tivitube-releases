@@ -1,0 +1,39 @@
+.tvFeed {
+  padding-block: 24px 40px;
+  padding-inline: 24px;
+}
+
+.rows,
+.tvFeed :deep(.grid) {
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+}
+
+.rows {
+  display: grid;
+  gap: 40px 16px;
+  grid-auto-flow: dense;
+}
+
+.rows > :deep(.grid) {
+  display: contents;
+}
+
+.shortsRow {
+  grid-column: 1 / -1;
+  margin-block: 0;
+  min-inline-size: 0;
+}
+
+.feedTitle {
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 50px;
+  margin-block: 0 24px;
+}
+
+.message {
+  color: var(--secondary-text-color);
+  font-size: 14px;
+  padding-block: 48px;
+  text-align: center;
+}
