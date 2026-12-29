@@ -97,7 +97,8 @@ export function parsePlaylistInfo(data) {
 
 /** @returns {'LIKE' | 'DISLIKE' | 'INDIFFERENT' | undefined} */
 export function parseLikeStatus(data) {
-  return findAll(data, 'likeStatus')[0]
+  // The other places hold what a press of a button would set
+  return findAll(data, 'likeButtonRenderer')[0]?.likeStatus
 }
 
 /** @returns {string | undefined} from the menu of an open short */

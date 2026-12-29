@@ -87,6 +87,11 @@ test('reads a page as YouTube sends it', () => {
 
 test('reads the like', () => {
   assert.equal(parseLikeStatus({ a: [{ likeButtonRenderer: { likeStatus: 'LIKE' } }] }), 'LIKE')
+  // The description comes first and holds what a press would set
+  assert.equal(parseLikeStatus({
+    engagementPanels: [{ defaultButtonViewModel: { likeStatusEntity: { likeStatus: 'LIKE' } } }],
+    transportControls: { likeButtonRenderer: { likeStatus: 'INDIFFERENT' } }
+  }), 'INDIFFERENT')
 })
 
 test('reads which playlists have the video', () => {
