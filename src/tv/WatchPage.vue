@@ -482,7 +482,7 @@ export default {
       if (this.isShort) { return }
       if (!this.isShown) {
         this.isShown = true
-        this.stopBack = closeWithBack(this.hide)
+        this.stopBack = closeWithBack(this.goBack)
         if (this.likeStatus === null) { this.readLikeStatus() }
         this.sponsorSegments = this.$refs.player?.getSponsorSegments() ?? []
         this.readTime()
@@ -490,6 +490,12 @@ export default {
         focusIn(this.$refs.controls?.querySelector(place))
       }
       this.stay()
+    },
+
+    goBack() {
+      this.hide()
+      // Behind the controls there is only the last picture
+      if (this.$refs.player?.getVideo()?.ended) { window.tivitubeBack() }
     },
 
     hide() {
