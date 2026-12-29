@@ -141,25 +141,16 @@ function move(event, step) {
 <style scoped>
 .shortsControls {
   inset: 0;
-  isolation: isolate;
   position: absolute;
 }
 
-/* The light on both sides of the video, darker to the edges */
-.shortsControls::before,
-.shortsControls::after {
-  background: linear-gradient(90deg, #0f0f0f, transparent) hsl(var(--color) 15%);
+/* The light lies under the video too, so that it shows behind the round corners */
+.shortsControls::before {
+  background: linear-gradient(90deg, #0f0f0f, transparent 59.2rem 120rem, #0f0f0f) hsl(var(--color) 15%);
   content: '';
-  inline-size: 59.2rem;
-  inset: 0 auto 0 0;
+  inset: 0;
   position: absolute;
   transition: background-color 1.5s linear;
-}
-
-.shortsControls::after {
-  background-image: linear-gradient(270deg, #0f0f0f, transparent);
-  inline-size: 72rem;
-  inset: 0 0 0 auto;
   z-index: -1;
 }
 
@@ -171,6 +162,7 @@ function move(event, step) {
   inline-size: 60.8rem;
   inset: 0 auto auto 59.2rem;
   justify-content: center;
+  overflow: hidden;
   position: absolute;
 }
 

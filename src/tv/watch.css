@@ -247,6 +247,7 @@
 /* A short stands in the middle, its words right of it */
 .watch.shorts {
   background: #0f0f0f;
+  isolation: isolate;
 }
 
 .watch.shorts .screen {
