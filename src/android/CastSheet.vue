@@ -30,16 +30,16 @@
       <template v-else>
         <button
           v-for="tv in tvs"
-          :key="tv.id"
+          :key="tv.name + tv.id"
           class="castTv"
           type="button"
           :disabled="connecting !== null"
-          @click="connect(tv.id)"
+          @click="connect(tv)"
         >
           <FontAwesomeIcon :icon="['fas', 'yt-tv']" />
           <span>
             {{ tv.name }}
-            <small v-if="connecting === tv.id || tv.isGoogle">{{ connecting === tv.id ? $t('App.TV connecting') : $t('App.Through the phone') }}</small>
+            <small v-if="connecting === tv.name || tv.isGoogle">{{ connecting === tv.name ? $t('App.TV connecting') : $t('App.Through the phone') }}</small>
           </span>
         </button>
         <p
@@ -90,7 +90,7 @@ import { cast, connectTv, disconnectTv, isCastOpen, setTvVolume, tvs } from './c
 
 const { t } = useI18n()
 const isSearching = ref(false)
-/** Id of a TV, or "code" @type {import('vue').Ref<string | null>} */
+/** Name of a TV in the list, or "code" @type {import('vue').Ref<string | null>} */
 const connecting = ref(null)
 const code = ref('')
 const digits = computed(() => code.value.replaceAll(/\D/g, ''))
@@ -110,15 +110,16 @@ watch(isCastOpen, async (isOpen) => {
   }
 })
 
-async function connect(id) {
+/** @param {{ id: string, name?: string, isGoogle?: boolean, is4k?: boolean }} tv */
+async function connect({ id, name, isGoogle, is4k }) {
   error.value = ''
-  connecting.value = id
+  connecting.value = name ?? 'code'
   try {
-    await connectTv(id)
+    await connectTv(id, is4k)
     isCastOpen.value = false
   } catch (reason) {
     console.error('The TV did not connect', reason)
-    error.value = tvs.value.find(tv => tv.id === id)?.isGoogle ? t('App.TV with Google Cast does not answer') : t('App.TV does not answer')
+    error.value = isGoogle ? t('App.TV with Google Cast does not answer') : t('App.TV does not answer')
   } finally {
     connecting.value = null
   }
@@ -136,7 +137,7 @@ async function link() {
     connecting.value = null
     return
   }
-  await connect(id)
+  await connect({ id })
 }
 
 function stop() {

@@ -15,6 +15,14 @@ test('a TV gets H.264 up to 1080p and the original sound', () => {
   assert.equal(chooseForTv(formats.slice(0, 1)), null)
 })
 
+test('4K comes in VP9, and only for a TV that may get it', () => {
+  const vp9 = (itag, width, height, codec) => ({ itag, width, height, bitrate: 18e6, mimeType: `video/webm; codecs="${codec}"` })
+  const more = [...formats, vp9(248, 1920, 1080, 'vp9'), vp9(271, 2560, 1440, 'vp9'), vp9(313, 3840, 2160, 'vp9'), vp9(337, 3840, 2160, 'vp09.02.51.10.01.09.16.09.00'), vp9(272, 7680, 4320, 'vp9')]
+  assert.equal(chooseForTv(more, true)[1].itag, 313)
+  assert.equal(chooseForTv(more)[1].itag, 137)
+  assert.equal(chooseForTv([...formats, vp9(248, 1920, 1080, 'vp9')], true)[1].itag, 137)
+})
+
 test('the list names each piece without a gap', () => {
   const list = dashList('7', 12.5, chooseForTv(formats).map(format => ({ format, times: [0, 5.005, 10.01, 12.5] })))
   assert.match(list, /mediaPresentationDuration="PT12.5S"/)

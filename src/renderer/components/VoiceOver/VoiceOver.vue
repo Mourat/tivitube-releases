@@ -44,7 +44,7 @@ import { useI18n } from 'vue-i18n'
 
 import VoiceOverSettings from '../VoiceOverSettings/VoiceOverSettings.vue'
 
-import { useVoiceOver } from '../../helpers/player/voice-over'
+import { fromTv, useVoiceOver } from '../../helpers/player/voice-over'
 import { usePopup } from '../../helpers/popup'
 
 const props = defineProps({
@@ -65,6 +65,11 @@ const props = defineProps({
     type: Object,
     default: null
   },
+  /** A TV plays the video, and gets the voice with it */
+  isCasting: {
+    type: Boolean,
+    default: false
+  },
   /** A short has no button here: the menu of the player opens the voice-over */
   isShort: {
     type: Boolean,
@@ -81,7 +86,8 @@ const { t } = useI18n()
 const root = useTemplateRef('root')
 const isOpen = usePopup(root)
 
-const { state, start, stop } = useVoiceOver(() => props.getVideo(), () => props.title, () => props.sabrData)
+const { state, start, stop } = useVoiceOver(() => props.getVideo(), () => props.title, () => props.sabrData,
+  () => process.env.IS_ANDROID && props.isCasting ? require('../../../android/cast') : null)
 
 /**
  * Only for this video: many videos are in Russian already, so the user turns it on for each one
@@ -93,12 +99,19 @@ defineExpose({ mode, open: () => { isOpen.value = true } })
 
 watch(() => props.videoId, async (videoId) => {
   mode.value = 'off'
+  if (fromTv.videoId === videoId) { mode.value = fromTv.mode }
+  fromTv.videoId = ''
   // The person asked for this translation and has not heard it yet
   const ordered = await window.ftElectron.getTranslationOrder(videoId)
   if (ordered && videoId === props.videoId && mode.value === 'off') { mode.value = ordered }
 }, { immediate: true })
-watch(mode, () => start(props.videoId, props.duration, mode.value))
-onBeforeUnmount(stop)
+// After the TV this component comes up with the voice already chosen
+watch(mode, () => start(props.videoId, props.duration, mode.value), { immediate: mode.value !== 'off' })
+watch(() => props.isCasting, () => { if (mode.value !== 'off') { start(props.videoId, props.duration, mode.value) } })
+onBeforeUnmount(() => {
+  if (props.isCasting) { Object.assign(fromTv, { videoId: props.videoId, mode: mode.value }) }
+  stop()
+})
 
 const status = computed(() => {
   switch (state.status) {

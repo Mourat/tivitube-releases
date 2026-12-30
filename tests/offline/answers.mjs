@@ -17,7 +17,7 @@ const AUTHORS = ['Test Channel', 'A channel with quite a long name', 'Тесто
 const channelId = number => `UCtesttesttesttesttest${String(number % 12).padStart(2, '0')}`
 const TEXTS = ['Nice!', 'A comment that is long enough to take a second line in the panel of a short.', 'First line<br>Second line<br><br>After an empty line', 'Комментарий на русском']
 
-const files = Object.fromEntries(['wide.mp4', 'upright.mp4', 'sound.m4a'].map(name => {
+const files = Object.fromEntries(['wide.mp4', 'upright.mp4', 'sound.m4a', 'four-k.webm'].map(name => {
   return [name, readFileSync(new URL(`media/${name}`, import.meta.url))]
 }))
 
@@ -74,6 +74,8 @@ export function answer(url, body, range) {
       return json({ device_code: 'offline', user_code: 'TEST-CODE', verification_url: 'https://www.google.com/device', interval: 5, expires_in: 1800 })
     }
     if (pathname === '/o/oauth2/token') { return json({ error: 'authorization_pending' }) }
+    // The only three that YouTube has. Any other name is a 404
+    if (/\/like\/(?:like|dislike|removelike)$/.test(pathname)) { return json({}) }
     if (pathname.endsWith('/reel_watch_sequence')) {
       const { continuation, context } = JSON.parse(body)
       return json(context.client.clientName === 'WEB' ? sequence(continuation) : accountSequence(continuation))
@@ -378,25 +380,34 @@ function videoPage(id) {
         const { url, ...places } = source(isShort ? 'upright.mp4' : 'wide.mp4')
         return { itag, type: 'video/mp4; codecs="avc1.64001f"', bitrate: String(bitrate * (Number(id.slice(7)) % 2 ? 10 : 1)), size: isShort ? `${short}x${long}` : `${long}x${short}`, fps: 12, qualityLabel: `${short}p`, url: `${url}&itag=${itag}`, ...places }
       }),
+      ...isShort ? [] : [{ itag: 313, type: 'video/webm; codecs="vp9"', bitrate: '900000', size: '3840x2160', fps: 4, qualityLabel: '2160p', ...source('four-k.webm') }],
       { itag: 140, type: 'audio/mp4; codecs="mp4a.40.2"', bitrate: '32000', audioQuality: 'AUDIO_QUALITY_MEDIUM', audioSampleRate: 44100, audioChannels: 2, ...source('sound.m4a') }
     ]
   }
 }
 
-/** The player asks for the parts of a file by the places of its `moov` and `sidx` boxes */
+/** The player asks for the parts of a file by the places of its `moov` and `sidx` boxes, or of the `Cues` of a WebM file */
 export function source(name) {
   const file = files[name]
+  if (name.endsWith('.webm')) {
+    const cues = file.indexOf('1c53bb6b', 'hex')
+    // Its length is a number of two bytes
+    return { url: address(name), init: `0-${cues - 1}`, index: `${cues}-${cues + 5 + (file.readUInt16BE(cues + 4) & 0x3fff)}` }
+  }
+
   const places = {}
   for (let start = 0; !places.sidx; start += file.readUInt32BE(start)) {
     places[file.toString('latin1', start + 4, start + 8)] = [start, start + file.readUInt32BE(start) - 1]
   }
 
   return {
-    url: `https://media.test/${name}?dur=60&expire=${Math.floor(Date.now() / 1000) + 21600}`,
+    url: address(name),
     init: `0-${places.moov[1]}`,
     index: places.sidx.join('-')
   }
 }
+
+const address = (name) => `https://media.test/${name}?dur=60&expire=${Math.floor(Date.now() / 1000) + 21600}`
 
 function comments(continuation) {
   const isReply = continuation?.startsWith('reply')

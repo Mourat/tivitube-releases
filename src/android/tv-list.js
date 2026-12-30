@@ -1,3 +1,5 @@
+import { qualityOf } from '../renderer/helpers/player/shown-quality.js'
+
 /** What a TV with Google Cast gets to read: the formats that each of them plays, and the list of the pieces (MPEG-DASH) */
 
 const isPlain = ({ isDrc, isVoiceBoost, isDubbed, isAutoDubbed, isDescriptive, isSecondary }) =>
@@ -5,15 +7,18 @@ const isPlain = ({ isDrc, isVoiceBoost, isDubbed, isAutoDubbed, isDescriptive, i
 const best = (list, value) => list.reduce((a, b) => !a || value(b) > value(a) ? b : a, undefined)
 
 /**
- * shortcut: H.264 up to 1080p, which every such TV plays. For 4K the TV has to be asked whether it knows VP9 or AV1
+ * H.264 up to 1080p, which every such TV plays. YouTube has more than that only in VP9 and AV1
  * @param {import('../renderer/helpers/player/SabrManifestParser').SabrManifest['formats']} formats
+ * @param {boolean} [is4k] whether the TV may get VP9 up to 2160p, without HDR
  * @returns {[object, object] | null} sound and picture
  */
-export function chooseForTv(formats) {
+export function chooseForTv(formats, is4k = false) {
   const sounds = formats.filter(({ mimeType }) => mimeType.startsWith('audio/mp4; codecs="mp4a'))
   const pictures = formats.filter(({ mimeType, width, height }) => mimeType.startsWith('video/mp4; codecs="avc1') && Math.min(width, height) <= 1080)
   const sound = best(sounds.filter(isPlain), format => format.bitrate) ?? sounds[0]
-  const picture = best(pictures, ({ width, height, bitrate }) => width * height * 1e3 + bitrate / 1e6)
+  const tall = formats.filter(({ mimeType, width, height }) => is4k && /^video\/webm; codecs="vp0?9(?:"|\.00)/.test(mimeType) &&
+    qualityOf(width, height) > 1080 && Math.min(width, height) <= 2160)
+  const picture = best(tall.length > 0 ? tall : pictures, ({ width, height, bitrate }) => width * height * 1e3 + bitrate / 1e6)
   return sound && picture ? [sound, picture] : null
 }
 

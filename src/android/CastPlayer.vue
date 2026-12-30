@@ -1,18 +1,23 @@
 <template>
-  <div class="castPlayer">
+  <div
+    ref="root"
+    class="castPlayer"
+  >
     <img
-      :src="thumbnail"
+      :src="isShort ? getShortPicture(videoId) : thumbnail"
       alt=""
+      @load="isShort && replaceGreyPicture($event)"
     >
     <div class="castControls">
       <div class="castTop">
         <button
+          v-if="!isShort"
           class="shrinkButton"
           type="button"
           :aria-label="$t('Close')"
           @click="shrink"
         />
-        <p>{{ $t('App.Plays on TV', { tv: cast.tv }) }}</p>
+        <p>{{ $t('App.Plays on TV', { tv: cast.tv }) }}{{ quality }}</p>
         <button
           type="button"
           :aria-label="$t('App.Cast')"
@@ -42,6 +47,7 @@
           />
         </button>
         <button
+          v-if="!isShort"
           type="button"
           :aria-label="$t('App.Next video')"
           @click="emit('skip-to-next')"
@@ -70,8 +76,9 @@
 
 <script setup>
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, useTemplateRef, watch } from 'vue'
 
+import { getShortPicture, replaceGreyPicture } from '../renderer/helpers/api/shorts'
 import { formatDurationAsTimestamp } from '../renderer/helpers/utils'
 import { cast, disconnectTv, isCastOpen, playOnTv, seekOnTv, setEndedListener, setTvVolume, togglePlayOnTv } from './cast'
 import { setRemote } from './media'
@@ -93,10 +100,15 @@ const props = defineProps({
   watchingPlaylist: {
     type: Boolean,
     default: false
+  },
+  isShort: {
+    type: Boolean,
+    default: false
   }
 })
 const emit = defineEmits(['loaded', 'timeupdate', 'ended', 'skip-to-next', 'skip-to-prev'])
 
+const root = useTemplateRef('root')
 /** Where the finger is on the bar @type {import('vue').Ref<number | null>} */
 const dragged = ref(null)
 const shownPosition = computed(() => dragged.value ?? cast.position)
@@ -106,12 +118,14 @@ function seek(event) {
   dragged.value = null
 }
 
+const quality = computed(() => cast.quality > 0 ? ` · ${cast.quality >= 2160 ? '4K' : `${cast.quality}p`}` : '')
+
 const shrink = () => window.dispatchEvent(new Event('shrink-video'))
 
 // The TV has gone on to another video by itself, or somebody chose one there
 watch(() => cast.video, (id) => {
   // Not an import: navigation.js needs the router, and the router loads this file
-  if (id && id !== props.videoId) { require('./navigation').changeVideo(`/watch/${id}`) }
+  if (id && id !== props.videoId && !props.isShort) { require('./navigation').changeVideo(`/watch/${id}`) }
 })
 watch(() => cast.position, (position) => emit('timeupdate', position))
 
@@ -135,6 +149,8 @@ onMounted(() => {
   if (cast.video !== props.videoId) { playOnTv(props.videoId, props.startTime ?? 0) }
   setEndedListener(() => emit('ended'))
   emit('loaded')
+  // The picture of a short gives way when its video has one (ShortsNavigation.vue)
+  root.value.dispatchEvent(new Event('loadeddata'))
 })
 onBeforeUnmount(() => {
   setEndedListener(null)

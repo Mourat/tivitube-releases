@@ -18,13 +18,17 @@ const VIDEO_EVENTS = ['play', 'playing', 'pause', 'waiting', 'seeking', 'ratecha
 const orders = new Map()
 const orderKey = ({ videoId, isLive }) => `${videoId} ${isLive}`
 
+/** The page of a video loads anew when it comes back from a TV, and the voice stays */
+export const fromTv = { videoId: '', mode: 'off' }
+
 /**
  * Yandex voice-over: a second player plays the translated voice along with the video, over its quieter own sound.
  * @param {() => HTMLVideoElement | undefined} getVideo the element changes when the player starts again
  * @param {() => string} getTitle
  * @param {() => import('../../views/Watch/Watch').SabrData | null} getSabrData the way to the sound that Yandex needs for a new translation
+ * @param {() => {expectTvVoice: () => void, setTvVoice: (videoId: string, url: string | null) => Promise<void>} | null} getTv while a TV plays the video, it gets the voice
  */
-export function useVoiceOver(getVideo, getTitle, getSabrData) {
+export function useVoiceOver(getVideo, getTitle, getSabrData, getTv = () => null) {
   /**
    * `silent`: Yandex did not answer or refused the address of the person, `refusal` has the step and its answer
    * @type {{status: 'off' | 'loading' | 'waiting' | 'playing' | 'unavailable' | 'failed' | 'silent', isLive: boolean, needsAccount: boolean, isAccountRefused: boolean, awaitsLive: boolean, refusal: string}}
@@ -49,13 +53,17 @@ export function useVoiceOver(getVideo, getTitle, getSabrData) {
   function start(videoId, duration, mode) {
     stop()
 
-    if (mode === 'off') { return }
+    if (mode === 'off') {
+      getTv()?.setTvVoice(videoId, null)
+      return
+    }
     if (!(duration > 0 && duration <= MAX_DURATION)) {
       state.status = 'unavailable'
       return
     }
 
     state.status = 'loading'
+    getTv()?.expectTvVoice()
     request(run, { videoId, duration, isLive: mode === 'live' })
   }
 
@@ -94,7 +102,7 @@ export function useVoiceOver(getVideo, getTitle, getSabrData) {
    */
   async function follow(currentRun, video, result) {
     // The ordinary voice may play until the live ones are ready
-    if (!voice) { state.status = 'waiting' }
+    if (!voiceFile) { state.status = 'waiting' }
     await result
     if (currentRun === run) { request(currentRun, video, { mayOrder: false }) }
   }
@@ -115,7 +123,7 @@ export function useVoiceOver(getVideo, getTitle, getSabrData) {
 
       if (!isRetry) {
         requestTimer = setTimeout(() => request(currentRun, video, { checks, mayOrder, isRetry: true }), RETRY_PAUSE)
-      } else if (!voice) {
+      } else if (!voiceFile) {
         state.status = 'silent'
         // For example "translate 403 Forbidden, with the account 403"
         state.refusal = error.message.match(/(\w+) answered (.+)/)?.slice(1).join(' ') ?? ''
@@ -127,7 +135,7 @@ export function useVoiceOver(getVideo, getTitle, getSabrData) {
     state.needsAccount = translation.needsAccount
     state.isAccountRefused = translation.isAccountRefused ?? false
     if (translation.url && translation.language !== 'ru') {
-      play(translation.url)
+      play(translation.url, videoId)
       state.isLive = translation.isLive
     }
 
@@ -136,26 +144,46 @@ export function useVoiceOver(getVideo, getTitle, getSabrData) {
     state.awaitsLive = isLive && !!(known || sabrData || translation.isLater)
     if (known || sabrData) {
       follow(currentRun, video, known ?? order(video, sabrData))
-    } else if (!voice && translation.isLater) {
+    } else if (!voiceFile && translation.isLater) {
       follow(currentRun, video, waitForYandex({ ...video, title: getTitle() }))
     } else if (translation.isLater && checks < MAX_CHECKS) {
       const pause = Math.max(10, Math.min(translation.remaining, 60))
       requestTimer = setTimeout(() => request(currentRun, video, { checks: checks + 1, mayOrder }), pause * 1000)
-    } else if (!voice) {
+    } else if (!voiceFile) {
       state.status = translation.hasFailed || !mayOrder ? 'failed' : 'unavailable'
     }
   }
 
-  /** @param {string} url */
-  function play(url) {
+  /**
+   * @param {string} url
+   * @param {string} videoId
+   */
+  function play(url, videoId) {
     // The rest is a signature, new in every answer
     const file = url.split('?')[0]
     if (file === voiceFile) { return }
 
     voiceFile = file
+    const tv = getTv()
+    if (tv) {
+      giveToTv(run, tv.setTvVoice(videoId, url))
+      return
+    }
     voice ??= createVoice()
     voice.src = url
     sync()
+  }
+
+  async function giveToTv(currentRun, isGiven) {
+    try {
+      await isGiven
+      if (currentRun === run) { state.status = 'playing' }
+    } catch (error) {
+      console.error('The TV got no voice-over', error)
+      if (currentRun !== run) { return }
+      stop()
+      state.status = 'silent'
+    }
   }
 
   function createVoice() {

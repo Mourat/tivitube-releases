@@ -1414,6 +1414,7 @@ App:
   TV cannot play: 'The TV cannot play this video'
   Through the phone: 'Google Cast, through the phone'
   Through the phone note: 'The TV takes the video from the phone. Stay in the Wi-Fi and do not close the app.'
+  TV without 4K: 'The TV did not take 4K, so it gets HD'
   TV volume: 'Volume of the TV'
   Previous video: 'Previous video'
   Next video: 'Next video'

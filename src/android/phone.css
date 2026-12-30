@@ -1655,6 +1655,23 @@ body {
   padding-inline: 12px;
 }
 
+/* Under the title of the short, like its usual bar */
+.shorts .castBottom {
+  padding: 0;
+}
+
+.shorts .castBottom span {
+  display: none;
+}
+
+.shorts .castSeek {
+  margin-block-end: -10px;
+}
+
+.shorts .castTop {
+  padding-inline-start: 16px;
+}
+
 .castSeek {
   appearance: none;
   background: linear-gradient(to right, #f03 var(--done), rgb(255 255 255 / 30%) var(--done)) center / 100% 3px no-repeat;

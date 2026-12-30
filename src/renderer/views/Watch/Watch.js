@@ -113,6 +113,8 @@ export default defineComponent({
       startNextVideoInFullscreen: false,
       startNextVideoInFullwindow: false,
       startNextVideoInPip: false,
+      /** This video was opened a second time after an error */
+      reopenedId: '',
       /** A TV plays this video, see src/android/cast.js */
       isCasting: false,
       resumeAt: null,
@@ -407,7 +409,7 @@ export default defineComponent({
       await this.reloadView()
     },
     'cast.tv'(name) {
-      if (!this.isShort) { this.changeScreen(name !== null) }
+      this.changeScreen(name !== null)
     },
     userPlaylistsReady() {
       this.onMountedDependOnLocalStateLoading()
@@ -416,7 +418,7 @@ export default defineComponent({
   created: function () {
     this.videoId = this.pageRoute.params.id
     this.activeFormat = this.defaultVideoFormat
-    this.isCasting = process.env.IS_ANDROID && !this.isShort && this.cast.tv !== null
+    this.isCasting = process.env.IS_ANDROID && this.cast.tv !== null
     // So that the value for this session remains unchanged even if setting changed
     this.autoplayNextRecommendedVideo = this.autoplayNextRecommendedVideoByDefault
     this.autoplayNextPlaylistVideo = this.autoplayNextPlaylistVideoByDefault
@@ -1906,6 +1908,12 @@ export default defineComponent({
 
         switch (this.activeFormat) {
           case 'dash':
+            // One bad session with YouTube, and the video would stay at 360p
+            if (process.env.IS_ANDROID && this.sabrData && this.reopenedId !== this.videoId) {
+              this.reopenedId = this.videoId
+              this.onSabrReloadRequested()
+              break
+            }
             console.error('Unable to play DASH formats. Reverting to legacy formats...')
             this.enableLegacyFormat()
             break
@@ -1950,7 +1958,7 @@ export default defineComponent({
           .catch(error => console.warn('The start of the video did not load', error))
       }
       this.sabrData = getSabrData(videoInfo, poToken, clientInfo)
-      if (process.env.IS_ANDROID && !this.isShort) { require('../../../android/relay').offerVideo(this.videoId, { info: videoInfo, poToken, clientInfo }) }
+      if (process.env.IS_ANDROID) { require('../../../android/relay').offerVideo(this.videoId, { info: videoInfo, poToken, clientInfo }) }
 
       /** @type {import('../../helpers/player/SabrManifestParser').SabrManifest} */
       const sabrManifest = {

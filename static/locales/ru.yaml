@@ -1320,6 +1320,7 @@ App:
   TV cannot play: 'Телевизор не смог воспроизвести это видео'
   Through the phone: 'Google Cast, через телефон'
   Through the phone note: 'Телевизор получает видео с телефона. Оставайтесь в сети Wi-Fi и не закрывайте приложение.'
+  TV without 4K: 'Телевизор не принял 4K, включаем HD'
   TV volume: 'Громкость телевизора'
   Previous video: 'Предыдущее видео'
   Next video: 'Следующее видео'

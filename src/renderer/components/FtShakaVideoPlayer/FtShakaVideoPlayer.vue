@@ -899,7 +899,7 @@ const uiConfig = computed(() => {
       ...props.isShort ? [] : ['ft_shrink'],
       'spacer',
       ...props.autoplayPossible && !props.isShort ? ['ft_autoplay_toggle'] : [],
-      ...props.isShort ? [] : ['ft_cast'],
+      'ft_cast',
       'overflow_menu'
     ]
     uiConfig.bigButtons = props.isShort ? [] : ['ft_skip_previous', 'play_pause_buffering', 'ft_skip_next']
