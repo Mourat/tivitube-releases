@@ -214,6 +214,26 @@ export function playAt(index) {
   open(index)
 }
 
+/**
+ * The present song as its music video. That is another recording, so the sound changes too
+ * @param {string} id of the video
+ * @returns {Promise<boolean>} false: another song was chosen meanwhile
+ */
+export async function playVersion(id) {
+  const current = song.value
+  // The present sound goes on until the other one is ready
+  const { source } = await prepareSound(id)
+  if (song.value !== current) { return false }
+
+  const other = { ...current, videoId: id, clipId: id }
+  original = original.map(item => item === current ? other : item)
+  music.songs = music.songs.with(music.index, other)
+  resetTries()
+  const { duration } = source?.info.basic_info ?? {}
+  open(music.index, !duration || music.position < duration - 10 ? music.position : 0)
+  return true
+}
+
 /** One song on or back: a user who looks for a song passes over several @param {number} index */
 function step(index) {
   resetTries()

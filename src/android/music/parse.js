@@ -93,13 +93,20 @@ export function parseMusicPage(data) {
 export function parseQueue(data) {
   const [, panel] = findAll(data, ['playlistPanelRenderer', 'playlistPanelContinuation'])[0] ?? []
   return {
-    songs: findAll(panel, ['playlistPanelVideoRenderer']).map(([, song]) => ({
+    songs: findAll(panel, ['playlistPanelVideoWrapperRenderer', 'playlistPanelVideoRenderer']).map(([name, entry]) => {
+      // A song that has a music video comes as a pair of both
+      const pair = name === 'playlistPanelVideoWrapperRenderer'
+      const song = pair ? entry.primaryRenderer?.playlistPanelVideoRenderer ?? {} : entry
+      const other = pair ? entry.counterpart?.[0]?.counterpartRenderer?.playlistPanelVideoRenderer : null
+      return { song, clipId: [song, other].find(item => item && isClip(item))?.videoId }
+    }).map(({ song, clipId }) => ({
       type: 'song',
       videoId: song.videoId,
       title: getText(song.title),
       ...parseByline(song.longBylineText?.runs),
       duration: getText(song.lengthText),
       picture: getPicture(song),
+      clipId,
       number: ''
     })).filter(({ videoId }) => videoId),
     title: getText(findAll(data, ['musicQueueHeaderRenderer'])[0]?.[1].subtitle),

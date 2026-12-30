@@ -104,13 +104,18 @@ export function musicSearch({ query, params }) {
 /** @param {{ videoId?: string, continuation?: string }} request */
 export function musicQueue({ videoId, continuation }) {
   const first = continuation ? Number(continuation) : Number(videoId.slice(7))
-  const contents = range(continuation ? 10 : 6, first).map(number => ({ playlistPanelVideoRenderer: {
+  const entry = (number, type = 'ATV') => ({ playlistPanelVideoRenderer: {
     videoId: songId(number),
+    navigationEndpoint: { watchEndpoint: { videoId: songId(number), watchEndpointMusicSupportedConfigs: { watchEndpointMusicConfig: { musicVideoType: `MUSIC_VIDEO_TYPE_${type}` } } } },
     title: text(`Song ${number}`),
     longBylineText: text([`Artist ${number}`, `UCartist${number}`], ' • ', [`Album ${number}`, `MPREb_${number}`], ' • ', '1977'),
     lengthText: text('1:00'),
     thumbnail: picture(number).musicThumbnailRenderer.thumbnail
-  } }))
+  } })
+  // Every third song has a music video
+  const contents = range(continuation ? 10 : 6, first).map(number => number % 3
+    ? entry(number)
+    : { playlistPanelVideoWrapperRenderer: { primaryRenderer: entry(number), counterpart: [{ counterpartRenderer: entry(500 + number, 'OMV') }] } })
   const panel = { contents, continuations: [{ nextRadioContinuationData: { continuation: String(first + contents.length) } }] }
   return continuation
     ? { continuationContents: { playlistPanelContinuation: panel } }

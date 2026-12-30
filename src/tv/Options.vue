@@ -5,8 +5,8 @@
     :data-chosen="options.some(({ hasMore }) => hasMore) ? null : ''"
   >
     <button
-      v-for="{ label, note, icon, isChosen, choose, hasMore } in options"
-      :key="label"
+      v-for="{ key, label, note, icon, picture, isChosen, choose, hasMore } in options"
+      :key="key ?? label"
       class="option"
       type="button"
       :aria-checked="isChosen ?? null"
@@ -18,6 +18,12 @@
         v-if="icon"
         :icon="['fas', icon]"
       />
+      <img
+        v-if="picture"
+        :src="picture"
+        loading="lazy"
+        alt=""
+      >
       <span class="text">
         <span dir="auto">{{ label }}</span>
         <span
@@ -38,7 +44,7 @@
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 
 defineProps({
-  /** @type {import('vue').PropType<{ label: string, note?: string, icon?: string, isChosen?: boolean, hasMore?: boolean, choose: () => void }[]>} */
+  /** @type {import('vue').PropType<{ key?: number, label: string, note?: string, icon?: string, picture?: string, isChosen?: boolean, hasMore?: boolean, choose: () => void }[]>} */
   options: {
     type: Array,
     required: true
@@ -77,6 +83,14 @@ defineProps({
   block-size: 3.6rem;
   flex: none;
   inline-size: 3.6rem;
+}
+
+.option img {
+  block-size: 7.2rem;
+  border-radius: 0.8rem;
+  flex: none;
+  inline-size: 7.2rem;
+  object-fit: cover;
 }
 
 .text {

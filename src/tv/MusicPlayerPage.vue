@@ -2,11 +2,14 @@
   <div
     v-if="song"
     class="watch musicPlayer"
-    :class="{ hasPanel: panel, hasControls: isShown }"
+    :class="{ hasPanel: panel, hasClip: clip.isShown }"
     data-column
   >
     <div class="screen">
-      <div class="scene">
+      <div
+        class="scene"
+        data-column
+      >
         <Transition name="light">
           <img
             :key="song.picture"
@@ -15,102 +18,113 @@
             alt=""
           >
         </Transition>
-        <MusicClip
+        <SongVideo
           v-if="hasClip && clip.isWanted"
+          :id="song.videoId"
           :key="song.videoId"
-          :song="song"
         />
         <div
-          class="now"
-          :class="{ isHidden: clip.isShown }"
+          class="player"
+          data-column
         >
           <img
             :key="song.picture"
+            class="disc"
+            :class="{ wide: song.picture.includes('i.ytimg.com') }"
             :src="resizePicture(song.picture, 720)"
             alt=""
           >
-          <strong dir="auto">{{ song.title }}</strong>
-          <span dir="auto">{{ song.artist }}</span>
+          <div
+            class="now"
+            data-column
+          >
+            <h1 dir="auto">
+              {{ song.title }}
+            </h1>
+            <p dir="auto">
+              {{ [song.artist, song.album ?? music.title].filter(Boolean).join(' • ') }}
+            </p>
+            <div
+              class="line tools"
+              data-row
+            >
+              <button
+                class="pill"
+                type="button"
+                @click="toggleVideo"
+              >
+                <FontAwesomeIcon :icon="['fas', clip.isWanted ? 'images' : 'yt-music-video']" />
+                {{ isFinding || clip.isWanted && !clip.isShown ? t('App.TV.Video is loading') : clip.isWanted ? t('App.TV.Cover') : t('App.TV.Video of the song') }}
+              </button>
+              <button
+                v-for="{ label, icon, act } in tools"
+                :key="icon"
+                class="round"
+                type="button"
+                :aria-label="label"
+                @click="act"
+              >
+                <FontAwesomeIcon :icon="['fas', icon]" />
+              </button>
+            </div>
+            <button
+              class="bar"
+              type="button"
+              :aria-label="t('App.Place in the song')"
+              @click="togglePlay"
+              @keydown="moveOnBar"
+            >
+              <span
+                class="played"
+                :style="{ inlineSize: progress }"
+              />
+              <span
+                class="knob"
+                :style="{ insetInlineStart: progress }"
+              />
+            </button>
+            <div class="times">
+              <span>{{ formatTime(position) }}</span>
+              <span>{{ music.duration ? formatTime(music.duration) : song.duration }}</span>
+            </div>
+            <div
+              class="line main"
+              data-row
+            >
+              <button
+                v-for="{ key, label, icon, act, isOn, mark } in buttons"
+                :key="key"
+                class="round"
+                :class="key"
+                type="button"
+                :aria-label="label"
+                :aria-pressed="isOn ?? null"
+                @click="act"
+              >
+                <span
+                  v-if="key === 'play' && music.isLoading"
+                  class="spinner"
+                />
+                <FontAwesomeIcon
+                  v-else
+                  :icon="['fas', icon]"
+                />
+                <span
+                  v-if="mark"
+                  class="mark"
+                >{{ mark }}</span>
+              </button>
+            </div>
+            <button
+              class="pill upNext"
+              type="button"
+              @click="openQueue"
+            >
+              <FontAwesomeIcon :icon="['fas', 'list']" />
+              {{ t('App.Up next') }}
+            </button>
+          </div>
         </div>
-        <span
-          v-if="music.isLoading"
-          class="spinner"
-        />
-      </div>
-    </div>
-
-    <div
-      v-show="isShown && !panel"
-      ref="controls"
-      class="controls"
-      :class="{ isList }"
-      data-column
-      @focusin="isList = !!$event.target.closest('.next')"
-    >
-      <header>
-        <h1 dir="auto">
-          {{ song.title }}
-        </h1>
-        <p dir="auto">
-          {{ [song.artist, song.album ?? music.title].filter(Boolean).join(' • ') }}
-        </p>
-      </header>
-      <div class="times">
-        <span>{{ formatTime(position) }}</span>
-        <span>{{ music.duration ? formatTime(music.duration) : song.duration }}</span>
-      </div>
-      <button
-        class="bar"
-        type="button"
-        :aria-label="t('App.Place in the song')"
-        @click="togglePlay"
-      >
-        <span
-          class="played"
-          :style="{ inlineSize: progress }"
-        />
-        <span
-          class="knob"
-          :style="{ insetInlineStart: progress }"
-        />
-      </button>
-      <div
-        class="buttons"
-        data-row
-      >
-        <button
-          v-for="{ label, icon, act, isOn, mark, isPlay, isSpace } in buttons"
-          :key="isPlay ? 'play' : icon ?? label"
-          :class="isSpace ? 'space' : ['round', { play: isPlay }]"
-          type="button"
-          :disabled="isSpace"
-          :aria-label="label"
-          :aria-pressed="isOn ?? null"
-          @click="act"
-        >
-          <FontAwesomeIcon
-            v-if="icon"
-            :icon="['fas', icon]"
-          />
-          <span
-            v-if="mark"
-            class="mark"
-          >{{ mark }}</span>
-        </button>
-      </div>
-      <div
-        class="next songs"
-        data-row
-        data-chosen
-        :style="{ '--index': place }"
-        @focusin="place = [...$event.currentTarget.children].indexOf($event.target)"
-      >
-        <MusicCard
-          v-for="{ item, index } in queue"
-          :key="index"
-          :item="item"
-          @play="index === music.index ? togglePlay() : playAt(index)"
-        />
       </div>
     </div>
 
@@ -126,13 +140,12 @@
 
 <script setup>
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, useTemplateRef, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 
-import MusicClip from '../android/music/MusicClip.vue'
-import MusicCard from './MusicCard.vue'
 import Panel from './Panel.vue'
+import SongVideo from './SongVideo.vue'
 
 import store from '../renderer/store/index'
 import { formatDurationAsTimestamp, showToast } from '../renderer/helpers/utils'
@@ -140,13 +153,12 @@ import { pageAddress } from '../android/music/addresses'
 import { clip, hasClip, wantClip } from '../android/music/clip'
 import { resizePicture } from '../android/music/parse'
 import {
-  hasNext, isGoing, music, playAt, playMix, playNext, playPrevious, seek, song, togglePlay, toggleRepeat, toggleShuffle
+  hasNext, isGoing, music, playAt, playMix, playNext, playPrevious, playVersion, seek, song, togglePlay, toggleRepeat, toggleShuffle
 } from '../android/music/player'
 import { focusIn } from './focus'
 import { loadSongLists } from './music'
-import { closeWithBack } from './navigation'
+import { findVideo } from './song-video'
 
-const HIDE_AFTER = 4000
 const SEEK_STEP = 10
 /** Only the last place of a held arrow is asked for: every one costs a request */
 const SEEK_PAUSE = 400
@@ -156,55 +168,86 @@ const QUEUE_AFTER = 40
 
 const { t } = useI18n()
 const router = useRouter()
-const controls = useTemplateRef('controls')
 
-const isShown = ref(false)
-const isList = ref(false)
 /** @type {import('vue').ShallowRef<{ title: string, options: object[] } | null>} */
 const panel = shallowRef(null)
+const isFinding = ref(false)
 /** @type {import('vue').Ref<number | null>} */
 const wanted = ref(null)
 const position = computed(() => wanted.value ?? music.position)
 const progress = computed(() => `${music.duration ? Math.min(100, position.value / music.duration * 100) : 0}%`)
 const formatTime = (seconds) => formatDurationAsTimestamp(Math.floor(seconds))
 
-const queue = computed(() => {
-  const from = Math.max(0, music.index - QUEUE_BEFORE)
-  return music.songs.slice(from, music.index + QUEUE_AFTER).map((item, i) => ({ item, index: from + i }))
-})
-/** The card in front, the song that plays until the remote goes on */
-const place = ref(0)
-watch(() => [music.index, isShown.value], () => { if (!isList.value) { place.value = Math.min(music.index, QUEUE_BEFORE) } }, { immediate: true })
-
-const buttons = computed(() => [
-  song.value.artistId && { label: t('App.Go to artist'), icon: 'yt-person-circle', act: () => router.push(pageAddress({ browseId: song.value.artistId })) },
-  song.value.albumId && { label: t('App.Go to album'), icon: 'music', act: () => router.push(pageAddress({ browseId: song.value.albumId })) },
+const tools = computed(() => [
   { label: t('App.Start mix'), icon: 'tower-broadcast', act: () => playMix(song.value) },
-  { label: 'space1', isSpace: true },
-  { label: t('App.Previous song'), icon: 'step-backward', act: playPrevious },
-  { label: isGoing.value ? t('App.Pause') : t('App.Play'), icon: isGoing.value ? 'pause' : 'play', isPlay: true, act: togglePlay },
-  { label: t('App.Next song'), icon: 'step-forward', act: () => { if (hasNext.value) { playNext() } } },
-  { label: 'space2', isSpace: true },
-  { label: t('App.Shuffle'), icon: 'random', isOn: music.isShuffled, act: toggleShuffle },
-  { label: { off: t('App.Repeat off'), all: t('App.Repeat all'), one: t('App.Repeat one') }[music.repeat], icon: 'retweet', isOn: music.repeat !== 'off', mark: music.repeat === 'one' ? '1' : '', act: toggleRepeat },
   { label: t('App.Add to playlist'), icon: 'yt-bookmark', act: save },
-  hasClip.value && { label: t('App.TV.Player screen'), icon: 'images', act: chooseScreen }
+  song.value.artistId && { label: t('App.Go to artist'), icon: 'yt-person-circle', act: () => router.push(pageAddress({ browseId: song.value.artistId })) },
+  song.value.albumId && { label: t('App.Go to album'), icon: 'music', act: () => router.push(pageAddress({ browseId: song.value.albumId })) }
 ].filter(Boolean))
 
-function chooseScreen() {
-  const then = (act) => () => {
-    panel.value = null
-    act()
-  }
+/** The same five as on the phone */
+const buttons = computed(() => [
+  { key: 'shuffle', label: t('App.Shuffle'), icon: 'random', isOn: music.isShuffled, act: toggleShuffle },
+  { key: 'previous', label: t('App.Previous song'), icon: 'step-backward', act: playPrevious },
+  { key: 'play', label: isGoing.value ? t('App.Pause') : t('App.Play'), icon: isGoing.value ? 'pause' : 'play', act: togglePlay },
+  { key: 'following', label: t('App.Next song'), icon: 'step-forward', act: () => { if (hasNext.value) { playNext() } } },
+  { key: 'repeat', label: { off: t('App.Repeat off'), all: t('App.Repeat all'), one: t('App.Repeat one') }[music.repeat], icon: 'retweet', isOn: music.repeat !== 'off', mark: music.repeat === 'one' ? '1' : '', act: toggleRepeat }
+])
+
+function openQueue() {
   panel.value = {
-    title: t('App.TV.Player screen'),
-    options: [
-      { label: t('App.TV.Cover'), icon: 'music', isChosen: !clip.isWanted, choose: then(() => { clip.isWanted = false }) },
-      { label: t('App.TV.Part of the video'), icon: 'images', isChosen: clip.isWanted, choose: then(wantClip) },
-      { label: t('App.TV.Whole video'), icon: 'yt-music-video', choose: () => router.push(`/watch/${song.value.clipId ?? song.value.videoId}`) }
-    ]
+    title: t('App.Up next'),
+    // Read again when another song starts
+    get options() {
+      const from = Math.max(0, music.index - QUEUE_BEFORE)
+      return music.songs.slice(from, music.index + QUEUE_AFTER).map((item, i) => ({
+        key: from + i,
+        label: item.title,
+        note: [item.artist, item.duration].filter(Boolean).join(' • '),
+        picture: resizePicture(item.picture, 120),
+        isChosen: from + i === music.index,
+        choose: () => { if (from + i === music.index) { togglePlay() } else { playAt(from + i) } }
+      }))
+    }
   }
 }
+
+/** The cover, or the video of the song. Another recording brings its own sound */
+async function toggleVideo() {
+  if (clip.isWanted) {
+    clip.isWanted = false
+    return
+  }
+  if (isFinding.value) { return }
+
+  const current = song.value
+  isFinding.value = true
+  try {
+    const id = hasClip.value ? current.clipId ?? current.videoId : await findVideo(current)
+    if (song.value !== current) { return }
+    if (!id) {
+      showToast(t('App.TV.No video'))
+      return
+    }
+    if (id !== current.videoId && !await playVersion(id)) { return }
+    // A new song begins with its cover, see clip.js
+    await nextTick()
+    clip.id = id
+    wantClip()
+  } catch (error) {
+    console.warn('No video', current.videoId, error)
+    showToast(t('App.Clip does not load'))
+  } finally {
+    isFinding.value = false
+  }
+}
+
+// It starts by itself, see clip.js
+watch(() => clip.isWanted && song.value?.clipId && song.value.clipId !== song.value.videoId, (isOther) => {
+  if (!isOther) { return }
+  clip.isWanted = false
+  toggleVideo()
+})
 
 async function save() {
   if (!store.getters.getSignedIn) {
@@ -215,48 +258,15 @@ async function save() {
   if (options) { panel.value = { title: t('App.Add to playlist'), options } }
 }
 
-// #region The remote, as on the page of a video
-
-let stopBack = null
-let hideTimer
 let seekTimer
-let isOpening = false
 
-/** Before focus.js. Without the controls the arrows belong to the song @param {KeyboardEvent} event */
-function handleKey(event) {
-  if (!song.value || panel.value || document.querySelector('.cardMenu')) { return }
-  stay()
-
+/** @param {KeyboardEvent} event */
+function moveOnBar(event) {
   const step = { ArrowLeft: -SEEK_STEP, ArrowRight: SEEK_STEP }[event.key]
-  if (isShown.value && !(step && document.activeElement?.classList.contains('bar'))) { return }
-
-  if (step) {
-    event.preventDefault()
-    move(step)
-  } else if (['ArrowUp', 'ArrowDown', 'Enter'].includes(event.key)) {
-    event.preventDefault()
-    if (event.repeat) { return }
-    if (event.key === 'Enter') {
-      isOpening = true
-      togglePlay()
-    }
-    show(event.key === 'ArrowUp' ? '.bar' : '.play')
-  }
-}
-
-/** The key that has shown the controls must not press the button that has the focus now. @param {KeyboardEvent} event */
-function dropKey(event) {
-  if (event.key === 'Enter' && isOpening) {
-    isOpening = false
-    event.stopImmediatePropagation()
-  }
-}
-
-/** @param {number} seconds */
-function move(seconds) {
+  if (!step) { return }
+  event.preventDefault()
   if (!music.duration) { return }
-  show('.bar')
-  wanted.value = Math.max(0, Math.min(position.value + seconds, music.duration - 1))
+  wanted.value = Math.max(0, Math.min(position.value + step, music.duration - 1))
   clearTimeout(seekTimer)
   seekTimer = setTimeout(() => {
     seek(wanted.value)
@@ -264,37 +274,12 @@ function move(seconds) {
   }, SEEK_PAUSE)
 }
 
-/** @param {string} place that gets the focus */
-async function show(place) {
-  if (!isShown.value) {
-    isShown.value = true
-    stopBack = closeWithBack(hide)
-    await nextTick()
-    focusIn(controls.value?.querySelector(place))
-  }
-  stay()
-}
-
-function hide() {
-  stopBack?.()
-  stopBack = null
-  isShown.value = isList.value = false
-  document.activeElement?.blur()
-}
-
-function stay() {
-  clearTimeout(hideTimer)
-  hideTimer = setTimeout(() => { if (isGoing.value && !panel.value && !isList.value) { hide() } }, HIDE_AFTER)
-}
-
-// Another song has other buttons, and the time of the old one means nothing
+// The time of the old song means nothing for the next one
 watch(() => song.value?.videoId, () => {
   clearTimeout(seekTimer)
   wanted.value = null
   if (!song.value) { router.replace('/music') }
 })
-// It pauses by itself after the last song
-watch(isGoing, stay)
 
 onMounted(() => {
   if (!song.value) {
@@ -302,19 +287,12 @@ onMounted(() => {
     return
   }
   music.isOpen = true
-  window.addEventListener('keydown', handleKey, { capture: true })
-  window.addEventListener('keyup', dropKey, { capture: true })
+  focusIn(document.querySelector('.musicPlayer .play'))
 })
 onBeforeUnmount(() => {
   music.isOpen = false
-  window.removeEventListener('keydown', handleKey, { capture: true })
-  window.removeEventListener('keyup', dropKey, { capture: true })
-  clearTimeout(hideTimer)
   clearTimeout(seekTimer)
-  hide()
 })
-
-// #endregion
 </script>
 
 <style src="./watch.css" />
@@ -328,6 +306,7 @@ onBeforeUnmount(() => {
   transition: scale 0.25s ease-out;
 }
 
+/* The buttons stay on the screen beside the panel */
 .hasPanel .scene {
   scale: 0.597;
 }
@@ -353,29 +332,14 @@ onBeforeUnmount(() => {
   opacity: 0;
 }
 
-.scene :deep(.clip) {
-  block-size: 100%;
-  inline-size: 100%;
-  inset: 0;
-  object-fit: cover;
-  opacity: 0;
-  position: absolute;
-  transition: opacity 0.8s;
-}
-
-.scene :deep(.clip.isShown) {
-  opacity: 1;
-}
-
 /* It never stands quite still, for the sake of screens that keep a picture */
-.now {
+.player {
   align-items: center;
   animation: drift 90s ease-in-out infinite alternate;
   display: flex;
-  flex-direction: column;
-  inset: 26rem 20rem auto;
+  gap: 9.6rem;
+  inset: 0 9.6rem;
   position: absolute;
-  transition: inset 0.25s ease-out, opacity 0.6s;
 }
 
 @keyframes drift {
@@ -383,63 +347,176 @@ onBeforeUnmount(() => {
   to { translate: 1rem 1rem; }
 }
 
-.now.isHidden {
-  opacity: 0;
-}
-
-.now img {
-  block-size: 42rem;
+.disc {
+  aspect-ratio: 1;
   border-radius: 1.8rem;
   box-shadow: 0 1rem 5rem rgb(0 0 0 / 40%);
-  margin-block-end: 4rem;
-  max-inline-size: 74.6rem;
+  flex: none;
+  inline-size: 72rem;
   object-fit: cover;
 }
 
-.now strong {
-  font: 700 4rem/5rem Roboto, sans-serif;
-  max-inline-size: 100%;
+.disc.wide {
+  aspect-ratio: 16 / 9;
+}
+
+.now {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+.now h1 {
+  font: 700 5.6rem/6.8rem Roboto, sans-serif;
+}
+
+.now p {
+  color: rgb(255 255 255 / 75%);
+  font: 400 3.2rem/4.4rem Roboto, sans-serif;
+  margin: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.now span {
-  color: rgb(255 255 255 / 70%);
-  font: 400 2.8rem/4rem Roboto, sans-serif;
+.line {
+  align-items: center;
+  display: flex;
 }
 
-/* The controls have the words, and need their place */
-.hasControls:not(.hasPanel) .now {
-  inset-block-start: 20.5rem;
+.tools {
+  gap: 2.4rem;
+  margin-block: 4.8rem 6.4rem;
 }
 
-.hasControls:not(.hasPanel) .now :is(strong, span) {
-  visibility: hidden;
+.now .bar {
+  flex: none;
+  inline-size: 100%;
+  inset: auto;
+  position: relative;
 }
 
-.buttons .space {
-  visibility: hidden;
+.now .times {
+  margin-block: 2rem 3.6rem;
+}
+
+.main {
+  justify-content: space-between;
+}
+
+.main .round {
+  block-size: 9.6rem;
+  inline-size: 9.6rem;
+}
+
+.main .round.play {
+  background: #fff;
+  block-size: 13.2rem;
+  color: #0f0f0f;
+  inline-size: 13.2rem;
+}
+
+.main .round.play:focus {
+  outline-offset: 0.8rem;
+}
+
+.main .round.play:focus::after {
+  inset-block-start: calc(100% + 1.8rem);
+}
+
+.main .play svg {
+  block-size: 5.4rem;
+  inline-size: 5.4rem;
 }
 
 .round[aria-pressed='true']:not(:focus) {
   background: rgb(255 255 255 / 40%);
 }
 
-.controls .songs {
-  --card: 29.7rem;
+.play .spinner {
+  block-size: 6rem;
+  border-color: rgb(0 0 0 / 20%);
+  border-block-start-color: #0f0f0f;
+  inline-size: 6rem;
+  position: static;
+}
 
+.pill {
+  align-items: center;
+  background: rgb(255 255 255 / 10%);
+  border-radius: 3.6rem;
   display: flex;
-  gap: 3.6rem;
-  translate: calc(var(--index) * -1 * (var(--card) + 3.6rem)) 0;
+  flex: none;
+  font: 500 2.8rem/3.6rem Roboto, sans-serif;
+  gap: 1.8rem;
+  padding: 1.8rem 3.6rem;
 }
 
-.controls.isList .songs {
-  translate: calc(var(--index) * -1 * (var(--card) + 3.6rem)) -38rem;
+.pill:focus {
+  background: #f1f1f1;
+  color: #0f0f0f;
 }
 
-.songs :deep(.title) {
-  font-size: 2.8rem;
-  line-height: 3.6rem;
+.pill svg {
+  block-size: 3rem;
+  inline-size: 3rem;
+}
+
+.upNext {
+  align-self: center;
+  margin-block-start: 6.4rem;
+}
+
+/* The video has the whole screen, and everything else gets low */
+.hasClip .player {
+  align-items: end;
+  background: linear-gradient(transparent 55%, rgb(0 0 0 / 85%) 85%);
+  inset: -2rem;
+  padding: 0 11.6rem 7.4rem;
+}
+
+.hasClip .disc {
+  display: none;
+}
+
+.hasClip .now {
+  display: grid;
+  grid-template: auto auto / 1fr auto;
+}
+
+.hasClip .now > :not(h1, p, .tools) {
+  grid-column: 1 / -1;
+}
+
+.hasClip h1 {
+  font: 700 4rem/4.8rem Roboto, sans-serif;
+  -webkit-line-clamp: 1;
+  margin-block-end: 0.4rem;
+}
+
+.hasClip .now p {
+  font: 400 2.6rem/3.6rem Roboto, sans-serif;
+}
+
+.hasClip .tools {
+  grid-area: 1 / 2 / 3 / 3;
+  margin-block: 0 4.8rem;
+}
+
+.hasClip .now .times {
+  margin-block: 1.6rem 0;
+}
+
+.hasClip .main {
+  gap: 4.8rem;
+  justify-content: center;
+  margin-block-start: -2rem;
+}
+
+.hasClip .upNext {
+  inset: auto 11.6rem 10.4rem auto;
+  margin: 0;
+  position: absolute;
 }
 </style>

@@ -38,11 +38,12 @@ export function isMoving(pictures) {
 /**
  * @template {{ mimeType: string, width: number, height: number }} T
  * @param {T[]} formats
+ * @param {number} [lines] the most that the screen can show
  * @returns {T | undefined}
  */
-export function chooseClipFormat(formats) {
+export function chooseClipFormat(formats, lines = LINES) {
   const pictures = picturesOf(formats)
-  return pictures.findLast(picture => linesOf(picture) <= LINES) ?? pictures[0]
+  return pictures.findLast(picture => linesOf(picture) <= lines) ?? pictures[0]
 }
 
 /**

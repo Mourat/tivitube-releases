@@ -88,6 +88,7 @@ test('search in the own playlists', () => {
 test('mix: songs with artist and length', () => {
   const { songs, continuation } = parseQueue(musicQueue({ videoId: 'testvid0003' }))
   assert.deepEqual([songs[0].videoId, songs[0].artist, songs[0].artistId, songs[0].duration], ['testvid0003', 'Artist 3', 'UCartist3', '1:00'])
+  assert.deepEqual(songs.map(({ videoId, clipId }) => [videoId, clipId]).slice(0, 2), [['testvid0003', 'testvid0503'], ['testvid0004', undefined]])
   assert.ok(continuation)
   assert.ok(parseQueue(musicQueue({ continuation })).songs.length > 0)
 })
