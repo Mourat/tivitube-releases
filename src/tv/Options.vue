@@ -56,7 +56,7 @@ defineProps({
 
 .option {
   align-items: center;
-  background: #272727 !important;
+  background: var(--option, #272727) !important;
   border-radius: 1.6rem;
   box-sizing: border-box;
   display: flex;

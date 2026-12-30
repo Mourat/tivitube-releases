@@ -250,6 +250,16 @@
   isolation: isolate;
 }
 
+/* The light of the video stays behind the menu, which takes the place of the buttons */
+.watch.shorts.hasPanel {
+  --option: rgb(255 255 255 / 10%);
+  --panel: none;
+}
+
+.watch.shorts.hasPanel .shortsControls .side {
+  opacity: 0;
+}
+
 .watch.shorts .screen {
   block-size: 100vb;
   border-radius: 1.8rem;

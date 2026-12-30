@@ -63,7 +63,7 @@ onBeforeUnmount(() => {
 
 <style scoped>
 .panel {
-  background: #0f0f0f;
+  background: var(--panel, #0f0f0f);
   block-size: 100vh;
   box-sizing: border-box;
   display: flex;
