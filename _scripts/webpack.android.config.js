@@ -46,7 +46,7 @@ const replaced = new Map([
   ['renderer/App.vue', 'tv/App.vue'],
   ['renderer/router/index', 'tv/router.js'],
   ['android/navigation', 'tv/navigation.js'],
-  ...['cast', 'relay', 'CastPlayer.vue', 'offline/offline'].map(name => [`android/${name}`, 'tv/phone-only.js'])
+  ...['cast', 'CastPlayer.vue', 'offline/offline'].map(name => [`android/${name}`, 'tv/phone-only.js'])
 ].map(([from, to]) => [source(from), source(to)]))
 
 config.plugins.push(new webpack.NormalModuleReplacementPlugin(/^\./, (result) => {

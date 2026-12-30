@@ -5,6 +5,10 @@ import { TV_PAGES } from '../renderer/helpers/api/account'
 // Loaded late: the pages use helpers that use this router
 const ChannelPage = async () => require('./ChannelPage.vue').default
 const FeedPage = async () => require('./FeedPage.vue').default
+const MusicPage = async () => require('./MusicPage.vue').default
+const MusicPlayerPage = async () => require('./MusicPlayerPage.vue').default
+const MusicPlaylistPage = async () => require('./MusicPlaylistPage.vue').default
+const MusicSearchPage = async () => require('./MusicSearchPage.vue').default
 const LibraryPage = async () => require('./LibraryPage.vue').default
 const PlaylistPage = async () => require('./PlaylistPage.vue').default
 const SearchPage = async () => require('./SearchPage.vue').default
@@ -26,7 +30,13 @@ const feed = (name) => ({ component: FeedPage, props: () => ({ id: TV_PAGES[name
 const router = createRouter({
   history: createWebHashHistory(),
   routes: [
-    ...['HOME', 'MUSIC', 'LIVE', 'GAMING', 'SPORTS', 'NEWS'].map(name => ({ path: `/${name.toLowerCase()}`, ...feed(name), meta: isRoot })),
+    ...['HOME', 'LIVE', 'GAMING', 'SPORTS', 'NEWS'].map(name => ({ path: `/${name.toLowerCase()}`, ...feed(name), meta: isRoot })),
+    { path: '/music', component: MusicPage, meta: isRoot },
+    { path: '/music/page/:id', component: MusicPage, props: ({ params, query }) => ({ id: params.id, params: query.params }) },
+    { path: '/music/playlist/:id', component: MusicPlaylistPage, props: true },
+    { path: '/music/search/:query?', component: MusicSearchPage, props: true },
+    { path: '/music/videos', ...feed('MUSIC') },
+    { path: '/music/player', component: MusicPlayerPage, meta: isPlayer },
     { path: '/history', ...feed('HISTORY') },
     { path: '/search/:query?', component: SearchPage, props: true, meta: isRoot },
     { path: '/library', component: LibraryPage, meta: isRoot },

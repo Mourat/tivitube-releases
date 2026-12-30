@@ -27,13 +27,19 @@
           class="cards"
           :style="{ '--index': row.title ? positions[index] ?? 0 : 0 }"
         >
-          <Card
-            v-for="item in row.items"
-            :key="item.videoId ?? item.playlistId ?? item.id ?? item.path"
+          <slot
+            v-for="(item, position) in row.items"
+            name="card"
             :item="item"
-            :kind="row.kind"
-            :playlist-id="playlistId"
-          />
+            :row="row"
+          >
+            <Card
+              :key="item.videoId ?? item.playlistId ?? item.id ?? item.path ?? position"
+              :item="item"
+              :kind="row.kind"
+              :playlist-id="playlistId"
+            />
+          </slot>
         </div>
       </section>
     </div>
@@ -119,7 +125,8 @@ function followFocus({ target }) {
   --card: 30.6rem;
 }
 
-.row.channel {
+.row.channel,
+.row.song {
   --card: 29.7rem;
 }
 
@@ -128,7 +135,7 @@ function followFocus({ target }) {
 }
 
 /* Lines of three */
-.row:not(:has(h2), .tile) {
+.row:not(:has(h2), .tile, .song) {
   --card: var(--grid-card, 52.8rem);
 }
 

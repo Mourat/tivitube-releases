@@ -1,12 +1,13 @@
 /** The Back button. Takes the place of src/android/navigation.js */
 
-import { ref, shallowReactive } from 'vue'
+import { computed, ref, shallowReactive } from 'vue'
 
 import { focusIn } from './focus'
 
-// The lists of the phone start no previews and no music while a video is open. On a TV they never do
-export const hasVideo = ref(true)
+/** The music stops for a video, see src/android/music/player.js */
+export const hasVideo = ref(false)
 export const pageRoute = shallowReactive({ path: '', fullPath: '' })
+export const isMusicPage = computed(() => pageRoute.path.startsWith('/music'))
 
 /** What the button closes first: the last one that was opened */
 const closers = []
@@ -28,6 +29,11 @@ export function closeWithBack(close) {
  * @param {import('vue-router').Router} router
  */
 export function followBack(router) {
+  router.afterEach(({ path, fullPath }) => {
+    Object.assign(pageRoute, { path, fullPath })
+    hasVideo.value = /^\/(?:watch|shorts)/.test(path)
+  })
+
   /** Called by MainActivity.kt. False: nothing is left to close, and the app goes to the background */
   window.tivitubeBack = () => {
     const { meta } = router.currentRoute.value

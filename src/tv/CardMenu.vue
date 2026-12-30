@@ -20,6 +20,7 @@ import store from '../renderer/store/index'
 import { blockChannel, canBlockChannel, canMarkNotInterested, markNotInterested } from '../renderer/helpers/api/account'
 import { showToast } from '../renderer/helpers/utils'
 import { menuVideo } from './card-menu'
+import { loadSongLists, songOptions } from './music'
 import { loadLists } from './playlists'
 
 const { t } = useI18n()
@@ -29,7 +30,8 @@ const router = useRouter()
 const lists = ref(null)
 
 const options = computed(() => {
-  const { videoId, authorId } = menuVideo.value
+  const { type, videoId, authorId } = menuVideo.value
+  if (type === 'song') { return songOptions(menuVideo.value, go, () => { menuVideo.value = null }, saveSong) }
   return [
     { label: t('App.Play'), icon: 'play', choose: () => go(`/watch/${videoId}`) },
     store.getters.getSignedIn && { label: t('App.Save to'), icon: 'yt-bookmark', hasMore: true, choose: async () => { lists.value = await loadLists(videoId) } },
@@ -39,11 +41,19 @@ const options = computed(() => {
   ].filter(Boolean)
 })
 
+async function saveSong() {
+  if (!store.getters.getSignedIn) {
+    showToast(t('App.Playlists need account'))
+    return
+  }
+  lists.value = await loadSongLists(menuVideo.value, () => { lists.value = menuVideo.value = null })
+}
+
 function close() {
   if (lists.value) { lists.value = null } else { menuVideo.value = null }
 }
 
-/** @param {string} path */
+/** @param {import('vue-router').RouteLocationRaw} path */
 function go(path) {
   menuVideo.value = null
   router.push(path)

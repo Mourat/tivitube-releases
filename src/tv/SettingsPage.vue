@@ -99,6 +99,13 @@ const options = computed(() => {
           icon: 'forward-step',
           isChosen: store.getters.getPlayNextVideo,
           choose: () => store.dispatch('updatePlayNextVideo', !store.getters.getPlayNextVideo)
+        },
+        {
+          label: t('App.Clip autoplay'),
+          note: t('App.TV.Clip autoplay hint'),
+          icon: 'music',
+          isChosen: store.getters.getClipAutoplay,
+          choose: () => store.dispatch('updateClipAutoplay', !store.getters.getClipAutoplay)
         }
       ]
     case 'quality':

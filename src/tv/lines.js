@@ -25,3 +25,25 @@ export function toResultRows(results) {
   return [...videos.slice(0, 2), row('channel', channels, 'Channels'), row('playlist', playlists, 'Playlists'), ...videos.slice(2)]
     .filter(({ items }) => items.length > 0)
 }
+
+/** Square cards in one line */
+const SONG_LINE = 5
+
+/**
+ * Only the pictures of videos are wide
+ * @param {import('../android/music/parse').Shelf[]} shelves
+ * @param {string | null} continuation the last shelf goes on with it
+ * @param {string} showAll the words on the last card of a row that has a page of its own
+ */
+export function toMusicRows(shelves, continuation, showAll) {
+  return shelves.flatMap((shelf) => {
+    const { title, isRow, more } = shelf
+    // Its page is the last card of the row
+    const items = more && title ? [...shelf.items, { type: 'page', ...more, title: showAll, subtitle: '', picture: '' }] : shelf.items
+    const isLast = shelf === shelves.at(-1) && !isRow
+    const kind = items.every(({ isArtist }) => isArtist) ? 'channel' : items[0]?.picture.includes('i.ytimg.com') ? 'video' : 'song'
+    const row = { title, kind, items, shelf, continuation: isLast ? continuation : null }
+    if (title || items.length <= SONG_LINE) { return [row] }
+    return Array.from({ length: Math.ceil(items.length / SONG_LINE) }, (_, i) => ({ ...row, items: items.slice(i * SONG_LINE, (i + 1) * SONG_LINE), continuation: null }))
+  }).filter(({ items }) => items.length > 0)
+}
