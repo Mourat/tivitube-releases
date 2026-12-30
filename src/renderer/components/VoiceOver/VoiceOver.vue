@@ -19,7 +19,7 @@
         class="icon"
         :icon="['fas', 'yt-translate']"
       />
-      {{ mode === 'off' ? $t('App.Voice-over') : $t('App.Russian') }}
+      {{ mode === 'off' ? $t('App.Voice-over') : getLanguageName(to, locale) }}
     </button>
     <div
       v-if="isOpen"
@@ -32,7 +32,12 @@
       >
         {{ status }}
       </p>
-      <VoiceOverSettings v-model="mode" />
+      <VoiceOverSettings
+        v-model="mode"
+        v-model:from="from"
+        :to="to"
+        @update:to="setLanguage"
+      />
     </div>
   </div>
 </template>
@@ -42,8 +47,11 @@ import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 import { computed, onBeforeUnmount, ref, useTemplateRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
+import store from '../../store/index'
+
 import VoiceOverSettings from '../VoiceOverSettings/VoiceOverSettings.vue'
 
+import { getLanguageName, getVoiceLanguage, LIVE_VOICE } from '../../helpers/player/voice-languages'
 import { fromTv, useVoiceOver } from '../../helpers/player/voice-over'
 import { usePopup } from '../../helpers/popup'
 
@@ -82,7 +90,7 @@ const props = defineProps({
   }
 })
 
-const { t } = useI18n()
+const { locale, t } = useI18n()
 const root = useTemplateRef('root')
 const isOpen = usePopup(root)
 
@@ -94,22 +102,44 @@ const { state, start, stop } = useVoiceOver(() => props.getVideo(), () => props.
  * @type {import('vue').Ref<'off' | 'yandex' | 'live'>}
  */
 const mode = ref('off')
+/** Of the video, empty when Yandex has to find it out. Also only for this video */
+const from = ref('')
+/** Of the voice */
+const to = ref('')
 
-defineExpose({ mode, open: () => { isOpen.value = true } })
+defineExpose({
+  choice: computed(() => ({ mode: mode.value, from: from.value, to: to.value })),
+  open: () => { isOpen.value = true }
+})
+
+/** The next videos get this language too @param {string} language */
+function setLanguage(language) {
+  to.value = language
+  if (from.value === language) { from.value = '' }
+  if (mode.value === 'live' && language !== LIVE_VOICE) { mode.value = 'yandex' }
+  store.dispatch('updateVoiceOverLanguage', language)
+}
 
 watch(() => props.videoId, async (videoId) => {
   mode.value = 'off'
-  if (fromTv.videoId === videoId) { mode.value = fromTv.mode }
+  from.value = ''
+  to.value = getVoiceLanguage(store.getters.getVoiceOverLanguage, locale.value)
+  if (fromTv.videoId === videoId) { [mode.value, from.value, to.value] = [fromTv.mode, fromTv.from, fromTv.to] }
   fromTv.videoId = ''
   // The person asked for this translation and has not heard it yet
   const ordered = await window.ftElectron.getTranslationOrder(videoId)
-  if (ordered && videoId === props.videoId && mode.value === 'off') { mode.value = ordered }
+  if (ordered && videoId === props.videoId && mode.value === 'off') {
+    mode.value = ordered.mode
+    from.value = ordered.from ?? ''
+    to.value = ordered.to
+  }
 }, { immediate: true })
+const startChosen = () => start({ videoId: props.videoId, duration: props.duration, from: from.value, to: to.value }, mode.value)
 // After the TV this component comes up with the voice already chosen
-watch(mode, () => start(props.videoId, props.duration, mode.value), { immediate: mode.value !== 'off' })
-watch(() => props.isCasting, () => { if (mode.value !== 'off') { start(props.videoId, props.duration, mode.value) } })
+watch([mode, from, to], ([mode], [oldMode]) => { if (mode !== 'off' || oldMode !== 'off') { startChosen() } }, { immediate: mode.value !== 'off' })
+watch(() => props.isCasting, () => { if (mode.value !== 'off') { startChosen() } })
 onBeforeUnmount(() => {
-  if (props.isCasting) { Object.assign(fromTv, { videoId: props.videoId, mode: mode.value }) }
+  if (props.isCasting) { Object.assign(fromTv, { videoId: props.videoId, mode: mode.value, from: from.value, to: to.value }) }
   stop()
 })
 
@@ -123,6 +153,8 @@ const status = computed(() => {
       return t('App.Translation failed')
     case 'silent':
       return t('App.Voice-over no answer', { refusal: state.refusal && ` (${state.refusal})` })
+    case 'same':
+      return t('App.Voice-over same language')
     case 'unavailable':
       return t('App.Voice-over unavailable')
     case 'playing':

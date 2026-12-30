@@ -14,7 +14,9 @@
  * @property {number} [published]
  * @property {number} [height] the most lines that the user wants
  * @property {'off' | 'yandex' | 'live'} [voice] the voice-over that the user wants
- * @property {'waiting' | 'russian' | 'failed'} [voiceState] nothing when it is there, or was not asked for yet
+ * @property {string} [voiceFrom] the language of the video, when the user named it
+ * @property {string} [voiceTo] the language of the voice, see voiceLanguageOf()
+ * @property {'waiting' | 'same' | 'failed'} [voiceState] nothing when it is there, or was not asked for yet. same: the video is in this language already
  * @property {'waiting' | 'none' | 'partial' | 'failed'} [captionsState] nothing when all are there, or were not asked for yet
  * @property {boolean} [isVoiceLive] the kept one has live voices
  * @property {number} [duration] in seconds
@@ -36,6 +38,9 @@ export const isMusicTitle = (title) => title.startsWith(MARK)
 export const withMark = (title) => `${MARK} ${title.trim()}`
 /** @param {string} title */
 export const withoutMark = (title) => isMusicTitle(title) ? title.slice(MARK.length).trim() : title
+
+/** The first downloads have only Russian voices, and do not say so @param {Item} item */
+export const voiceLanguageOf = ({ voiceTo = 'ru' }) => voiceTo
 
 /** One video can be kept as a video and as a song @param {Pick<Item, 'id' | 'kind'>} item */
 export const keyOf = ({ kind, id }) => `${kind}-${id}`

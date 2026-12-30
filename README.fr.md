@@ -31,7 +31,7 @@
 
 ### Voix off
 
-- Voix off de Yandex : une vidéo dans une autre langue reçoit une voix russe. Le volume de la voix et celui de l’original se règlent séparément.
+- Voix off de Yandex : une vidéo dans une autre langue reçoit une voix en russe, en anglais ou en kazakh. Vous choisissez les deux langues dans le menu de la voix off. Les voix naturelles n’existent qu’en russe. Le volume de la voix et celui de l’original se règlent séparément.
 - S’il n’y a pas encore de traduction, le programme la commande. Une fois connecté à Yandex, vous avez aussi accès aux voix naturelles.
 
 ### Votre compte

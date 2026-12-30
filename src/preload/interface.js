@@ -179,12 +179,10 @@ export default {
   signOutOfYandex: () => ipcRenderer.invoke(IpcChannels.YANDEX_SIGN_OUT),
 
   /**
-   * @param {string} videoId
-   * @param {number} duration
-   * @param {boolean} isLive live voices, not a live stream
+   * @param {Omit<import('../main/voice-over-orders').Order, 'texts' | 'audio'>} video
    * @returns {Promise<import('../main/voice-over-api').Translation>}
    */
-  translateVideo: (videoId, duration, isLive) => ipcRenderer.invoke(IpcChannels.YANDEX_TRANSLATE, videoId, duration, isLive),
+  translateVideo: (video) => ipcRenderer.invoke(IpcChannels.YANDEX_TRANSLATE, video),
 
   /**
    * Answers when the translation is ready. The app shows a notification then, also when this page is closed
@@ -195,7 +193,7 @@ export default {
 
   /**
    * @param {string} videoId
-   * @returns {Promise<'yandex' | 'live' | null>} the voice that was ordered for this video and not heard yet
+   * @returns {Promise<{mode: 'yandex' | 'live', from?: string, to: string} | null>} the voice that was ordered for this video and not heard yet
    */
   getTranslationOrder: (videoId) => ipcRenderer.invoke(IpcChannels.YANDEX_GET_ORDER, videoId),
 

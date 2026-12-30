@@ -114,7 +114,7 @@ function voiceOf(item) {
   switch (item.voiceState) {
     case 'waiting': return t('App.Voice waiting')
     case 'failed': return t('App.Voice failed')
-    case 'russian': return t('App.Voice not needed')
+    case 'same': return t('App.Voice not needed')
     // It can be added in the menu
     default: return t('App.No voice')
   }

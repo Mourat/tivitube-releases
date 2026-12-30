@@ -31,7 +31,7 @@
 
 ### Voice-over
 
-- Yandex voice-over: a video in another language gets a Russian voice. The volume of the voice and of the original can be set separately.
+- Yandex voice-over: a video in another language gets a voice in Russian, English or Kazakh. You choose both languages in the menu of the voice-over. Live voices exist only in Russian. The volume of the voice and of the original can be set separately.
 - If there is no translation yet, the program orders one. Signed in to Yandex, you can also get the live voices.
 
 ### Your account

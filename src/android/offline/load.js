@@ -9,7 +9,7 @@ import { createStream, getAudioFormat, getVideoFormats } from '../../renderer/he
 import { getSabrData, hasAddresses, hasSabr } from '../../renderer/helpers/player/sabr-start'
 import { ask, toBase64 } from '../bridge'
 import { chooseCaptions, readCues } from './captions'
-import { chooseFormat, fileOf } from './rules'
+import { chooseFormat, fileOf, voiceLanguageOf } from './rules'
 
 /** Each piece is a message to the Android part */
 const PIECE = 1024 * 1024
@@ -134,7 +134,7 @@ export async function loadItem(item, opened, { onProgress, onStart }) {
     extras,
     captionsState,
     // Seldom known
-    voiceState: sound.language?.startsWith('ru') ? 'russian' : undefined,
+    voiceState: sound.language?.startsWith(voiceLanguageOf(item)) ? 'same' : undefined,
     tracks: chosen.map((format) => {
       const { mime_type: mimeType, bitrate, width, height, fps, audio_sample_rate: audioSampleRate, init_range: init, index_range: index } = known[formats.indexOf(format)]
       return { mimeType, bitrate, width, height, frameRate: fps, audioSampleRate, init: `${init.start}-${init.end}`, index: `${index.start}-${index.end}` }

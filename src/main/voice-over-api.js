@@ -1,5 +1,5 @@
 /**
- * Russian voice-over of a YouTube video by Yandex: the service answers with a link to an MP3 as long as the video.
+ * Voice-over of a YouTube video by Yandex: the service answers with a link to an MP3 as long as the video.
  * Unofficial protocol (protobuf over HTTPS), as in github.com/FOSWLY/vot.js (MIT). When it stops working,
  * compare KEY, VERSION and the fields of the messages with that library first.
  * This file has no Electron imports, so that the tests can use it.
@@ -51,17 +51,18 @@ const ordered = new Set()
 /**
  * Without live voices, or until they are ready, the answer is the ordinary voice.
  * @param {typeof fetch} fetch
- * @param {{videoId: string, duration: number, isLive: boolean, token?: string, audio?: Uint8Array}} video
- * `audio` is the sound of the video, it starts a translation that does not exist yet
+ * @param {{videoId: string, duration: number, isLive: boolean, from?: string, to: string, token?: string, audio?: Uint8Array}} video
+ * `audio` is the sound of the video, it starts a translation that does not exist yet. `from` is empty when Yandex has to
+ * find out the language itself
  * @returns {Promise<Translation>}
  */
-export async function translate(fetch, { videoId, duration, isLive, token, audio }) {
-  if (!isLive) { return describe(await requestTranslation(fetch, videoId, duration, false, { audio })) }
+export async function translate(fetch, { isLive, token, audio, ...video }) {
+  if (!isLive) { return describe(await requestTranslation(fetch, video, false, { audio })) }
 
-  const live = await requestTranslation(fetch, videoId, duration, true, { token, audio })
+  const live = await requestTranslation(fetch, video, true, { token, audio })
   if (live.url) { return describe(live) }
 
-  const plain = describe(await requestTranslation(fetch, videoId, duration, false, { audio }))
+  const plain = describe(await requestTranslation(fetch, video, false, { audio }))
   const later = describe(live)
   return {
     ...plain,
@@ -85,10 +86,10 @@ function describe({ status, id, ...answer }) {
   }
 }
 
-async function requestTranslation(fetch, videoId, duration, isLive, { token, audio }) {
+async function requestTranslation(fetch, video, isLive, { token, audio }) {
   let isAccountRefused = false
   let refusal = ''
-  const send = (headers) => postSigned(fetch, TRANSLATE_PATH, encodeRequest(videoId, duration, isLive), headers)
+  const send = (headers) => postSigned(fetch, TRANSLATE_PATH, encodeRequest(video, isLive), headers)
   const request = async () => {
     let message
     if (token && !isAccountRefused) {
@@ -117,7 +118,7 @@ async function requestTranslation(fetch, videoId, duration, isLive, { token, aud
   const count = Math.ceil(audio.length / AUDIO_PIECE)
   for (let index = 0; index < count; index++) {
     const piece = audio.subarray(index * AUDIO_PIECE, (index + 1) * AUDIO_PIECE)
-    await postSigned(fetch, AUDIO_PATH, encodeAudio(videoId, answer.id, fileId, piece, index, count), {}, {
+    await postSigned(fetch, AUDIO_PATH, encodeAudio(video.videoId, answer.id, fileId, piece, index, count), {}, {
       method: 'PUT',
       timeout: 120_000
     })
@@ -165,8 +166,8 @@ export function encodeAudio(videoId, translationId, fileId, piece, index, count)
   return Buffer.concat([text(1, translationId), text(2, videoUrl(videoId)), bytes(4, part)])
 }
 
-/** No source language: the service finds it out itself */
-export function encodeRequest(videoId, duration, isLive) {
+/** @param {{videoId: string, duration: number, from?: string, to: string}} video */
+export function encodeRequest({ videoId, duration, from, to }, isLive) {
   const length = Buffer.alloc(8)
   length.writeDoubleLE(duration)
 
@@ -175,7 +176,9 @@ export function encodeRequest(videoId, duration, isLive) {
     number(5, 1),
     varint(6 << 3 | 1), length,
     number(7, 1),
-    text(14, 'ru'),
+    // 9: the person chose the language
+    ...from ? [text(8, from), number(9, 1)] : [],
+    text(14, to),
     number(15, 1),
     number(16, 2),
     ...isLive ? [number(18, 1)] : []

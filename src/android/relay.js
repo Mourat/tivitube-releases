@@ -24,7 +24,7 @@ let offered = null
 let video = null
 /** Until the first pieces are there @type {{ id: string, video: Promise<object> } | null} */
 let opening = null
-/** The video that has the Russian voice. The voice itself is in TvVoice.kt */
+/** The video that has the voice-over. The voice itself is in TvVoice.kt */
 let voiceOf = ''
 let is4k = false
 let count = 0

@@ -256,6 +256,8 @@ const state = {
   // The video's own sound under the voice, percent
   voiceOverOriginalVolume: 15,
   voiceOverVolume: 100,
+  // Of the translation. Empty: the language of the app
+  voiceOverLanguage: '',
   saveVideoHistoryWithLastViewedPlaylist: true,
   showFamilyFriendlyOnly: false,
   sponsorBlockShowSkippedToast: true,

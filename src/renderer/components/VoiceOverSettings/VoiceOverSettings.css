@@ -16,6 +16,31 @@
   min-block-size: 32px;
 }
 
+.mode:has(:disabled) {
+  color: var(--secondary-text-color);
+  cursor: default;
+}
+
+.languages {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 1fr 1fr;
+  margin-block: 8px;
+}
+
+.language {
+  background-color: var(--menu-color);
+  block-size: 40px;
+  border: 1px solid color-mix(in srgb, currentcolor 25%, transparent);
+  border-radius: 8px;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  inline-size: 100%;
+  margin-block-start: 4px;
+  padding-inline: 8px;
+}
+
 .volume {
   display: grid;
   gap: 4px;

@@ -10,10 +10,35 @@
         :name="id"
         :value="value"
         :checked="value === mode"
+        :disabled="value === 'live' && to !== LIVE_VOICE"
         @change="mode = value"
       >
       {{ label }}
     </label>
+    <div
+      v-if="mode !== undefined"
+      class="languages"
+    >
+      <label
+        v-for="{ label, value, options, update } in languages"
+        :key="label"
+      >
+        {{ label }}
+        <select
+          class="language"
+          :value="value"
+          @change="update($event.target.value)"
+        >
+          <option
+            v-for="option in options"
+            :key="option.value"
+            :value="option.value"
+          >
+            {{ option.name }}
+          </option>
+        </select>
+      </label>
+    </div>
     <label
       v-for="{ label, value, update } in volumes"
       :key="update"
@@ -131,11 +156,12 @@ import { useI18n } from 'vue-i18n'
 
 import store from '../../store/index'
 
+import { getLanguageName, LIVE_VOICE, SPOKEN, VOICES } from '../../helpers/player/voice-languages'
 import { copyToClipboard, openExternalLink } from '../../helpers/utils'
 
 const REDIRECT_URI = 'https://oauth.yandex.ru/verification_code'
 
-const { t } = useI18n()
+const { locale, t } = useI18n()
 const id = useId()
 
 /**
@@ -143,13 +169,29 @@ const id = useId()
  * @type {import('vue').ModelRef<'off' | 'yandex' | 'live' | undefined>}
  */
 const mode = defineModel({ type: String, default: undefined })
+/** Of the open video too. Empty: Yandex finds out the language of the video itself */
+const from = defineModel('from', { type: String, default: '' })
+const to = defineModel('to', { type: String, default: LIVE_VOICE })
+
+const languages = computed(() => {
+  const withNames = (list) => list.map(value => ({ value, name: getLanguageName(value, locale.value) }))
+  return [
+    {
+      label: t('App.Voice-over from'),
+      value: from.value,
+      options: [{ value: '', name: t('App.Voice-over detect') }, ...withNames(SPOKEN.filter(language => language !== to.value))],
+      update: (language) => { from.value = language }
+    },
+    { label: t('App.Voice-over to'), value: to.value, options: withNames(VOICES), update: (language) => { to.value = language } }
+  ]
+})
 
 const modes = computed(() => mode.value === undefined
   ? []
   : [
       { value: 'off', label: t('App.Original sound') },
       { value: 'yandex', label: t('App.Yandex translation') },
-      { value: 'live', label: t('App.Yandex live voices') }
+      { value: 'live', label: to.value === LIVE_VOICE ? t('App.Yandex live voices') : t('App.Yandex live voices only') }
     ])
 
 const volumes = computed(() => [

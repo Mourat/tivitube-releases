@@ -8,12 +8,13 @@ import { computed, reactive, watch } from 'vue'
 import i18n from '../../renderer/i18n/index'
 import router from '../../renderer/router/index'
 import store from '../../renderer/store/index'
+import { getVoiceLanguage, LIVE_VOICE } from '../../renderer/helpers/player/voice-languages'
 import { orderTranslation, translateVideo } from '../../main/yandex'
 import { ask, listen, send } from '../bridge'
 import { getOffered } from '../relay'
 import { toVtt } from './captions'
 import { getSource, loadCaptions, loadItem, SourceError } from './load'
-import { fileOf, filesOf, findOrphans, keyOf, mayLoad, nextItem, savedList, wantedSongs } from './rules'
+import { fileOf, filesOf, findOrphans, keyOf, mayLoad, nextItem, savedList, voiceLanguageOf, wantedSongs } from './rules'
 import { fetchVoice, needsVoice } from './voice'
 
 const ADDRESS = 'https://www.youtube.com/tivitube/offline/'
@@ -65,6 +66,8 @@ export const ready = (async () => {
     Object.values(kept.items).forEach(item => {
       if (item.state === 'loading') { item.state = 'waiting' }
       if (item.captionsState === 'waiting') { item.captionsState = undefined }
+      // Its name in the versions before 0.1.46
+      if (item.voiceState === 'russian') { item.voiceState = 'same' }
     })
     Object.assign(offline, kept)
   }
@@ -170,13 +173,16 @@ function handleError(item, error) {
   if (error instanceof SourceError || item.tries >= TRIES) { Object.assign(item, { state: 'failed', error: error.message }) }
 }
 
+/** ISO 639-2, a file has no other names for them */
+const TRACK_LANGUAGES = { ru: 'rus', en: 'eng', kk: 'kaz' }
+
 let films = 0
-/** The file for other players, with the Russian track when there is a voice: Film.kt, Dubbing.kt @param {Item} item */
+/** The file for other players, with the track of the voice when there is a voice: Film.kt, Dubbing.kt @param {Item} item */
 async function makeFilm(item) {
   films++
   offline.films[item.id] = 0
   tellFilm(item)
-  const isReady = await ask('offlineFilm', { video: item.id, seconds: item.duration }).catch(error => console.error('No file for other players', item.id, error))
+  const isReady = await ask('offlineFilm', { video: item.id, seconds: item.duration, language: TRACK_LANGUAGES[voiceLanguageOf(item)] }).catch(error => console.error('No file for other players', item.id, error))
   offline.films[item.id] = isReady ? 100 : -1
   films--
   endNotice()
@@ -185,7 +191,7 @@ async function makeFilm(item) {
 /** The track takes minutes, and without the notice Android may stop the app meanwhile @param {Item} item */
 function tellFilm(item) {
   // A download has the notice for itself
-  if (!isWorking && item.extras?.includes('voice')) { send('saving', { title: i18n.global.t('App.Russian track'), text: item.title, progress: offline.films[item.id] }) }
+  if (!isWorking && item.extras?.includes('voice')) { send('saving', { title: i18n.global.t('App.Making voice track'), text: item.title, progress: offline.films[item.id] }) }
 }
 
 listen('film', ({ video, percent }) => {
@@ -238,9 +244,13 @@ async function loadVoice(item) {
   keepList()
 }
 
+/** The language of the voice for the next video */
+export const getWantedVoice = () => getVoiceLanguage(store.getters.getVoiceOverLanguage, i18n.global.locale.value)
+
 /** For a video that was saved without it @param {Item} item */
 export function addVoice(item) {
-  item.voice = item.voice === 'yandex' ? 'yandex' : 'live'
+  item.voiceTo = getWantedVoice()
+  item.voice = item.voice === 'yandex' || item.voiceTo !== LIVE_VOICE ? 'yandex' : 'live'
   item.voiceState = 'waiting'
   keepList()
   if (isAllowed.value) { loadVoice(item) }

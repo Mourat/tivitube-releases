@@ -140,7 +140,7 @@
         <OfflineButton
           v-if="isAndroid && !isShort && !isLive && !isUpcoming && !isCasting"
           :video="{ id, title, author: channelName, authorId: channelId, authorPicture: channelThumbnail, picture: videoThumbnail, published }"
-          :voice="voiceOver?.mode"
+          :voice="voiceOver?.choice"
         />
         <VideoDownload
           v-else-if="!isAndroid && sabrData"

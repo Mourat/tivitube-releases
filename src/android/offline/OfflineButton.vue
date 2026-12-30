@@ -24,7 +24,7 @@
   >
     <FtToggleSwitch
       class="offlineSwitch"
-      :label="t('App.With voice')"
+      :label="t('App.With voice', { language: getLanguageName(language, locale) })"
       :compact="true"
       :default-value="withVoice"
       @change="setVoice"
@@ -66,9 +66,10 @@ import FtToggleSwitch from '../../renderer/components/FtToggleSwitch/FtToggleSwi
 import OfflineSheet from './OfflineSheet.vue'
 
 import { getAudioFormat, getVideoFormats } from '../../renderer/helpers/downloads'
+import { getLanguageName, LIVE_VOICE } from '../../renderer/helpers/player/voice-languages'
 import { showToast } from '../../renderer/helpers/utils'
 import { getOffered } from '../relay'
-import { getItem, needsWifi, saveItem } from './offline'
+import { getItem, getWantedVoice, needsWifi, saveItem } from './offline'
 import { linesOf } from './rules'
 import { sizeText } from './size'
 
@@ -80,15 +81,16 @@ const props = defineProps({
     type: Object,
     required: true
   },
-  /** @type {import('vue').PropType<'off' | 'yandex' | 'live'>} */
+  /** What is chosen under the video @type {import('vue').PropType<{ mode: 'off' | 'yandex' | 'live', from: string, to: string }>} */
   voice: {
-    type: String,
-    default: 'off'
+    type: Object,
+    default: undefined
   }
 })
 
 const { locale, t } = useI18n()
 const isOpen = ref(false)
+const language = computed(() => props.voice?.to || getWantedVoice())
 const item = computed(() => getItem('video', props.video.id))
 
 const label = computed(() => {
@@ -132,8 +134,8 @@ function setVoice(value) {
 function save(height) {
   isOpen.value = false
   // Yandex gives the ordinary voice where there are no live ones
-  const voice = withVoice.value ? (props.voice === 'yandex' ? 'yandex' : 'live') : 'off'
-  saveItem({ ...props.video, kind: 'video', height, voice })
+  const voice = !withVoice.value ? 'off' : props.voice?.mode === 'yandex' || language.value !== LIVE_VOICE ? 'yandex' : 'live'
+  saveItem({ ...props.video, kind: 'video', height, voice, voiceFrom: props.voice?.from, voiceTo: language.value })
   showToast(needsWifi.value ? t('App.Waits for wifi') : t('App.Download started'))
 }
 </script>

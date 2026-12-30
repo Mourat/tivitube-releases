@@ -1,5 +1,6 @@
 /** Choices that stand both in the settings of the app and beside the video */
 
+import { LIVE_VOICE } from '../renderer/helpers/player/voice-languages'
 import i18n from '../renderer/i18n/index'
 import store from '../renderer/store/index'
 
@@ -15,11 +16,12 @@ export const sponsorOption = () => ({
 
 /**
  * @param {'off' | 'yandex' | 'live'} mode
+ * @param {string} to the language of the voice
  * @param {string} status
  * @param {(mode: 'off' | 'yandex' | 'live') => void} choose
  */
-export function voiceOptions(mode, status, choose) {
-  return [['off', t('App.Original sound')], ['yandex', t('App.Yandex translation')], ['live', t('App.Yandex live voices')]].map(([value, label]) => ({
+export function voiceOptions(mode, to, status, choose) {
+  return [['off', t('App.Original sound')], ['yandex', t('App.Yandex translation')], to === LIVE_VOICE && ['live', t('App.Yandex live voices')]].filter(Boolean).map(([value, label]) => ({
     label,
     note: value === mode && value !== 'off' ? status : '',
     isChosen: value === mode,
@@ -38,6 +40,8 @@ export function voiceStatus(state) {
       return t('App.Translation failed')
     case 'silent':
       return t('App.Voice-over no answer', { refusal: state.refusal && ` (${state.refusal})` })
+    case 'same':
+      return t('App.Voice-over same language')
     case 'unavailable':
       return t('App.Voice-over unavailable')
     case 'playing':

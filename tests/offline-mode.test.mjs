@@ -66,9 +66,9 @@ test('the voice of a saved video', async () => {
   assert.equal(needsVoice({ ...item, extras: ['voice'], voiceState: 'waiting' }), true, 'the live ones are still to come')
   assert.equal(needsVoice({ ...item, voiceState: 'failed' }), false)
 
-  const run = async (answers) => {
+  const run = async (answers, changes) => {
     const log = []
-    const result = await fetchVoice(item, {
+    const result = await fetchVoice({ ...item, ...changes }, {
       translate: async () => answers.shift(),
       order: async ({ audio }) => { log.push(audio ? 'order with sound' : 'order') },
       getSound: async () => new Uint8Array(1),
@@ -81,7 +81,8 @@ test('the voice of a saved video', async () => {
   assert.deepEqual(await run([{ url: 'plain', isLater: true }, { url: 'live', isLive: true }]), ['ready', 'plain', 'order', 'live'])
   assert.deepEqual(await run([{ url: 'plain', canOrder: true }, { url: 'plain' }]), ['ready', 'plain', 'order with sound'])
   assert.deepEqual(await run([{ canOrder: true }, { hasFailed: true }]), ['failed', 'order with sound'])
-  assert.deepEqual(await run([{ url: 'x', language: 'ru' }]), ['russian'])
+  assert.deepEqual(await run([{ url: 'x', language: 'ru' }]), ['same'])
+  assert.deepEqual(await run([{ url: 'x', language: 'ru' }], { voiceTo: 'kk' }), ['ready', 'x'], 'a Russian video in Kazakh')
 })
 
 test('the subtitles of a saved video', async () => {

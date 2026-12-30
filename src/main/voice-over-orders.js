@@ -11,6 +11,8 @@ const MAX_ERRORS = 5
  * @property {string} videoId
  * @property {number} duration
  * @property {boolean} isLive live voices, not a live stream
+ * @property {string} [from] language of the video, empty when Yandex finds it out itself
+ * @property {string} to language of the voice
  * @property {Uint8Array} [audio] the sound of the video, for a translation that does not exist yet
  * @property {{ready: string, failed: string, waiting: string, title: string}} texts of the notification
  */
@@ -23,6 +25,8 @@ const MAX_ERRORS = 5
 export function createOrders(translate, events, sleep = (time) => new Promise(resolve => setTimeout(resolve, time))) {
   /** @type {Map<string, {order: Order, isDone: boolean, result: Promise<boolean>}>} */
   const orders = new Map()
+
+  const isSame = (a, b) => a.isLive === b.isLive && a.from === b.from && a.to === b.to
 
   const tellWaiting = () => events.onWait([...orders.values()].filter(({ isDone }) => !isDone).map(({ order }) => order))
 
@@ -59,7 +63,7 @@ export function createOrders(translate, events, sleep = (time) => new Promise(re
     add(order) {
       const { videoId } = order
       const known = orders.get(videoId)
-      if (known && !known.isDone && known.order.isLive === order.isLive) { return known.result }
+      if (known && !known.isDone && isSame(known.order, order)) { return known.result }
 
       const entry = { order: { ...order, audio: undefined }, isDone: false }
       entry.result = wait(order).catch(error => {
@@ -80,11 +84,11 @@ export function createOrders(translate, events, sleep = (time) => new Promise(re
     /**
      * The voice that the person ordered for this video and did not hear yet
      * @param {string} videoId
-     * @returns {'yandex' | 'live' | null}
+     * @returns {{mode: 'yandex' | 'live', from?: string, to: string} | null}
      */
-    getMode(videoId) {
+    getChoice(videoId) {
       const order = orders.get(videoId)?.order
-      return order ? (order.isLive ? 'live' : 'yandex') : null
+      return order ? { mode: order.isLive ? 'live' : 'yandex', from: order.from, to: order.to } : null
     },
 
     /** The person hears it now */

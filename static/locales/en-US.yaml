@@ -1239,17 +1239,17 @@ App:
   No downloads: "Nothing here yet. Press \"Download\" below a video, and it will play without the internet."
   No file manager: "This phone has no app that can open the folder"
   No player: "This phone has no app that can open the video"
-  Russian track: "Making the Russian sound track"
+  Making voice track: "Making the track of the voice-over"
   Remove from downloads: "Remove from the phone"
   Cancel download: "Cancel the download"
   Saved with voice: "The voice-over by Yandex is kept with the video. If there is no translation yet, the app orders one."
-  With voice: "With Russian voice-over"
-  Download voice: "Download the Russian voice-over"
+  With voice: "With voice-over: {language}"
+  Download voice: "Download the voice-over: {language}"
   Has voice: "with voice-over"
   Voice waiting: "voice-over on its way"
   Voice failed: "no voice-over came"
   No voice: "no voice-over"
-  Voice not needed: "in Russian"
+  Voice not needed: "already in the language of the voice-over"
   Download captions: "Download the subtitles"
   Has captions: "with subtitles"
   Captions waiting: "subtitles on their way"
@@ -1261,8 +1261,8 @@ App:
   File ready: "✓ ready"
   File preparing: "being prepared"
   File failed: "did not work"
-  File track progress: "Russian track {percent}"
-  File without track: "without the Russian track"
+  File track progress: "voice-over track {percent}"
+  File without track: "without the voice-over track"
   Download over mobile: "Download over the mobile internet"
   Download over mobile hint: "When off, videos and music are downloaded only over Wi-Fi."
   My playlists: "My playlists"
@@ -1383,10 +1383,14 @@ App:
   Position: 'Position in the video'
   Country of the connection: Country where YouTube sees your connection
   Yandex voice-over: "Yandex voice-over"
-  Russian: Russian
   Original sound: Original sound
   Yandex translation: Yandex translation
   Yandex live voices: Yandex live voices
+  Yandex live voices only: "Yandex live voices (only Russian)"
+  Voice-over from: "Video language"
+  Voice-over to: "Translate into"
+  Voice-over detect: "Auto"
+  Voice-over same language: "The video is already in this language"
   Original volume: Original volume
   Voice volume: Voice volume
   Voice-over loading: 'Yandex: asking for a translation…'

@@ -3,16 +3,17 @@ import test from 'node:test'
 
 import { decodeTranslation, encodeAudio, encodeRequest, parseToken, sign, translate } from '../src/main/voice-over-api.js'
 import { createOrders } from '../src/main/voice-over-orders.js'
+import { getLanguageName, getVoiceLanguage } from '../src/renderer/helpers/player/voice-languages.js'
 
 // The bytes come from a script that the live service answered on 2026-12-24
 const REQUEST = '1a1c68747470733a2f2f796f7574752e62652f61697263417275766e4b6b28013100000000008091403801720272757801800102'
 
 test('encodes and signs a request', async () => {
-  const body = encodeRequest('aircAruvnKk', 1120, false)
+  const body = encodeRequest({ videoId: 'aircAruvnKk', duration: 1120, to: 'ru' }, false)
 
   assert.equal(body.toString('hex'), REQUEST)
   assert.equal(await sign(body), 'c310fac29ae2a0dba4fda651a676c32d3010d2bf793de536d3b71173db6ac3d9')
-  assert.equal(encodeRequest('aircAruvnKk', 1120, true).toString('hex'), REQUEST + '900101')
+  assert.equal(encodeRequest({ videoId: 'aircAruvnKk', duration: 1120, to: 'ru' }, true).toString('hex'), REQUEST + '900101')
 })
 
 test('decodes a translation', () => {
@@ -34,7 +35,7 @@ test('takes the ordinary voice when the live ones need an account', async () => 
   const ordinary = Buffer.from('0a0b68747470733a2f2f612f622001', 'hex') // https://a/b, finished
   const answers = [session, needsAccount, ordinary]
 
-  const result = await translate(async () => new Response(answers.shift()), { videoId: 'aircAruvnKk', duration: 1120, isLive: true })
+  const result = await translate(async () => new Response(answers.shift()), { videoId: 'aircAruvnKk', duration: 1120, to: 'ru', isLive: true })
 
   assert.equal(result.url, 'https://a/b')
   assert.equal(result.needsAccount, true)
@@ -50,7 +51,7 @@ test('asks without the account when Yandex forbids it', async () => {
     return headers.Authorization ? new Response('', { status: 403 }) : new Response(live)
   }
 
-  const result = await translate(fetch, { videoId: 'aircAruvnKk', duration: 1120, isLive: true, token: 'secret' })
+  const result = await translate(fetch, { videoId: 'aircAruvnKk', duration: 1120, to: 'ru', isLive: true, token: 'secret' })
 
   assert.deepEqual(accounts, ['OAuth secret', undefined])
   assert.equal(result.isLive, true)
@@ -73,7 +74,7 @@ test('sends the sound in pieces, once, when Yandex has no translation', async ()
   const session = Buffer.from('0a036b657910e807', 'hex')
   const wantsAudio = Buffer.from('200628243a026964', 'hex') // 36 seconds, id
   const waiting = Buffer.from('200228243a026964', 'hex')
-  const video = { videoId: 'aircAruvnKk', duration: 1120, isLive: false }
+  const video = { videoId: 'aircAruvnKk', duration: 1120, to: 'ru', isLive: false }
   const sent = []
   const answers = [session, wantsAudio, wantsAudio, Buffer.from('0801', 'hex'), Buffer.from('0802', 'hex'), waiting, wantsAudio]
   const fetch = async (url, { method }) => {
@@ -100,7 +101,7 @@ test('live voices can be ordered while the ordinary one is ready', async () => {
   const ordinary = Buffer.from('0a0b68747470733a2f2f612f622001', 'hex')
   const answers = [wantsAudio, ordinary]
 
-  const result = await translate(async () => new Response(answers.shift()), { videoId: 'aircAruvnKk', duration: 1120, isLive: true })
+  const result = await translate(async () => new Response(answers.shift()), { videoId: 'aircAruvnKk', duration: 1120, to: 'ru', isLive: true })
 
   assert.equal(result.url, 'https://a/b')
   assert.equal(result.canOrder, true)
@@ -111,8 +112,30 @@ test('an order of live voices does not end with the ordinary one', async () => {
   let questions = 0
   const orders = createOrders(async () => { questions++; return answers.shift() }, { onWait: () => {}, onEnd: () => {} }, async () => {})
 
-  assert.equal(await orders.add({ videoId: 'a', duration: 10, isLive: true, texts: {} }), true)
+  assert.equal(await orders.add({ videoId: 'a', duration: 10, to: 'ru', isLive: true, texts: {} }), true)
   assert.equal(questions, 2)
+})
+
+test('asks for other languages', () => {
+  const body = encodeRequest({ videoId: 'aircAruvnKk', duration: 1120, from: 'en', to: 'kk' }, false).toString('hex')
+  assert.ok(body.includes('38014202656e4801' + '72026b6b'))
+})
+
+test('the voice speaks the language of the app when Yandex can', () => {
+  assert.equal(getVoiceLanguage('', 'kk'), 'kk')
+  assert.equal(getVoiceLanguage('', 'en-GB'), 'en')
+  assert.equal(getVoiceLanguage('', 'fr-FR'), 'en')
+  assert.equal(getVoiceLanguage('ru', 'fr-FR'), 'ru')
+  assert.equal(getLanguageName('kk', 'ru'), 'Казахский')
+})
+
+test('another language is another order', async () => {
+  let questions = 0
+  const orders = createOrders(async () => { questions++; return { url: 'https://a/b' } }, { onWait: () => {}, onEnd: () => {} })
+  const order = { videoId: 'a', duration: 10, to: 'ru', isLive: false, texts: {} }
+  await Promise.all([orders.add(order), orders.add({ ...order, to: 'kk' })])
+  assert.equal(questions, 2)
+  assert.equal(orders.getChoice('a').to, 'kk')
 })
 
 test('only the last piece of the sound has the number of pieces', () => {
@@ -136,25 +159,25 @@ test('waits for an ordered translation and tells about it once', async () => {
     onEnd: (order, isReady) => ended.push([order.videoId, isReady])
   }, async (time) => { pauses.push(time) })
 
-  const order = { videoId: 'a', duration: 10, isLive: true, texts: {} }
+  const order = { videoId: 'a', duration: 10, to: 'ru', isLive: true, texts: {} }
   const [first, second] = await Promise.all([orders.add(order), orders.add(order)])
 
   assert.deepEqual([first, second], [true, true])
   assert.deepEqual(waiting, [1, 0])
   assert.deepEqual(ended, [['a', true]])
   assert.deepEqual(pauses, [15000, 15000, 15000])
-  assert.equal(orders.getMode('a'), 'live')
+  assert.deepEqual(orders.getChoice('a'), { mode: 'live', from: undefined, to: 'ru' })
   orders.remove('a')
-  assert.equal(orders.getMode('a'), null)
+  assert.equal(orders.getChoice('a'), null)
 })
 
 test('an order ends when Yandex cannot translate or did not get the sound', async () => {
   const events = { onWait: () => {}, onEnd: () => {} }
-  const order = { videoId: 'a', duration: 10, isLive: false, texts: {} }
+  const order = { videoId: 'a', duration: 10, to: 'ru', isLive: false, texts: {} }
 
   const refused = createOrders(async () => ({ url: null, isLater: false }), events)
   assert.equal(await refused.add(order), false)
-  assert.equal(refused.getMode('a'), null)
+  assert.equal(refused.getChoice('a'), null)
 
   assert.equal(await createOrders(async () => { throw new Error('No network') }, events).add(order), false)
 })
@@ -166,7 +189,7 @@ test('tells what Yandex answered when it forbids both', async () => {
     : new Response('<b>Not here</b>', { status: 403 })
 
   await assert.rejects(
-    translate(fetch, { videoId: 'aircAruvnKk', duration: 1120, isLive: true, token: 'secret' }),
+    translate(fetch, { videoId: 'aircAruvnKk', duration: 1120, to: 'ru', isLive: true, token: 'secret' }),
     { status: 403, message: '/video-translation/translate answered 403 Not here, with the account 403' }
   )
 })

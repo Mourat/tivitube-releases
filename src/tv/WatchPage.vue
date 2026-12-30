@@ -288,6 +288,7 @@ import { connectToShort, getShortPicture, replaceGreyPicture } from '../renderer
 import { findShort } from '../renderer/helpers/api/shorts-feed'
 import { qualityMark, qualityOf } from '../renderer/helpers/player/shown-quality'
 import { deduplicateAudioTracks } from '../renderer/helpers/player/utils'
+import { getLanguageName, getVoiceLanguage, LIVE_VOICE, SPOKEN, VOICES } from '../renderer/helpers/player/voice-languages'
 import { useVoiceOver } from '../renderer/helpers/player/voice-over'
 import { formatDurationAsTimestamp, formatNumber, showToast } from '../renderer/helpers/utils'
 import { focusIn } from './focus'
@@ -319,7 +320,7 @@ export default {
     isList: false,
     nextLine: 0,
     isPaused: false,
-    /** @type {null | 'settings' | 'quality' | 'captions' | 'audio' | 'voice' | 'speed' | 'description' | 'lists' | 'more'} */
+    /** @type {null | 'settings' | 'quality' | 'captions' | 'audio' | 'voice' | 'voiceFrom' | 'voiceTo' | 'speed' | 'description' | 'lists' | 'more'} */
     panel: null,
     lists: [],
     time: { position: 0, duration: 0, buffered: 0 },
@@ -327,6 +328,8 @@ export default {
     mark: '',
     /** Only for this video: many videos are in Russian already @type {'off' | 'yandex' | 'live'} */
     voiceMode: 'off',
+    /** The language of the video, empty when Yandex has to find it out. Also only for this video */
+    voiceFrom: '',
     /** Of the player, asked again when a panel opens */
     tracks: { qualities: [], quality: 0, isAuto: false, captions: [], audio: [] },
     sponsorSegments: [],
@@ -350,18 +353,23 @@ export default {
         captions: this.t('App.TV.Captions'),
         audio: this.t('App.TV.Audio track'),
         voice: this.t('App.Voice-over'),
+        voiceFrom: this.t('App.Voice-over from'),
+        voiceTo: this.t('App.Voice-over to'),
         speed: this.t('App.TV.Speed'),
         description: this.t('App.Description'),
         lists: this.t('App.Save to'),
         more: this.t('App.TV.More')
       }[this.panel]
     },
+    voiceTo() { return getVoiceLanguage(this.$store.getters.getVoiceOverLanguage, this.$i18n.locale) },
+    voiceChoice() { return [this.voiceMode, this.voiceFrom, this.voiceTo] },
     panelOptions() {
       const { qualities, quality, isAuto, captions, audio } = this.tracks
-      const back = (action) => () => {
+      const back = (action, panel = 'settings') => () => {
         action()
-        this.panel = 'settings'
+        this.panel = panel
       }
+      const nameOf = (language) => language ? getLanguageName(language, this.$i18n.locale) : this.t('App.Voice-over detect')
       const more = (panel, label, note, icon) => ({ label, note, icon, hasMore: true, choose: () => { this.panel = panel } })
       const auto = `${this.t('App.TV.Auto')}${isAuto && quality ? ` (${quality}p)` : ''}`
 
@@ -401,9 +409,23 @@ export default {
           }))
         case 'voice':
           return [
-            ...voiceOptions(this.voiceMode, voiceStatus(this.voice.state), (mode) => { this.voiceMode = mode }),
+            ...voiceOptions(this.voiceMode, this.voiceTo, voiceStatus(this.voice.state), (mode) => { this.voiceMode = mode }),
+            more('voiceFrom', this.t('App.Voice-over from'), nameOf(this.voiceFrom), 'language'),
+            more('voiceTo', this.t('App.Voice-over to'), nameOf(this.voiceTo), 'language'),
             this.voice.state.needsAccount && { label: this.t('App.Yandex sign in'), icon: 'yt-translate', hasMore: true, choose: () => this.$router.push('/yandex') }
           ].filter(Boolean)
+        case 'voiceFrom':
+          return ['', ...SPOKEN.filter(language => language !== this.voiceTo)].map(language => ({
+            label: nameOf(language),
+            isChosen: language === this.voiceFrom,
+            choose: back(() => { this.voiceFrom = language }, 'voice')
+          }))
+        case 'voiceTo':
+          return VOICES.map(language => ({
+            label: nameOf(language),
+            isChosen: language === this.voiceTo,
+            choose: back(() => this.setVoiceLanguage(language), 'voice')
+          }))
         case 'lists':
           return this.lists
         case 'more':
@@ -421,6 +443,7 @@ export default {
   watch: {
     videoId() {
       this.voiceMode = 'off'
+      this.voiceFrom = ''
       this.voice.stop()
       this.likeStatus = null
       this.sponsorSegments = []
@@ -428,7 +451,8 @@ export default {
       this.panel = null
       this.hide()
     },
-    voiceMode(mode) { this.voice.start(this.videoId, this.videoLengthSeconds, mode) },
+    /** Once, also when one press changes the voice and the language */
+    voiceChoice([mode, from, to]) { this.voice.start({ videoId: this.videoId, duration: this.videoLengthSeconds, from, to }, mode) },
     panel(panel) {
       if (panel === 'settings') { this.readTracks() }
       this.stay()
@@ -516,7 +540,18 @@ export default {
       }, HIDE_AFTER)
     },
 
+    /** The next videos get this language too @param {string} language */
+    setVoiceLanguage(language) {
+      if (this.voiceFrom === language) { this.voiceFrom = '' }
+      if (this.voiceMode === 'live' && language !== LIVE_VOICE) { this.voiceMode = 'yandex' }
+      this.$store.dispatch('updateVoiceOverLanguage', language)
+    },
+
     async closePanel() {
+      if (['voiceFrom', 'voiceTo'].includes(this.panel)) {
+        this.panel = 'voice'
+        return
+      }
       this.panel = ['quality', 'captions', 'audio', 'voice', 'speed'].includes(this.panel) && !this.isShort ? 'settings' : null
     },
 
