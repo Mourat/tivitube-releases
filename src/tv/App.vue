@@ -70,6 +70,7 @@ onMounted(async () => {
 window.addEventListener('translated', ({ detail }) => showToast(detail))
 
 // A TV goes to sleep or shows another app: nothing plays on there
+listen('menu', () => { document.activeElement?.dispatchEvent(new CustomEvent('menu')) })
 listen('shown', (isShown) => {
   document.documentElement.classList.toggle('isHidden', !isShown)
   if (!isShown) { document.querySelector('video.player')?.pause() }

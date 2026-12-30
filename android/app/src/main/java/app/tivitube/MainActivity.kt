@@ -6,6 +6,7 @@ import android.content.Intent
 import android.os.Build
 import android.os.Bundle
 import android.util.Base64
+import android.view.KeyEvent
 import android.view.WindowManager
 import android.webkit.CookieManager
 import android.webkit.WebResourceRequest
@@ -64,6 +65,13 @@ class MainActivity : Activity() {
     override fun onStart() {
         super.onStart()
         tell("shown", true)
+    }
+
+    /** The web view keeps this key from the page */
+    override fun onKeyUp(code: Int, event: KeyEvent): Boolean {
+        if (code != KeyEvent.KEYCODE_MENU) return super.onKeyUp(code, event)
+        tell("menu", true)
+        return true
     }
 
     override fun onStop() {

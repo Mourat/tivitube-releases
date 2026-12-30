@@ -44,7 +44,7 @@ export function ask(name, parameters) {
 }
 
 /**
- * @param {'insets' | 'theme' | 'address' | 'pip' | 'media' | 'shown' | 'tvs' | 'castTvs' | 'cast' | 'piece' | 'network' | 'film'} event
+ * @param {'insets' | 'menu' | 'theme' | 'address' | 'pip' | 'media' | 'shown' | 'tvs' | 'castTvs' | 'cast' | 'piece' | 'network' | 'film'} event
  * @param {(data: any) => void} listener
  */
 export function listen(event, listener) {
