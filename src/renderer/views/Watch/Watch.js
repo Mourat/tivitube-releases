@@ -745,11 +745,9 @@ export default defineComponent({
         this.channelId = result.basic_info.channel_id ?? result.secondary_info?.owner?.author.id
         this.channelName = result.basic_info.author ?? result.secondary_info?.owner?.author.name
 
-        if (result.secondary_info?.owner?.author) {
-          this.channelThumbnail = result.secondary_info.owner.author.best_thumbnail?.url ?? ''
-        } else {
-          this.channelThumbnail = ''
-        }
+        const owner = result.secondary_info?.owner
+        // A video of several channels has a stack of pictures instead of one
+        this.channelThumbnail = (owner?.author.best_thumbnail ?? owner?.avatar_stack?.avatars[0]?.image[0])?.url ?? ''
 
         this.videoGenreIsMusic = result.basic_info.category === 'Music'
 
