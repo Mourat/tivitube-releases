@@ -1138,6 +1138,8 @@ SponsorBlock Enabled on Channel: SponsorBlock включён для канала
 
 # Texts of our own
 App:
+  Full quality failed: "Полное качество не загрузилось (ошибка {code}), поэтому видео идёт в 360p"
+  YouTube gives 360p: "YouTube сейчас отдаёт это видео только в 360p"
   Downloads: "Скачанное"
   Videos: "Видео"
   In downloads: "Скачано"

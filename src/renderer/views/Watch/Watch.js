@@ -41,6 +41,7 @@ import { getTvRecommendations } from '../../helpers/api/account'
 import { takePreparedVideo } from '../../helpers/prepare-video'
 import { loadShort } from '../../helpers/api/load-short'
 import { getSabrData, getSabrFormats, hasSabr, loadSabrStart } from '../../helpers/player/sabr-start'
+import { noteFailure } from '../../helpers/player/connection-loss'
 import { sortCaptions } from '../../helpers/player/utils'
 import { MANIFEST_TYPE_SABR } from '../../helpers/player/SabrManifestParser'
 import { useI18n } from 'vue-i18n'
@@ -107,6 +108,7 @@ export default defineComponent({
       startNextVideoInPip: false,
       /** This video was opened a second time after an error */
       reopenedId: '',
+      reopenedAt: 0,
       /** A TV plays this video, see src/android/cast.js */
       isCasting: false,
       resumeAt: null,
@@ -1082,10 +1084,12 @@ export default defineComponent({
               this.manifestMimeType = MANIFEST_TYPE_DASH
             } else {
               this.manifestSrc = null
+              this.noteLegacyOnly()
               this.enableLegacyFormat()
             }
           } else {
             this.manifestSrc = null
+            this.noteLegacyOnly()
             this.enableLegacyFormat()
           }
         }
@@ -1613,6 +1617,8 @@ export default defineComponent({
             this.errorMessage = '[BAD_HTTP_STATUS: 429] Ratelimited'
             return
           case 403:
+            // The addresses of a video belong to one IP address, and another VPN server has another
+            if (this.activeFormat === 'dash' && this.sabrData && this.reopenAfterFailure(error)) { return }
             this.handleWatchProgressAutoSaveWhenProgressEnabled()
 
             if (new Date() > this.streamingDataExpiryDate) {
@@ -1640,10 +1646,39 @@ export default defineComponent({
         }
       }
 
-      this.handleActiveFormatUnavailable()
+      this.handleActiveFormatUnavailable(error)
     },
 
-    handleActiveFormatUnavailable: function() {
+    noteLegacyOnly() {
+      if (this.legacyFormats.length === 0) { return }
+      noteFailure({ video: this.videoId, time: 0, then: 'YouTube gives 360p' })
+      showToast(this.t('App.YouTube gives 360p'))
+    },
+
+    /**
+     * A new session with YouTube, at the same place of the video. Not more than one in 5 minutes
+     * @param {import('shaka-player/dist/shaka-player.ui').default.util.Error} [error]
+     * @returns {boolean} whether the video is opened again
+     */
+    reopenAfterFailure(error) {
+      const again = this.reopenedId !== this.videoId || Date.now() - this.reopenedAt > 300_000
+      noteFailure({
+        video: this.videoId,
+        time: Math.round(this.getTimestamp()),
+        code: error?.code,
+        reason: String(error?.data?.[1]?.message ?? error?.data?.[1]),
+        then: again ? 'reopened' : 'gave up'
+      })
+      if (again) {
+        this.reopenedId = this.videoId
+        this.reopenedAt = Date.now()
+        this.reopen()
+      }
+      return again
+    },
+
+    /** @param {import('shaka-player/dist/shaka-player.ui').default.util.Error} [error] */
+    handleActiveFormatUnavailable: function(error) {
       if (this.isLive || this.isPostLiveDvr) {
         // live streams don't have legacy formats, so only switch between dash and audio
 
@@ -1660,12 +1695,9 @@ export default defineComponent({
         switch (this.activeFormat) {
           case 'dash':
             // One bad session with YouTube, and the video would stay at 360p
-            if (process.env.IS_ANDROID && this.sabrData && this.reopenedId !== this.videoId) {
-              this.reopenedId = this.videoId
-              this.onSabrReloadRequested()
-              break
-            }
+            if (this.sabrData && this.reopenAfterFailure(error)) { break }
             console.error('Unable to play DASH formats. Reverting to legacy formats...')
+            showToast(this.t('App.Full quality failed', { code: error?.code }), 7000)
             this.enableLegacyFormat()
             break
           case 'legacy':
@@ -1886,6 +1918,10 @@ export default defineComponent({
 
     async onSabrReloadRequested() {
       showToast(this.t('Video.Watch.Opening the video again'))
+      await this.reopen()
+    },
+
+    async reopen() {
       await this.saveWatchProgressForReload()
       await this.reloadView()
     },

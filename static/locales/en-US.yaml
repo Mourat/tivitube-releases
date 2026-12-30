@@ -1223,6 +1223,8 @@ KeyboardShortcutPrompt:
 
 # Texts of our own
 App:
+  Full quality failed: "The full quality did not load (error {code}), so the video plays in 360p"
+  YouTube gives 360p: "YouTube gives this video only in 360p now"
   Downloads: "Downloads"
   Videos: "Videos"
   In downloads: "Saved"
