@@ -299,6 +299,10 @@
   --shaka-font-size: 14px;
 }
 
+.unready :deep(.shaka-controls-container) {
+  visibility: hidden;
+}
+
 :deep(.shaka-seek-bar-container) {
   margin-inline: 0;
   margin-bottom: 9px;

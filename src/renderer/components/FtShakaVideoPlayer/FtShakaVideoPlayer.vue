@@ -2990,6 +2990,8 @@ onMounted(async () => {
     videoElement,
     vrCanvas.value
   )
+  // Until configureUI() shaka shows its own set of buttons
+  container.value.classList.add('unready')
 
   if (process.env.IS_ANDROID && !props.isShort && !isTv) {
     followDoubleTap(container.value, handleTaps)
@@ -3058,6 +3060,7 @@ onMounted(async () => {
 
   controls.addEventListener('uiupdated', addUICustomizations)
   configureUI(true)
+  container.value.classList.remove('unready')
 
   document.removeEventListener('keydown', keyboardShortcutHandler)
   document.addEventListener('keydown', keyboardShortcutHandler)
