@@ -160,7 +160,7 @@ function release() {
   if (!updateFile) { return { tag_name: 'v0.0.0', assets: [] } }
 
   const digest = `sha256:${createHash('sha256').update(readFileSync(updateFile)).digest('hex')}`
-  return { tag_name: 'v99.0.0', assets: [{ name: basename(updateFile), digest, browser_download_url: 'https://github.com/update' }] }
+  return { tag_name: 'v99.0.0', assets: [{ name: basename(updateFile), digest, browser_download_url: 'https://github.com/Mourat/update' }] }
 }
 
 function json(data) {

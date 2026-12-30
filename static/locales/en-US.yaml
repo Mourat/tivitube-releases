@@ -1482,6 +1482,12 @@ App:
   On this computer: Playlists on this phone
   Watch again: Watch again
   TV:
+    New version: "New version {version}"
+    Update: "Update"
+    Update hint: "The app downloads it and closes. Then open the app again"
+    Later: "Later"
+    Update loads: "The new version is loading…"
+    Update failed: "The update failed. Try again in Settings"
     Yandex steps:
       - "Point the camera of your phone at the QR code"
       - "Check that the right Yandex account is open on the phone and allow the access. Yandex shows a code"

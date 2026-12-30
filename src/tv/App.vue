@@ -22,6 +22,7 @@
       </main>
     </template>
     <CardMenu />
+    <UpdateOffer v-if="isReady" />
     <FtToast />
   </div>
 </template>
@@ -34,6 +35,7 @@ import { useRoute, useRouter } from 'vue-router'
 import FtToast from '../renderer/components/FtToast/FtToast.vue'
 import CardMenu from './CardMenu.vue'
 import Drawer from './Drawer.vue'
+import UpdateOffer from './UpdateOffer.vue'
 
 import store from '../renderer/store/index'
 import { showToast } from '../renderer/helpers/utils'

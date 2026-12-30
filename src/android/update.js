@@ -19,3 +19,10 @@ export function newerRelease(release, version) {
   if (!latest || !url || latest.localeCompare(version, 'en', { numeric: true }) <= 0) { return null }
   return { version: latest, url }
 }
+
+/**
+ * @param {string | null} version that was found
+ * @param {{version: string, at: number} | null} putOff what the user put off
+ * @param {number} now
+ */
+export const isOffered = (version, putOff, now) => Boolean(version) && (version !== putOff?.version || now - putOff.at >= 86_400_000)
