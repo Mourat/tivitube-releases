@@ -66,6 +66,11 @@ export async function startYandexSignIn(ownClientId) {
     return
   }
 
+  await shell.openExternal(await createSignInLink())
+}
+
+/** @returns {Promise<string>} a page that shows the code. Only the code of the last link works */
+export async function createSignInLink() {
   verifier = toBase64Url(crypto.getRandomValues(new Uint8Array(32)))
 
   const url = new URL(`${HOST}/authorize`)
@@ -77,7 +82,7 @@ export async function startYandexSignIn(ownClientId) {
     redirect_uri: REDIRECT_URI,
     code_challenge: toBase64Url(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier))))
   }).toString()
-  await shell.openExternal(url.toString())
+  return url.toString()
 }
 
 /**

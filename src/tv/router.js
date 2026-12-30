@@ -11,6 +11,7 @@ const SearchPage = async () => require('./SearchPage.vue').default
 const SettingsPage = async () => require('./SettingsPage.vue').default
 const ShortsPage = async () => require('./ShortsPage.vue').default
 const SignInPage = async () => require('./SignInPage.vue').default
+const YandexPage = async () => require('./YandexPage.vue').default
 const SubscriptionsPage = async () => require('./SubscriptionsPage.vue').default
 const WatchPage = async () => require('./WatchPage.vue').default
 
@@ -32,6 +33,7 @@ const router = createRouter({
     { path: '/subscriptions', component: SubscriptionsPage, meta: isRoot },
     { path: '/settings', component: SettingsPage, meta: isRoot },
     { path: '/sign-in', component: SignInPage },
+    { path: '/yandex', component: YandexPage },
     // A link can name a tab of the channel, a TV shows all of them together
     { path: '/channel/:id/:tab?', component: ChannelPage, props: true },
     { path: '/playlist/:id', component: PlaylistPage, props: true },

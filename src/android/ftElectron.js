@@ -65,6 +65,7 @@ window.ftElectron = {
 
   getYandexAccount: async () => yandex.getYandexState(),
   startYandexSignIn: yandex.startYandexSignIn,
+  createYandexSignInLink: yandex.createSignInLink,
   finishYandexSignIn: yandex.finishYandexSignIn,
   signOutOfYandex: async () => yandex.signOutOfYandex(),
   translateVideo: yandex.translateVideo,

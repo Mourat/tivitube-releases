@@ -42,7 +42,9 @@ export function voiceStatus(state) {
       return t('App.Voice-over unavailable')
     case 'playing':
       if (state.isLive) { return t('App.Voice-over live') }
-      return state.awaitsLive ? t('App.Voice-over live waiting') : t('App.Voice-over ordinary')
+      if (state.awaitsLive) { return t('App.Voice-over live waiting') }
+      if (state.isAccountRefused) { return t('App.Voice-over account refused') }
+      return state.needsAccount ? t('App.Voice-over needs account') : t('App.Voice-over ordinary')
     default:
       return t('App.TV.Off')
   }

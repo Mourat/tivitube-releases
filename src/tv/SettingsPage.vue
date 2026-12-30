@@ -36,7 +36,7 @@
 </template>
 
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, onActivated, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 
@@ -57,6 +57,11 @@ const version = `TiviTube ${process.env.APP_VERSION}`
 const newVersion = ref(null)
 const isChecking = ref(false)
 
+/** Asked again after the page of the sign-in */
+const yandex = ref({ signedIn: false, login: '' })
+const askYandex = async () => { yandex.value = await window.ftElectron.getYandexAccount() }
+onActivated(askYandex)
+
 const parts = computed(() => [
   { name: 'account', label: t('App.TV.Account') },
   { name: 'playback', label: t('App.TV.Playback') },
@@ -76,9 +81,14 @@ const options = computed(() => {
   switch (part.value) {
     case 'account': {
       const { signedIn, name } = store.getters.getAccount
-      return signedIn
-        ? [{ label: t('App.Sign out'), note: name, icon: 'yt-person-circle', choose: () => window.ftElectron.signOut() }]
-        : [{ label: t('App.Sign in'), icon: 'yt-person-circle', hasMore: true, choose: () => router.push('/sign-in') }]
+      return [
+        signedIn
+          ? { label: t('App.Sign out'), note: name, icon: 'yt-person-circle', choose: () => window.ftElectron.signOut() }
+          : { label: t('App.Sign in'), icon: 'yt-person-circle', hasMore: true, choose: () => router.push('/sign-in') },
+        yandex.value.signedIn
+          ? { label: t('App.TV.Yandex sign out'), note: yandex.value.login, icon: 'yt-translate', choose: signOutOfYandex }
+          : { label: t('App.Yandex sign in'), note: t('App.Yandex account hint'), icon: 'yt-translate', hasMore: true, choose: () => router.push('/yandex') }
+      ]
     }
     case 'playback':
       return [
@@ -107,6 +117,11 @@ const options = computed(() => {
         : { label: t('App.Check for updates'), note: isChecking.value ? t('App.Preparing') : '', icon: 'sync', choose: check }]
   }
 })
+
+async function signOutOfYandex() {
+  await window.ftElectron.signOutOfYandex()
+  await askYandex()
+}
 
 async function check() {
   if (isChecking.value) { return }

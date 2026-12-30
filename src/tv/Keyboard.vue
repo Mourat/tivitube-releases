@@ -41,6 +41,7 @@
       data-row
     >
       <button
+        v-if="!only"
         type="button"
         @click="emit('type', ' ')"
       >
@@ -56,7 +57,7 @@
         type="button"
         @click="emit('search')"
       >
-        {{ t('App.TV.Search') }}
+        {{ action || t('App.TV.Search') }}
       </button>
     </div>
   </div>
@@ -73,12 +74,25 @@ const LETTERS = {
   signs: '1234567890&#()@!?:.,/"+-_%'
 }
 
+const props = defineProps({
+  /** The only signs that can be typed. Empty: any text */
+  only: {
+    type: String,
+    default: ''
+  },
+  /** The name of the last button */
+  action: {
+    type: String,
+    default: ''
+  }
+})
+
 const emit = defineEmits(['type', 'erase', 'clear', 'search'])
 
 const { t, locale } = useI18n()
 const alphabet = ref(locale.value === 'ru' ? 'russian' : 'latin')
 const hasSigns = ref(false)
-const letters = computed(() => [...LETTERS[hasSigns.value ? 'signs' : alphabet.value]])
+const letters = computed(() => [...props.only || LETTERS[hasSigns.value ? 'signs' : alphabet.value]])
 
 const extra = computed(() => [
   { icon: 'arrow-left', label: t('App.TV.Erase'), act: () => emit('erase') },
@@ -91,7 +105,7 @@ const extra = computed(() => [
       alphabet.value = alphabet.value === 'latin' ? 'russian' : 'latin'
     }
   }
-])
+].slice(0, props.only ? 1 : 3))
 </script>
 
 <style scoped>
@@ -108,7 +122,7 @@ const extra = computed(() => [
 
 .letters {
   align-content: start;
-  block-size: 33rem;
+  min-block-size: 33rem;
   display: grid;
   grid-template-columns: repeat(7, 6.6rem);
 }

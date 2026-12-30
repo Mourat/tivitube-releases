@@ -400,7 +400,10 @@ export default {
             choose: back(() => { this.$refs.player.getVideo().playbackRate = speed })
           }))
         case 'voice':
-          return voiceOptions(this.voiceMode, voiceStatus(this.voice.state), (mode) => { this.voiceMode = mode })
+          return [
+            ...voiceOptions(this.voiceMode, voiceStatus(this.voice.state), (mode) => { this.voiceMode = mode }),
+            this.voice.state.needsAccount && { label: this.t('App.Yandex sign in'), icon: 'yt-translate', hasMore: true, choose: () => this.$router.push('/yandex') }
+          ].filter(Boolean)
         case 'lists':
           return this.lists
         case 'more':

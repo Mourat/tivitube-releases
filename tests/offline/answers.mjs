@@ -61,6 +61,9 @@ export function answer(url, body, range) {
   // A video with a 7 at the end is refused, as from an address that Yandex does not like
   if (hostname === 'api.browser.yandex.ru' && /youtu\.be\/[\w-]{10}7/.test(body)) { return { status: 402 } }
   if (hostname === 'api.browser.yandex.ru') { return { body: yandex(pathname, body) } }
+  // The sign-in to Yandex: a code with a 0 is wrong
+  if (hostname === 'oauth.yandex.ru') { return /code=\w*0/.test(body) ? { status: 400, ...json({ error: 'bad_verification_code' }) } : json({ access_token: 'offline', expires_in: 3600 }) }
+  if (hostname === 'login.yandex.ru') { return json({ login: 'offline-tester' }) }
   if (hostname === 'media.test') { return media(files[pathname.slice(1)], range) }
 
   if (hostname === 'www.youtube.com') {

@@ -1529,6 +1529,12 @@ App:
   On this computer: Playlists on this phone
   Watch again: Watch again
   TV:
+    Yandex steps:
+      - "Point the camera of your phone at the QR code"
+      - "Check that the right Yandex account is open on the phone and allow the access. Yandex shows a code"
+      - "Enter the code here"
+    Yandex sign out: "Sign out of Yandex"
+    Yandex signed in: "You are signed in to Yandex"
     Search: "Search"
     Library: "Library"
     Unknown link: "TiviTube cannot open this link"
