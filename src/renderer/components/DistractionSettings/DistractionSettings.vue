@@ -101,19 +101,10 @@
     <div class="switchColumnGrid">
       <div class="switchColumn">
         <FtToggleSwitch
-          v-if="SUPPORTS_LOCAL_API"
           :label="t('Settings.Distraction Free Settings.Hide Trending Videos')"
           :compact="true"
-          :disabled="disableHideTrendingVideos"
           :default-value="hideTrendingVideos"
           @change="updateHideTrendingVideos"
-        />
-        <FtToggleSwitch
-          :label="t('Settings.Distraction Free Settings.Hide Popular Videos')"
-          :compact="true"
-          :disabled="disableHidePopularVideos"
-          :default-value="disableHidePopularVideos || hidePopularVideos"
-          @change="updateHidePopularVideos"
         />
       </div>
       <div class="switchColumn">
@@ -305,20 +296,7 @@ import { checkYoutubeChannelId, findChannelTagInfo } from '../../helpers/channel
 
 const { t } = useI18n()
 
-const SUPPORTS_LOCAL_API = process.env.SUPPORTS_LOCAL_API
-
 const channelHiderDisabled = ref(false)
-
-/** @type {import('vue').ComputedRef<'local' | 'invidious'>} */
-const backendPreference = computed(() => store.getters.getBackendPreference)
-
-/** @type {import('vue').ComputedRef<boolean>} */
-const backendFallback = computed(() => store.getters.getBackendFallback)
-
-const backendOptions = computed(() => ({
-  preference: backendPreference.value,
-  fallback: backendFallback.value
-}))
 
 /** @type {import('vue').ComputedRef<boolean>} */
 const hideVideoViews = computed(() => store.getters.getHideVideoViews)
@@ -377,24 +355,11 @@ function handleHideRecommendedVideos(value) {
 /** @type {import('vue').ComputedRef<boolean>} */
 const hideTrendingVideos = computed(() => store.getters.getHideTrendingVideos)
 
-const disableHideTrendingVideos = computed(() => backendPreference.value !== 'local' && !backendFallback.value)
 /**
  * @param {boolean} value
  */
 function updateHideTrendingVideos(value) {
   store.dispatch('updateHideTrendingVideos', value)
-}
-
-/** @type {import('vue').ComputedRef<boolean>} */
-const hidePopularVideos = computed(() => store.getters.getHidePopularVideos)
-
-const disableHidePopularVideos = computed(() => backendPreference.value !== 'invidious' && !backendFallback.value)
-
-/**
- * @param {boolean} value
- */
-function updateHidePopularVideos(value) {
-  store.dispatch('updateHidePopularVideos', value)
 }
 
 /** @type {import('vue').ComputedRef<boolean>} */
@@ -717,7 +682,7 @@ function handleChannelsExists() {
  * @param {string} text
  */
 async function findChannelTagInfoWrapper(text) {
-  return await findChannelTagInfo(text, backendOptions.value)
+  return await findChannelTagInfo(text)
 }
 
 async function verifyChannelsHidden() {

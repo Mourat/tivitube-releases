@@ -138,7 +138,6 @@ Trending:
   Gaming: 'கேமிங்'
   Trending Tabs: 'பிரபலமான தாவல்கள்'
   Sports: விளையாட்டு
-Most Popular: 'மிகவும் பிரபலமானது'
 Feed:
   Feed Last Updated: '{feedName} கடைசியாக புதுப்பிக்கப்பட்டது: {date}'
   Refresh Feed: 'புதுப்பிக்கவும் {subscriptionName}'
@@ -265,7 +264,6 @@ Settings:
   General Settings:
     General Settings: 'பொது'
     Check for Updates: 'புதுப்பிப்புகளை சரிபார்க்கவும்'
-    Fallback to Non-Preferred Backend on Failure: 'தோல்வியில் முதலீடு செய்யப்படாத பின்தளத்தில் குறைவடையும்'
     Enable Search Suggestions: 'தேடல் பரிந்துரைகளை இயக்கவும்'
     Auto Load Next Page:
       Label: 'ஆட்டோ சுமை அடுத்த பக்கம்'
@@ -273,10 +271,6 @@ Settings:
     Default Landing Page: 'இயல்புநிலை இறங்கும் பக்கம்'
     Locale Preference: 'இருப்பிட விருப்பம்'
     System Default: 'கணினி இயல்புநிலை'
-    Preferred API Backend:
-      Preferred API Backend: 'விருப்பமான பநிஇ பின்தளத்தில்'
-      Local API: 'உள்ளக பநிஇ'
-      Invidious API: 'வெகுவாக பநிஇ'
     Video View Type:
       Video View Type: 'வீடியோ பார்வை வகை'
       Grid: 'வலைவாய்'
@@ -289,13 +283,6 @@ Settings:
       End: 'முடிவு'
       Hidden: 'மறைக்கப்பட்ட'
       Blur: 'மங்கலானது'
-    Current Invidious Instance: 'தற்போதைய ஆவேசமான நிகழ்வு'
-    The currently set default instance is {instance}: 'தற்போது அமைக்கப்பட்ட இயல்புநிலை நிகழ்வு {instance}'
-    No default instance has been set: 'இயல்புநிலை நிகழ்வு எதுவும் அமைக்கப்படவில்லை'
-    Current instance will be randomized on startup: 'தற்போதைய நிகழ்வு தொடக்கத்தில் சீரற்றதாக இருக்கும்'
-    Set Current Instance as Default: 'தற்போதைய நிகழ்வை இயல்புநிலையாக அமைக்கவும்'
-    Clear Default Instance: 'இயல்புநிலை நிகழ்வை அழிக்கவும்'
-    View all Invidious instance information: 'அனைத்து விலக்கப்பட்ட நிகழ்வு தகவல்களையும் காண்க'
     Region for Trending: 'பிரபலமான பகுதி'
     #! List countries
     External Link Handling:
@@ -429,7 +416,6 @@ Settings:
     Play Next Video: 'ஆட்டோபிளே பரிந்துரைக்கப்பட்ட வீடியோக்கள்'
     Turn on Subtitles by Default: 'முன்னிருப்பாக வசன வரிகள் இயக்கவும்'
     Autoplay Videos: 'வீடியோக்களை தானாகத் தொடங்கவும்'
-    Proxy Videos Through Invidious: 'ஆவேசத்தின் மூலம் பதிலாள் வீடியோக்கள்'
     Autoplay Playlists: 'ஆட்டோபிளே பிளேலிச்ட் வீடியோக்கள்'
     Enable Theatre Mode by Default: 'இயல்பாக தியேட்டர் பயன்முறையை இயக்கவும்'
     Scroll Volume Over Video Player: 'வீடியோ பிளேயர் மீது அளவை உருட்டவும்'
@@ -539,7 +525,6 @@ Settings:
     Hide Comment Likes: 'கருத்து விருப்பங்களை மறைக்கவும்'
     Hide Recommended Videos: 'பரிந்துரைக்கப்பட்ட வீடியோக்களை மறைக்கவும்'
     Hide Trending Videos: 'பிரபலமான வீடியோக்களை மறைக்கவும்'
-    Hide Popular Videos: 'பிரபலமான வீடியோக்களை மறைக்கவும்'
     Hide Playlists: 'பிளேலிச்ட்களை மறைக்கவும்'
     Hide Live Chat: 'நேரடி அரட்டையை மறைக்கவும்'
     Hide Active Subscriptions: 'செயலில் உள்ள சந்தாக்களை மறைக்கவும்'
@@ -698,8 +683,6 @@ About:
   FreeTube is made possible by {creditsPageLink}: FreeTube ஆனது {creditsPageLink} மூலம் சாத்தியமானது
 Profile:
   Profile Settings: 'சுயவிவரம்'
-  Toggle Profile List: 'சுயவிவர பட்டியலை மாற்றவும்'
-  Profile Select: 'சுயவிவரத் தேர்ந்தெடுக்கவும்'
   Profile Filter: 'சுயவிவர வடிகட்டி'
   All Channels: 'அனைத்து சேனல்களும்'
   Profile Manager: 'சுயவிவர மேலாளர்'
@@ -723,7 +706,6 @@ Profile:
   Your default profile has been set to {profile}: 'உங்கள் இயல்புநிலை சுயவிவரம் {profile} என அமைக்கப்பட்டுள்ளது'
   Removed {profile} from your profiles: 'உங்கள் சுயவிவரங்களிலிருந்து {profile} அகற்றப்பட்டது'
   Your default profile has been changed to your primary profile: 'உங்கள் இயல்புநிலை சுயவிவரம் உங்கள் முதன்மை சுயவிவரத்திற்கு மாற்றப்பட்டுள்ளது'
-  '{profile} is now the active profile': '{profile} இப்போது செயலில் உள்ள சுயவிவரம்'
   Subscription List: 'சந்தா பட்டியல்'
   Other Channels: 'பிற சேனல்கள்'
   '{number} selected': '{number} தேர்ந்தெடுக்கப்பட்டது'
@@ -791,7 +773,6 @@ Channel:
     Reveal Answers: 'பதில்களை வெளிப்படுத்துங்கள்'
     Hide Answers: 'பதில்களை மறைக்கவும்'
     Video hidden by FreeTube: 'ஃப்ரீட்யூப் மறைத்த வீடியோ'
-    Viewing Posts Only Supported By Invidious: 'இடுகைகளைப் பார்ப்பது வெறுப்புடன் மட்டுமே ஆதரிக்கப்படுகிறது. வன்கவர்வு இல்லாமல் உள்ளடக்கத்தைக் காண சேனலின் சமூக தாவலுக்குச் செல்லுங்கள்.'
   Home:
     Home: வீடு
     View Playlist: பிளேலிச்ட்டைக் காண்க
@@ -814,12 +795,8 @@ Video:
   Copy YouTube Link: 'YouTube இணைப்பை நகலெடுக்கவும்'
   Open YouTube Embedded Player: 'YouTube உட்பொதிக்கப்பட்ட பிளேயரைத் திறக்கவும்'
   Copy YouTube Embedded Player Link: 'YouTube உட்பொதிக்கப்பட்ட பிளேயர் இணைப்பை நகலெடுக்கவும்'
-  Open in Invidious: 'ஆவேசமாக திறந்திருக்கும்'
-  Copy Invidious Link: 'ஆவேசமான இணைப்பை நகலெடுக்கவும்'
   Open Channel in YouTube: 'YouTube இல் சேனலைத் திறக்கவும்'
   Copy YouTube Channel Link: 'YouTube சேனல் இணைப்பை நகலெடுக்கவும்'
-  Open Channel in Invidious: 'திறமைக்கு திறந்த சேனல்'
-  Copy Invidious Channel Link: 'ஆவேசமான சேனல் இணைப்பை நகலெடுக்கவும்'
   Hide Channel: 'சேனலை மறைக்கவும்'
   Unhide Channel: 'சேனலைக் காட்டு'
   Views: 'காட்சிகள்'
@@ -838,10 +815,7 @@ Video:
   Live: 'வாழ'
   Live Now: 'இப்போது வாழ்க'
   Live Chat: 'நேரடி அரட்டை'
-  Enable Live Chat: 'நேரடி அரட்டையை இயக்கவும்'
-  Live Chat is currently not supported in this build.: 'இந்த கட்டமைப்பில் நேரடி அரட்டை தற்போது ஆதரிக்கப்படவில்லை.'
   Live chat is enabled. Chat messages will appear here once sent.: 'நேரடி அரட்டை இயக்கப்பட்டது. அரட்டை செய்திகள் அனுப்பப்பட்டவுடன் இங்கே தோன்றும்.'
-  'Live Chat is currently not supported with the Invidious API. A direct connection to YouTube is required.': 'லைவ் அரட்டை தற்போது ஆக்ச் பநிஇ உடன் ஆதரிக்கப்படவில்லை. YouTube க்கு நேரடி இணைப்பு தேவை.'
   'Live Chat is unavailable for this stream. It may have been disabled by the uploader.': 'இந்த ச்ட்ரீமுக்கு நேரடி அரட்டை கிடைக்கவில்லை. இது பதிவேற்றியவரால் முடக்கப்பட்டிருக்கலாம்.'
   Show Super Chat Comment: 'சூப்பர் அரட்டை கருத்தைக் காட்டு'
   Scroll to Bottom: 'கீழே உருட்டவும்'
@@ -981,9 +955,6 @@ Share:
   Copy Embed: 'நகல் உட்பொதிக்க'
   Open Embed: 'திறந்த உட்பொதி'
   # On Click
-  Invidious URL copied to clipboard: 'இடைநிலைப்பலகைக்கு நகலெடுக்கப்பட்ட ஆவேசம் முகவரி'
-  Invidious Embed URL copied to clipboard: 'இடைநிலைப்பலகைக்கு நகலெடுக்கப்பட்ட ஆக்ச்டிடச் உட்பொதிக்கப்பட்ட முகவரி'
-  Invidious Channel URL copied to clipboard: 'இடைநிலைப்பலகைக்கு நகலெடுக்கப்பட்ட ஆப்ச்டிடச் சேனல் முகவரி'
   YouTube URL copied to clipboard: 'YouTube முகவரி இடைநிலைப்பலகைக்கு நகலெடுக்கப்பட்டது'
   YouTube Embed URL copied to clipboard: 'YouTube உட்பொதிக்கப்பட்ட முகவரி இடைநிலைப்பலகைக்கு நகலெடுக்கப்பட்டது'
   YouTube Channel URL copied to clipboard: 'YouTube சேனல் முகவரி இடைநிலைப்பலகைக்கு நகலெடுக்கப்பட்டது'
@@ -1023,17 +994,13 @@ Up Next: 'அடுத்து'
 #Tooltips
 Tooltips:
   General Settings:
-    Preferred API Backend: 'தரவைப் பெற ஃப்ரீட்யூப் பயன்படுத்தும் பின்தளத்தில் தேர்வு செய்யவும். உள்ளக பநிஇ ஒரு உள்ளமைக்கப்பட்ட பிரித்தெடுத்தல். வன்கவர்வு பநிஇ உடன் இணைக்க ஒரு விலக்கப்பட்ட சேவையகம் தேவைப்படுகிறது.'
-    Fallback to Non-Preferred Backend on Failure: 'உங்களுக்கு விருப்பமான பநிஇ க்கு சிக்கல் இருக்கும்போது, உங்கள் விருப்பமில்லாத பநிஇ ஐ இயக்கும்போது குறைவடையும் முறையாக FREETube தானாகவே பயன்படுத்த முயற்சிக்கும்.'
     Thumbnail Preference: 'ஃப்ரீட்யூப் முழுவதும் உள்ள அனைத்து சிறு உருவங்களும் வீடியோவின் சட்டத்துடன் மாற்றப்படும், இயல்புநிலை சிறுபடத்திற்கு பதிலாக மங்கலாக அல்லது மறைக்கப்படும்.'
-    Invidious Instance: 'பநிஇ அழைப்புகளுக்காக ஃப்ரீட்யூப் இணைக்கும் மோசமான நிகழ்வு.'
     Region for Trending: 'நீங்கள் காண்பிக்க விரும்பும் நாட்டின் பிரபலமான வீடியோக்களைத் தேர்வுசெய்ய போக்குகளின் பகுதி உங்களை அனுமதிக்கிறது.'
     External Link Handling: |
       ஃப்ரீட்யூப்பில் திறக்க முடியாத ஒரு இணைப்பு சொடுக்கு செய்யப்படும்போது இயல்புநிலை நடத்தையைத் தேர்வுசெய்க.
        இயல்பாக ஃப்ரீட்யூப் உங்கள் இயல்புநிலை உலாவியில் சொடுக்கு செய்யப்பட்ட இணைப்பைத் திறக்கும்.
     Open Deep Links In New Window: முகவரி கள் ஃப்ரீட்யூப்பிற்கு அனுப்பப்பட்டன, அதாவது திருப்பி உலாவி நீட்டிப்புகள் அல்லது கட்டளை வரி வாதங்கள் போன்றவை புதிய சாளரத்தில் திறக்கப்படுகின்றன.
   Player Settings:
-    Proxy Videos Through Invidious: 'YouTube உடன் நேரடி இணைப்பை உருவாக்குவதற்கு பதிலாக வீடியோக்களை வழங்குவதற்கு ஆக்கிரமிப்புடன் இணைக்கும்.'
     Default Media Format: 'வீடியோ விளையாடும்போது பயன்படுத்தப்படும் வடிவங்களை அமைக்கவும். கோடு வடிவங்கள் அதிக குணங்களை விளையாடலாம். மரபு வடிவங்கள் அதிகபட்சம் 360p க்கு மட்டுப்படுத்தப்பட்டுள்ளன, ஆனால் குறைந்த அலைவரிசையைப் பயன்படுத்துகின்றன. ஆடியோ வடிவங்கள் ஆடியோ மட்டுமே ச்ட்ரீம்கள்.'
     Scroll Playback Rate Over Video Player: 'கர்சர் வீடியோவின் மேல் இருக்கும்போது, கட்டுப்பாட்டு விசையை (மேக்கில் கட்டளை விசை) அழுத்திப் பிடித்து, பின்னணி விகிதத்தைக் கட்டுப்படுத்த சுட்டி சக்கரத்தை முன்னோக்கி அல்லது பின்னோக்கி உருட்டவும். கட்டுப்பாட்டு விசையை (மேக்கில் கட்டளை விசை) அழுத்திப் பிடித்துக் கொள்ளுங்கள் மற்றும் இயல்புநிலை பின்னணி விகிதத்திற்கு விரைவாக திரும்புவதற்கு சுட்டியைக் சொடுக்கு செய்க (அமைப்புகளில் மாற்றப்படாவிட்டால் 1x).'
     Skip by Scrolling Over Video Player: 'வீடியோ, எம்.பி.வி பாணி மூலம் தவிர்க்க உருள் சக்கரத்தைப் பயன்படுத்தவும்.'
@@ -1060,9 +1027,6 @@ Tooltips:
 
 # Toast Messages
 Local API Error (Click to copy): 'உள்ளக பநிஇ பிழை (நகலெடுக்க சொடுக்கு செய்க)'
-Invidious API Error (Click to copy): 'ஆவேசம் பநிஇ பிழை (நகலெடுக்க சொடுக்கு செய்க)'
-Falling back to Invidious API: 'அகங்காத ஏபிஐக்கு மீண்டும் விழுகிறது'
-Falling back to Local API: 'உள்ளக ஏபிஐக்கு மீண்டும் விழுகிறது'
 This video is unavailable because of missing formats. This can happen due to country unavailability.: 'வடிவங்கள் காணாமல் போனதால் இந்த வீடியோ கிடைக்கவில்லை. நாடு கிடைக்காததால் இது நிகழலாம்.'
 Unknown YouTube url type, cannot be opened in app: 'அறியப்படாத YouTube முகவரி வகை, பயன்பாட்டில் திறக்க முடியாது'
 Loop is now disabled: 'லூப் இப்போது முடக்கப்பட்டுள்ளது'
@@ -1075,8 +1039,6 @@ Playing Previous Video: 'முந்தைய வீடியோவை வா�
 Playing Next Video Interval: 'எந்த நேரத்திலும் அடுத்த வீடியோவை இயக்குகிறது. ரத்து செய்ய சொடுக்கு செய்க. | அடுத்த வீடியோவை {nextVideoInterval} இரண்டாவதாக இயக்குகிறது. ரத்து செய்ய சொடுக்கு செய்க. | அடுத்த வீடியோவை {nextVideoInterval} வினாடிகளில் வாசித்தல். ரத்து செய்ய சொடுக்கு செய்க.'
 Canceled next video autoplay: 'அடுத்த வீடியோ ஆட்டோபிளே ரத்து செய்யப்பட்டது'
 
-Default Invidious instance has been set to {instance}: 'இயல்புநிலை விலக்கு நிகழ்வு {instance} என அமைக்கப்பட்டுள்ளது'
-Default Invidious instance has been cleared: 'இயல்புநிலை வன்கவர்வு நிகழ்வு அழிக்கப்பட்டது'
 'The playlist has ended. Enable loop to continue playing': 'பிளேலிச்ட் முடிந்தது. தொடர்ந்து விளையாடுவதற்கு லூப் இயக்கவும்'
 Age Restricted:
   This channel is age restricted: 'இந்த சேனல் அகவை தடைசெய்யப்பட்டுள்ளது'

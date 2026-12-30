@@ -277,7 +277,7 @@ export async function openExternalLink(url) {
  * @param {string} params.searchQueryText the text to show in the search bar in the new window (optional)
  */
 export function openInternalPath({ path, query = undefined, doCreateNewWindow, searchQueryText = null }) {
-  if (process.env.IS_ELECTRON && doCreateNewWindow) {
+  if (doCreateNewWindow) {
     window.ftElectron.openInNewWindow(path, query, searchQueryText)
   } else {
     router.push({
@@ -302,67 +302,27 @@ export async function readFileWithPicker(
 ) {
   let file
 
-  // Only supported in Electron and desktop Chromium browsers
-  // https://developer.mozilla.org/en-US/docs/Web/API/Window/showOpenFilePicker#browser_compatibility
-  // As we know it is supported in Electron, adding the build flag means we can skip the runtime check in Electron
-  // and allow terser to remove the unused else block
-  if (process.env.IS_ELECTRON || 'showOpenFilePicker' in window) {
-    try {
-      /** @type {FileSystemFileHandle[]} */
-      const [handle] = await window.showOpenFilePicker({
-        excludeAcceptAllOption: true,
-        multiple: false,
-        id: rememberDirectoryId,
-        startIn: startInDirectory,
-        types: [{
-          description: fileTypeDescription,
-          accept: acceptedTypes
-        }],
-      })
-
-      file = await handle.getFile()
-    } catch (error) {
-      // user pressed cancel in the file picker
-      if (error.name === 'AbortError') {
-        return null
-      }
-
-      throw error
-    }
-  } else {
-    /** @type {File|null} */
-    const fallbackFile = await new Promise((resolve) => {
-      const joinedExtensions = Object.values(acceptedTypes)
-        .flat()
-        .join(',')
-
-      const fileInput = document.createElement('input')
-      fileInput.type = 'file'
-      fileInput.accept = joinedExtensions
-      fileInput.onchange = () => {
-        resolve(fileInput.files[0])
-        fileInput.onchange = null
-      }
-
-      const listenForEnd = () => {
-        // 1 second timeout on the response from the file picker to prevent awaiting forever
-        setTimeout(() => {
-          if (fileInput.files.length === 0 && typeof fileInput.onchange === 'function') {
-            // if there are no files and the onchange has not been triggered, the file-picker was canceled
-            resolve(null)
-            fileInput.onchange = null
-          }
-        }, 1000)
-      }
-      window.addEventListener('focus', listenForEnd, { once: true })
-      fileInput.click()
+  try {
+    /** @type {FileSystemFileHandle[]} */
+    const [handle] = await window.showOpenFilePicker({
+      excludeAcceptAllOption: true,
+      multiple: false,
+      id: rememberDirectoryId,
+      startIn: startInDirectory,
+      types: [{
+        description: fileTypeDescription,
+        accept: acceptedTypes
+      }],
     })
 
-    if (fallbackFile === null) {
+    file = await handle.getFile()
+  } catch (error) {
+    // user pressed cancel in the file picker
+    if (error.name === 'AbortError') {
       return null
     }
 
-    file = fallbackFile
+    throw error
   }
 
   return {
@@ -390,64 +350,40 @@ export async function writeFileWithPicker(
   rememberDirectoryId,
   startInDirectory
 ) {
-  // Only supported in Electron and desktop Chromium browsers
-  // https://developer.mozilla.org/en-US/docs/Web/API/Window/showOpenFilePicker#browser_compatibility
-  // As we know it is supported in Electron, adding the build flag means we can skip the runtime check in Electron
-  // and allow terser to remove the unused else block
-  if (process.env.IS_ELECTRON || 'showSaveFilePicker' in window) {
-    let writableFileStream
+  let writableFileStream
 
-    try {
-      /** @type {FileSystemFileHandle} */
-      const handle = await window.showSaveFilePicker({
-        suggestedName: fileName,
-        excludeAcceptAllOption: true,
-        multiple: false,
-        id: rememberDirectoryId,
-        startIn: startInDirectory,
-        types: [{
-          description: fileTypeDescription,
-          accept: {
-            [mimeType]: [fileExtension]
-          }
-        }],
-      })
+  try {
+    /** @type {FileSystemFileHandle} */
+    const handle = await window.showSaveFilePicker({
+      suggestedName: fileName,
+      excludeAcceptAllOption: true,
+      multiple: false,
+      id: rememberDirectoryId,
+      startIn: startInDirectory,
+      types: [{
+        description: fileTypeDescription,
+        accept: {
+          [mimeType]: [fileExtension]
+        }
+      }],
+    })
 
-      writableFileStream = await handle.createWritable()
-      await writableFileStream.write(content)
-    } catch (error) {
-      // user pressed cancel in the file picker
-      if (error.name === 'AbortError') {
-        return false
-      }
-
-      throw error
-    } finally {
-      if (writableFileStream) {
-        await writableFileStream.close()
-      }
+    writableFileStream = await handle.createWritable()
+    await writableFileStream.write(content)
+  } catch (error) {
+    // user pressed cancel in the file picker
+    if (error.name === 'AbortError') {
+      return false
     }
 
-    return true
-  } else {
-    if (typeof content === 'string') {
-      content = new Blob([content], { type: mimeType })
+    throw error
+  } finally {
+    if (writableFileStream) {
+      await writableFileStream.close()
     }
-
-    const url = URL.createObjectURL(content)
-
-    const downloadLink = document.createElement('a')
-    downloadLink.download = encodeURIComponent(fileName)
-    downloadLink.href = url
-    downloadLink.click()
-
-    // Small timeout to give the browser time to react to the click on the link
-    setTimeout(() => {
-      URL.revokeObjectURL(url)
-    }, 1000)
-
-    return true
   }
+
+  return true
 }
 
 /**
@@ -571,14 +507,7 @@ export function replaceFilenameForbiddenChars(filenameOriginal) {
  * @returns {Promise<string>}
  */
 export async function getSystemLocale() {
-  let locale
-  if (process.env.IS_ELECTRON) {
-    locale = await window.ftElectron.getSystemLocale()
-  } else {
-    if (navigator && navigator.language) {
-      locale = navigator.language
-    }
-  }
+  const locale = await window.ftElectron.getSystemLocale()
 
   return locale || 'en-US'
 }
@@ -894,39 +823,6 @@ export function deepCopy(obj) {
 }
 
 /**
- * Check if the `name` of the error is `TimeoutError` to know if the error was caused by a timeout or something else.
- * @param {number} timeoutMs
- * @param {RequestInfo|URL} input
- * @param {RequestInit?} init
- * @returns {Promise<Response>}
- */
-export async function fetchWithTimeout(timeoutMs, input, init) {
-  const timeoutSignal = AbortSignal.timeout(timeoutMs)
-
-  if (typeof init !== 'undefined') {
-    init.signal = timeoutSignal
-  } else {
-    init = {
-      signal: timeoutSignal
-    }
-  }
-
-  try {
-    return await fetch(input, init)
-  } catch (err) {
-    if (err.name === 'AbortError' && timeoutSignal.aborted) {
-      // According to the spec, fetch should use the original abort reason.
-      // Unfortunately chromium browsers always throw an AbortError, even when it was caused by a TimeoutError,
-      // so we need manually throw the original abort reason
-      // https://bugs.chromium.org/p/chromium/issues/detail?id=1431720
-      throw timeoutSignal.reason
-    } else {
-      throw err
-    }
-  }
-}
-
-/**
  * @param {KeyboardEvent} event
  * @param {HTMLInputElement} inputElement
  */
@@ -960,16 +856,6 @@ export function removeFromArrayIfExists(array, entry) {
   if (index !== -1) {
     array.splice(index, 1)
   }
-}
-
-/**
- * @param {string} text
- */
-export function base64EncodeUtf8(text) {
-  const bytes = new TextEncoder().encode(text)
-
-  const binString = Array.from(bytes, (byte) => String.fromCodePoint(byte)).join('')
-  return btoa(binString)
 }
 
 /**

@@ -75,8 +75,6 @@ class Settings {
           'proxyProtocol',
           'proxyHostname',
           'proxyPort',
-          'backendFallback',
-          'backendPreference',
           'hideToTrayOnMinimize'
         ]
       }
@@ -90,7 +88,6 @@ class Settings {
   static _findSidenavSettings() {
     return {
       hideTrendingVideos: db.settings.findOneAsync({ _id: 'hideTrendingVideos' }),
-      hidePopularVideos: db.settings.findOneAsync({ _id: 'hidePopularVideos' }),
       hidePlaylists: db.settings.findOneAsync({ _id: 'hidePlaylists' }),
     }
   }

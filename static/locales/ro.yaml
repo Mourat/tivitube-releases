@@ -110,7 +110,6 @@ Trending:
   Trending Tabs: File în tendințe
   Gaming: Jocuri
   Sports: Sport
-Most Popular: 'Cele mai populare'
 Playlists: 'Liste de redare'
 User Playlists:
   Your Playlists: 'Listele tale de redare'
@@ -214,14 +213,9 @@ Settings:
   General Settings:
     General Settings: 'Generale'
     Check for Updates: 'Verifică dacă există actualizări'
-    Fallback to Non-Preferred Backend on Failure: 'Comută la backendul nepreferat în caz de eroare'
     Enable Search Suggestions: 'Activează sugestiile de căutare'
     Default Landing Page: 'Pagina de pornire implicită'
     Locale Preference: 'Preferință pentru setările regionale'
-    Preferred API Backend:
-      Preferred API Backend: 'Backend API preferat'
-      Local API: 'API local'
-      Invidious API: 'API-ul Invidious'
     Video View Type:
       Video View Type: 'Mod de afișare a videoclipurilor'
       Grid: 'Grilă'
@@ -241,13 +235,6 @@ Settings:
       Ask Before Opening Link: Întreabă înainte de a deschide linkul
       Open Link: Deschide linkul
       External Link Handling: Gestionarea linkurilor externe
-    View all Invidious instance information: Vezi toate informațiile despre instanțele Invidious
-    Clear Default Instance: Curăță instanța implicită
-    Set Current Instance as Default: Setează instanța curentă ca implicită
-    Current instance will be randomized on startup: Instanța curentă va fi aleasă aleatoriu la pornire
-    No default instance has been set: Nu a fost setată nicio instanță implicită
-    The currently set default instance is {instance}: Instanța implicită setată în prezent este {instance}
-    Current Invidious Instance: Instanța actuală Invidious
     System Default: Prestabilită de sistem
     Auto Load Next Page:
       Label: Încarcă automat pagina următoare
@@ -379,7 +366,6 @@ Settings:
     Play Next Video: 'Redă automat videoclipurile recomandate'
     Turn on Subtitles by Default: 'Activează subtitrările implicit'
     Autoplay Videos: 'Pornește automat videoclipurile'
-    Proxy Videos Through Invidious: 'Rutează videoclipurile prin Invidious'
     Autoplay Playlists: 'Redă automat videoclipurile din listele de redare'
     Enable Theatre Mode by Default: 'Activați modul teatru în mod implicit'
     Default Volume: 'Volum implicit'
@@ -534,7 +520,6 @@ Settings:
     Hide Active Subscriptions: Ascunde abonamentele active
     Hide Live Chat: Ascunde discuția în direct
     Hide Playlists: Ascunde listele de redare
-    Hide Popular Videos: Ascunde videoclipurile populare
     Hide Trending Videos: Ascunde videoclipurile în tendințe
     Hide Recommended Videos: Ascunde videoclipurile recomandate
     Hide Comment Likes: Ascunde aprecierile comentariilor
@@ -671,7 +656,6 @@ About:
   Licensed under the {licenseLink}: Licențiere sub {licenseLink}
   FreeTube is made possible by {creditsPageLink}: FreeTube este posibil datorită {creditsPageLink}
 Profile:
-  Profile Select: 'Selectare profil'
   All Channels: 'Toate canalele'
   Profile Manager: 'Manager de profil'
   Create New Profile: 'Creați un profil nou'
@@ -691,7 +675,6 @@ Profile:
   Your default profile has been set to {profile}: 'Profilul dvs. implicit a fost setat la {profile}'
   Removed {profile} from your profiles: 'Ai eliminat {profile} din profilurile tale'
   Your default profile has been changed to your primary profile: 'Profilul dvs. implicit a fost schimbat în profilul dvs. principal'
-  '{profile} is now the active profile': '{profile} este acum profilul activ'
   Subscription List: 'Lista de abonamente'
   Other Channels: 'Alte canale'
   '{number} selected': '{number} selectat'
@@ -706,13 +689,11 @@ Profile:
 #On Channel Page
   Profile Filter: Filtru profil
   Profile Settings: profil
-  Toggle Profile List: Comutați lista de profil
   Create Profile Name: Creați numele profilului
   Profile Name: Numele Profilului
   Edit Profile Name: Editează Numele Profilului
   Open Profile Dropdown: Deschide meniul derulant al profilului
   Close Profile Dropdown: Închideți meniul derulant Profil
-  Go To Profile Manager: Mergi la managerul de profil
 Channel:
   Subscribe: 'Abonați-vă'
   Unsubscribe: 'Dezabonați-vă'
@@ -754,7 +735,6 @@ Channel:
     votes: '{votes} voturi'
     View Full Post: Vezi postarea integrală
     Video hidden by FreeTube: Videoclip ascuns de FreeTube
-    Viewing Posts Only Supported By Invidious: Vizualizarea postărilor este acceptată numai de Invidious. Mergeți la fila comunității unui canal pentru a vedea conținutul acolo fără Invidious.
   This channel is age-restricted and currently cannot be viewed in FreeTube.: Acest canal are restricții de vârstă și momentan nu poate fi vizionat în FreeTube.
   This channel does not exist: Acest canal nu există
   This channel does not allow searching: Acest canal nu permite căutarea
@@ -789,8 +769,6 @@ Video:
   Copy YouTube Link: 'Copiați linkul YouTube'
   Open YouTube Embedded Player: 'Deschideți playerul încorporat YouTube'
   Copy YouTube Embedded Player Link: 'Copiați linkul playerului încorporat YouTube'
-  Open in Invidious: 'Deschideți în Invidious'
-  Copy Invidious Link: 'Copiați linkul Invidious'
   Views: 'Vizionări'
   Loop Playlist: 'Lista de redare în buclă'
   Shuffle Playlist: 'Lista de redare aleatorie'
@@ -804,10 +782,7 @@ Video:
   Live: 'În direct'
   Live Now: 'în direct acum'
   Live Chat: 'Discuție în direct'
-  Enable Live Chat: 'Activează discuția în direct'
-  Live Chat is currently not supported in this build.: 'Discuția în direct nu este momentan suportată în această versiune.'
   Live chat is enabled. Chat messages will appear here once sent.: 'Discuția în direct este activată.  Mesajele din discuție vor apărea aici odată ce au fost trimise.'
-  'Live Chat is currently not supported with the Invidious API. A direct connection to YouTube is required.': 'Chatul Live nu este acceptat în prezent cu API-ul Invidious.  Este necesară o conexiune directă la YouTube.'
   Published:
     In less than a minute: În mai puțin de un minut
   Published on: 'Publicat pe'
@@ -837,8 +812,6 @@ Video:
     filler: Conținut de umplutură
   Started streaming on: A început să transmită pe
   Streamed on: Difuzat pe
-  Copy Invidious Channel Link: Copiați linkul canalului Invidious
-  Open Channel in Invidious: Canal deschis în Invidious
   Copy YouTube Channel Link: Copiați linkul canalului YouTube
   Open Channel in YouTube: Deschideți canalul în YouTube
   Video has been removed from your saved list: Videoclipul a fost eliminat din lista ta de salvări
@@ -948,12 +921,9 @@ Share:
   Copy Embed: 'Copiați încorporarea'
   Open Embed: 'Deschideți încorporarea'
   # On Click
-  Invidious URL copied to clipboard: 'URL Invidious copiat în clipboard'
-  Invidious Embed URL copied to clipboard: 'URL de încorporare Invidious copiat în clipboard'
   YouTube URL copied to clipboard: 'URL-ul YouTube copiat în clipboard'
   YouTube Embed URL copied to clipboard: 'URL de încorporare YouTube copiat în clipboard'
   YouTube Channel URL copied to clipboard: URL-ul canalului YouTube copiat în clipboard
-  Invidious Channel URL copied to clipboard: URL-ul Invidious al canalului a fost copiat în clipboard
   Share Channel: Distribuie canalul
   Share Post: Distribuie postarea
 Mini Player: 'Mini Player'
@@ -984,9 +954,6 @@ Up Next: 'În continuare'
 
 # Toast Messages
 Local API Error (Click to copy): 'Eroare API locală (Faceți clic pentru a copia)'
-Invidious API Error (Click to copy): 'Eroare API Invidious (Faceți clic pentru a copia)'
-Falling back to Invidious API: 'Revenine la Invidious API'
-Falling back to Local API: 'Revenire la API-ul local'
 This video is unavailable because of missing formats. This can happen due to country unavailability.: 'Acest videoclip nu este disponibil din cauza lipsei de formate. Acest lucru se poate întâmpla din cauza indisponibilității țării.'
 Loop is now disabled: 'Bucla este acum dezactivată'
 Loop is now enabled: 'Bucla este acum activată'
@@ -1008,8 +975,6 @@ Search Bar:
   Search: Caută
 Are you sure you want to open this link?: Sigur vrei să deschizi acest link?
 Open New Window: Deschide o fereastră nouă
-Default Invidious instance has been cleared: Instanța implicită Invidious a fost eliminată
-Default Invidious instance has been set to {instance}: Instanța implicită Invidious a fost setată la {instance}
 Playing Next Video Interval: Se redară următorul videoclip în cel mai scurt timp. Faceți clic pentru a anula. | Se redă următorul videoclip în {nextVideoInterval} secundă. Faceți clic pentru a anula. | Se redă următorul videoclip în {nextVideoInterval} secunde. Faceți clic pentru a anula.
 Unknown YouTube url type, cannot be opened in app: Tip url YouTube necunoscut, nu poate fi deschis în aplicație
 Tooltips:
@@ -1025,16 +990,12 @@ Tooltips:
     Ignore Default Arguments: Nu trimiteți niciun argument implicit către playerul extern în afară de URL-ul video (de exemplu, rata de redare, URL-ul listei de redare etc.). Argumentele personalizate vor fi transmise în continuare.
   Player Settings:
     Default Media Format: Setează formatele utilizate la redarea unui videoclip. Formatele DASH pot reda calități mai mari. Formatele tradiționale sunt limitate la maximum 360p, dar utilizează mai puțină lățime de bandă. Formatele audio sunt doar fluxuri audio.
-    Proxy Videos Through Invidious: Se va conecta la Invidious pentru a servi videoclipuri în loc să facă o conexiune directă la YouTube.
     Scroll Playback Rate Over Video Player: În timp ce cursorul se află deasupra videoclipului, țineți apăsată tasta Control (tasta Command pe Mac) și derulați rotița mouse-ului înainte sau înapoi pentru a controla rata de redare. Țineți apăsată tasta Control (tasta Command pe Mac) și faceți clic cu butonul stâng al mouse-ului pentru a reveni rapid la rata de redare implicită (1x, cu excepția cazului în care aceasta a fost modificată în setări).
     Skip by Scrolling Over Video Player: Utilizați rotița de derulare pentru a trece prin videoclip, stil MPV.
   General Settings:
     External Link Handling: "Alegeți comportamentul implicit atunci când faceți clic pe un link care nu poate fi deschis în FreeTube.\nÎn mod implicit, FreeTube va deschide linkul accesat în browserul dvs. implicit.\n"
     Region for Trending: Regiunea pentru tendințe îți permite să alegi țara a cărei videoclipuri în tendințe vrei să fie afișate.
-    Invidious Instance: Instanța Invidious la care FreeTube se va conecta pentru apelurile API. Modificările acestei setări se aplică doar ferestrei curente, cu excepția cazului în care setezi această instanță ca implicită.
     Thumbnail Preference: Toate miniaturile din FreeTube vor fi înlocuite cu un cadru al videoclipului, încețoșat sau ascuns în loc de miniatura implicită.
-    Fallback to Non-Preferred Backend on Failure: Atunci când API-ul preferat are o problemă, FreeTube va încerca automat să utilizeze API-ul nepreferat ca metodă de rezervă, atunci când este activat.
-    Preferred API Backend: Alegeți backend-ul pe care FreeTube îl folosește pentru a obține date. API-ul local este un extractor incorporat. API-ul Invidious necesită un server Invidious la care să vă conectați.
     Open Deep Links In New Window: URL-urile transmise către FreeTube, cum ar fi prin redirecționarea extensiilor de browser sau a argumentelor din linia de comandă, sunt deschise într-o fereastră nouă.
   Distraction Free Settings:
     Hide Channels: Introduceți un ID de canal pentru a ascunde toate videoclipurile, listele de redare și canalul însuși de la apariția în căutare, tendințe, cele mai populare și recomandate. ID-ul canalului introdus trebuie să fie o potrivire completă și este sensibil la majuscule și minuscule.

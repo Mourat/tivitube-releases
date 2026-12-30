@@ -192,7 +192,6 @@ Settings:
   General Settings:
     General Settings: 'عام'
     Check for Updates: 'اپ ڈیٹ کے لیے چیک کریں'
-    Fallback to Non-Preferred Backend on Failure: 'غیر ترجیحی بیک اینڈ پر فال بیک ناکامی پر'
     Enable Search Suggestions: 'تلاش کی تجاویز کو فعال کریں'
     Default Landing Page: 'ڈیفالٹ لینڈنگ پیج'
     Open Deep Links In New Window: فری ٹیوب کو دیے گئے یو آر ایل کو نئی ونڈو میں کھولیں
@@ -202,10 +201,6 @@ Settings:
       Tooltip: اضافی صفحات اور کمنٹس خود بخود لوڈ کریں۔
     Locale Preference: علاقائی ترجیح (Locale)
     System Default: سسٹم ڈیفالٹ
-    Preferred API Backend:
-      Preferred API Backend: ترجیحی API بیک اینڈ
-      Local API: لوکل API
-      Invidious API: انویڈیئس API
     Video View Type:
       Video View Type: ویڈیو دیکھنے کی قسم
       Grid: گرڈ
@@ -218,13 +213,6 @@ Settings:
       End: آخر
       Hidden: پوشیدہ
       Blur: دھندلا
-    Current Invidious Instance: موجودہ انویڈیئس انسٹنس
-    The currently set default instance is {instance}: فی الحال سیٹ کردہ ڈیفالٹ انسٹنس {instance} ہے
-    No default instance has been set: کوئی ڈیفالٹ انسٹنس سیٹ نہیں کیا گیا
-    Current instance will be randomized on startup: شروعات پر موجودہ انسٹنس بے ترتیب طور پر منتخب کیا جائے گا
-    Set Current Instance as Default: موجودہ انسٹنس کو ڈیفالٹ کے طور پر سیٹ کریں
-    Clear Default Instance: ڈیفالٹ انسٹنس ختم کریں
-    View all Invidious instance information: تمام انویڈیئس انسٹنس کی معلومات دیکھیں
     Region for Trending: ٹرینڈنگ کے لیے خطہ
     External Link Handling:
       External Link Handling: بیرونی لنکس کا طریقہ کار
@@ -368,7 +356,6 @@ Settings:
     Autoplay Playlists: پلے لسٹ ویڈیوز خود بخود چلائیں
     Autoplay Videos: ویڈیوز خود بخود شروع کریں
     Turn on Subtitles by Default: ڈیفالٹ کے طور پر سب ٹائٹلز فعال کریں
-    Proxy Videos Through Invidious: ۔Invidious کے ذریعے ویڈیوز پراکسی کریں
     Default Viewing Mode:
       Theater: تھیٹر
       Default Viewing Mode: ڈیفالٹ ویونگ موڈ
@@ -512,7 +499,6 @@ Settings:
     Hide Comment Likes: کمنٹس کے لائکس چھپائیں
     Hide Recommended Videos: تجویز کردہ ویڈیوز چھپائیں
     Hide Trending Videos: ٹرینڈنگ ویڈیوز چھپائیں
-    Hide Popular Videos: مقبول ویڈیوز چھپائیں
     Hide Playlists: پلے لسٹس چھپائیں
     Hide Live Chat: لائیو چیٹ چھپائیں
     Hide Active Subscriptions: فعال سبسکرپشنز چھپائیں
@@ -619,8 +605,6 @@ Profile:
 #On Channel Page
   Select All: تمام منتخب کریں
   Profile Settings: پروفائل
-  Toggle Profile List: پروفائل لسٹ تبدیل کریں
-  Profile Select: پروفائل کا انتخاب
   Profile Filter: پروفائل فلٹر
   All Channels: تمام چینلز
   Profile Manager: پروفائل مینیجر
@@ -639,7 +623,6 @@ Profile:
   Your default profile has been set to {profile}: آپ کا ڈیفالٹ پروفائل {profile} پر سیٹ کر دیا گیا ہے
   Removed {profile} from your profiles: آپ کے پروفائلز سے {profile} کو ہٹا دیا گیا ہے
   Your default profile has been changed to your primary profile: آپ کا ڈیفالٹ پروفائل آپ کے پرائمری پروفائل میں تبدیل کر دیا گیا ہے
-  '{profile} is now the active profile': اب {profile} فعال پروفائل ہے
   Subscription List: سبسکرپشن لسٹ
   Other Channels: دیگر چینلز
   '{number} selected': '{number} منتخب شدہ'
@@ -727,12 +710,8 @@ Video:
   Copy YouTube Link: یو ٹیوب لنک کاپی کریں
   Open YouTube Embedded Player: یو ٹیوب ایمبیڈڈ پلیئر کھولیں
   Copy YouTube Embedded Player Link: یو ٹیوب ایمبیڈڈ پلیئر لنک کاپی کریں
-  Open in Invidious: ۔Invidious میں کھولیں
-  Copy Invidious Link: ۔Invidious لنک کاپی کریں
   Open Channel in YouTube: یو ٹیوب میں چینل کھولیں
   Copy YouTube Channel Link: یو ٹیوب چینل لنک کاپی کریں
-  Open Channel in Invidious: ۔Invidious میں چینل کھولیں
-  Copy Invidious Channel Link: ۔Invidious چینل لنک کاپی کریں
   Hide Channel: چینل چھپائیں
   Unhide Channel: چینل دکھائیں
   Views: ویوز
@@ -750,11 +729,8 @@ Video:
   Live: لائیو
   Live Now: ابھی لائیو
   Live Chat: لائیو چیٹ
-  Enable Live Chat: لائیو چیٹ فعال کریں
   Popout Live Chat: پاپ آؤٹ چیٹ
-  Live Chat is currently not supported in this build.: لائیو چیٹ فی الحال اس ورژن میں دستیاب نہیں ہے۔
   Live chat is enabled. Chat messages will appear here once sent.: لائیو چیٹ فعال ہے۔ پیغامات بھیجے جانے کے بعد یہاں نظر آئیں گے۔
-  'Live Chat is currently not supported with the Invidious API. A direct connection to YouTube is required.': ۔Invidious API کے ساتھ لائیو چیٹ دستیاب نہیں ہے۔ یوٹیوب سے براہ راست کنکشن درکار ہے۔
   'Live Chat is unavailable for this stream. It may have been disabled by the uploader.': اس اسٹریم کے لیے لائیو چیٹ دستیاب نہیں ہے۔ ہو سکتا ہے اپ لوڈر نے اسے غیر فعال کر دیا ہو۔
   Show Super Chat Comment: سپر چیٹ کمنٹ دکھائیں
   Scroll to Bottom: آخر تک اسکرول کریں
@@ -823,17 +799,13 @@ Video:
     'Remaining SABR backoff time: {remindingTimeSeconds}s': 'بقیہ SABR بیک آف وقت: {remindingTimeSeconds}s'
 Tooltips:
   General Settings:
-    Preferred API Backend: 'اس بیک اینڈ کا انتخاب کریں جسے FreeTube ڈیٹا حاصل کرنے کے لیے استعمال کرتا ہے۔ دی لوکل API ایک بلٹ ان ایکسٹریکٹر ہے۔ ۔Invidious API کو ۔Invidious سرور کی ضرورت ہے۔ سے منسلک کرنے کے لئے.'
-    Fallback to Non-Preferred Backend on Failure: 'جب آپ کے پسندیدہ API میں کوئی مسئلہ ہو، FreeTube خود بخود آپ کے غیر ترجیحی API کو فال بیک کے طور پر استعمال کرنے کی کوشش کرے گا۔ فعال ہونے پر طریقہ۔'
     Thumbnail Preference: 'FreeTube کے تمام تھمب نیلز کو اس سے بدل دیا جائے گا۔ پہلے سے طے شدہ تھمب نیل کے بجائے ویڈیو کا ایک فریم۔'
-    Invidious Instance: '۔Invidious Instance جس سے فری ٹیوب API کالز کے لیے جڑے گا۔'
     External Link Handling: |
       'جب کوئی لنک، جسے FreeTube میں نہیں کھولا جا سکتا، پر کلک کیا جاتا ہے تو پہلے سے طے شدہ طرز عمل کا انتخاب کریں۔
        بطور ڈیفالٹ FreeTube آپ کے ڈیفالٹ براؤزر میں کلک کردہ لنک کو کھول دے گا۔'
     Region for Trending: ٹرینڈز کا خطہ آپ کو یہ انتخاب کرنے دیتا ہے کہ آپ کس ملک کی ٹرینڈنگ ویڈیوز دیکھنا چاہتے ہیں۔
     Open Deep Links In New Window: FreeTube کو بھیجے گئے لنکس (URLs)، جیسے کہ براؤزر ایکسٹینشنز یا کمانڈ لائن کے ذریعے، نئی ونڈو میں کھولے جاتے ہیں۔
   Player Settings:
-    Proxy Videos Through Invidious: 'یوٹیوب سے براہ راست کنکشن بنانے کے بجائے ویڈیوز پیش کرنے کے لیے ۔Invidious سے جڑے گا۔'
     Default Media Format: 'ویڈیو چلتے وقت استعمال ہونے والے فارمیٹس کو سیٹ کریں۔ DASH فارمیٹس کر سکتے ہیں۔ اعلی خصوصیات کو کھیلیں. لیگیسی فارمیٹس زیادہ سے زیادہ 720p تک محدود ہیں لیکن کم استعمال کرتے ہیں۔ بینڈوڈتھ. آڈیو فارمیٹس صرف آڈیو سلسلے ہیں۔'
     Scroll Playback Rate Over Video Player: 'جب کرسر ویڈیو پر ہے، دبائیں اور کنٹرول کلید (میک پر کمانڈ کی) کو تھامیں اور کنٹرول کرنے کے لیے ماؤس وہیل کو آگے یا پیچھے کی طرف اسکرول کریں۔ پلے بیک کی شرح. کنٹرول کی (میک پر کمانڈ کی) کو دبائیں اور تھامیں اور ماؤس پر بائیں کلک کریں۔ ڈیفالٹ پلے بیک ریٹ پر تیزی سے واپس آنے کے لیے (1x جب تک اسے سیٹنگز میں تبدیل نہ کیا گیا ہو)۔'
     Skip by Scrolling Over Video Player: ویڈیو کو اسکیپ کرنے کے لیے اسکرول وہیل کا استعمال کریں، MPV اسٹائل میں۔
@@ -870,7 +842,6 @@ Playing Next Video: 'اگلا ویڈیو چل رہا ہے'
 Playing Previous Video: 'پچھلا ویڈیو چل رہا ہے'
 Playing Next Video Interval: 'اگلی ویڈیو بغیر کسی وقت چلائی جا رہی ہے۔ منسوخ کرنے کے لیے کلک کریں۔ | اگلی ویڈیو {nextVideoInterval} سیکنڈ میں چلائی جا رہی ہے۔ منسوخ کرنے کے لیے کلک کریں۔ | اگلی ویڈیو {nextVideoInterval} سیکنڈ میں چلائی جا رہی ہے۔ منسوخ کرنے کے لیے کلک کریں۔'
 Canceled next video autoplay: 'اگلا ویڈیو آٹو پلے منسوخ کر دی گئی'
-Default Invidious instance has been cleared: 'طے شدہ ۔Invidious instance کو صاف کر دیا گیا ہے'
 'The playlist has ended. Enable loop to continue playing': 'پلے لسٹ ختم ہو گئی ہے۔ فعال کھیل جاری رکھنے کے لیے لوپ'
 External link opening has been disabled in the general settings: 'عام ترتیبات میں بیرونی لنک کھولنے کو غیر فعال کر دیا گیا ہے'
 Screenshot Error: 'اسکرین شاٹ ناکام ہو گیا۔ {error}'
@@ -962,7 +933,6 @@ Trending:
   Gaming: گیمنگ
   Sports: کھیل
   Trending Tabs: ٹرینڈنگ ٹیبز
-Most Popular: سب سے زیادہ مقبول
 Feed:
   Feed Last Updated: '{feedName} فیڈ آخری بار اپ ڈیٹ ہوئی: {date}'
   Refresh Feed: '{subscriptionName} ریفریش کریں'
@@ -1001,9 +971,6 @@ Share:
   Open Link: لنک کھولیں
   Copy Embed: ایمبیڈ کاپی کریں
   Open Embed: ایمبیڈ کھولیں
-  Invidious URL copied to clipboard: ۔Invidious URL کلپ بورڈ پر کاپی کر لیا گیا ہے
-  Invidious Embed URL copied to clipboard: ۔Invidious Embed URL کلپ بورڈ پر کاپی کر لیا گیا ہے
-  Invidious Channel URL copied to clipboard: ۔Invidious Channel URL کلپ بورڈ پر کاپی کر لیا گیا ہے
   YouTube URL copied to clipboard: یو ٹیوب URL کلپ بورڈ پر کاپی کر لیا گیا ہے
   YouTube Embed URL copied to clipboard: یو ٹیوب Embed URL کلپ بورڈ پر کاپی کر لیا گیا ہے
   YouTube Channel URL copied to clipboard: یو ٹیوب Channel URL کلپ بورڈ پر کاپی کر لیا گیا ہے
@@ -1038,11 +1005,7 @@ Description:
   Expand Description: مزید…
   Collapse Description: کم دکھائیں
 Local API Error (Click to copy): مقامی (Local) API میں غلطی (کاپی کرنے کے لیے کلک کریں)
-Invidious API Error (Click to copy): ۔Invidious API میں غلطی (کاپی کرنے کے لیے کلک کریں)
-Falling back to Invidious API: ۔Invidious API کی طرف واپس جا رہا ہے
-Falling back to Local API: مقامی (Local) API کی طرف واپس جا رہا ہے
 Autoplay Interruption Timer: آٹو پلے {autoplayInterruptionIntervalHours} گھنٹے تک غیر فعال رہنے کی وجہ سے منسوخ کر دیا گیا
-Default Invidious instance has been set to {instance}: ڈیفالٹ ۔Invidious انسٹنس {instance} پر سیٹ کر دیا گیا ہے
 Age Restricted:
   This channel is age restricted: یہ چینل عمر کی حد کی وجہ سے محدود ہے
   This video is age restricted: یہ ویڈیو عمر کی حد کی وجہ سے محدود ہے

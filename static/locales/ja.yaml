@@ -105,7 +105,6 @@ Trending:
   Trending Tabs: 急上昇のタブ
   Gaming: ゲーム
   Sports: スポーツ
-Most Popular: '一番人気'
 Playlists: '再生リスト'
 User Playlists:
   Your Playlists: 'あなたの再生リスト'
@@ -208,14 +207,9 @@ Settings:
   Settings: '設定'
   General Settings:
     General Settings: '一般'
-    Fallback to Non-Preferred Backend on Failure: 'データ取得の問題発生時には取得方法を自動変更'
     Enable Search Suggestions: '検索候補の有効化'
     Default Landing Page: '既定の言語ページ'
     Locale Preference: '言語設定'
-    Preferred API Backend:
-      Preferred API Backend: 'データ取得方法の選択'
-      Local API: '内部 API'
-      Invidious API: 'Invidious API'
     Video View Type:
       Video View Type: '動画一覧の表示方法'
       Grid: 'グリッド'
@@ -231,14 +225,7 @@ Settings:
     Region for Trending: '流行の地域設定'
         #! List countries
     Check for Updates: 更新の確認
-    View all Invidious instance information: すべての Invidious インスタンス情報の表示
     System Default: システム初期設定
-    Clear Default Instance: 既定のインスタンスをクリア
-    Set Current Instance as Default: 現在のインスタンスを既定として設定する
-    Current instance will be randomized on startup: 現在のインスタンスは起動時にランダム化されます
-    No default instance has been set: 既定のインスタンスが設定されていません
-    The currently set default instance is {instance}: 現在設定されているインスタンスは {instance} です
-    Current Invidious Instance: 現在の invidious インスタンス
     External Link Handling:
       No Action: 何もしない
       Ask Before Opening Link: リンクを開く前に確認
@@ -374,7 +361,6 @@ Settings:
     Play Next Video: 'おすすめの動画を自動再生'
     Turn on Subtitles by Default: 'デフォルトで字幕を有効にする'
     Autoplay Videos: '動画を自動的に再生する'
-    Proxy Videos Through Invidious: '動画を Invidious プロキシを経由して取得'
     Autoplay Playlists: '再生リスト動画の自動再生'
     Enable Theatre Mode by Default: 'デフォルトでシアターモードを有効にする'
     Default Volume: 'デフォルトの音量'
@@ -516,7 +502,6 @@ Settings:
     Playlists have been successfully imported: 1/{total} プレイリストのインポートに成功しました | {count}/{total} プレイリストのインポートに成功しました
   Distraction Free Settings:
     Hide Live Chat: ライブチャットの非表示
-    Hide Popular Videos: 人気動画の非表示
     Hide Trending Videos: 急上昇動画の非表示
     Hide Recommended Videos: おすすめ動画の非表示
     Hide Comment Likes: コメント欄の評価の非表示
@@ -706,7 +691,6 @@ Channel:
     Hide Answers: 回答を非表示
     Video hidden by FreeTube: FreeTube によって非表示にされた動画
     View Full Post: 全文表示
-    Viewing Posts Only Supported By Invidious: 投稿の閲覧は Invidious でのみサポートされています。Invidious がなくても、チャンネルのコミュニティタブでコンテンツを見ることができます。
   This channel does not exist: このチャンネルは存在しません
   This channel does not allow searching: このチャンネルでは検索できません
   This channel is age-restricted and currently cannot be viewed in FreeTube.: このチャンネルは年齢制限があり、現在 FreeTube では視聴できません。
@@ -737,18 +721,13 @@ Video:
   Copy YouTube Link: 'YouTube リンクのコピー'
   Open YouTube Embedded Player: 'YouTube 埋め込みプレーヤーで表示'
   Copy YouTube Embedded Player Link: 'YouTube 埋め込みプレーヤーへのリンクのコピー'
-  Open in Invidious: 'Invidious で表示'
-  Copy Invidious Link: 'Invidious リンクのコピー'
   Views: '総再生回数'
   Watched: '視聴済み'
   # As in a Live Video
   Live: 'ライブ配信'
   Live Now: 'ライブ配信中'
   Live Chat: 'ライブチャット'
-  Enable Live Chat: 'ライブチャットの有効化'
-  Live Chat is currently not supported in this build.: '現在、このビルドはライブチャットに未対応です。'
   Live chat is enabled. Chat messages will appear here once sent.: 'ライブチャットは有効です。チャットが送信されるとここに表示されます。'
-  'Live Chat is currently not supported with the Invidious API. A direct connection to YouTube is required.': '現在、ライブチャットは Invidious API では未対応です。直接 YouTube への接続が必要です。'
   Published:
     In less than a minute: 1 分以内
   Published on: '公開日'
@@ -764,8 +743,6 @@ Video:
   Shuffle Playlist: 再生リストをシャッフル
   Loop Playlist: 再生リストのループ
   Starting soon, please refresh the page to check again: すぐに再生されます、ページを再読み込みしてお待ちください
-  Copy Invidious Channel Link: Invidious チャンネルへのリンクのコピー
-  Open Channel in Invidious: Invidious でチャンネル表示
   Copy YouTube Channel Link: YouTube チャンネルへのリンクのコピー
   Open Channel in YouTube: YouTube でチャンネル表示
   Started streaming on: ライブ開始日
@@ -899,13 +876,10 @@ Share:
   Copy Embed: '埋め込みのコピー'
   Open Embed: '埋め込みの表示'
   # On Click
-  Invidious URL copied to clipboard: 'Invidious URL をコピーしました'
-  Invidious Embed URL copied to clipboard: 'Invidious の埋め込み URL をコピーしました'
   YouTube URL copied to clipboard: 'YouTube URL をコピーしました'
   YouTube Embed URL copied to clipboard: 'YouTube の埋め込み URL をコピーしました'
   Include Timestamp: 視聴中の位置から再生
   YouTube Channel URL copied to clipboard: クリップボードにコピーした YouTube チャンネルの URL
-  Invidious Channel URL copied to clipboard: クリップボードにコピーした Invidious チャンネルの URL
   Share Channel: チャンネルを共有
   Share Post: ポストの共有
 Mini Player: 'ミニプレーヤー'
@@ -936,9 +910,6 @@ Up Next: '次の動画'
 
 # Toast Messages
 Local API Error (Click to copy): '内部 API エラー（クリックしてコピー）'
-Invidious API Error (Click to copy): 'Invidious API エラー（クリックしてコピー）'
-Falling back to Invidious API: '代替の Invidious API に切替'
-Falling back to Local API: '代替の内部 API に切替'
 Loop is now disabled: 'ループ再生を無効にしました'
 Loop is now enabled: 'ループ再生を有効にしました'
 Shuffle is now disabled: 'シャッフル再生を無効にしました'
@@ -952,7 +923,6 @@ Yes: 'はい'
 No: 'いいえ'
 Locale Name: '日本語'
 Profile:
-  '{profile} is now the active profile': '{profile} プロファイルに変更しました'
   Your default profile has been changed to your primary profile: 起動時のプロファイルを、上位のプロファイルに変更しました
   Removed {profile} from your profiles: プロファイルから {profile} を削除しました
   Your default profile has been set to {profile}: 標準プロファイルが{profile}に設定されました
@@ -972,7 +942,6 @@ Profile:
   Create New Profile: プロファイルの新規作成
   Profile Manager: プロファイル管理
   All Channels: すべてのチャンネル
-  Profile Select: プロファイルの選択
   Are you sure you want to delete the selected channels?  This will not delete the channel from any other profile.: 選択したチャンネルを削除しますか？ほかのプロファイルからは削除されません。
   No channel(s) have been selected: チャンネルが選択されていません
   Delete Selected: 選択項目の削除
@@ -986,13 +955,11 @@ Profile:
   : これはあなたのメインのプロファイルです。選択したチャンネルを本当に削除しますか？同じチャンネルがほかのプロファイルにも登録されていれば削除されます。
   Profile Filter: プロファイルのフィルター
   Profile Settings: プロファイル
-  Toggle Profile List: プロファイル一覧の切替
   Create Profile Name: プロファイル名を作成
   Profile Name: プロファイル名
   Edit Profile Name: プロファイル名を編集
   Close Profile Dropdown: プロフィールドロップダウンを閉じる
   Open Profile Dropdown: プロフィールドロップダウンを開く
-  Go To Profile Manager: プロファイルマネージャーに移動
 The playlist has been reversed: 再生リストを逆順にしました
 Download From Site: サイトからダウンロード
 Version {versionNumber} is now available!  Click for more details: 最新バージョン {versionNumber} が利用可能！　詳細はこちらをクリック
@@ -1003,14 +970,10 @@ Tooltips:
     Fetch Automatically: 有効にすると、FreeTube は起動時や新しいウィンドウを開いたときに自動的に登録チャンネルフィードを取得します。
   Player Settings:
     Default Media Format: 動画を再生する際に使用する形式を設定します。DASH形式はより高い画質で再生できます。旧形式は最大360pに制限されますが、帯域幅の使用量が少なくなります。音声形式は音声のみです。
-    Proxy Videos Through Invidious: YouTube に直接接続するのではなく、Invidious を通じて動画を提供します。
     Scroll Playback Rate Over Video Player: カーソルが動画上にあるとき、Ctrl キー（Mac では Command キー）を押したまま、マウスホイールを前後にスクロールして再生速度を調整します。Control キー（Mac では Command キー）を押したままマウスを左クリックすると、すぐにデフォルトの再生速度（設定を変更していない場合は 1 x）に戻ります。
     Skip by Scrolling Over Video Player: MPVスタイルでスクロールホイールを使って動画をスキップします。
   General Settings:
-    Invidious Instance: FreeTube が API 呼び出しのために接続する Invidious インスタンスです。このインスタンスをデフォルトに設定しない限り、この設定の変更は現在のウィンドウにのみ適用されます。
-    Preferred API Backend: FreeTube がデータを取得するために使用する方法を選択してください。内部 API はアプリ内蔵の取得機能です。 Invidious API は、 Invidious サーバーへの接続が必要です。
     Thumbnail Preference: FreeTube 全体のすべてのサムネイルが、デフォルトのサムネイルの代わりに動画のフレームに置き換えられ、ぼかされるか非表示になります。
-    Fallback to Non-Preferred Backend on Failure: 有効にすると、選択した API で取得できなければ、FreeTube は自動的に他の API での取得を試みます。
     Region for Trending: 急上昇の地域設定では、急上昇動画を表示する国を選択できます。
     External Link Handling: "FreeTube で開けないリンクをクリックしたときのデフォルトの動作を選択します。\nデフォルトでは、FreeTube はクリックしたリンクをデフォルトのブラウザで開きます。\n"
     Open Deep Links In New Window: FreeTube に渡された URL は、ブラウザの拡張機能やコマンドライン引数などによって、新しいウィンドウで開かれます。
@@ -1036,8 +999,6 @@ Playing Next Video Interval: すぐに次の動画を再生します。クリッ
 More: もっと見る
 Unknown YouTube url type, cannot be opened in app: 不明な YouTube url タイプのため、アプリで開くことができません
 Open New Window: 新しいウィンドウを開く
-Default Invidious instance has been cleared: デフォルトの Invidious インスタンスがクリアされました
-Default Invidious instance has been set to {instance}: デフォルトの Invidious インスタンスは{instance}に設定されました
 External link opening has been disabled in the general settings: 一般設定で外部リンクの表示は無効になっています
 Search Bar:
   Clear Input: 入力の消去

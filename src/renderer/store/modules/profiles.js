@@ -139,7 +139,7 @@ const actions = {
           const thumbnail = channelThumbnailUrl
             // change thumbnail size if different
             .replace(/=s\d*/, '=s176')
-            // If this is an Invidious URL, convert it to a YouTube one
+            // Data saved by an older version can hold the URL of an image proxy
             .replace(/^https?:\/\/[^/]+\/ggpht/, 'https://yt3.googleusercontent.com')
 
           if (channel.thumbnail !== thumbnail) {
@@ -166,7 +166,7 @@ const actions = {
     const thumbnail = channelThumbnailUrl
       // change thumbnail size if different
       ?.replace(/=s\d*/, '=s176')
-      // If this is an Invidious URL, convert it to a YouTube one
+      // Data saved by an older version can hold the URL of an image proxy
       .replace(/^https?:\/\/[^/]+\/ggpht/, 'https://yt3.googleusercontent.com') ??
       null
     const profileList = state.profileList
@@ -224,7 +224,7 @@ const actions = {
   },
 
   async addChannelToProfiles({ commit }, { channel, profileIds }) {
-    // If this is an Invidious URL, convert it to a YouTube one
+    // Data saved by an older version can hold the URL of an image proxy
     if (!channel.thumbnail.startsWith('https://yt3.googleusercontent.com/')) {
       channel.thumbnail = channel.thumbnail.replace(/^https?:\/\/[^/]+\/ggpht/, 'https://yt3.googleusercontent.com')
     }

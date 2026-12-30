@@ -284,17 +284,13 @@ function handleUpdateProxyPassword(value) {
 }
 
 function enableProxy() {
-  if (process.env.IS_ELECTRON) {
-    window.ftElectron.enableProxy(proxyUrl.value)
-  }
+  window.ftElectron.enableProxy(proxyUrl.value)
 }
 
 const debouncedEnableProxy = debounce(enableProxy, 200)
 
 function disableProxy() {
-  if (process.env.IS_ELECTRON) {
-    window.ftElectron.disableProxy()
-  }
+  window.ftElectron.disableProxy()
 
   dataAvailable.value = false
   proxyIp.value = ''

@@ -105,7 +105,6 @@ Trending:
   Trending Tabs: 流行标签
   Gaming: 游戏
   Sports: 体育
-Most Popular: '最流行'
 Playlists: '播放列表'
 User Playlists:
   Your Playlists: '您的播放列表'
@@ -208,14 +207,9 @@ Settings:
   Settings: '设置'
   General Settings:
     General Settings: '常规'
-    Fallback to Non-Preferred Backend on Failure: '失败时回撤到非首选后端'
     Enable Search Suggestions: '允许搜索建议'
     Default Landing Page: '默认加载页面'
     Locale Preference: '地域偏好'
-    Preferred API Backend:
-      Preferred API Backend: '首选API后端'
-      Local API: '本地API'
-      Invidious API: 'Invidious API'
     Video View Type:
       Video View Type: '视频观看类型'
       Grid: '网格'
@@ -231,14 +225,7 @@ Settings:
     Region for Trending: '热门区域'
         #! List countries
     Check for Updates: 检查更新
-    View all Invidious instance information: 浏览所有Invidious实例
     System Default: 系统默认
-    The currently set default instance is {instance}: 当前设置的默认实例是 {instance}
-    No default instance has been set: 还未设置默认实例
-    Current instance will be randomized on startup: 当前实例在启动时将会随机化
-    Set Current Instance as Default: 将当前实例设为默认
-    Clear Default Instance: 清除默认实例
-    Current Invidious Instance: 当前所用的 Invidious 实例
     External Link Handling:
       Ask Before Opening Link: 打开链接前询问
       No Action: 无操作
@@ -374,7 +361,6 @@ Settings:
     Play Next Video: '自动播放推荐的视频'
     Turn on Subtitles by Default: '默认开启字幕'
     Autoplay Videos: '自动开始视频'
-    Proxy Videos Through Invidious: '通过Invidious代理视频'
     Autoplay Playlists: '自动播放播放列表视频'
     Enable Theatre Mode by Default: '默认允许剧场模式'
     Default Volume: '默认音量'
@@ -516,7 +502,6 @@ Settings:
     Non-transferable setting key: 不可传输的设置键：{key}
     Playlists have been successfully imported: 已成功导入 1/{total} 个播放列表 | 已成功导入{count}/{total} 个播放列表
   Distraction Free Settings:
-    Hide Popular Videos: 隐藏流行视频
     Hide Trending Videos: 隐藏热门视频
     Hide Recommended Videos: 隐藏推荐视频
     Hide Comment Likes: 隐藏评论点赞
@@ -714,7 +699,6 @@ Channel:
     Hide Answers: 隐藏答案
     Video hidden by FreeTube: 视频被 FreeTube 隐藏
     View Full Post: 查看完整帖子
-    Viewing Posts Only Supported By Invidious: 仅 Invidious 支持查看帖子。请转到频道的社区标签页在不用 Invidious 情况下查看内容。
   Live:
     Live: 直播
     This channel does not currently have any live streams: 此频道当前没有任何直播流
@@ -741,18 +725,13 @@ Video:
   Copy YouTube Link: '复制YouTube链接'
   Open YouTube Embedded Player: '打开YouTube内嵌播放器'
   Copy YouTube Embedded Player Link: '复制YouTube内嵌播放器链接'
-  Open in Invidious: '在Invidious中打开'
-  Copy Invidious Link: '复制Invidious链接'
   Views: '观看'
   Watched: '已观看'
   # As in a Live Video
   Live: '直播'
   Live Now: '现在直播'
   Live Chat: '在线聊天'
-  Enable Live Chat: '允许在线聊天'
-  Live Chat is currently not supported in this build.: '在线聊天在此版本中目前不被支持。'
   Live chat is enabled. Chat messages will appear here once sent.: '在线聊天结束。 聊天信息一旦发送将出现在这里。'
-  'Live Chat is currently not supported with the Invidious API. A direct connection to YouTube is required.': '在线聊天目前不被Invidious API支持。 需要直接连接YouTube。'
   Published:
     In less than a minute: 不到一分钟
   Published on: '发布于'
@@ -768,8 +747,6 @@ Video:
   Shuffle Playlist: 随机播放列表
   Loop Playlist: 循环播放列表
   Starting soon, please refresh the page to check again: 即将开始，请刷新页面再次检查
-  Copy Invidious Channel Link: 复制Invidious频道连结
-  Open Channel in Invidious: 在Invidious打开频道
   Copy YouTube Channel Link: 复制YouTube频道链接
   Open Channel in YouTube: 在YouTube打开频道
   Started streaming on: 开始在线直播于
@@ -903,13 +880,10 @@ Share:
   Copy Embed: '复制内嵌'
   Open Embed: '打开内嵌'
   # On Click
-  Invidious URL copied to clipboard: '复制Invidious URL到剪贴板'
-  Invidious Embed URL copied to clipboard: '复制Invidious内嵌URL到剪贴板'
   YouTube URL copied to clipboard: '复制YouTube URL到剪切板'
   YouTube Embed URL copied to clipboard: '复制YouTube内嵌URL到剪贴板'
   Include Timestamp: 包含时间戳
   YouTube Channel URL copied to clipboard: YouTube频道URL已复制到剪贴板
-  Invidious Channel URL copied to clipboard: Invidious频道URL已复制到剪贴板
   Share Channel: 分享频道
   Share Post: 分享帖子
 Mini Player: '迷你播放器'
@@ -940,9 +914,6 @@ Up Next: 'Up Next'
 
 # Toast Messages
 Local API Error (Click to copy): '本地API错误（点击复制）'
-Invidious API Error (Click to copy): 'Invidious API错误（点击复制）'
-Falling back to Invidious API: '回退到Invidious API'
-Falling back to Local API: '回退到本地API'
 Loop is now disabled: '循环播放现在被禁用'
 Loop is now enabled: '循环播放现在被允许'
 Shuffle is now disabled: '随机播放现在被禁用'
@@ -956,7 +927,6 @@ Yes: '是'
 No: '否'
 Locale Name: 简体中文
 Profile:
-  '{profile} is now the active profile': '{profile}现在是使用中的配置文件'
   Removed {profile} from your profiles: 已从您的配置文件移除{profile}
   Your default profile has been set to {profile}: 您的默认配置文件已设定为{profile}
   Your default profile has been changed to your primary profile: 您的默认配置文件已变为您的主配置文件
@@ -976,7 +946,6 @@ Profile:
   Custom Color: 自定义颜色
   Color Picker: 选色器
   All Channels: 所有频道
-  Profile Select: 选择配置文件
   Are you sure you want to delete the selected channels?  This will not delete the channel from any other profile.: 您确定您想删除选择的频道？ 这不会从其他配置文件中删除频道。
   Add Selected To Profile: 添加选择的到配置文件
   Delete Selected: 删除选择的
@@ -990,13 +959,11 @@ Profile:
   Subscription List: 订阅列表
   Profile Settings: 个人资料
   Profile Filter: 个人资料筛选器
-  Toggle Profile List: 切换个人资料列表
   Open Profile Dropdown: 打开配置文件下拉菜单
   Close Profile Dropdown: 关闭配置文件下拉菜单
   Profile Name: 配置文件名
   Edit Profile Name: 编辑配置文件名
   Create Profile Name: 创建配置文件名
-  Go To Profile Manager: 转到配置文件管理器
 The playlist has been reversed: 播放列表已反转
 Download From Site: 从网站下载
 Version {versionNumber} is now available!  Click for more details: 版本{versionNumber}已可使用！  点击以取得更多信息
@@ -1007,14 +974,10 @@ Tooltips:
     Fetch Automatically: 启用后，打开新窗口和开启 FreeTube 时，FreeTube 会自动抓取你的订阅源。
   Player Settings:
     Default Media Format: 设置播放视频时使用的格式。DASH 格式可以播放更高质量的视频。 传统格式限制为最大 360p，但使用较少的带宽。 音频格式是纯音频流。
-    Proxy Videos Through Invidious: 将连接到 Invidious而非直接连接到 YouTube 来提供影片。
     Scroll Playback Rate Over Video Player: 当光标位于视频上方时，按住 Control 键(Mac 上的 Command 键)，前后滚动鼠标滚轮，控制播放速度。按住 Control 键(Mac 上的 Command 键)，左键点击鼠标快速返回到默认播放速率(1x，除非在设置中改变了数值)。
     Skip by Scrolling Over Video Player: 使用滚轮跳过视频，MPV 风格。
   General Settings:
-    Invidious Instance: FreeTube 要连接到哪个 Invidious 实例进行 API 调用。更改此设置只应用到当前窗口，除非你将此实例设为默认。
     Thumbnail Preference: FreeTube 中所有缩略图会被替换为模糊不清或隐藏的视频帧而非默认缩略图。
-    Fallback to Non-Preferred Backend on Failure: 当您的首选API有问题时，FreeTube将自动尝试使用您的非首选API 作为后备方案。
-    Preferred API Backend: 选择FreeTube 要用于取得数据的后端。本地API 是内置提取器。Invidious API需要Invidious服务器才能连接。
     Region for Trending: 热门区域让您挑选您想要显示哪个国家的热门视频。
     External Link Handling: "选择单击一个无法在 FreeTube 中打开的链接时触发的默认操作。\n默认情况下，FreeTube 将在您的默认浏览器中打开所点击链接。\n"
     Open Deep Links In New Window: 在新窗口由浏览器的重定向扩展或命令行变量传递到 FreeTube 的 URL。
@@ -1046,9 +1009,7 @@ Search Bar:
 Are you sure you want to open this link?: 您确定要打开此链接吗？
 Unknown YouTube url type, cannot be opened in app: 未知的 YouTube url 类型，不能在应用程序中打开
 External link opening has been disabled in the general settings: 外部链接打开在常规设置中被禁用
-Default Invidious instance has been set to {instance}: 默认的 Invidious 实例已被设置为 {instance}
 Playing Next Video Interval: 马上播放下一个视频。单击取消。| {nextVideoInterval} 秒内播放下个视频。单击取消。 | {nextVideoInterval} 秒内播放下个视频。单击取消。
-Default Invidious instance has been cleared: 已清除默认的 Invidious 实例
 Screenshot Error: 截屏失败。{error}
 Screenshot Success: 已保存截屏
 New Window: 新窗口

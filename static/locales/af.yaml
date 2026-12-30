@@ -138,7 +138,6 @@ Trending:
   Gaming: 'Speletjies'
   Trending Tabs: ''
   Sports: Sport
-Most Popular: 'Mees Populêr'
 Feed:
   Feed Last Updated: ''
   Refresh Feed: ''
@@ -253,7 +252,6 @@ Settings:
   General Settings:
     General Settings: ''
     Check for Updates: ''
-    Fallback to Non-Preferred Backend on Failure: 'Val terug op nie-voorkeur agterent by faling'
     Enable Search Suggestions: 'Aktiveer soekvoorstelle'
     Auto Load Next Page:
       Label: 'Outolaai volgende blad'
@@ -261,10 +259,6 @@ Settings:
     Default Landing Page: 'Versteklandingsblad'
     Locale Preference: 'Lokale voorkeur'
     System Default: 'Stelselverstek'
-    Preferred API Backend:
-      Preferred API Backend: 'Voorkeur-API-agterent'
-      Local API: 'Lokale API'
-      Invidious API: 'Invidious-API'
     Video View Type:
       Video View Type: 'Video-aansigtipe'
       Grid: 'Rooster'
@@ -277,13 +271,6 @@ Settings:
       End: 'Einde'
       Hidden: 'Versteek'
       Blur: 'Vervaag'
-    Current Invidious Instance: 'Huidige Invidious-instansie'
-    The currently set default instance is {instance}: '{instance} is tans die verstekinstansie'
-    No default instance has been set: 'Geen verstekinstansie is ingestel nie'
-    Current instance will be randomized on startup: 'Huidige instansie sat by begin willekeurig gekies word'
-    Set Current Instance as Default: 'Stel huidige instansie in as verstek'
-    Clear Default Instance: 'Wis verstekinstansie'
-    View all Invidious instance information: 'Bekyk alle Invidious-instansie-inligting'
     Region for Trending: 'Streek vir stygend'
     #! List countries
     External Link Handling:
@@ -413,7 +400,6 @@ Settings:
     Play Next Video: 'Speel aanbevole video’s outomaties af'
     Turn on Subtitles by Default: 'Aktiveer onderskrifte by verstek'
     Autoplay Videos: 'Begin video’s outomaties'
-    Proxy Videos Through Invidious: 'Speel videos d.m.v. Invidious-proksie af'
     Autoplay Playlists: 'Speel video’s in afspeellys outomaties af'
     Enable Theatre Mode by Default: ''
     Scroll Volume Over Video Player: 'Verander volume deur in die videobeeld te rol'
@@ -514,7 +500,6 @@ Settings:
     Hide Comment Likes: 'Versteek Hou van op kommentare'
     Hide Recommended Videos: 'Versteek aanbevolde video’s'
     Hide Trending Videos: 'Versteek stygende video’s'
-    Hide Popular Videos: 'Versteek gewilde video’s'
     Hide Playlists: 'Versteek afspeellyste'
     Hide Live Chat: 'Versteek regstreekse klets'
     Hide Active Subscriptions: 'Versteek aktiewe intekeninge'
@@ -658,8 +643,6 @@ About:
 
 Profile:
   Profile Settings: 'Profiel'
-  Toggle Profile List: 'Tokkel profiellys'
-  Profile Select: 'Profielseleksie'
   Profile Filter: 'Profielfilter'
   All Channels: 'Alle kanale'
   Profile Manager: 'Profielbestuurder'
@@ -683,7 +666,6 @@ Profile:
   Your default profile has been set to {profile}: 'U verstekprofiel is ingestel op {profile}'
   Removed {profile} from your profiles: 'Verwyder {profile} uit u profiele'
   Your default profile has been changed to your primary profile: 'U verstekprofiel is na u hoofprofiel verander'
-  '{profile} is now the active profile': '{profile} is nou die aktiewe profiel'
   Subscription List: 'Intekenlys'
   Other Channels: 'Ander kanale'
   '{number} selected': '{number} gekies'
@@ -751,7 +733,6 @@ Channel:
     Hide Answers: 'Versteek antwoorde'
     Video hidden by FreeTube: 'Video is deur FreeTube versteek'
     View Full Post: Bekyk volle plasing
-    Viewing Posts Only Supported By Invidious: Bekyk van plasings word slegs vir Invidious ondersteun. Gaan na ’n kanaal se gemeenskapsblad om inhoud te sien sonder Invidious.
   Home:
     Home: Tuis
     View Playlist: Bekyk afspeellys
@@ -770,12 +751,8 @@ Video:
   Copy YouTube Link: 'Kopieer YouTube-skakel'
   Open YouTube Embedded Player: 'Open YouTube- ingebedde skakel'
   Copy YouTube Embedded Player Link: 'Kopieer YouTube-inbedspelerskakel'
-  Open in Invidious: 'Open in Invidious'
-  Copy Invidious Link: 'Kopieer Invidious-skakel'
   Open Channel in YouTube: 'Open kanaal in YouTube'
   Copy YouTube Channel Link: 'Kopieer YouTube-kanaalskakel'
-  Open Channel in Invidious: 'Open kanaal in Invidious'
-  Copy Invidious Channel Link: 'Kopieer Invidious-kanaalskakel'
   Hide Channel: 'Versteek kanaal'
   Unhide Channel: 'Toon kanaal'
   Views: 'Kyke'
@@ -793,10 +770,7 @@ Video:
   Live: 'Regstreeks'
   Live Now: 'Nou regstreeks'
   Live Chat: 'Regstreekse klets'
-  Enable Live Chat: 'Aktiveer regstreekse klets'
-  Live Chat is currently not supported in this build.: 'Regstreekse klets word nie in hierdie bou gesteun nie.'
   Live chat is enabled. Chat messages will appear here once sent.: 'Regstreekse klets is geaktiveer.  Kletsboodskappe sal hier verskyn.'
-  'Live Chat is currently not supported with the Invidious API. A direct connection to YouTube is required.': 'Regstreekse klets word nie met die Invidious-API ondersteun nie.  ’n Direkte verbinding na YouTube word vereis.'
   'Live Chat is unavailable for this stream. It may have been disabled by the uploader.': 'Regstreekse klets is nie vir hierdie stroom beskikbaar nie. Die oplaaier het dit gedeaktiveer.'
   Show Super Chat Comment: 'Toon superkletskommentaar'
   Scroll to Bottom: 'Rol na onderent'
@@ -907,9 +881,6 @@ Share:
   Copy Embed: 'Kopieer inbedskakel'
   Open Embed: 'Open inbedskakel'
   # On Click
-  Invidious URL copied to clipboard: 'Invidious-URL is na knipbod gekopieer'
-  Invidious Embed URL copied to clipboard: 'Invidious-inbedskakel is na knipbord gekopieer'
-  Invidious Channel URL copied to clipboard: 'Invidious-kanaalskakel is na knipbord gekopieer'
   YouTube URL copied to clipboard: 'YouTube-skakel is na knipbord gekopieer'
   YouTube Embed URL copied to clipboard: 'YouTube-inbedskakel is na knipbord gekopieer'
   YouTube Channel URL copied to clipboard: 'YouTube-kanaalskakel is na knipbord gekopieer'
@@ -948,17 +919,13 @@ Up Next: 'Volgende'
 #Tooltips
 Tooltips:
   General Settings:
-    Preferred API Backend: 'Kies die agterpunt wat FreeTube gebruik om data te versamel. Die lokale API is ’n ingeboude uithaler. Die Invidious API moet met ’n Invidious-bediener gekoppel word.'
-    Fallback to Non-Preferred Backend on Failure: 'Wanneer u voorkeur-API probleme gee sal FreeTube outomaties terugval op die alternatiewe nie-voorkeur-API wanneer hierdie instelling geaktiveer is.'
     Thumbnail Preference: 'Alle duimnaels in FreeTube sal vervang word met ’n beeld uit die video, vervaag of versteek i.p.v. die verstek duimnael.'
-    Invidious Instance: 'Die Invidious-instansie waarmee FreeTube sal verbind om API-oproepe te maak.'
     Region for Trending: 'Met streek van stygend kan u kies welke land se gewilde videos aan u vertoon moet word.'
     External Link Handling: |
       Kies die verstek gedrag vir wanneer ’n skakel geklik word wat nie in FreeTube geopen kan word nie.
       FreeTube sal die geklikte skakel by verstek in u verstek blaaier open.
     Open Deep Links In New Window: Bronadresse wat aan FreeTube gegee word, soos wat deur blaaieruitbreidings of bevellynargumente gestuur word, word in ’n nuwe venster geopen.
   Player Settings:
-    Proxy Videos Through Invidious: 'FreeTube sal verbind met Invidious en die video’s van daar aflaai eerder as om ’n direkte verbinding met YouTube te maak.'
     Default Media Format: 'Kies die formate wat gebruik word wanneer ’n video afspeel. DASH-formate kan hoër kwaliteit afspeel. Legaat formate word beperk tot ’n maks van 360p maar gebruik minder bandwydte. Oudio formate is slegs oudio strome.'
     Scroll Playback Rate Over Video Player: 'Terwyl die muis oor die video is, druk en hou die Control-toets (Command-toets op Mac) en rol met die muis om die afspeelsnelheid te beheer. Druk en hou die Control-toets (Command-toets op Mac) en klik met die linker muisknop om vinnig terug te keer na die verstek afspeelsnelheid (1x tensy aangepas in die instellings).'
     Skip by Scrolling Over Video Player: 'Gebruik die rolwiel om deur die video te spoel, soos by MPV.'
@@ -985,9 +952,6 @@ Tooltips:
 
 # Toast Messages
 Local API Error (Click to copy): 'Lokale API-fout (Klik om te kopieer)'
-Invidious API Error (Click to copy): 'Invidious API-fout (Klik om te kopieer)'
-Falling back to Invidious API: 'Val terug op Invidious API'
-Falling back to Local API: 'Val terug op lokale API'
 This video is unavailable because of missing formats. This can happen due to country unavailability.: 'Hierdie video is onbeskikbaar vanweë ontbrekende formate. Dit kan gebeur weens video-onbeskikbaarheid in u land.'
 Unknown YouTube url type, cannot be opened in app: 'Onbekende YouTube-bronadres, die URL kan nie in die toep geopen word nie'
 Loop is now disabled: 'Herhaling is nou gedeaktiveer'
@@ -1000,8 +964,6 @@ Playing Previous Video: 'Speel vorige video af'
 Playing Next Video Interval: 'Volgende video word afgespeel. Klik om te kanselleer. | Volgende video word oor {nextVideoInterval} sekond afgespeel. Klik om te kanselleer. | Volgende video word oor {nextVideoInterval} sekondes afgespeel. Klik om te kanselleer.'
 Canceled next video autoplay: 'Outomatiese afspeel is gekanselleer'
 
-Default Invidious instance has been set to {instance}: 'Verstek Invidious-instansie is ingestel op {instance}'
-Default Invidious instance has been cleared: 'Verstek Invidious-instansie is gewis'
 'The playlist has ended. Enable loop to continue playing': 'Die afspeellys is klaar.  Aktiveer lusafspeel in te bly afspeel'
 Age Restricted:
   This channel is age restricted: 'Hierdie kanaal het ’n ouderdomsperk'

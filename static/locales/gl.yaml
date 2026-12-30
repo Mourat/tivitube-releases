@@ -108,7 +108,6 @@ Trending:
   Gaming: Xogos
   Trending Tabs: Pestanas das tendencias
   Sports: Deportes
-Most Popular: 'Máis populares'
 Playlists: 'Listaxes de reprodución'
 User Playlists:
   Your Playlists: 'As túas listaxes de reprodución'
@@ -210,14 +209,9 @@ Settings:
   General Settings:
     General Settings: 'Xeral'
     Check for Updates: 'Comprobar actualizacións'
-    Fallback to Non-Preferred Backend on Failure: 'Usar motor API non preferido en caso de falla'
     Enable Search Suggestions: 'Activar suxestións de busca'
     Default Landing Page: 'Páxina inicial'
     Locale Preference: 'Preferencia de localización'
-    Preferred API Backend:
-      Preferred API Backend: 'Motor API principal'
-      Local API: 'API local'
-      Invidious API: 'API de Invidious'
     Video View Type:
       Video View Type: 'Disposición dos vídeos'
       Grid: 'Grella'
@@ -232,14 +226,7 @@ Settings:
       Blur: Desenfoque
     Region for Trending: 'Rexión para as tendencias'
         #! List countries
-    View all Invidious instance information: Ver todala información da instancia de Invidious
     System Default: Sistema predeterminado
-    Clear Default Instance: Borrar a instancia por defecto
-    Set Current Instance as Default: Definir a instancia actual como predeterminada
-    Current instance will be randomized on startup: A instancia actual será aleatoria no arranque
-    No default instance has been set: Ningunha instancia foi habilitada por defecto
-    The currently set default instance is {instance}: A Instancia Actualmente Habilitada Por Defecto é {instance}
-    Current Invidious Instance: Instancia Actual de Invidious
     External Link Handling:
       No Action: Ningunha acción
       Ask Before Opening Link: Pregunta antes de abrila ligazón
@@ -374,7 +361,6 @@ Settings:
     Play Next Video: 'Reprodución automática de vídeos recomendados'
     Turn on Subtitles by Default: 'Activar subtítulos por defecto'
     Autoplay Videos: 'Comezar vídeos automaticamente'
-    Proxy Videos Through Invidious: 'Utilizar Invidious como intermediario'
     Autoplay Playlists: 'Reproducir automaticamente vídeos da lista de reprodución'
     Enable Theatre Mode by Default: 'Activar modo cinema por defecto'
     Default Volume: 'Volume predeterminado'
@@ -468,7 +454,6 @@ Settings:
     Hide Comment Likes: 'Agochar likes dos comentarios'
     Hide Recommended Videos: 'Agochar vídeos recomendados'
     Hide Trending Videos: 'Agochar vídeos en tendencias'
-    Hide Popular Videos: 'Agochar vídeos populares'
     Hide Live Chat: 'Agochar conversa en vivo'
     Hide Active Subscriptions: Agochar subscricións activas
     Hide Playlists: Agochar listas de reprodución
@@ -636,7 +621,6 @@ About:
   Please read the {roomRulesLink}: Por favor le as {roomRulesLink}
   FreeTube is made possible by {creditsPageLink}: FreeTube é posible grazas a {creditsPageLink}
 Profile:
-  Profile Select: 'Selección de perfil'
   All Channels: 'Tódalas canles'
   Profile Manager: 'Xestor de perfís'
   Create New Profile: 'Crear novo perfil'
@@ -656,7 +640,6 @@ Profile:
   Your default profile has been set to {profile}: '{profile} é agora o teu perfil predeterminado'
   Removed {profile} from your profiles: 'Eliminouse {profile} dos teus perfís'
   Your default profile has been changed to your primary profile: 'O teu perfil predeterminado cambiouse ao teu perfil primario'
-  '{profile} is now the active profile': '{profile} é agora o perfil activo'
   Subscription List: 'Listaxe de subcricións'
   Other Channels: 'Outras canles'
   '{number} selected': '{number} seleccionado'
@@ -671,7 +654,6 @@ Profile:
 #On Channel Page
   Profile Filter: Filtro por perfís
   Profile Settings: Perfil
-  Toggle Profile List: Alternar lista de perfís
   Edit Profile Name: Editar nome do perfil
   Create Profile Name: Crear nome do perfil
   Profile Name: Nome do perfil
@@ -745,12 +727,8 @@ Video:
   Copy YouTube Link: 'Copiar ligazón de YouTube'
   Open YouTube Embedded Player: 'Abrir reprodutor integrado de YouTube'
   Copy YouTube Embedded Player Link: 'Copiar ligazón do reprodutor integrado de YouTube'
-  Open in Invidious: 'Abrir no Invidious'
-  Copy Invidious Link: 'Copiar ligazón de Invidious'
   Open Channel in YouTube: 'Abrir canle no YouTube'
   Copy YouTube Channel Link: 'Copiar ligazón de YouTube da canle'
-  Open Channel in Invidious: 'Abrir canle no Invidious'
-  Copy Invidious Channel Link: 'Copiar ligazón de Invidious da canle'
   Views: 'Visualizacións'
   Loop Playlist: 'Reprodución en bucle'
   Shuffle Playlist: 'Reprodución aleatoria'
@@ -764,10 +742,7 @@ Video:
   Live: 'En vivo'
   Live Now: 'En vivo agora'
   Live Chat: 'Chat en vivo'
-  Enable Live Chat: 'Activar chat en vivo'
-  Live Chat is currently not supported in this build.: 'O chat en vivo non está soportado nesta versión.'
   Live chat is enabled. Chat messages will appear here once sent.: 'Chat en vivo activado.  As mensaxes aparecerán aquí ao seren enviadas.'
-  'Live Chat is currently not supported with the Invidious API. A direct connection to YouTube is required.': 'Chat en vivo actualmente non soportado coa API de Invidious.  Precísase dunha conexión directa con YouTube.'
   Published:
     In less than a minute: En menos dun minuto
   Published on: 'Publicado'
@@ -890,9 +865,6 @@ Share:
   Copy Embed: 'Copiar código integrado'
   Open Embed: 'Abrir código integrado'
   # On Click
-  Invidious URL copied to clipboard: 'Ligazón de Invidious copiada á área de transferencia'
-  Invidious Embed URL copied to clipboard: 'Ligazón integrada de Invidious copiada á área de transferencia'
-  Invidious Channel URL copied to clipboard: 'Ligazón de Invidious da canle copiada á área de transferencia'
   YouTube URL copied to clipboard: 'Ligazón de YouTube copiada á área de transferencia'
   YouTube Embed URL copied to clipboard: 'Ligazón integrada de YouTube copiada á área de transferencia'
   YouTube Channel URL copied to clipboard: 'Ligazón de YouTube da canle copiada á área de transferencia'
@@ -925,15 +897,11 @@ Up Next: 'Seguintes'
 #Tooltips
 Tooltips:
   General Settings:
-    Preferred API Backend: 'Escolle o back-end que FreeTube utiliza para obter os datos. A API local é un extractor incluído. A API de Invidious require un servidor Invidious ao que se conectar.'
-    Fallback to Non-Preferred Backend on Failure: 'Cando a túa API preferida teña un problema, FreeTube tentará usar automaticamente a túa API non preferida como método alternativo cando estea activo.'
     Thumbnail Preference: 'Tódalas miniaturas de FreeTube substituiranse por un fotograma do vídeo, borroso ou oculto en lugar da miniatura predeterminada.'
-    Invidious Instance: 'A instancia de Invidious á que se conectará FreeTube para as chamadas da aplicacion.'
     Region for Trending: 'A rexión das tendencias permíteche escoller os vídeos máis populares nun Estado.'
     External Link Handling: "Escolla o comportamento predeterminado cando se fai clic nunha ligazón, que non se pode abrir en FreeTube.\nDe forma predeterminada, FreeTube abrirá a ligazón na que premeches no teu navegador predeterminado.\n"
     Open Deep Links In New Window: As URL enviadas a FreeTube, como as que proveñen de extensións do navegador ou argumentos da liña de comandos, ábrense nunha nova xanela.
   Player Settings:
-    Proxy Videos Through Invidious: 'Conectarase a Invidious para obter vídeos no canto de recorrer directamente a YouTube.'
     Default Media Format: 'Establece os formatos usados cando se reproduce un vídeo. Os formatos DASH poden reproducir calidades máis altas. Os formatos legados están limitados a un máximo de 360p, pero usan menos ancho de banda. Os formatos de audio son fluxos só de son.'
     Scroll Playback Rate Over Video Player: Mentres o cursor está sobre o vídeo, manteña premida a tecla Control (tecla Comando no Mac) e desprácese coa roda do rato cara adiante ou cara atrás para controlala velocidade da reprodución. Manteña premida a tecla Control (tecla Comando no Mac) e prema co botón esquerdo do rato para voltar rapidamente á taxa de reprodución predeterminada (1x a menos que o modificase na configuración).
     Skip by Scrolling Over Video Player: Usala roda de desprazamento para saltalo vídeo, estilo MPV.
@@ -960,9 +928,6 @@ Tooltips:
     UseDeArrowTitles: Substituír os títulos dos vídeos por títulos enviados polos usuarios a través de DeArrow.
     UseDeArrowThumbnails: Substituír as miniaturas dos vídeos por miniaturas de DeArrow.
 Local API Error (Click to copy): 'Erro de API local (Preme para copiar)'
-Invidious API Error (Click to copy): 'Erro de API Invidious (Preme para copiar)'
-Falling back to Invidious API: 'Recorrendo á API Invidious'
-Falling back to Local API: 'Recorrendo á API local'
 This video is unavailable because of missing formats. This can happen due to country unavailability.: 'Este vídeo non está dispoñible porque faltan formatos. Isto pode ocorrer debido á non dispoñibilidade do país.'
 Loop is now disabled: 'Reprodución en bucle desactivada'
 Loop is now enabled: 'Reprodución en bucle activada'
@@ -994,9 +959,7 @@ Search Bar:
 Are you sure you want to open this link?: Estás seguro de que queres abrir esta ligazón?
 Preferences: Preferencias
 External link opening has been disabled in the general settings: A apertura das ligazóns externas desactivouse na configuración xeral
-Default Invidious instance has been cleared: Borrouse a instancia predeterminada de Invidious
 Screenshot Error: Produciuse un erro na captura de pantalla. {error}
-Default Invidious instance has been set to {instance}: A instancia predeterminada de Invidious estableceuse en {instance}
 Clipboard:
   Copy failed: Produciuse un erro ao copialo no portapapeis
   Cannot access clipboard without a secure connection: Non se pode acceder ao portapapeis sen unha conexión segura

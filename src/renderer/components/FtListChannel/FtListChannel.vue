@@ -87,7 +87,6 @@ import { vSaferHtml } from '../../directives/vSaferHtml'
 
 import store from '../../store/index'
 
-import { youtubeImageUrlToInvidious } from '../../helpers/api/invidious'
 import { formatNumber, formatSubscriberCount } from '../../helpers/utils'
 
 const props = defineProps({
@@ -104,11 +103,6 @@ const props = defineProps({
     type: String,
     required: true
   }
-})
-
-/** @type {import('vue').ComputedRef<string>} */
-const currentInvidiousInstanceUrl = computed(() => {
-  return store.getters.getCurrentInvidiousInstanceUrl
 })
 
 /** @type {import('vue').ComputedRef<boolean>} */
@@ -135,11 +129,7 @@ let handle = null
 let description = ''
 let isGame = null
 
-if (process.env.SUPPORTS_LOCAL_API && props.data.dataSource === 'local') {
-  parseLocalData()
-} else {
-  parseInvidiousData()
-}
+parseLocalData()
 
 const formattedSubscriberCount = computed(() => {
   if (subscriberCount != null) {
@@ -176,26 +166,6 @@ function parseLocalData() {
 
   description = props.data.descriptionShort
   isGame = props.data.isGame
-}
-
-function parseInvidiousData() {
-  // Can be prefixed with `https://` or `//` (protocol relative)
-  /** @type {string} */
-  const thumbnailUrl = props.data.authorThumbnails[2].url
-
-  thumbnail = youtubeImageUrlToInvidious(thumbnailUrl, currentInvidiousInstanceUrl.value)
-
-  name = props.data.author
-  id = props.data.authorId
-  subscriberCount = props.data.subCount
-
-  if (props.data.channelHandle != null) {
-    handle = props.data.channelHandle
-  } else {
-    videoCount = props.data.videoCount
-  }
-
-  description = props.data.description
 }
 </script>
 

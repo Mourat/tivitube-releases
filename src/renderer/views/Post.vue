@@ -23,7 +23,6 @@
         :force-state="null"
         :is-post-comments="true"
         :channel-thumbnail="post.authorThumbnails[0].url"
-        :show-sort-by="backendPreference == 'local'"
       />
     </template>
   </div>
@@ -41,7 +40,6 @@ import CommentSection from '../components/CommentSection/CommentSection.vue'
 
 import store from '../store/index'
 
-import { getInvidiousCommunityPost } from '../helpers/api/invidious'
 import { getLocalCommunityPost } from '../helpers/api/local'
 import { copyToClipboard, showToast } from '../helpers/utils'
 
@@ -55,16 +53,6 @@ const authorId = ref('')
 const post = shallowRef(null)
 const isLoading = ref(true)
 
-/** @type {import('vue').ComputedRef<'invidious' | 'local'>} */
-const backendPreference = computed(() => {
-  return store.getters.getBackendPreference
-})
-
-/** @type {import('vue').ComputedRef<boolean>} */
-const backendFallback = computed(() => {
-  return store.getters.getBackendFallback
-})
-
 /** @type {import('vue').ComputedRef<boolean>} */
 const hideComments = computed(() => {
   return store.getters.getHideComments
@@ -74,11 +62,7 @@ onMounted(async () => {
   id.value = route.params.id
   authorId.value = route.query.authorId
 
-  if (!process.env.SUPPORTS_LOCAL_API || backendPreference.value === 'invidious') {
-    await loadDataInvidiousAsync()
-  } else {
-    await loadDataLocalAsync()
-  }
+  await loadDataLocalAsync()
 })
 
 function updateTitleAndRoute() {
@@ -109,33 +93,7 @@ async function loadDataLocalAsync() {
     showToast(`${errorMessage}: ${error}`, 10000, () => {
       copyToClipboard(error)
     })
-    if (backendPreference.value === 'local' && backendFallback.value) {
-      showToast(t('Falling back to Invidious API'))
-      await loadDataInvidiousAsync()
-    } else {
-      isLoading.value = false
-    }
-  }
-}
-
-async function loadDataInvidiousAsync() {
-  try {
-    post.value = await getInvidiousCommunityPost(id.value, authorId.value)
-    authorId.value = post.value.authorId
-    updateTitleAndRoute()
-  } catch (error) {
-    console.error(error)
-    const errorMessage = t('Invidious API Error (Click to copy)')
-    showToast(`${errorMessage}: ${error}`, 10000, () => {
-      copyToClipboard(error)
-    })
-
-    if (process.env.SUPPORTS_LOCAL_API && backendPreference.value === 'invidious' && backendFallback.value) {
-      showToast(t('Falling back to Local API'))
-      await loadDataLocalAsync()
-    } else {
-      isLoading.value = false
-    }
+    isLoading.value = false
   }
 }
 
@@ -144,10 +102,6 @@ watch(() => route.params.id, async () => {
   isLoading.value = true
   id.value = route.params.id
   authorId.value = route.query.authorId
-  if (!process.env.SUPPORTS_LOCAL_API || backendPreference.value === 'invidious') {
-    await loadDataInvidiousAsync()
-  } else {
-    await loadDataLocalAsync()
-  }
+  await loadDataLocalAsync()
 })
 </script>

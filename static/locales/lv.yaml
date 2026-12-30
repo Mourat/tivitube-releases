@@ -123,7 +123,6 @@ Trending:
   Trending: 'Pašlaik topā'
   Gaming: 'Spēles'
   Trending Tabs: 'Tendenču cilnes'
-Most Popular: 'Vispopulārākie'
 Playlists: 'Atskaņošanas saraksti'
 User Playlists:
   Your Playlists: 'Tavi atskaņošanas saraksti'
@@ -215,15 +214,10 @@ Settings:
   General Settings:
     General Settings: 'Vispārīgie'
     Check for Updates: 'Pārbaudīt atjauninājumus'
-    Fallback to Non-Preferred Backend on Failure: ''
     Enable Search Suggestions: 'Iespējo meklēšanas ieteikumus'
     Default Landing Page: 'Noklusējuma sākumlapa'
     Locale Preference: 'Vietas iestatījums'
     System Default: 'Sistēmas noklusējums'
-    Preferred API Backend:
-      Preferred API Backend: 'Vēlamā API aizmugure'
-      Local API: 'Vietējais API'
-      Invidious API: "Invidious API\uFEFF"
     Video View Type:
       Video View Type: 'Video skata veids'
       Grid: 'Režģis'
@@ -236,13 +230,6 @@ Settings:
       End: 'Video beigu kadrs'
       Hidden: 'Paslēpts'
       Blur: Aizmiglo
-    Current Invidious Instance: 'Pašreizējais Invidious gadījums'
-    The currently set default instance is {instance}: ''
-    No default instance has been set: ''
-    Current instance will be randomized on startup: 'Pašreizējais gadījums tiks nejaušots sāknējot'
-    Set Current Instance as Default: ''
-    Clear Default Instance: ''
-    View all Invidious instance information: 'Skatīt visu Invidious gadījuma informāciju'
     Region for Trending: 'Tendenču apgabals'
     #! List countries
     External Link Handling:
@@ -317,7 +304,6 @@ Settings:
     Play Next Video: 'Automātiski atskaņot ieteicamos video'
     Turn on Subtitles by Default: ''
     Autoplay Videos: 'Automātiski atskaņot video'
-    Proxy Videos Through Invidious: 'Starpniekot video caur Invidious'
     Autoplay Playlists: 'Automātiski atskaņot video no atskaņošanas saraksta'
     Enable Theatre Mode by Default: ''
     Scroll Volume Over Video Player: ''
@@ -410,7 +396,6 @@ Settings:
     Hide Comment Likes: 'Paslēpt komentāru vērtējumus'
     Hide Recommended Videos: 'Paslēpt ieteiktos video'
     Hide Trending Videos: 'Paslēpt tendenču video'
-    Hide Popular Videos: 'Paslēpt populāros video'
     Hide Playlists: 'Paslēpt sarakstus'
     Hide Live Chat: 'Paslēpt dzīvo čatu'
     Hide Active Subscriptions: 'Paslēp aktīvos abonementus'
@@ -544,8 +529,6 @@ About:
   AGPLv3: "AGPLv3\uFEFF"
 Profile:
   Profile Settings: 'Profila'
-  Toggle Profile List: 'Pārslēgt profilu sarakstu'
-  Profile Select: 'Izvēlēties profilu'
   Profile Filter: 'Profilu filtrs'
   All Channels: 'Visi kanāli'
   Profile Manager: 'Profilu pārvaldnieks'
@@ -566,7 +549,6 @@ Profile:
   Your default profile has been set to {profile}: ''
   Removed {profile} from your profiles: ''
   Your default profile has been changed to your primary profile: ''
-  '{profile} is now the active profile': '{profile} tagad ir aktīvais profils'
   Subscription List: 'Abonementu saraksts'
   Other Channels: 'Citi kanāli'
   '{number} selected': '{number} izvēlēts'
@@ -649,12 +631,8 @@ Video:
   Copy YouTube Link: 'Kopē YouTube saiti'
   Open YouTube Embedded Player: 'Atver YouTube iegulto atskaņotāju'
   Copy YouTube Embedded Player Link: 'Kopē YouTube iegultā atskaņotāja saiti'
-  Open in Invidious: 'Atver Invidious'
-  Copy Invidious Link: 'Kopē Invidious saiti'
   Open Channel in YouTube: 'Atver kanālu YouTube'
   Copy YouTube Channel Link: 'Kopē YouTube kanāla saiti'
-  Open Channel in Invidious: 'Atver kanālu Invidious'
-  Copy Invidious Channel Link: 'Kopē Invidious kanāla saiti'
   Views: 'Skatījumi'
   Loop Playlist: ''
   Shuffle Playlist: ''
@@ -670,10 +648,7 @@ Video:
   Live: 'Tiešraidē'
   Live Now: 'Tiešraidē tagad'
   Live Chat: 'Tiešraides čats'
-  Enable Live Chat: 'Iespējo tiešraides čatu'
-  Live Chat is currently not supported in this build.: ''
   Live chat is enabled. Chat messages will appear here once sent.: ''
-  'Live Chat is currently not supported with the Invidious API. A direct connection to YouTube is required.': ''
   'Live Chat is unavailable for this stream. It may have been disabled by the uploader.': ''
   Show Super Chat Comment: ''
   Scroll to Bottom: ''
@@ -755,9 +730,6 @@ Share:
   Copy Embed: ''
   Open Embed: ''
   # On Click
-  Invidious URL copied to clipboard: ''
-  Invidious Embed URL copied to clipboard: ''
-  Invidious Channel URL copied to clipboard: ''
   YouTube URL copied to clipboard: ''
   YouTube Embed URL copied to clipboard: ''
   YouTube Channel URL copied to clipboard: ''
@@ -794,14 +766,10 @@ Up Next: ''
 #Tooltips
 Tooltips:
   General Settings:
-    Preferred API Backend: ''
-    Fallback to Non-Preferred Backend on Failure: ''
     Thumbnail Preference: ''
-    Invidious Instance: ''
     Region for Trending: ''
     External Link Handling: |
   Player Settings:
-    Proxy Videos Through Invidious: ''
     Default Media Format: ''
     Scroll Playback Rate Over Video Player: ''
     Skip by Scrolling Over Video Player: ''
@@ -824,9 +792,6 @@ Tooltips:
 
 # Toast Messages
 Local API Error (Click to copy): ''
-Invidious API Error (Click to copy): ''
-Falling back to Invidious API: ''
-Falling back to Local API: ''
 This video is unavailable because of missing formats. This can happen due to country unavailability.: ''
 Unknown YouTube url type, cannot be opened in app: ''
 Loop is now disabled: ''
@@ -839,8 +804,6 @@ Playing Previous Video: 'Atskaņo iepriekšējo video'
 Playing Next Video Interval: 'Nekavējoties atskaņo nākamo video. Noklikšķiniet, lai atceltu. | Atskaņos nākamo video pēc {nextVideoInterval} sekundes. Noklikšķiniet, lai atceltu. | Atskaņos nākamo video pēc {nextVideoInterval} sekundēm. Noklikšķiniet, lai atceltu.'
 Canceled next video autoplay: ''
 
-Default Invidious instance has been set to {instance}: ''
-Default Invidious instance has been cleared: ''
 'The playlist has ended. Enable loop to continue playing': ''
 External link opening has been disabled in the general settings: ''
 Screenshot Success: ''

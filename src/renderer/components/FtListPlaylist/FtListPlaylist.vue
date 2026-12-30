@@ -169,45 +169,10 @@ const playlistPageLinkTo = computed(() => ({
   },
 }))
 
-/** @type {import('vue').ComputedRef<'local' | 'invidious'>} */
-const backendPreference = computed(() => store.getters.getBackendPreference)
-
-/** @type {import('vue').ComputedRef<string>} */
-const currentInvidiousInstanceUrl = computed(() => store.getters.getCurrentInvidiousInstanceUrl)
-
 if (isUserPlaylist.value) {
   parseUserData()
-} else if (props.data.dataSource === 'local') {
-  parseLocalData()
 } else {
-  parseInvidiousData()
-}
-
-function parseInvidiousData() {
-  title = props.data.title
-
-  thumbnail = props.data.playlistThumbnail
-    .replace('https://i.ytimg.com', currentInvidiousInstanceUrl.value)
-    .replace('hqdefault', 'mqdefault')
-
-  channelName = props.data.author
-  channelId = props.data.authorId
-  playlistId = props.data.playlistId
-  videoCount = props.data.videoCount
-
-  if (props.data.isPodcast === true) {
-    playlistTypeIcon = 'fa-podcast'
-  } else if (props.data.isAlbum === true) {
-    playlistTypeIcon = 'fa-music'
-  } else if (props.data.isCourse === true) {
-    playlistTypeIcon = 'fa-graduation-cap'
-  } else if (props.data.isShow === true) {
-    playlistTypeIcon = 'fa-tv'
-  }
-
-  if (props.data.proxyThumbnail === false) {
-    thumbnail = props.data.playlistThumbnail
-  }
+  parseLocalData()
 }
 
 function parseLocalData() {
@@ -234,11 +199,7 @@ function parseUserData() {
   title = props.data.playlistName
 
   if (props.data.videos.length > 0) {
-    const origin = backendPreference.value === 'invidious'
-      ? currentInvidiousInstanceUrl.value
-      : 'https://i.ytimg.com'
-
-    thumbnail = `${origin}/vi/${props.data.videos[0].videoId}/mqdefault.jpg`
+    thumbnail = `https://i.ytimg.com/vi/${props.data.videos[0].videoId}/mqdefault.jpg`
   }
 
   channelName = ''
@@ -296,12 +257,10 @@ const defaultPlayback = computed(() => store.getters.getDefaultPlayback)
 const enableChannelLinks = computed(() => !store.getters.getDisableChannelLinks)
 
 function handleExternalPlayer() {
-  if (process.env.IS_ELECTRON) {
-    window.ftElectron.openInExternalPlayer({
-      playlistId: playlistId,
-      playbackRate: defaultPlayback.value,
-    })
-  }
+  window.ftElectron.openInExternalPlayer({
+    playlistId: playlistId,
+    playbackRate: defaultPlayback.value,
+  })
 }
 </script>
 

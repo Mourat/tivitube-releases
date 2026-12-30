@@ -111,7 +111,6 @@ Trending:
   Trending Tabs: Популярні вкладки
   Gaming: Ігри
   Sports: Спорт
-Most Popular: 'Найпопулярніші'
 Playlists: 'Добірки'
 User Playlists:
   Your Playlists: 'Ваші добірки'
@@ -216,14 +215,9 @@ Settings:
   General Settings:
     General Settings: 'Загальні'
     Check for Updates: 'Перевіряти наявність оновлень'
-    Fallback to Non-Preferred Backend on Failure: 'Повернення до допоміжного бекенду у разі невдачі'
     Enable Search Suggestions: 'Увімкнути рекомендації пошуку'
     Default Landing Page: 'Типова головна сторінка'
     Locale Preference: 'Локальні налаштування'
-    Preferred API Backend:
-      Preferred API Backend: 'Головний API бекенд'
-      Local API: 'Локальний API'
-      Invidious API: 'Invidious API'
     Video View Type:
       Video View Type: 'Тип перегляду відео'
       Grid: 'Сітка'
@@ -238,14 +232,7 @@ Settings:
       Blur: Розмиття
     Region for Trending: 'Регіон для Популярних'
         #! List countries
-    View all Invidious instance information: Перегляд усіх відомостей про екземпляр Invidious
     System Default: За системними налаштуваннями
-    Clear Default Instance: Очистити типовий екземпляр
-    Set Current Instance as Default: Установити поточний екземпляр типовим
-    Current instance will be randomized on startup: Поточний випадковий екземпляр буде обрано під час запуску
-    No default instance has been set: Типовий екземпляр не встановлено
-    The currently set default instance is {instance}: Поточний встановлений типовим екземпляр — {instance}
-    Current Invidious Instance: Поточний екземпляр Invidious
     External Link Handling:
       No Action: Без дій
       Ask Before Opening Link: Запитувати, перш ніж відкрити посилання
@@ -380,7 +367,6 @@ Settings:
     Play Next Video: 'Автовідтворення рекомендованих відео'
     Turn on Subtitles by Default: 'Увімкнути субтитри за замовчуванням'
     Autoplay Videos: 'Автоматично запускати відео'
-    Proxy Videos Through Invidious: 'Проксі-відео через Invidious'
     Autoplay Playlists: 'Автовідтворювати відео з добірки'
     Enable Theatre Mode by Default: 'Типово увімкнути режим театру'
     Default Volume: 'Типова гучність'
@@ -478,7 +464,6 @@ Settings:
     Hide Comment Likes: 'Приховати вподобання коментарів'
     Hide Recommended Videos: 'Приховати рекомендовані відео'
     Hide Trending Videos: 'Приховати трендові відео'
-    Hide Popular Videos: 'Приховати популярні відео'
     Hide Live Chat: 'Приховати живий чат'
     Hide Active Subscriptions: Приховати активні підписки
     Hide Playlists: Приховати добірки
@@ -671,7 +656,6 @@ About:
   Please read the {roomRulesLink}: Будь ласка, прочитайте {roomRulesLink}
   FreeTube is made possible by {creditsPageLink}: FreeTube став можливим завдяки {creditsPageLink}
 Profile:
-  Profile Select: 'Вибір профілю'
   All Channels: 'Усі канали'
   Profile Manager: 'Керування профілями'
   Create New Profile: 'Створити новий профіль'
@@ -691,7 +675,6 @@ Profile:
   Your default profile has been set to {profile}: 'Типовим профілем встановлено {profile}'
   Removed {profile} from your profiles: '{profile} вилучено з профілів'
   Your default profile has been changed to your primary profile: 'Ваш типовий профіль змінено на основний'
-  '{profile} is now the active profile': '{profile} активний профіль зараз'
   Subscription List: 'Перелік підписок'
   Other Channels: 'Інші канали'
   '{number} selected': '{number} вибрано'
@@ -706,13 +689,11 @@ Profile:
 #On Channel Page
   Profile Filter: Фільтр профілю
   Profile Settings: Профіль
-  Toggle Profile List: Перемкнути список профілів
   Profile Name: Назва профілю
   Edit Profile Name: Змінити назву профілю
   Create Profile Name: Створити назву профілю
   Open Profile Dropdown: Відкрити спадне меню профілю
   Close Profile Dropdown: Закрити спадне меню профілю
-  Go To Profile Manager: Перейти до менеджера профілів
 Channel:
   Subscribe: 'Підписатися'
   Unsubscribe: 'Відписатися'
@@ -757,7 +738,6 @@ Channel:
     Hide Answers: Приховати відповіді
     Video hidden by FreeTube: Відео приховане FreeTube
     View Full Post: Переглянути повний пост
-    Viewing Posts Only Supported By Invidious: Перегляд постів підтримується лише через Invidious. Перейдіть до вкладки спільноти каналу, щоб переглядати контент без Invidious.
   Live:
     This channel does not currently have any live streams: Наразі на цьому каналі немає прямих трансляцій
     Live: Наживо
@@ -788,12 +768,8 @@ Video:
   Copy YouTube Link: 'Копіювати посилання youTube'
   Open YouTube Embedded Player: 'Відкрити вбудований програвач YouTube'
   Copy YouTube Embedded Player Link: 'Копіювати посилання вбудованого програвача YouTube'
-  Open in Invidious: 'Відкрито в Invidious'
-  Copy Invidious Link: 'Копіювати посилання Invidious'
   Open Channel in YouTube: 'Відкрити канал на YouTube'
   Copy YouTube Channel Link: 'Копіювати посилання на канал YouTube'
-  Open Channel in Invidious: 'Відкрити канал у Invidious'
-  Copy Invidious Channel Link: 'Копіювати посилання на канал Invidious'
   Views: 'Перегляди'
   Loop Playlist: 'Повторювати список відтворення'
   Shuffle Playlist: 'Перемішати список відтворення'
@@ -807,10 +783,7 @@ Video:
   Live: 'Наживо'
   Live Now: 'Зараз в етері'
   Live Chat: 'Чат в режимі реального часу'
-  Enable Live Chat: 'Увімкнути чат у реальному часі'
-  Live Chat is currently not supported in this build.: 'Чат в режимі реального часу наразі не підтримується в цій збірці.'
   Live chat is enabled. Chat messages will appear here once sent.: 'Чат увімкнено.  Повідомлення чату з''являться тут після надсилання.'
-  'Live Chat is currently not supported with the Invidious API. A direct connection to YouTube is required.': 'Чат в режимі реального часу наразі не підтримується API Invidious.  Потрібне пряме з''єднання з YouTube.'
   Published:
     In less than a minute: Менше ніж за хвилину
   Published on: 'Опубліковано'
@@ -947,9 +920,6 @@ Share:
   Copy Embed: 'Копіювати вбудоване'
   Open Embed: 'Відкрити вбудовуване'
   # On Click
-  Invidious URL copied to clipboard: 'URL-адресу Invidious скопійовано в буфер обміну'
-  Invidious Embed URL copied to clipboard: 'URL-адресу вбудовування Invidious скопійовано до буфера обміну'
-  Invidious Channel URL copied to clipboard: 'URL-адресу каналу Invidious скопійовано в буфер обміну'
   YouTube URL copied to clipboard: 'URL-адресу YouTube скопійовано до буфера обміну'
   YouTube Embed URL copied to clipboard: 'URL-адресу вбудовування YouTube скопійовано до буфера обміну'
   YouTube Channel URL copied to clipboard: 'URL-адресу каналу YouTube скопійовано до буфера обміну'
@@ -985,15 +955,11 @@ Up Next: 'Далі'
 #Tooltips
 Tooltips:
   General Settings:
-    Preferred API Backend: 'Виберіть сервер, який FreeTube використовує для отримання даних. Локальний API є вбудованим видобувачем. Для API Invidious потрібен сервер Invidious для з'' єднання.'
-    Fallback to Non-Preferred Backend on Failure: 'Коли бажаний API має проблеми, FreeTube автоматично спробує використовувати ваш не вибраний API як запасний метод, коли його увімкнено.'
     Thumbnail Preference: 'Усі ескізи у FreeTube будуть замінені на кадр з відео, розмитий або схований замість стандартного ескізу.'
-    Invidious Instance: 'Сервер Invidious, до якого FreeTube підключатиметься для виконання запитів API. Зміни цього параметра застосовуються лише до поточного вікна, якщо не встановити цей сервер як типовий.'
     Region for Trending: 'Регіон популярного дозволяє вам вибрати популярні відео країни, які ви хочете бачити.'
     External Link Handling: "Визначте типову поведінку, коли натиснено на посилання, яке не можна відкрити у FreeTube.\nТипово FreeTube відкриває натиснуте посилання у вашому типовому переглядачі.\n"
     Open Deep Links In New Window: URL-адреси, передані в FreeTube, наприклад через розширення для браузера або аргументи командного рядка, відкриваються в новому вікні.
   Player Settings:
-    Proxy Videos Through Invidious: 'Під’єднається до Invidious, щоб дивитися відео, а не встановлювати пряме з’єднання з YouTube.'
     Default Media Format: 'Встановіть формати, що використовуються при відтворенні відео. Формати DASH підтримують вищі якості. Старі формати обмежені максимальним роздільною здатністю 360p, але використовують менше пропускної здатності. Аудіоформати — це потоки тільки з аудіо.'
     Scroll Playback Rate Over Video Player: Поки курсор знаходиться над відео, натисніть і утримуйте клавішу Control (клавіша Command на Mac) і прокрутіть коліщатко миші вперед або назад, щоб контролювати швидкість відтворення. Натисніть і утримуйте клавішу Control (клавіша Command на Mac) і клацніть лівою кнопкою миші, щоб швидко повернутися до типової швидкості відтворення (1x, якщо вона не була змінена в налаштуваннях).
     Skip by Scrolling Over Video Player: Використовувати колесо прокрутки для прокручування відео в стилі MPV.
@@ -1021,9 +987,6 @@ Tooltips:
     UseDeArrowTitles: Замінити назви відео на надіслані користувачем назви з DeArrow.
     UseDeArrowThumbnails: Замінити ескізи відео на ескізи з DeArrow.
 Local API Error (Click to copy): 'Помилка локального API (натисніть, щоб скопіювати)'
-Invidious API Error (Click to copy): 'Помилка Invidious API (натисніть, щоб скопіювати)'
-Falling back to Invidious API: 'Повернення до API Invidious'
-Falling back to Local API: 'Повернення до локального API'
 This video is unavailable because of missing formats. This can happen due to country unavailability.: 'Це відео недоступне через відсутність форматів. Це може статися через недоступність країни.'
 Loop is now disabled: 'Цикл вимкнено'
 Loop is now enabled: 'Цикл увімкнено'
@@ -1041,8 +1004,6 @@ Playing Next Video Interval: Відтворення наступного від�
 More: Докладніше
 Unknown YouTube url type, cannot be opened in app: Невідомий тип URL-адреси YouTube, не вдається відкрити в додатку
 Open New Window: Відкрити нове вікно
-Default Invidious instance has been cleared: Типовий екземпляр Invidious очищено
-Default Invidious instance has been set to {instance}: 'Типовим екземпляром Invidious встановлено {instance}'
 Search Bar:
   Clear Input: Очистити поле
   Remove: Видалити

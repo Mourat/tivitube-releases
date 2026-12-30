@@ -112,7 +112,6 @@ Trending:
   Gaming: Jokoak
   Trending Tabs: Joeren fitxak
   Sports: Kirolak
-Most Popular: 'Ikusienak'
 Playlists: 'Erreprodukzio-zerrendak'
 User Playlists:
   Your Playlists: 'Zure erreprodukzio-zerrendak'
@@ -217,14 +216,9 @@ Settings:
   General Settings:
     General Settings: 'Orokorra'
     Check for Updates: 'Bilatu eguneraketak'
-    Fallback to Non-Preferred Backend on Failure: 'Hutsegitean, joan hobetsi gabeko motorrera'
     Enable Search Suggestions: 'Gaitu bilaketa-iradokizunak'
     Default Landing Page: 'Lehenetsitako hasierako orria'
     Locale Preference: 'Tokiko hobespena'
-    Preferred API Backend:
-      Preferred API Backend: 'API motor hobetsia'
-      Local API: 'Tokiko APIa'
-      Invidious API: 'Invidious APIa'
     Video View Type:
       Video View Type: 'Bideo-ikuspegi mota'
       Grid: 'Sareta'
@@ -237,21 +231,14 @@ Settings:
       End: 'Bukaera'
       Hidden: Ezkutatuta
       Blur: Lausotzea
-    View all Invidious instance information: 'Ikusi Invidious instantzia guztien informazioa'
     Region for Trending: 'Joeren eskualdea'
         #! List countries
-    The currently set default instance is {instance}: 'Une honetan ezarritako instantzia lehenetsia {instance} da'
-    Current Invidious Instance: Oraingo Invidious instantzia
     External Link Handling:
       External Link Handling: Kanpo esteken kudeaketa
       Open Link: Ireki esteka
       Ask Before Opening Link: Galdetu esteka ireki aurretik
       No Action: Ekintzarik ez
-    Set Current Instance as Default: Ezarri uneko instantzia lehenetsi gisa
     System Default: Sistemak lehenetsitakoa
-    No default instance has been set: Ez da instantzia lehenetsirik ezarri
-    Current instance will be randomized on startup: Uneko instantzia ausaz banatuko da abiaraztean
-    Clear Default Instance: Garbitu lehenetsitako instantzia
     Auto Load Next Page:
       Tooltip: Kargatu orri eta iruzkin gehigarriak automatikoki.
       Label: Kargatu automatikoki hurrengo orria
@@ -381,7 +368,6 @@ Settings:
     Play Next Video: 'Automatikoki erreproduzitu gomendatutako bideoak'
     Turn on Subtitles by Default: 'Gaitu azpitituluak lehenespenez'
     Autoplay Videos: 'Hasi bideoak erreproduzitzen automatikoki'
-    Proxy Videos Through Invidious: 'Erabili Invidious proxy gisa'
     Autoplay Playlists: 'Automatikoki erreproduzitu erreprodukzio-zerrendak'
     Enable Theatre Mode by Default: 'Gaitu antzerki modua lehenespenez'
     Default Volume: 'Lehenetsitako bolumena'
@@ -479,7 +465,6 @@ Settings:
     Hide Comment Likes: 'Ezkutatu iruzkinen atsegiteak'
     Hide Recommended Videos: 'Ezkutatu gomendatutako bideoak'
     Hide Trending Videos: 'Ezkutatu bideo ikusienak'
-    Hide Popular Videos: 'Ezkutatu bideo ospetsuak'
     Hide Playlists: 'Ezkutatu erreprodukzio-zerrendak'
     Hide Live Chat: 'Ezkutatu zuzeneko txata'
     Hide Active Subscriptions: 'Ezkutatu harpidetza aktiboak'
@@ -672,7 +657,6 @@ About:
   Please read the {roomRulesLink}: Mesedez, irakurri {roomRulesLink}
   FreeTube is made possible by {creditsPageLink}: FreeTube {creditsPageLink}-ri esker posible da
 Profile:
-  Profile Select: 'Hautatu profila'
   Profile Filter: 'Profil-iragazkia'
   All Channels: 'Kanal guztiak'
   Profile Manager: 'Profil-kudeatzailea'
@@ -693,7 +677,6 @@ Profile:
   Your default profile has been set to {profile}: 'Zure lehenetsitako profila {profile} gisa ezarri da'
   Removed {profile} from your profiles: '{profile} ezabatu berri da zure profiletatik'
   Your default profile has been changed to your primary profile: 'Profil lehenetsia zure profil nagusi gisa ezarri da'
-  '{profile} is now the active profile': '{profile} da profil aktibo berria'
   Subscription List: 'Harpidetzen zerrenda'
   Other Channels: 'Beste kanalak'
   '{number} selected': '{number} hautatu da'
@@ -709,11 +692,9 @@ Profile:
   Profile Settings: Profila
   Close Profile Dropdown: Itxi profilen goitibeherakoa
   Open Profile Dropdown: Ireki profilen goitibeherakoa
-  Toggle Profile List: Aldatu profilen zerrenda
   Edit Profile Name: Editatu profil-izena
   Create Profile Name: Sortu profil-izena
   Profile Name: Profil-izena
-  Go To Profile Manager: Joan Profilen kudeatzailera
 Channel:
   Subscribe: 'Harpidetu'
   Unsubscribe: 'Kendu harpidetza'
@@ -761,7 +742,6 @@ Channel:
     Reveal Answers: Erakutsi erantzunak
     Video hidden by FreeTube: FreeTubek ezkutatutako bideoa
     View Full Post: Ikusi mezu osoa
-    Viewing Posts Only Supported By Invidious: Argitalpenak ikustea Invidious-ek soilik onartzen du. Zoaz kanal baten komunitatearen fitxara bertan edukia ikusteko Invidious gabe.
   Channel Tabs: Kanalaren fitxak
   This channel does not allow searching: Kanal honek ez du bilaketarik onartzen
   Live:
@@ -792,12 +772,8 @@ Video:
   Copy YouTube Link: 'Kopiatu Youtuberen esteka'
   Open YouTube Embedded Player: 'Ireki Youtuberen erreproduzitzaile integratua'
   Copy YouTube Embedded Player Link: 'Kopiatu Youtuberen erreproduzitzaile integratuaren esteka'
-  Open in Invidious: 'Ireki Invidiousen'
-  Copy Invidious Link: 'Kopiatu Invidiousen esteka'
   Open Channel in YouTube: 'Ireki kanala Youtuben'
   Copy YouTube Channel Link: 'Kopiatu Youtubeko kanalaren esteka'
-  Open Channel in Invidious: 'Ireki kanala Invidiousen'
-  Copy Invidious Channel Link: 'Kopiatu Invidiouseko kanalaren esteka'
   Views: 'Ikustaldiak'
   Loop Playlist: 'Erreprodukzio-zerrenda begiztan'
   Shuffle Playlist: 'Erreprodukzio-zerrendaren nahastea'
@@ -811,10 +787,7 @@ Video:
   Live: 'Zuzenekoak'
   Live Now: 'Uneko zuzenekoak'
   Live Chat: 'Zuzenekoaren txata'
-  Enable Live Chat: 'Gaitu zuzeneko txata'
-  Live Chat is currently not supported in this build.: 'Zuzeneko txata ez da oraindik onartzen konpilazio honetan.'
   Live chat is enabled. Chat messages will appear here once sent.: 'Zuzeneko txata gaituta dago. Txat-mezuak bidalitakoan hemen agertuko dira.'
-  'Live Chat is currently not supported with the Invidious API. A direct connection to YouTube is required.': 'Zuzeneko txata ez da onartzen Invidious APIarekin. Beharrezkoa da  YouTubera zuzenean konektatzea.'
   Published:
     In less than a minute: Minutu bat baino gutxiagoan
   Published on: 'Noiz argitaratua'
@@ -948,9 +921,6 @@ Share:
   Copy Embed: 'Kopiatu integratuta'
   Open Embed: 'Ireki integratuta'
   # On Click
-  Invidious URL copied to clipboard: 'Invidiousen URLa arbelean kopiatu da'
-  Invidious Embed URL copied to clipboard: 'Invidiousen URL integratua arbelera kopiatu da'
-  Invidious Channel URL copied to clipboard: 'Invidiousen kanalaren URLa arbelera kopiatu da'
   YouTube URL copied to clipboard: 'Youtuberen URLa arbelean kopiatu da'
   YouTube Embed URL copied to clipboard: 'Youtuberen URL integratua arbelean kopiatu da'
   YouTube Channel URL copied to clipboard: 'Youtuberen kanalaren URLa arbelean kopiatu da'
@@ -987,15 +957,11 @@ Up Next: 'Hurrengoa'
 #Tooltips
 Tooltips:
   General Settings:
-    Preferred API Backend: 'Aukeratu FreeTubek datuak lortzeko erabiltzen duen motorra. Tokiko APIa integratutako erauzgailua da. Invidious APIak Invidious zerbitzari bat behar du konektatzeko.'
-    Fallback to Non-Preferred Backend on Failure: 'Zure hobetsitako APIak arazoren bat duenean, FreeTube automatikoki saiatuko da hobetsi ez den APIa erabiltzen ordezko metodo gisa, posible denean.'
     Thumbnail Preference: 'FreeTubeko miniatura guztiak bideoaren fotograma batekin ordezkatuko dira, lausotuta edo ezkutatuta, lehenetsitako miniaturaren ordez.'
-    Invidious Instance: 'FreeTube API deietarako konektatuko den Invidious instantzia. Ezarpen honen aldaketek uneko leihoari soilik eragiten diote, instantzia hau lehenetsi gisa ezartzen ez baduzu.'
     Region for Trending: 'Joeren eskualdeak aukera ematen dizu bistaratu nahi dituzun herrialdeko joerako bideoak hautatzeko.'
     External Link Handling: "Lehenetsitako portaera hautatu, Freetuben ireki ezin den esteka bat klikatua izan denean.\nLehentasunez, Freetubek lehenetsitako nabigatazailean irekiko du klikatutako esteka.\n"
     Open Deep Links In New Window: FreeTubera pasatzen diren URLak, birbideratzeko arakatzailearen luzapenek edo komando-lerroko argumentuek, leiho berri batean irekiko dira.
   Player Settings:
-    Proxy Videos Through Invidious: 'Bideoak hornitzeko Invidiousera konektatuko da, YouTubera zuzeneko konexioa egin beharrean.'
     Default Media Format: 'Ezarri bideo bat erreproduzitzean erabiliko diren formatuak. DASH formatuek kalitate handiagoak erreproduzi ditzakete. Legatu diren formatuek gehienez 360p-ra mugatuta daude, baina banda-zabalera gutxiago erabiltzen dute. Audio formatuak audio-jarioak soilik dira.'
     Scroll Playback Rate Over Video Player: Kursorea bideoaren gainean denean, kontrol tekla sakatu eta mantendu (Komando tekla MACetan) eta saguaren gurpila aurrera eta atzera mugiarazi erreprodukzio tasa kontrolatzeko. Kontrol tekla sakatu eta mantendu (Komando tekla MACetan) eta ondoren saguaren ezkerreko botoia sakatu, lehenetsitako erreprodukzio tasara itzultzeko (1x baldin eta ezarpenetan aldaketarik egin ez bada).
     Skip by Scrolling Over Video Player: Erabili korritze-gurpila bideoa saltatzeko, MPV estiloa.
@@ -1023,9 +989,6 @@ Tooltips:
     UseDeArrowThumbnails: Ordeztu bideoaren miniaturak DeArrow-en miniaturaz.
     UseDeArrowTitles: Ordeztu bideoen izenburuak DeArrow-en erabiltzaileek bidalitako tituluekin.
 Local API Error (Click to copy): 'Tokiko APIak huts egin du (klikatu kopiatzeko)'
-Invidious API Error (Click to copy): 'Individious APIak huts egin du (klikatu kopiatzeko)'
-Falling back to Invidious API: 'Individious APIra itzultzen'
-Falling back to Local API: 'Tokiko APIra itzultzen'
 This video is unavailable because of missing formats. This can happen due to country unavailability.: 'Bideo hau ez dago erabilgarri, zenbait formatu eskas baitira. Honakoa zure herrialdean erabilgarri ez dagoelako gerta daiteke.'
 Loop is now disabled: 'Etengabeko erreprodukzioa desaktibatu egin da'
 Loop is now enabled: 'Etengabeko ereprodukzioa aktibatu egin da'
@@ -1047,8 +1010,6 @@ Search Bar:
   Search: Bilatu
 Are you sure you want to open this link?: Ziur al zaude esteka hau ireki nahi duzula?
 Open New Window: Ireki leiho berria
-Default Invidious instance has been set to {instance}: 'Lehenetsitako Individious instantzia {instance} gisa ezarri da'
-Default Invidious instance has been cleared: Lehenetsitako Individious instantzia ezabatu egin da
 External link opening has been disabled in the general settings: Kanpo estekak irekitzea desaktibatu egin da ezarpen orokorretan
 Unknown YouTube url type, cannot be opened in app: Youtubeko URL mota ezezaguna, ezin da aplikazioan ireki
 Screenshot Success: Pantaila-argazkia gorde da

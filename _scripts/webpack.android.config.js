@@ -18,7 +18,7 @@ config.output.copy = [
   {
     from: 'static',
     to: 'static',
-    globOptions: { ignore: ['**/.*', 'static/{locales,tabs,pwabuilder-sw.js,manifest.json}'] }
+    globOptions: { ignore: ['**/.*', 'static/{locales,tabs}'] }
   },
   { from: 'dist/botGuardScript.js', to: '.' }
 ]
@@ -34,7 +34,6 @@ Object.assign(config.plugins.find(plugin => plugin instanceof webpack.DefinePlug
 config.plugins.push(new webpack.ProvidePlugin({ Buffer: ['buffer/', 'Buffer'], process: 'process/browser.js' }))
 
 Object.assign(config.resolve.alias, {
-  DB_HANDLERS_ELECTRON_RENDERER_OR_WEB$: path.join(__dirname, '../src/datastores/handlers/web.js'),
   electron$: android('electron.js'),
   fs$: android('fs.js'),
   path$: android('path.js')

@@ -3,7 +3,6 @@ import { createStore } from 'vuex'
 
 import account from './modules/account'
 import history from './modules/history'
-import invidious from './modules/invidious'
 import playlists from './modules/playlists'
 import profiles from './modules/profiles'
 import settings from './modules/settings'
@@ -16,7 +15,6 @@ export default createStore({
   modules: {
     account,
     history,
-    invidious,
     playlists,
     profiles,
     settings,

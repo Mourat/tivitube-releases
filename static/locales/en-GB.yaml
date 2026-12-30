@@ -111,7 +111,6 @@ Trending:
   Trending Tabs: Trending Tabs
   Gaming: Gaming
   Sports: Sports
-Most Popular: 'Most Popular'
 Playlists: 'Playlists'
 User Playlists:
   Your Playlists: 'Your playlists'
@@ -216,14 +215,9 @@ Settings:
   General Settings:
     General Settings: 'General'
     Check for Updates: 'Check for updates'
-    Fallback to Non-Preferred Backend on Failure: 'Revert to non-preferred backend on failure'
     Enable Search Suggestions: 'Enable search suggestions'
     Default Landing Page: 'Default landing page'
     Locale Preference: 'Language preference'
-    Preferred API Backend:
-      Preferred API Backend: 'Preferred API backend'
-      Local API: 'Local API'
-      Invidious API: 'Invidious API'
     Video View Type:
       Video View Type: 'Video View Type'
       Grid: 'Grid'
@@ -238,14 +232,7 @@ Settings:
       Hidden: Hidden
     Region for Trending: 'Region for trending'
         #! List countries
-    View all Invidious instance information: View all Invidious instance information
     System Default: System default
-    Clear Default Instance: Clear default instance
-    Set Current Instance as Default: Set current instance as default
-    Current instance will be randomized on startup: Current instance will be randomised on Startup
-    No default instance has been set: No default instance has been set
-    The currently set default instance is {instance}: The currently set default instance is {instance}
-    Current Invidious Instance: Current Invidious Instance
     External Link Handling:
       No Action: No action
       Ask Before Opening Link: Ask before opening link
@@ -380,7 +367,6 @@ Settings:
     Play Next Video: 'Autoplay Recommended Videos'
     Turn on Subtitles by Default: 'Enable Subtitles by Default'
     Autoplay Videos: 'Start Videos Automatically'
-    Proxy Videos Through Invidious: 'Proxy Videos Through Invidious'
     Autoplay Playlists: 'Autoplay Playlist Videos'
     Enable Theatre Mode by Default: 'Enable Theatre Mode by Default'
     Scroll Volume Over Video Player: 'Scroll Volume Over Video Player'
@@ -533,7 +519,6 @@ Settings:
     Playlists have been successfully imported: 1/{total} playlist has been successfully imported | {count}/{total} playlists have been successfully imported
   Distraction Free Settings:
     Hide Live Chat: Hide Live Chat
-    Hide Popular Videos: Hide Popular Videos
     Hide Trending Videos: Hide Trending Videos
     Hide Recommended Videos: Hide Recommended Videos
     Hide Comment Likes: Hide Comment Likes
@@ -674,7 +659,6 @@ About:
   FreeTube is made possible by {creditsPageLink}: FreeTube is made possible by {creditsPageLink}
 Profile:
   Profile Settings: Profile
-  Profile Select: 'Profile Select'
   All Channels: 'All Channels'
   Profile Manager: 'Profile Manager'
   Create New Profile: 'Create New Profile'
@@ -694,7 +678,6 @@ Profile:
   Your default profile has been set to {profile}: 'Your default profile has been set to {profile}'
   Removed {profile} from your profiles: 'Removed {profile} from your profiles'
   Your default profile has been changed to your primary profile: 'Your default profile has been changed to your primary profile'
-  '{profile} is now the active profile': '{profile} is now the active profile'
   Subscription List: 'Subscription List'
   Other Channels: 'Other Channels'
   Select All: 'Select All'
@@ -708,13 +691,11 @@ Profile:
 #On Channel Page
   Profile Filter: Profile Filter
   '{number} selected': '{number} selected'
-  Toggle Profile List: Toggle profile list
   Create Profile Name: Create profile name
   Profile Name: Profile name
   Edit Profile Name: Edit profile name
   Open Profile Dropdown: Open profile dropdown
   Close Profile Dropdown: Close profile dropdown
-  Go To Profile Manager: Go to Profile Manager
 Channel:
   Subscribe: 'Subscribe'
   Unsubscribe: 'Unsubscribe'
@@ -759,7 +740,6 @@ Channel:
     votes: '{votes} votes'
     Video hidden by FreeTube: Video hidden by FreeTube
     View Full Post: View Full Post
-    Viewing Posts Only Supported By Invidious: Viewing Posts is only supported by Invidious. Head to a channel's community tab to view content there without Invidious.
   Live:
     This channel does not currently have any live streams: This channel does not currently have any live streams
     Live: Live
@@ -790,8 +770,6 @@ Video:
   Copy YouTube Link: 'Copy YouTube Link'
   Open YouTube Embedded Player: 'Open YouTube Embedded Player'
   Copy YouTube Embedded Player Link: 'Copy YouTube Embedded Player Link'
-  Open in Invidious: 'Open in Invidious'
-  Copy Invidious Link: 'Copy Invidious Link'
   Views: 'Views'
   Loop Playlist: 'Loop Playlist'
   Shuffle Playlist: 'Shuffle Playlist'
@@ -805,18 +783,13 @@ Video:
   Live: 'Live'
   Live Now: 'Live Now'
   Live Chat: 'Live Chat'
-  Enable Live Chat: 'Enable Live Chat'
-  Live Chat is currently not supported in this build.: 'Live Chat is currently not supported in this build.'
   Live chat is enabled. Chat messages will appear here once sent.: 'Live chat is enabled.  Chat messages will appear here once sent.'
-  'Live Chat is currently not supported with the Invidious API. A direct connection to YouTube is required.': 'Live Chat is currently not supported with the Invidious API.  A direct connection to YouTube is required.'
   Published:
     In less than a minute: In less than a minute
   Published on: 'Published on'
 #& Videos
   Started streaming on: Started streaming on
   Streamed on: Streamed on
-  Copy Invidious Channel Link: Copy the link of this Invidious Channel
-  Open Channel in Invidious: Open this Channel in Invidious
   Copy YouTube Channel Link: Copy the Link of this YouTube Channel
   Open Channel in YouTube: Open this Channel in YouTube
   Video has been removed from your saved list: Video has been removed from your saved list
@@ -949,12 +922,9 @@ Share:
   Copy Embed: 'Copy Embed'
   Open Embed: 'Open Embed'
   # On Click
-  Invidious URL copied to clipboard: 'Invidious URL copied to clipboard'
-  Invidious Embed URL copied to clipboard: 'Invidious Embed URL copied to clipboard'
   YouTube URL copied to clipboard: 'YouTube URL copied to clipboard'
   YouTube Embed URL copied to clipboard: 'YouTube Embed URL copied to clipboard'
   YouTube Channel URL copied to clipboard: YouTube Channel URL copied to clipboard
-  Invidious Channel URL copied to clipboard: Invidious Channel URL copied to clipboard
   Share Post: Share Post
 Mini Player: 'Mini Player'
 Comments:
@@ -985,9 +955,6 @@ Description:
 
 # Toast Messages
 Local API Error (Click to copy): 'Local API Error (Click to copy)'
-Invidious API Error (Click to copy): 'Invidious API Error (Click to copy)'
-Falling back to Invidious API: 'Falling back to Invidious API'
-Falling back to Local API: 'Falling back to Local API'
 Loop is now disabled: 'Loop is now disabled'
 Loop is now enabled: 'Loop is now enabled'
 Shuffle is now disabled: 'Shuffle is now disabled'
@@ -1007,15 +974,11 @@ Tooltips:
     Fetch Automatically: When enabled, FreeTube will automatically fetch your subscription feed on startup and when a new window is opened.
   Player Settings:
     Default Media Format: Set the formats used when a video plays. DASH formats can play higher qualities. Legacy formats are limited to a max of 360p but use less bandwidth. Audio formats are audio only streams.
-    Proxy Videos Through Invidious: Will connect to Invidious to serve videos instead of making a direct connection to YouTube.
     Scroll Playback Rate Over Video Player: While the cursor is over the video, press and hold the Control key (Command Key on Mac) and scroll the mouse wheel forwards or backwards to control the playback rate. Press and hold the Control key (Command Key on Mac) and left click the mouse to quickly return to the default playback rate (1x unless it has been changed in the settings).
     Skip by Scrolling Over Video Player: Use the scroll wheel to skip through the video, MPV style.
   General Settings:
     Region for Trending: The region of trends allows you to pick which country’s trending videos you want to have displayed.
-    Invidious Instance: The Invidious instance that FreeTube will connect to for API calls.
     Thumbnail Preference: All thumbnails throughout FreeTube will be replaced with a frame of the video, blurred or hidden instead of the default thumbnail.
-    Fallback to Non-Preferred Backend on Failure: When your preferred API has a problem, FreeTube will automatically attempt to use your non-preferred API as a fallback method when enabled.
-    Preferred API Backend: Choose the back-end that FreeTube uses to obtain data. The local API is a built-in extractor. The Invidious API requires an Invidious server to connect to.
     External Link Handling: "Choose the default behaviour when a link, which cannot be opened in FreeTube, is clicked.\nBy default FreeTube will open the clicked link in your default browser.\n"
     Open Deep Links In New Window: URLs passed to FreeTube, such as by redirect browser extensions or command line arguments, are opened in a new window.
   External Player Settings:
@@ -1039,8 +1002,6 @@ Playing Next Video Interval: Playing next video in no time. Click to cancel. | P
 More: More
 Unknown YouTube url type, cannot be opened in app: Unknown YouTube url type, cannot be opened in app
 Open New Window: Open New Window
-Default Invidious instance has been cleared: Default Invidious instance has been cleared
-Default Invidious instance has been set to {instance}: Default Invidious instance has been set to {instance}
 Search Bar:
   Clear Input: Clear input
   Remove: Remove

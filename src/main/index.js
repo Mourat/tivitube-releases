@@ -104,9 +104,6 @@ function runApp() {
 
   const ROOT_APP_URL = process.env.NODE_ENV === 'development' ? 'http://localhost:9080/index.html' : 'app://bundle/index.html'
 
-  let backendPreference = 'local'
-  let backendFallback = true
-
   /**
    * The menus of the main process have no translations of their own
    * @param {string} english
@@ -150,7 +147,7 @@ function runApp() {
       }
     ],
     // only show the copy link entry for external links and the /playlist, /channel and /watch in-app URLs
-    // the /playlist, /channel and /watch in-app URLs get transformed to their equivalent YouTube or Invidious URLs
+    // the /playlist, /channel and /watch in-app URLs get transformed to their equivalent YouTube URLs
     append: (defaultActions, parameters, webContents) => {
       let visible = false
       const urlParts = parameters.linkURL.split('#')
@@ -186,14 +183,8 @@ function runApp() {
         }
       }
 
-      const transformURL = (toYouTube) => {
-        let origin
-
-        if (toYouTube) {
-          origin = 'https://www.youtube.com'
-        } else {
-          origin = 'https://redirect.invidious.io'
-        }
+      const transformURL = () => {
+        const origin = 'https://www.youtube.com'
 
         const [path, query] = urlParts[1].split('?')
         const [route, id] = path.split('/').filter(p => p)
@@ -206,13 +197,7 @@ function runApp() {
           case 'hashtag':
             return `${origin}/hashtag/${id}`
           case 'watch': {
-            let url
-
-            if (toYouTube) {
-              url = new URL(`https://youtu.be/${id}`)
-            } else {
-              url = new URL(`https://redirect.invidious.io/watch?v=${id}`)
-            }
+            const url = new URL(`https://youtu.be/${id}`)
 
             if (query) {
               const params = new URLSearchParams(query)
@@ -241,11 +226,7 @@ function runApp() {
               const authorId = new URLSearchParams(query).get('authorId')
 
               if (authorId) {
-                if (toYouTube) {
-                  return `${origin}/channel/${authorId}/community?lb=${id}`
-                } else {
-                  return `${origin}/post/${id}?ucid=${authorId}`
-                }
+                return `${origin}/channel/${authorId}/community?lb=${id}`
               }
             }
 
@@ -268,14 +249,7 @@ function runApp() {
           label: menuText('Copy YouTube Link', 'Копировать ссылку на YouTube'),
           visible: visible && isInAppUrl,
           click: async () => {
-            await copy(transformURL(true))
-          }
-        },
-        {
-          label: 'Copy Invidious Link',
-          visible: visible && isInAppUrl && (backendPreference === 'invidious' || backendFallback),
-          click: async () => {
-            await copy(transformURL(false))
+            await copy(transformURL())
           }
         },
         // Only show search in new window for
@@ -568,12 +542,6 @@ function runApp() {
           case 'proxyPort':
             proxyPort = doc.value
             break
-          case 'backendFallback':
-            backendFallback = doc.value
-            break
-          case 'backendPreference':
-            backendPreference = doc.value
-            break
           case 'hideToTrayOnMinimize':
             if (isTrayOnMinimizeSupported) {
               trayOnMinimize = doc.value
@@ -678,12 +646,6 @@ function runApp() {
       } else if (urlObj.origin === 'https://ipwho.is') {
         // Fix the CORS error with the proxy test button
         requestHeaders = {}
-      } else if (webContents) {
-        const invidiousAuthorization = invidiousAuthorizations.get(webContents.id)
-
-        if (invidiousAuthorization && url.startsWith(invidiousAuthorization.url)) {
-          requestHeaders.Authorization = invidiousAuthorization.authorization
-        }
       }
 
       // eslint-disable-next-line n/no-callback-literal
@@ -719,7 +681,7 @@ function runApp() {
       const imageCache = new ImageCache()
 
       protocol.handle('imagecache', (request) => {
-        const [requestUrl, rawWebContentsId] = request.url.split('#')
+        const [requestUrl] = request.url.split('#')
 
         return new Promise((resolve, reject) => {
           const url = decodeURIComponent(requestUrl.substring(13))
@@ -732,22 +694,9 @@ function runApp() {
             return
           }
 
-          let headers
-
-          if (rawWebContentsId) {
-            const invidiousAuthorization = invidiousAuthorizations.get(parseInt(rawWebContentsId))
-
-            if (invidiousAuthorization && url.startsWith(invidiousAuthorization.url)) {
-              headers = {
-                Authorization: invidiousAuthorization.authorization
-              }
-            }
-          }
-
           const newRequest = net.request({
             method: request.method,
-            url,
-            headers
+            url
           })
 
           // Electron doesn't allow certain headers to be set:
@@ -1774,21 +1723,6 @@ function runApp() {
     await asyncFs.writeFile(filePath, new Uint8Array(value))
   })
 
-  /** @type {Map<number, { url: string, authorization: string }>} */
-  const invidiousAuthorizations = new Map()
-
-  ipcMain.on(IpcChannels.SET_INVIDIOUS_AUTHORIZATION, (event, authorization, url) => {
-    if (!isFreeTubeUrl(event.senderFrame.url)) {
-      return
-    }
-
-    if (!authorization) {
-      invidiousAuthorizations.delete(event.sender.id)
-    } else if (typeof authorization === 'string' && typeof url === 'string') {
-      invidiousAuthorizations.set(event.sender.id, { authorization, url })
-    }
-  })
-
   function updateThemeSource(baseTheme) {
     nativeTheme.themeSource = LIGHT_BASE_THEMES.includes(baseTheme)
       ? 'light'
@@ -1827,16 +1761,7 @@ function runApp() {
           )
           switch (data._id) {
             // Update app menu on related setting update
-            case 'backendFallback':
-              backendFallback = data.value
-              await setMenu()
-              break
-            case 'backendPreference':
-              backendPreference = data.value
-              await setMenu()
-              break
             case 'hideTrendingVideos':
-            case 'hidePopularVideos':
             case 'hidePlaylists':
               await setMenu()
               break
@@ -2413,12 +2338,6 @@ function runApp() {
     pageContents(newWindow).ipc.on(IpcChannels.APP_READY, readyHandler)
   })
 
-  app.on('web-contents-created', (_, webContents) => {
-    webContents.once('destroyed', () => {
-      invidiousAuthorizations.delete(webContents.id)
-    })
-  })
-
   /*
    * Check if an argument was passed and send it over to the GUI (Linux / Windows).
    * Remove freetube:// protocol if present
@@ -2503,7 +2422,6 @@ function runApp() {
   async function setMenu() {
     const sidenavSettings = baseHandlers.settings._findSidenavSettings()
     const hideTrendingVideos = (await sidenavSettings.hideTrendingVideos)?.value
-    const hidePopularVideos = (await sidenavSettings.hidePopularVideos)?.value
     const hidePlaylists = (await sidenavSettings.hidePlaylists)?.value
 
     const template = [
@@ -2752,17 +2670,10 @@ function runApp() {
             },
             type: 'normal'
           },
-          (!hideTrendingVideos && (backendFallback || backendPreference === 'local')) && {
+          !hideTrendingVideos && {
             label: 'Trending',
             click: (_menuItem, browserWindow, _event) => {
               navigateTo('/trending', browserWindow)
-            },
-            type: 'normal'
-          },
-          (!hidePopularVideos && (backendFallback || backendPreference === 'invidious')) && {
-            label: 'Most Popular',
-            click: (_menuItem, browserWindow, _event) => {
-              navigateTo('/popular', browserWindow)
             },
             type: 'normal'
           },

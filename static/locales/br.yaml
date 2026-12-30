@@ -145,7 +145,6 @@ Trending:
   Gaming: 'C''hoarioù video'
   Trending Tabs: 'Ivinelloù ar re diouzh ar c''hiz'
   Sports: Sport
-Most Popular: 'Ar muiañ a verzh ganto'
 Feed:
   Feed Last Updated: '{feedName} hizivadenn diwezhañ ar wazh : {date}'
   Refresh Feed: 'Adkargañ {subscriptionName}'
@@ -276,7 +275,6 @@ Settings:
   General Settings:
     General Settings: 'Hollek'
     Check for Updates: 'Klask Hizivadurioù'
-    Fallback to Non-Preferred Backend on Failure: 'Distreiñ d''ar Backend ha n''eo ket hoc''h hini karetañ ma c''hoarvez ur gudenn'
     Enable Search Suggestions: 'Gweredekaat Kinnigoù klask'
     Auto Load Next Page:
       Label: 'Kargañ ar bajenn da heul ent emgefreek'
@@ -284,10 +282,6 @@ Settings:
     Default Landing Page: 'Pajenn degemer dre ziouer'
     Locale Preference: 'Yezh'
     System Default: 'Reizhiad dre ziouer'
-    Preferred API Backend:
-      Preferred API Backend: 'API Backend muiañ karet'
-      Local API: 'API lec''hel'
-      Invidious API: 'API Invidious'
     Video View Type:
       Video View Type: 'Doare da ziskouez ar videoioù'
       Grid: 'Kael'
@@ -300,13 +294,6 @@ Settings:
       End: 'Fin'
       Hidden: 'Kuzhet'
       Blur: 'Ruzed'
-    Current Invidious Instance: 'Istañs Invidious bremanel'
-    The currently set default instance is {instance}: 'An istañs dre ziouer a zo {instance}'
-    No default instance has been set: 'N''eus istañs dre ziouer ebet choazet'
-    Current instance will be randomized on startup: 'Dargouezheket e vo un istañs dre ziouer pa vo adloc''het'
-    Set Current Instance as Default: 'Lakaat an istañs implijet bremañ evel an hini dre ziouer'
-    Clear Default Instance: 'Diverkañ an istañs dre ziouer'
-    View all Invidious instance information: 'Gwelet titouroù an holl istañsoù Invidious'
     Region for Trending: 'Bro evit ar videoioù diouzh ar c''hiz'
     #! List countries
     External Link Handling:
@@ -440,7 +427,6 @@ Settings:
     Play Next Video: 'Lenn emgefreek ar videoioù aliet'
     Turn on Subtitles by Default: 'Enaouiñ an istitloù dre ziouer'
     Autoplay Videos: 'Lenn emgefreek ar videoioù'
-    Proxy Videos Through Invidious: 'Proksi video dre Invidious'
     Autoplay Playlists: 'Lenn emgefreek ar rolloù-videoioù'
     Enable Theatre Mode by Default: 'Gweredekaat ar mod sinema dre ziouer'
     Scroll Volume Over Video Player: 'Kontrol al live-son en ur zibunañ rodellig al logodenn war al lenner video'
@@ -556,7 +542,6 @@ Settings:
     Hide Comment Likes: 'Kuzhat an niver a vizied-meud evit an evezhiadennoù'
     Hide Recommended Videos: 'Kuzhat ar videoioù aliet'
     Hide Trending Videos: 'Kuzhat ar videoioù diouzh ar c''hiz'
-    Hide Popular Videos: 'Kuzhat ar videoioù muian karet'
     Hide Playlists: 'Kuzhat ar rolloù-videoioù'
     Hide Live Chat: 'Kuzhat ar flapiñ war-eeun'
     Hide Active Subscriptions: 'Kuzhat ar c''houmanantoù oberiant'
@@ -734,8 +719,6 @@ About:
   FreeTube is made possible by {creditsPageLink}: Bez ez eus deus FreeTube a-drugarez da {creditsPageLink}
 Profile:
   Profile Settings: 'Profil'
-  Toggle Profile List: 'Diskouez roll ar profiloù'
-  Profile Select: 'Dibab ar profil'
   Profile Filter: 'Silañ ar profil'
   All Channels: 'An holl chadennoù'
   Profile Manager: 'Merañ ar profil'
@@ -759,7 +742,6 @@ Profile:
   Your default profile has been set to {profile}: 'Ho profil dre ziouer ''zo bet lakaet da {profile}'
   Removed {profile} from your profiles: 'Dilamet eo bet {profile} deus ho profiloù'
   Your default profile has been changed to your primary profile: 'Kemmet eo bet ho profil dre ziouer d''ho profil pennañ'
-  '{profile} is now the active profile': '{profile} a zo bremañ ar profil oberiant'
   Subscription List: 'Roll ar c''houmanantoù'
   Other Channels: 'Chadennoù all'
   '{number} selected': '{number} diuzet'
@@ -774,7 +756,6 @@ Profile:
   Close Profile Dropdown: 'Serriñ roll ar profil'
   Open Profile Dropdown: 'Digeriñ roll ar profil'
 #On Channel Page
-  Go To Profile Manager: Mont da verañ ar profil
 Channel:
   Subscribe: 'Koumanantiñ'
   Unsubscribe: 'Digoumanantiñ'
@@ -830,7 +811,6 @@ Channel:
     Reveal Answers: 'Diskouez ar respontoù'
     Hide Answers: 'Kuzhat ar respontoù'
     Video hidden by FreeTube: 'Video kuzhet gant FreeTube'
-    Viewing Posts Only Supported By Invidious: 'Posupl eo gwelet ar pennadoù gant Invidious hepken. Kit war ivinell kumuniezh ur chadenn evit gwelet he fennadoù hep Invidious.'
   Home:
     Home: Degemer
     View Playlist: Diskouez ar roll-videoioù
@@ -855,12 +835,8 @@ Video:
   Copy YouTube Link: 'Eilañ liamm YouTube'
   Open YouTube Embedded Player: 'Digeriñ lenner enkorfet YouTube'
   Copy YouTube Embedded Player Link: 'Eilañ liamm lenner enkorfet YouTube'
-  Open in Invidious: 'Digeriñ gant Invidious'
-  Copy Invidious Link: 'Eilañ liamm Invidious'
   Open Channel in YouTube: 'Digeriñ ar chadenn war YouTube'
   Copy YouTube Channel Link: 'Eilañ liamm YouTube ar chadenn'
-  Open Channel in Invidious: 'Digeriñ ar chadenn war Invidious'
-  Copy Invidious Channel Link: 'Eilañ liamm Invidious ar chadenn'
   Hide Channel: 'Kuzhat ar chadenn'
   Unhide Channel: 'Diskouez ar chadenn'
   Views: 'Sell'
@@ -878,10 +854,7 @@ Video:
   Live: 'End-eeun'
   Live Now: 'War-eeun bremañ'
   Live Chat: 'Flapañ war-eeun'
-  Enable Live Chat: 'Gweredekaat ar flapañ war-eeun'
-  Live Chat is currently not supported in this build.: 'N''eo ket skoret ar flapañ war-eeun gant ar stumm-añ evit poent.'
   Live chat is enabled. Chat messages will appear here once sent.: 'Gweredekaet eo ar flapañ war-eeun.  Diskouezet e vo ar c''hemennadennoù amañ ur wech kaset.'
-  'Live Chat is currently not supported with the Invidious API. A direct connection to YouTube is required.': 'N''eo ket skoret ar flapañ war-eeun gant API Invidious evit poent.  Ret eo bezañ kennasket war-eeun ouzh YouTube.'
   'Live Chat is unavailable for this stream. It may have been disabled by the uploader.': 'Dihegerz eo ar flapañ war-eeun evit ar skignañ-mañ. Marteze eo bet diweredekaet gant perc''henn ar chadenn.'
   Show Super Chat Comment: 'Diskouez evezhiadennoù ar flapañ-meur'
   Scroll to Bottom: 'Dibunañ d''an traoñ'
@@ -1014,9 +987,6 @@ Share:
   Copy Embed: 'Eilañ kod al lenner video enkorfet'
   Open Embed: 'Digeriñ kod al lenner video enkorfet'
   # On Click
-  Invidious URL copied to clipboard: 'Liamm Invidious eilet er golver'
-  Invidious Embed URL copied to clipboard: 'Liamm lenner enkorfet Invidious eilet er golver'
-  Invidious Channel URL copied to clipboard: 'Liamm Invidious ar chadenn eilet er golver'
   YouTube URL copied to clipboard: 'Liamm YouTube eilet er golver'
   YouTube Embed URL copied to clipboard: 'Liamm lenner enkorfet YouTube eilet er golver'
   YouTube Channel URL copied to clipboard: 'Liamm YouTube ar chadenn eilet er golver'
@@ -1058,17 +1028,13 @@ Up Next: 'Da-heul'
 #Tooltips
 Tooltips:
   General Settings:
-    Preferred API Backend: 'Choazit ar backend implijet gant FreeTube evit tapout ar roadennoù. Un eztenner enkorfet eo an API lec''hel. Ezhomm en deus an API Invidious da gaout ur servijer Invidious evit kevreañ outañ.'
-    Fallback to Non-Preferred Backend on Failure: 'Pa c''hoarvezo ur gudenn gant hoc''h API karetañ, e klasko FreeTube implijout an API ha n''eo ket hoc''h hini karetañ evel doare sikour ma vez gweredekaet.'
     Thumbnail Preference: 'Erlec''hiet e vo an holl skeudennoùigoù war FreeTube gant ur skeudenn tennet eus ar video, kuzhet pe displannet, e-lec''h ar skeudennig dre ziouer.'
-    Invidious Instance: 'Istañs Invidious implijet gant FreeTube evit galvoù API. Ar cheñchamantoù a vo gwir evit ar prenestr-mañ hepken, nemet ma ve lakaet an istañs-mañ dre ziouer ganeoc''h.'
     Region for Trending: 'Gant an dra-se e c''hallit dibab ar vro evit ar videoioù diouzh ar c''hiz a faot deoc''h gwelet.'
     External Link Handling: |
       Choazit an emzalc'h dre ziouer pa vo kliket war ul liamm ha n'hall ket bezañ digoret gant FreeTube.
       Dre ziouer, e vo digoret al liamm e-barzh ho merdeer web.
     Open Deep Links In New Window: An URLoù kaset da FreeTube gant askouezhioù ur merdeer web pe roet war arroudenn an arc'had, a vo digoret e-barzh ur prenestr nevez.
   Player Settings:
-    Proxy Videos Through Invidious: 'Kevreañ a raio ouzh Invidious evit mont da gerc''hat ar videoioù e-lec''h kevreañ war-eeun ouzh YouTube.'
     Default Media Format: 'Arventennañ ar furmadoù implijet pa vez lennet ur video. Ar furmadoù DASH a c''hell bezañ lennet gant ur c''halite uheloc''h. Bevennet eo ar furmadoù Legacy da 360p d''ar muiañ met nebeutoc''h a vann- drafet a vez implijet. Ar furmadoù aodio zo lanvioù aodio hepken.'
     Scroll Playback Rate Over Video Player: 'Pa vez ar biz-red war ar video, dalc''hit pouezet war an douchenn Ctrl (Command war Mac) ha dibunit rodellig al logodenn war-raok pe war-gil evit cheñch ar feur lenn. Dalc''hit pouezet war an douchenn Ctrl (Command war Mac) ha klikit war bouton kleiz al logodenn a-benn distreiñ buan d''ar feur lenn dre ziouer (1x, nemet ma ''z eo bet kemmet en arventennoù).'
     Skip by Scrolling Over Video Player: 'Tremen d''ur video d''egile en ur zibunañ rodellig al logodenn war al lenner video, doare MPV.'
@@ -1096,9 +1062,6 @@ Tooltips:
 
 # Toast Messages
 Local API Error (Click to copy): 'Fazi un API lec''hel (Klikit evit eilañ)'
-Invidious API Error (Click to copy): 'Fazi gant API Invidious (Klikit evit eilañ)'
-Falling back to Invidious API: 'Distreiñ da API Invidious'
-Falling back to Local API: 'Distreiñ d''an API lec''hel'
 This video is unavailable because of missing formats. This can happen due to country unavailability.: 'Dihegerz eo ar video-mañ abalamour da furmadoù a vank. Gallout a ra c''hoarvezout e-barzh broioù ''zo.'
 Subscriptions have not yet been implemented: ''
 Unknown YouTube url type, cannot be opened in app: 'Seurt url YouTube dianav, n''hall ket bezañ digoret en arload'
@@ -1113,8 +1076,6 @@ Playing Previous Video: 'Lenn ar video a-raok'
 Playing Next Video Interval: 'Lenn ar video da-heul a-benn nebeud-tre. Klikit evit nullañ. | Lenn ar video da-heul a-benn {nextVideoInterval} eilenn. Klikit evit nullañ. | Lenn ar video da-heul a-benn {nextVideoInterval} eilenn. Klikit evit nullañ.'
 Canceled next video autoplay: 'Nullañ al lenn emgefreek da-heul'
 
-Default Invidious instance has been set to {instance}: 'Istañs Invidious dre ziouer a zo bet lakaet da {instance}'
-Default Invidious instance has been cleared: 'Diverket eo bet Istañs Invidious dre ziouer'
 'The playlist has ended. Enable loop to continue playing': 'Echu eo ar roll-videoioù.  Gweredekaat ar rodell evit kenderc''hel da lenn'
 Age Restricted:
   This channel is age restricted: 'Ur vevenn oad a zo d''ar chadenn-mañ'

@@ -147,8 +147,6 @@
         :comment="reply"
         :channel-name="channelName"
         :channel-thumbnail="channelThumbnail"
-        :can-fallback-to-invidious="canFallbackToInvidious"
-        :get-invidious-comment-replies="getInvidiousCommentReplies"
         :video-id="videoId"
         @delete="removeReply(reply)"
       />
@@ -183,8 +181,6 @@
         :channel-name="channelName"
         :channel-thumbnail="channelThumbnail"
         :autoload-this-reply-level="!!reply.replyLevel && !autoloadThisReplyLevel"
-        :can-fallback-to-invidious="canFallbackToInvidious"
-        :get-invidious-comment-replies="getInvidiousCommentReplies"
         :video-id="videoId"
         @delete="removeReply(reply)"
         @timestamp-event="onTimestamp"
@@ -231,10 +227,9 @@ const { t } = useI18n()
 /**
  * @import { ComputedRef, PropType, ShallowRef } from 'vue'
  *
- * @import { InvidiousComment } from '../../helpers/api/invidious')
  * @import { LocalComment } from '../../helpers/api/local'
  *
- * @typedef {InvidiousComment | LocalComment} Comment
+ * @typedef {LocalComment} Comment
  * @exports Comment
  */
 const props = defineProps({
@@ -258,15 +253,6 @@ const props = defineProps({
   autoloadThisReplyLevel: {
     type: Boolean,
     default: false
-  },
-  getInvidiousCommentReplies: {
-    /** @type {PropType<(replyToken: string) => Promise<{commentData: InvidiousComment[], continuation?: string} | null>>} */
-    type: Function,
-    required: true
-  },
-  canFallbackToInvidious: {
-    type: Boolean,
-    required: true
   },
   /** Empty: no replies can be written, as under a community post */
   videoId: {
@@ -395,11 +381,7 @@ async function getCommentReplies() {
 
   repliesLoading.value = true
 
-  if (!process.env.SUPPORTS_LOCAL_API || props.comment.dataType === 'invidious') {
-    await getCommentRepliesInvidious()
-  } else {
-    await getCommentRepliesLocal()
-  }
+  await getCommentRepliesLocal()
 
   repliesLoading.value = false
 }
@@ -452,21 +434,7 @@ async function getCommentRepliesLocal() {
     showToast(`${errorMessage}: ${err}`, 10000, () => {
       copyToClipboard(err)
     })
-    if (props.canFallbackToInvidious) {
-      showToast(t('Falling back to Invidious API'))
-      await getCommentRepliesInvidious()
-    }
   }
-}
-
-async function getCommentRepliesInvidious() {
-  const fetchReplies = await props.getInvidiousCommentReplies(replyToken.value)
-  if (!fetchReplies) return
-
-  const { commentData, continuation } = fetchReplies
-  replies.value = replies.value.concat(commentData)
-  showReplies.value = true
-  replyToken.value = continuation ?? ''
 }
 
 </script>

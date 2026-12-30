@@ -46,7 +46,7 @@ const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', nbsp: ' ', '#39': "'",
 const TIMES = /(?:(\d+):)?(\d\d):(\d\d)[.,](\d{3}) --> (?:(\d+):)?(\d\d):(\d\d)[.,](\d{3})/
 const milliseconds = (hours = 0, minutes, seconds, rest) => ((Number(hours) * 60 + Number(minutes)) * 60 + Number(seconds)) * 1000 + Number(rest)
 
-/** @param {string} text SRT, or VTT from Invidious @returns {Cue[]} one after another: a track of an mp4 cannot show two at once */
+/** @param {string} text SRT or VTT @returns {Cue[]} one after another: a track of an mp4 cannot show two at once */
 export function readCues(text) {
   const cues = text.replaceAll('\r', '').split(/\n\n+/).flatMap((block) => {
     const lines = block.split('\n')

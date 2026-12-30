@@ -56,9 +56,6 @@ onMounted(async () => {
   followBack(router)
 
   await store.dispatch('grabUserSettings')
-  await store.dispatch('fetchInvidiousInstancesFromFile')
-  if (store.getters.getDefaultInvidiousInstance === '') { await store.dispatch('setRandomCurrentInvidiousInstance') }
-
   await store.dispatch('grabAllProfiles', t('Profile.All Channels'))
   await Promise.all(['grabHistory', 'grabAllPlaylists', 'grabSearchHistoryEntries', 'loadAccount'].map(name => store.dispatch(name)))
 

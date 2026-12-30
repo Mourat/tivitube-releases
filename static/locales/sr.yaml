@@ -109,7 +109,6 @@ Trending:
   Gaming: Видео игре
   Trending Tabs: Картице у тренду
   Sports: Спорт
-Most Popular: 'Најпопуларније'
 Playlists: 'Плејлисте'
 User Playlists:
   Your Playlists: 'Ваше плејлисте'
@@ -210,14 +209,9 @@ Settings:
   General Settings:
     General Settings: 'Опште'
     Check for Updates: 'Провера ажурирања'
-    Fallback to Non-Preferred Backend on Failure: 'Повратак на непреферирани бек-енд у случају неуспеха'
     Enable Search Suggestions: 'Омогући предлоге за претрагу'
     Default Landing Page: 'Подразумевана почетна страница'
     Locale Preference: 'Локална преференција'
-    Preferred API Backend:
-      Preferred API Backend: 'Преферирани API бек-енд'
-      Local API: 'Локални API'
-      Invidious API: 'Invidious API'
     Video View Type:
       Video View Type: 'Врста приказа видео снимка'
       Grid: 'Мрежа'
@@ -230,7 +224,6 @@ Settings:
       End: 'Крај'
       Hidden: Скривено
       Blur: Замагљено
-    View all Invidious instance information: 'Погледај све информације о Invidious инстанци'
     Region for Trending: 'Регион за „У тренду“'
         #! List countries
     External Link Handling:
@@ -238,13 +231,7 @@ Settings:
       External Link Handling: Руковање спољним линковима
       No Action: Нема радње
       Ask Before Opening Link: Питај пре отварања линка
-    No default instance has been set: Није подешена ниједна подразумевана инстанца
     System Default: Системски подразумевано
-    Set Current Instance as Default: Подеси тренутну инстанцу као подразумевану
-    Current instance will be randomized on startup: Тренутна инстанца ће бити насумично изабрана при покретању
-    Clear Default Instance: Очисти подразумеване инстанце
-    The currently set default instance is {instance}: Тренутно подешена подразумевана инстанца је {instance}
-    Current Invidious Instance: Тренутна Invidious инстанца
     Auto Load Next Page:
       Label: Аутоматски учитај следећу страницу
       Tooltip: Аутоматско учитавање додатних страница и коментара.
@@ -371,7 +358,6 @@ Settings:
     Play Next Video: 'Аутоматски пусти препоручене видео снимке'
     Turn on Subtitles by Default: 'Подразумевано омогући титлове'
     Autoplay Videos: 'Аутоматски пусти видео снимке'
-    Proxy Videos Through Invidious: 'Прокси видео снимци преко Invidious-а'
     Autoplay Playlists: 'Аутоматски пусти видео снимке с плејлисте'
     Enable Theatre Mode by Default: 'Подразумевано омогући биоскопски режим'
     Default Volume: 'Подразумевана јачина звука'
@@ -462,7 +448,6 @@ Settings:
     Hide Comment Likes: 'Сакриј свиђања коментара'
     Hide Recommended Videos: 'Сакриј препоручене видео снимке'
     Hide Trending Videos: 'Сакриј видео снимке у тренду'
-    Hide Popular Videos: 'Сакриј популарне видео снимке'
     Hide Playlists: 'Сакриј плејлисте'
     Hide Live Chat: 'Сакриј ћаскање уживо'
     Hide Active Subscriptions: 'Сакриј активна праћења'
@@ -621,7 +606,6 @@ About:
   Discussions: Дискусије
   AGPLv3: AGPLv3
 Profile:
-  Profile Select: 'Избор профила'
   Profile Filter: 'Филтер профила'
   All Channels: 'Сви канали'
   Profile Manager: 'Управљање профилом'
@@ -642,7 +626,6 @@ Profile:
   Your default profile has been set to {profile}: 'Ваш подразумевани профил је постављен на {profile}'
   Removed {profile} from your profiles: 'Уклоњен {profile} из ваших профила'
   Your default profile has been changed to your primary profile: 'Ваш подразумевани профил је промењен на ваш примарни профил'
-  '{profile} is now the active profile': '{profile} је сада активан профил'
   Subscription List: 'Листа праћења'
   Other Channels: 'Остали канали'
   '{number} selected': 'Изабрано: {number}'
@@ -656,7 +639,6 @@ Profile:
   Are you sure you want to delete the selected channels?  This will not delete the channel from any other profile.: 'Желите ли заиста да избришете изабране канале?  Ово неће избрисати канал из било ког другог профила.'
 #On Channel Page
   Profile Settings: Профил
-  Toggle Profile List: Укључи листу профила
   Open Profile Dropdown: Отвори падајући мени профила
   Close Profile Dropdown: Затвори падајући мени профила
   Profile Name: Име профила
@@ -700,7 +682,6 @@ Channel:
     votes: 'Гласова: {votes}'
     Video hidden by FreeTube: Видео снимак сакрио је FreeTube
     View Full Post: Погледај целу објаву
-    Viewing Posts Only Supported By Invidious: Гледање објава подржава само Invidious. Идите на картицу заједнице канала да видите садржај тамо без Invidious-a.
   Live:
     Live: Уживо
     This channel does not currently have any live streams: Овај канал тренутно нема ниједан стрим уживо
@@ -734,12 +715,8 @@ Video:
   Copy YouTube Link: 'Копирај YouTube линк'
   Open YouTube Embedded Player: 'Отвори YouTube уграђени плејер'
   Copy YouTube Embedded Player Link: 'Копирај линк YouTube уграђеног плејера'
-  Open in Invidious: 'Отвори у Invidious-у'
-  Copy Invidious Link: 'Копирај Invidious линк'
   Open Channel in YouTube: 'Отвори канал у YouTube-у'
   Copy YouTube Channel Link: 'Копирај линк YouTube канала'
-  Open Channel in Invidious: 'Отвори канал у Invidious-у'
-  Copy Invidious Channel Link: 'Копирај линк Invidious канала'
   Views: 'Прегледа'
   Loop Playlist: 'Понављај плејлисту'
   Shuffle Playlist: 'Мешање плејлисте'
@@ -753,8 +730,6 @@ Video:
   Live: 'Уживо'
   Live Now: 'Уживо сада'
   Live Chat: 'Ћаскање уживо'
-  Enable Live Chat: 'Омогући ћаскање уживо'
-  Live Chat is currently not supported in this build.: 'Ћаскање уживо тренутно није подржано у овом издању.'
   Published:
     In less than a minute: За мање од једног минута
   Upcoming: Предстојеће
@@ -788,7 +763,6 @@ Video:
   Started streaming on: Започето стримовање
   Premieres: Премијера
   Published on: Објављено
-  'Live Chat is currently not supported with the Invidious API. A direct connection to YouTube is required.': Ћаскање уживо тренутно није подржано са Invidious API-јем. Потребна је директна веза са YouTube-ом.
   'Live Chat is unavailable for this stream. It may have been disabled by the uploader.': Ћаскање уживо није доступно за овај стрим. Можда га је онемогућио аутор.
   Unhide Channel: Прикажи канал
   Hide Channel: Сакриј канал
@@ -840,11 +814,8 @@ Tooltips:
     Fetch Automatically: Када је омогућено, FreeTube ће аутоматски преузети ваш фид претплата при покретању и када се отвори нови прозор.
   General Settings:
     External Link Handling: "Изаберите подразумевано понашање када се кликне на линк који се не може отворити у FreeTube-у.\nПодразумевано, FreeTube ће отворити линк на који сте кликнули у вашем подразумеваном прегледачу.\n"
-    Fallback to Non-Preferred Backend on Failure: Када ваш преферирани API има проблем, FreeTube ће аутоматски покушати да користи ваш непреферирани API као резервни метод, када је омогућено.
-    Preferred API Backend: Изаберите бек-енд коју FreeTube користи за добијање података. Локални API је уграђени екстрактор. Invidious API захтева Invidious сервер за повезивање.
     Thumbnail Preference: Све сличице на FreeTube-у биће замењене оквиром видеа, замућеним или скривеним уместо подразумеване сличице.
     Region for Trending: Регион трендова вам омогућава да изаберете државу за видео снимке у тренду коју желите да се приказује.
-    Invidious Instance: Invidious инстанца на коју ће се FreeTube повезати за API позиве.
     Open Deep Links In New Window: URL адресе прослеђене FreeTube-у, као што су додаци прегледача за преусмеравање или аргументи командне линије, отварају се у новом прозору.
   External Player Settings:
     Custom External Player Arguments: Сви прилагођени аргументи командне линије, желите да буду прослеђени спољном плејеру.
@@ -860,7 +831,6 @@ Tooltips:
     Hide Videos on Watch: Скрива гледане видео снимке са картица „Видео снимци“, „Shorts“ и „Уживо“ на страницама „Праћења“ и „Канал“. Ово не утиче на картицу „Почетна“ на страницама „Канал“
   Player Settings:
     Default Media Format: Подесите формате који се користе приликом репродукције видеа. DASH формати могу да репродукују бољи квалитет. Застарели формати су ограничени на највише 360p, али користе мањи пропусни опсег. Звучни формати су само звучни стримови.
-    Proxy Videos Through Invidious: Повезаће се сa Invidious-ом ради приказивања видео снимака уместо директног повезивања са YouTube-ом.
     Scroll Playback Rate Over Video Player: Док је курсор изнад видео снимка, притисните и држите тастер „Control“ (тастер „Command“ на Mac-у) и померајте точкић миша унапред или уназад да бисте контролисали брзину репродукције. Притисните и држите тастер „Control“ (тастер „Command„ на Mac-у) и кликните левим тастером миша да бисте се брзо вратили на подразумевану брзину репродукције (1x, осим ако није промењено у подешавањима).
     Skip by Scrolling Over Video Player: Користите точкић миша да бисте прескакали кроз видео снимак, MPV стил.
   Experimental Settings:
@@ -890,7 +860,6 @@ Playlist:
     VideoDurationAscending: Трајање (прво најкраће)
     PublishedNewest: Најкасније објављено прво
     PublishedOldest: Прво најраније објављено
-Falling back to Invidious API: Повратак на Invidious API
 Change Format:
   Dash formats are not available for this video: DASH формати нису доступни за овај видео снимак
   Audio formats are not available for this video: Аудио формати нису доступни за овај видео снимак
@@ -917,10 +886,8 @@ Comments:
   There are no comments available for this post: Нема доступних коментара за ову објаву
   Hide Replies: Сакриј одговор | Сакриј одговоре
 Share:
-  Invidious Embed URL copied to clipboard: Invidious уграђени URL је копиран у привремену меморију
   Share Channel: Дели канал
   Open Embed: Отвори уграђено
-  Invidious Channel URL copied to clipboard: Invidious URL канала је копиран у привремену меморију
   YouTube URL copied to clipboard: YouTube URL је копиран у привремену меморију
   Share Playlist: Дели плејлисту
   Copy Embed: Копирај уграђено
@@ -928,10 +895,8 @@ Share:
   Open Link: Отвори линк
   Share Video: Дели видео снимак
   Include Timestamp: Укључи временску ознаку
-  Invidious URL copied to clipboard: Invidious URL је копиран у привремену меморију
   YouTube Channel URL copied to clipboard: YouTube URL канала је копиран у привремену меморију
   YouTube Embed URL copied to clipboard: YouTube уграђени URL је копиран у привремену меморију
-Falling back to Local API: Повратак на локални API
 Unknown YouTube url type, cannot be opened in app: Непозната врста YouTube URL адресе, не може се отворити у апликацији
 Search Bar:
   Clear Input: Очисти унос
@@ -962,13 +927,10 @@ Hashtag:
   Hashtag: Хеш-ознака
 Playing Previous Video: Пуштање претходног видео снимка
 Ok: У реду
-Invidious API Error (Click to copy): Грешка Invidious API-ја (Кликнути за копирање)
 Preferences: Преференце
-Default Invidious instance has been cleared: Подразумевана инстанца Invidious-а је избрисана
 Mini Player: Мини плејер
 'The playlist has ended. Enable loop to continue playing': Плејлиста је завршена. Омогућите понављање да бисте наставили пуштање
 Shuffle is now enabled: Мешање је сада омогућено
-Default Invidious instance has been set to {instance}: Подразумевана инстанца Invidious-а је подешена на {instance}
 Are you sure you want to open this link?: Желите ли заиста да отворите овај линк?
 This video is unavailable because of missing formats. This can happen due to country unavailability.: Овај видео снимак је недоступан, јер недостају формати. То се може догодити због недоступности државе.
 Screenshot Error: Снимак екрана није успео. {error}

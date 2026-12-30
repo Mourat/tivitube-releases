@@ -107,7 +107,6 @@ Trending:
   Sports: Sportovi
   Gaming: Igre
   Trending Tabs: Trendovi u karticama
-Most Popular: 'Najpopularnije'
 Playlists: 'Plejliste'
 User Playlists:
   Your Playlists: 'Tvoje plejliste'
@@ -209,14 +208,9 @@ Settings:
   General Settings:
     General Settings: 'Općenito'
     Check for Updates: 'Provjeri ažuriranja'
-    Fallback to Non-Preferred Backend on Failure: 'Povratak na nepreferirani backend u slučaju kvara'
     Enable Search Suggestions: 'Omogući prijedloge pretraživanja'
     Default Landing Page: 'Zadana odredišna stranica'
     Locale Preference: 'Preferencija lokacije'
-    Preferred API Backend:
-      Preferred API Backend: 'Poželjni API Backend'
-      Local API: 'Lokalni API'
-      Invidious API: 'Invidious API'
     Video View Type:
       Video View Type: 'Vrsta pregleda videa'
       Grid: 'Mreža'
@@ -237,13 +231,6 @@ Settings:
       Label: Automatsko učitavanje sljedeće stranice
       Tooltip: Automatski učitaj dodatne stranice i komentare.
     System Default: Zadano sistemski
-    Current Invidious Instance: Trenutna invazivni primjer
-    The currently set default instance is {instance}: Trenutno postavljen zadani primjer je {instance}
-    No default instance has been set: Nije postavljen zadani primjer
-    Current instance will be randomized on startup: Trenutni primjer će biti nasumično odabran pri pokretanju
-    Set Current Instance as Default: Postavi trenutni primjer kao zadani
-    Clear Default Instance: Obriši zadani primjer
-    View all Invidious instance information: Pogledajte sve informacije o uvredljivim primjerima
     External Link Handling:
       External Link Handling: Rukovanje vanjskim linkovima
       Open Link: Otvori link
@@ -375,7 +362,6 @@ Settings:
     Autoplay Playlists: Videozapisi s automatske reprodukcije s plejliste
     Autoplay Videos: Automatsko pokretanje videa
     Turn on Subtitles by Default: Omogući titlove prema zadanim postavkama
-    Proxy Videos Through Invidious: Proksi videozapisi putem uvrjedljivosti
     Default Viewing Mode:
       Theater: Teatar
       Default Viewing Mode: Zadani način prikaza
@@ -476,7 +462,6 @@ Settings:
     Hide Comment Likes: Sakrij sviđanja za komentare
     Hide Recommended Videos: Sakrij preporučene videozapise
     Hide Trending Videos: Sakrij videozapise u trendu
-    Hide Popular Videos: Sakrij popularne videozapise
     Hide Playlists: Sakrij liste za reprodukciju
     Hide Live Chat: Sakrij chat uživo
     Hide Active Subscriptions: Sakrij aktivne pretplate

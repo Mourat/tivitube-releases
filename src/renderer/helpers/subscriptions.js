@@ -23,9 +23,7 @@ export function updateVideoListAfterProcessing(videos) {
       }
       // Observed for premieres in Local API Subscriptions.
       return (item.premiereDate == null ||
-        // Invidious API
-        // `premiereTimestamp` only available on premiered videos
-        // https://docs.invidious.io/api/common_types/#videoobject
+        // Kept for videos cached by an older version
         item.premiereTimestamp == null
       )
     })

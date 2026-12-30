@@ -237,7 +237,6 @@ import {
   throttle,
 } from '../../helpers/utils'
 import { getAccountPlaylist, getTvPage, PRIVATE_PLAYLISTS } from '../../helpers/api/account'
-import { invidiousGetPlaylistInfo, youtubeImageUrlToInvidious } from '../../helpers/api/invidious'
 import { getSortedPlaylistItems, videoDurationPresent, videoDurationWithFallback, SORT_BY_VALUES } from '../../helpers/playlists'
 import { MOBILE_WIDTH_THRESHOLD, PLAYLIST_HEIGHT_FORCE_LIST_THRESHOLD } from '../../../constants'
 
@@ -271,7 +270,6 @@ const draggedVideo = ref({ videoId: null, playlistItemId: null })
 const userPlaylistVisibleLimit = ref(100)
 /** @type {import('vue').ShallowRef<import('youtubei.js').YT.Playlist | string | null>} a string for a playlist of the account */
 const continuationData = shallowRef(null)
-const nextIndex = ref(-1)
 const isLoadingMore = ref(false)
 const playlistInEditMode = ref(false)
 const forceListView = ref(false)
@@ -284,15 +282,6 @@ const toBeDeletedPlaylistItemIds = ref([])
 const videosWithPlaylistToUnset = ref([])
 /** @type {AbortController | null} */
 let undoToastAbortController = null
-
-/** @type {import('vue').ComputedRef<'local' | 'invidious'>} */
-const backendPreference = computed(() => store.getters.getBackendPreference)
-
-/** @type {import('vue').ComputedRef<boolean>} */
-const backendFallback = computed(() => store.getters.getBackendFallback)
-
-/** @type {import('vue').ComputedRef<string>} */
-const currentInvidiousInstanceUrl = computed(() => store.getters.getCurrentInvidiousInstanceUrl)
 
 /** @type {import('vue').ComputedRef<string>} */
 const userPlaylistSortOrder = computed(() => store.getters.getUserPlaylistSortOrder)
@@ -332,10 +321,6 @@ const selectedUserPlaylistVideoCount = computed(() => selectedUserPlaylistVideos
 const moreVideoDataAvailable = computed(() => {
   if (isUserPlaylistRequested.value) {
     return userPlaylistVisibleLimit.value < sometimesFilteredUserPlaylistItems.value.length
-  }
-
-  if (infoSource.value === 'invidious') {
-    return nextIndex.value !== -1
   }
 
   return continuationData.value !== null
@@ -484,11 +469,7 @@ async function getPlaylistInfo() {
       showToast(t('User Playlists.SinglePlaylistView.Toast.This playlist does not exist'))
     }
   } else if (!(playlistId.value in PRIVATE_PLAYLISTS && await getPlaylistOfAccount())) {
-    if (!process.env.SUPPORTS_LOCAL_API || backendPreference.value === 'invidious') {
-      getPlaylistInvidious()
-    } else {
-      getPlaylistLocal()
-    }
+    getPlaylistLocal()
   }
 }
 
@@ -604,62 +585,8 @@ async function getPlaylistLocal() {
 
     console.error(err)
 
-    if (backendPreference.value === 'local' && backendFallback.value) {
-      console.warn('Falling back to Invidious API')
-      getPlaylistInvidious()
-    } else {
-      updatePageTitle()
-      isLoading.value = false
-    }
-  }
-}
-
-async function getPlaylistInvidious() {
-  try {
-    const { playlist: result, nextIndex: nextIndexValue } = await invidiousGetPlaylistInfo(playlistId.value)
-
-    playlistTitle.value = result.title
-    playlistDescription.value = result.description
-    firstVideoId.value = result.videos[0]?.videoId || ''
-    viewCount.value = result.viewCount
-    videoCount.value = result.videoCount
-    channelName.value = result.author
-    channelThumbnail.value = youtubeImageUrlToInvidious(result.authorThumbnails[2].url, currentInvidiousInstanceUrl.value)
-    channelId.value = result.authorId
-    infoSource.value = 'invidious'
-
-    store.dispatch('updateSubscriptionDetails', {
-      channelThumbnailUrl: result.authorThumbnails[2].url,
-      channelName: channelName.value,
-      channelId: channelId.value
-    })
-
-    const dateString = new Date(result.updated * 1000)
-    lastUpdated.value = dateString.toLocaleDateString(locale.value, { year: 'numeric', month: 'short', day: 'numeric' })
-
-    playlistItems.value = result.videos
-    nextIndex.value = nextIndexValue
-
     updatePageTitle()
-
     isLoading.value = false
-  } catch (err) {
-    console.error(err)
-
-    if (err.message.includes('Could not extract playlistSidebarRenderer')) {
-      isUnviewable.value = true
-      isLoading.value = false
-      return
-    }
-
-    if (process.env.SUPPORTS_LOCAL_API && backendPreference.value === 'invidious' && backendFallback.value) {
-      console.warn('Error getting data with Invidious, falling back to local backend')
-      getPlaylistLocal()
-    } else {
-      updatePageTitle()
-      isLoading.value = false
-      // TODO: Show toast with error message
-    }
   }
 }
 
@@ -768,7 +695,7 @@ function getPlaylistItemsWithDuration() {
 }
 
 function getNextPage() {
-  if (process.env.SUPPORTS_LOCAL_API && infoSource.value === 'local') {
+  if (infoSource.value === 'local') {
     getNextPageLocal()
   } else if (infoSource.value === 'account') {
     getNextPageOfAccount()
@@ -785,8 +712,6 @@ function getNextPage() {
 
       isLoadingMore.value = false
     })
-  } else if (infoSource.value === 'invidious') {
-    getNextPageInvidious()
   }
 }
 
@@ -834,16 +759,6 @@ async function getNextPageLocal() {
   if (shouldGetNextPage) {
     getNextPageLocal()
   }
-}
-
-async function getNextPageInvidious() {
-  isLoadingMore.value = true
-
-  const { playlist: result, nextIndex: nextIndexValue } = await invidiousGetPlaylistInfo(playlistId.value, nextIndex.value)
-  playlistItems.value.push(...result.videos)
-  nextIndex.value = nextIndexValue
-
-  isLoadingMore.value = false
 }
 
 const canMoveVideos = computed(() => {
@@ -1231,7 +1146,6 @@ onBeforeRouteLeave((to) => {
       continuationData: continuationData.value && infoSource.value !== 'account'
         ? extractLocalCacheablePlaylistContinuation(continuationData.value)
         : continuationData.value,
-      nextIndex: nextIndex.value,
     })
   }
 

@@ -105,7 +105,6 @@ Trending:
   Trending Tabs: Karty trendov
   Gaming: Hry
   Sports: Šport
-Most Popular: 'Najpopulárnejšie'
 Playlists: 'Playlisty'
 User Playlists:
   Your Playlists: 'Vaše playlisty'
@@ -208,14 +207,9 @@ Settings:
   Settings: 'Nastavenia'
   General Settings:
     General Settings: 'Všeobecné'
-    Fallback to Non-Preferred Backend on Failure: 'Pri chybe prepnúť na alternatívny backend'
     Enable Search Suggestions: 'Zapnúť návrhy vyhľadávania'
     Default Landing Page: 'Predvolená vstupná stránka'
     Locale Preference: 'Nastaviť jazyk'
-    Preferred API Backend:
-      Preferred API Backend: 'Preferované API Backend'
-      Local API: 'Lokálne API'
-      Invidious API: 'API Invidious'
     Video View Type:
       Video View Type: 'Typ zobrazenia videa'
       Grid: 'Mriežka'
@@ -231,19 +225,12 @@ Settings:
     Region for Trending: 'Región pre trendy'
         #! List countries
     Check for Updates: Kontrolovať aktualizácie
-    View all Invidious instance information: Zobraziť všetky informácie o inštancii Invidious
     System Default: Podľa systému
-    Set Current Instance as Default: Nastaviť aktuálnu inštanciu ako predvolenú
     External Link Handling:
       External Link Handling: Spracovanie externých odkazov
       No Action: Žiadna akcia
       Ask Before Opening Link: Spýtať sa pred otvorením odkazu
       Open Link: Otvoriť odkaz
-    The currently set default instance is {instance}: Aktuálne nastavená predvolená inštancia je {instance}
-    No default instance has been set: Nebola nastavená žiadna predvolená inštancia
-    Current instance will be randomized on startup: Aktuálna inštancia bude pri spustení náhodná
-    Clear Default Instance: Vyčistiť predvolenú inštanciu
-    Current Invidious Instance: Aktuálna inštancia Invidious
     Auto Load Next Page:
       Tooltip: Automaticky načíta ďalšie stránky a komentáre.
       Label: Automaticky načítať ďalšiu stránku
@@ -374,7 +361,6 @@ Settings:
     Play Next Video: 'Automaticky prehrávať odporúčané videá'
     Turn on Subtitles by Default: 'Zapnúť titulky predvolene'
     Autoplay Videos: 'Spustiť videá automaticky'
-    Proxy Videos Through Invidious: 'Proxy videá cez Invidious'
     Autoplay Playlists: 'Automaticky prehrávať videá v playliste'
     Enable Theatre Mode by Default: 'Predvolene zapínať Kino mód'
     Default Volume: 'Predvolená hlasitosť'
@@ -488,7 +474,6 @@ Settings:
     Playlists have been successfully imported: 1/{total} playlist bol úspešne importovaný | Boli úspešne importované playlisty {count}/{total}
   Distraction Free Settings:
     Hide Live Chat: Skryť živý chat
-    Hide Popular Videos: Skryť populárne videá
     Hide Trending Videos: Skryť trendujúce videá
     Hide Recommended Videos: Skryť odporúčané videá
     Hide Comment Likes: Skryť hodnotenie komentárov
@@ -739,18 +724,13 @@ Video:
   Copy YouTube Link: 'Kopírovať odkaz YouTube'
   Open YouTube Embedded Player: 'Otvoriť vstavaný prehrávač YouTube'
   Copy YouTube Embedded Player Link: 'Kopírovať odkaz vstavaného prehrávača YouTube'
-  Open in Invidious: 'Otvoriť v Invidious'
-  Copy Invidious Link: 'Kopírovať odkaz Invidious'
   Views: 'Zobrazenia'
   Watched: 'Pozerané'
   # As in a Live Video
   Live: 'Naživo'
   Live Now: 'Teraz naživo'
   Live Chat: 'Živý chat'
-  Enable Live Chat: 'Povoliť živý chat'
-  Live Chat is currently not supported in this build.: 'Live chat nie je v tejto verzií momentálne podporovaný.'
   Live chat is enabled. Chat messages will appear here once sent.: 'Live chat je povolený.   Po odoslaní sa tu zobrazia četové správy.'
-  'Live Chat is currently not supported with the Invidious API. A direct connection to YouTube is required.': 'Živý chat momentálne nie je podporovaný s API Invidious. Vyžaduje sa priame spojenie s YouTube.'
   Published on: 'Publikované dňa'
 #& Videos
   Autoplay: Automatické prehrávanie
@@ -762,8 +742,6 @@ Video:
   Reverse Playlist: Obrátiť playlist
   Shuffle Playlist: Zamiešať playlist
   Loop Playlist: Opakovať playlist
-  Copy Invidious Channel Link: Kopírovať odkaz kanála Invidious
-  Open Channel in Invidious: Otvoriť kanál v Invidious
   Copy YouTube Channel Link: Kopírovať odkaz kanála YouTube
   Open Channel in YouTube: Otvoriť kanál v YouTube
   Video has been removed from your saved list: Video bolo odstránené z vášho zoznamu uložených
@@ -897,13 +875,10 @@ Share:
   Copy Embed: 'Kopírovať vložené'
   Open Embed: 'Otvoriť vložené'
   # On Click
-  Invidious URL copied to clipboard: 'URL Invidious bola skopírovaná do schránky'
-  Invidious Embed URL copied to clipboard: 'Vložená URL Invidious bola skopírovaná do schránky'
   YouTube URL copied to clipboard: 'URL adresa YouTube bola skopírovaná do schránky'
   YouTube Embed URL copied to clipboard: 'Vložená URL adresa YouTube skopírovaná do schránky'
   Include Timestamp: Zahrnúť časovú pečiatku
   YouTube Channel URL copied to clipboard: URL kanála YouTube bola skopírovaná do schránky
-  Invidious Channel URL copied to clipboard: URL kanála Invidious skopírovaná do schránky
   Share Channel: Zdieľať kanál
   Share Post: Zdieľať príspevok
 Mini Player: 'Mini prehrávač'
@@ -934,9 +909,6 @@ Up Next: 'Ďalšie'
 
 # Toast Messages
 Local API Error (Click to copy): 'Chyba lokálneho API (kliknite pre kopírovanie)'
-Invidious API Error (Click to copy): 'Chyba Invidious API (kliknite pre kopírovanie)'
-Falling back to Invidious API: 'Návrat k Invidious API'
-Falling back to Local API: 'Návrat k lokálnemu API'
 Loop is now disabled: 'Opakovanie videa je teraz vypnuté'
 Loop is now enabled: 'Opakovanie videa je teraz zapnuté'
 Shuffle is now disabled: 'Zamiešanie je teraz vypnuté'
@@ -956,15 +928,11 @@ Tooltips:
     Fetch Automatically: Keď je zapnuté, FreeTube automaticky načíta váš odoberaný kanál pri spustení a keď je otvorené nové okno.
   Player Settings:
     Default Media Format: Nastavte formáty používané pri prehrávaní videa. Formáty DASH umožňujú prehrávanie vo vyššej kvalite. Staršie formáty sú obmedzené na maximálne rozlíšenie 360p, ale využívajú menšiu šírku pásma. Formáty zvuku sú iba audio streamy.
-    Proxy Videos Through Invidious: Pripojí sa k Invidious na poskytovanie videí namiesto priameho pripojenia k YouTube.
     Scroll Playback Rate Over Video Player: Keď je kurzor nad videom, stlačte a podržte kláves Control (kláves Command na Macu) a posúvaním kolieska myši dopredu alebo dozadu ovládajte rýchlosť prehrávania. Stlačte a podržte kláves Control (kláves Command na Macu) a kliknite ľavým tlačidlom myši pre rýchly návrat k predvolenej rýchlosti prehrávania (1x, ak nebola zmenená v nastaveniach).
     Skip by Scrolling Over Video Player: Použite koliesko myši na preskakovanie cez video v štýle MPV.
   General Settings:
     Region for Trending: Región trendov vám umožňuje zvoliť si krajinu pre trendové videá, ktoré chcete zobraziť.
-    Invidious Instance: Inštancia Invidious, ku ktorej sa FreeTube pripojí na účely volania API. Zmeny tohto nastavenia sa vzťahujú len na aktuálne okno, pokiaľ túto inštanciu nenastavíte ako predvolenú.
     Thumbnail Preference: Všetky náhľady vo FreeTube budú nahradené snímkou z videa, ktorá bude rozmazaná alebo skrytá namiesto východzieho náhľadu.
-    Fallback to Non-Preferred Backend on Failure: Keď má vaše preferované API problém, FreeTube sa automaticky pokúsi použiť vaše nepreferované API ako náhradnú metódu, ak je táto funkcia zapnutá.
-    Preferred API Backend: Vyberte backend, ktorý FreeTube používa na získavanie údajov. Lokálne API je vstavaný extraktor. API Invidious vyžaduje pripojenie k serveru Invidious.
     External Link Handling: "Vyberte predvolené správanie pri kliknutí na odkaz, ktorý nemožno otvoriť vo FreeTube.\nV predvolenom nastavení FreeTube otvorí odkaz, na ktorý ste klikli, vo vašom predvolenom prehliadači.\n"
     Open Deep Links In New Window: URL adresy odovzdané do FreeTube, napríklad presmerovaním rozšírení prehliadača alebo cez argumenty príkazového riadku, sa otvoria v novom okne.
   External Player Settings:
@@ -997,7 +965,6 @@ Profile:
   '{number} selected': 'Vybrané: {number}'
   Other Channels: Iné kanály
   Subscription List: Zoznam odberov
-  '{profile} is now the active profile': '{profile} je teraz aktívny profil'
   Your default profile has been changed to your primary profile: Váš predvolený profil bol zmenený na váš hlavný profil
   Removed {profile} from your profiles: '{profile} odstránený z vašich profilov'
   Your default profile has been set to {profile}: Váš predvolený profil bol nastavený na {profile}
@@ -1017,7 +984,6 @@ Profile:
   Create New Profile: Vytvoriť nový profil
   Profile Manager: Správca profilov
   All Channels: Všetky kanály
-  Profile Select: Výber profilu
   Profile Filter: Filter profilov
   Profile Settings: Profil
   Open Profile Dropdown: Otvoriť rozbaľovacie menu profilu
@@ -1025,8 +991,6 @@ Profile:
   Profile Name: Názov profilu
   Create Profile Name: Vytvoriť názov profilu
   Edit Profile Name: Upraviť názov profilu
-  Toggle Profile List: Prepnúť zoznam profilov
-  Go To Profile Manager: Prejsť do správcu profilov
 Download From Site: Stiahnuť zo stránky
 Version {versionNumber} is now available!  Click for more details: Verzia {versionNumber} je k dispozícii! Kliknite pre viac podrobností
 Locale Name: Slovenčina
@@ -1034,13 +998,11 @@ Playing Next Video Interval: Prehrávanie ďalšieho videa okamžite. Kliknite p
 More: Viac
 Unknown YouTube url type, cannot be opened in app: Neznámy typ adresy URL YouTube, nemôže byť otvorený v aplikácii
 Open New Window: Otvoriť nové okno
-Default Invidious instance has been set to {instance}: Predvolená inštancia Invidious bola nastavená na {instance}
 Search Bar:
   Clear Input: Vyčistiť zadané údaje
   Remove: Odstrániť
   Open Search Container: Otvoriť kontajner vyhľadávania
   Search: Hľadať
-Default Invidious instance has been cleared: Predvolená inštancia Invidious bola vymazaná
 External link opening has been disabled in the general settings: Otváranie externých odkazov bolo zakázané vo všeobecných nastaveniach
 Are you sure you want to open this link?: Naozaj chcete otvoriť tento odkaz?
 New Window: Nové okno

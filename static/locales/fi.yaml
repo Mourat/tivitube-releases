@@ -103,7 +103,6 @@ Trending:
   Trending Tabs: Nousussa olevat välilehdet
   Gaming: Pelaaminen
   Sports: Urheilu
-Most Popular: 'Suosituimmat'
 Playlists: 'Soittolistat'
 User Playlists:
   Your Playlists: 'Omat soittolistat'
@@ -206,14 +205,9 @@ Settings:
   Settings: 'Asetukset'
   General Settings:
     General Settings: 'Yleistä'
-    Fallback to Non-Preferred Backend on Failure: 'Vikatilanteessa palaa toissijaiseen taustaohjelmaan'
     Enable Search Suggestions: 'Salli hakuehdotukset'
     Default Landing Page: 'Oletusaloitussivu'
     Locale Preference: 'Maa-asetus'
-    Preferred API Backend:
-      Preferred API Backend: 'Ensisijainen API-taustaohjelma'
-      Local API: 'Paikallinen API'
-      Invidious API: 'Invidious-käyttöliittymä'
     Video View Type:
       Video View Type: 'Videonäkymän asettelu'
       Grid: 'Ruudukko'
@@ -229,14 +223,7 @@ Settings:
     Region for Trending: 'Nousussa-sivun alue'
         #! List countries
     Check for Updates: Tarkista päivitykset
-    View all Invidious instance information: Invidious instancen tiedot
     System Default: Järjestelmän oletus
-    Clear Default Instance: Tyhjennä oletuspalveluntarjoaja
-    Set Current Instance as Default: Aseta nykyinen palveluntarjoaja oletukseksi
-    Current instance will be randomized on startup: Nykyinen palveluntarjoaja valitaan satunnaisesti käynnistyksen yhteydessä
-    No default instance has been set: Oletuspalveluntarjoajaa ei ole määritelty
-    The currently set default instance is {instance}: Nykyinen oletuspalveluntarjoaja on {instance}
-    Current Invidious Instance: Nykyinen Invidious-palveluntarjoaja
     External Link Handling:
       No Action: Ei toimintoa
       Ask Before Opening Link: Kysy ennen linkin avaamista
@@ -371,7 +358,6 @@ Settings:
     Play Next Video: 'Toista automaattisesti suositellut videot'
     Turn on Subtitles by Default: 'Ota tekstitys käyttöön oletusarvoisesti'
     Autoplay Videos: 'Toista videot automaattisesti'
-    Proxy Videos Through Invidious: 'Välitä videot Invidiousin kautta'
     Autoplay Playlists: 'Toista soittolistan videot automaattisesti'
     Enable Theatre Mode by Default: 'Ota teatteritila käyttöön oletusarvoisesti'
     Default Volume: 'Äänenvoimakkuuden oletusarvo'
@@ -511,7 +497,6 @@ Settings:
     Non-transferable setting key: 'Siirtokelvoton asetusavain: {key}'
   Distraction Free Settings:
     Hide Live Chat: Piilota Live-keskustelu
-    Hide Popular Videos: Piilota suositut videot
     Hide Trending Videos: Piilota nousevat videot
     Hide Recommended Videos: Piilota suositellut videot
     Hide Comment Likes: Piilota kommenttien tykkäykset
@@ -723,18 +708,13 @@ Video:
   Copy YouTube Link: 'Kopioi YouTube-linkki'
   Open YouTube Embedded Player: 'Avaa upotettu YouTube-soitin'
   Copy YouTube Embedded Player Link: 'Kopioi upotetun YouTube-soittimen linkki'
-  Open in Invidious: 'Avaa Invidious'
-  Copy Invidious Link: 'Kopioi Invidious-linkki'
   Views: 'Katsomiskertaa'
   Watched: 'Katsotut'
   # As in a Live Video
   Live: 'Suora'
   Live Now: 'Suorana nyt'
   Live Chat: 'Live-keskustelu'
-  Enable Live Chat: 'Ota live-keskustelu käyttöön'
-  Live Chat is currently not supported in this build.: 'Live-keskustelua ei tueta tässä versiossa.'
   Live chat is enabled. Chat messages will appear here once sent.: 'Live-keskustelu on käytössä. Lähetetyt viestit näkyvät tässä.'
-  'Live Chat is currently not supported with the Invidious API. A direct connection to YouTube is required.': 'Live-keskustelua ei tueta nykyisessä Invidious API:ssa. Suora yhteys Youtubeen vaaditaan.'
   Published:
     In less than a minute: Alle minuutin kuluessa
   Published on: 'Julkaistu'
@@ -750,8 +730,6 @@ Video:
   Shuffle Playlist: Sekoita soittolistaa
   Loop Playlist: Kierrätä soittolistaa
   Starting soon, please refresh the page to check again: Hetki pieni, päivitä sivu uudelleen
-  Copy Invidious Channel Link: Kopio kanavan Invidious-linkki
-  Open Channel in Invidious: Avaa kanava Invidiousissa
   Copy YouTube Channel Link: Kopioi YouTube-kanavan linkki
   Open Channel in YouTube: Avaa kanava YouTubessa
   Started streaming on: Lähetys alkanut
@@ -883,13 +861,10 @@ Share:
   Copy Embed: 'Kopioi upotus'
   Open Embed: 'Avaa upotus'
   # On Click
-  Invidious URL copied to clipboard: 'Invidious-osoite leikepöydälle'
-  Invidious Embed URL copied to clipboard: 'Invidious-upotus kopioitu leikepöydälle'
   YouTube URL copied to clipboard: 'YouTube-osoite kopioitu leikepöydälle'
   YouTube Embed URL copied to clipboard: 'YouTube-upotteen osoite kopioitu leikepöydälle'
   Include Timestamp: Sisällytä aikaleima
   YouTube Channel URL copied to clipboard: Kanavan Youtube URL kopioitu leikepöydälle
-  Invidious Channel URL copied to clipboard: Kanavan Invidious URL kopioutu leikepöydälle
   Share Channel: Jaa kanava
   Share Post: Jaa julkaisu
 Mini Player: 'Pieni soitin'
@@ -920,9 +895,6 @@ Up Next: 'Seuraavaksi'
 
 # Toast Messages
 Local API Error (Click to copy): 'Paikallinen API-virhe (Kopioi napsauttamalla)'
-Invidious API Error (Click to copy): 'Invidious API-virhe (Kopioi napsauttamalla)'
-Falling back to Invidious API: 'Palaa takaisin Invidious-sovellusliittymään'
-Falling back to Local API: 'Palaa takaisin paikalliseen sovellusliittymään'
 Loop is now disabled: 'Silmukka on poistettu käytöstä'
 Loop is now enabled: 'Silmukka on nyt käytössä'
 Shuffle is now disabled: 'Satunnaistoisto on poistettu käytöstä'
@@ -937,7 +909,6 @@ No: 'Ei'
 Locale Name: suomi
 The playlist has been reversed: Soittolista on muutettu käänteiseksi
 Profile:
-  '{profile} is now the active profile': '{profile} on nyt aktiivinen profiili'
   Your default profile has been changed to your primary profile: Oletusprofiilisi on vaihdettu ensisijaiseksi profiiliksesi
   Removed {profile} from your profiles: '{profile} on poistettu profiileistasi'
   Your default profile has been set to {profile}: Oletusprofiiliksesi on määritetty {profile}
@@ -957,7 +928,6 @@ Profile:
   Create New Profile: Luo uusi profiili
   Profile Manager: Profiilin hallinta
   All Channels: Kaikki kanavat
-  Profile Select: Profiilin valinta
   Are you sure you want to delete the selected channels?  This will not delete the channel from any other profile.: Haluatko varmasti poistaa valitut kanavat? Kanavia ei poisteta muista profiileista.
   ? This is your primary profile.  Are you sure you want to delete the selected channels?  The same channels will be deleted in any profile they are found in.
   : Tämä on ensisijainen profiilisi. Haluatko poistaa valitut kanavat? Kanavat poistetaan myös muista profiileista.
@@ -974,20 +944,15 @@ Profile:
   Profile Name: Profiilin nimi
   Edit Profile Name: Muokkaa profiilin nimeä
   Create Profile Name: Luo profiilin nimi
-  Toggle Profile List: Profiililista päällä/pois
   Close Profile Dropdown: Sulje profiilin pudotusvalikko
   Open Profile Dropdown: Avaa profiilin pudotusvalikko
-  Go To Profile Manager: Siirry profiilinhallintaan
 Version {versionNumber} is now available!  Click for more details: Versio {versionNumber} on nyt saatavilla! Napsauta saadaksesi lisätietoja
 This video is unavailable because of missing formats. This can happen due to country unavailability.: Tämä video ei ole saatavilla puuttuvien formaattien takia. Tämä voi tapahtua koska video ei ole saatavilla maassasi.
 Download From Site: Lataa sivustolta Napsauta nähdäksesi lisää
 Tooltips:
   General Settings:
-    Preferred API Backend: Valitse taustaohjelma, jota Freetube käyttää datan noutamiseen. Paikallinen API on ohjelmiston sisäinen. Invidious API vaatii yhteyden Invidious-palvelimeen.
     Region for Trending: Valitsee minkä maan Nousevat videot sinulle näytetään.
-    Invidious Instance: Invidious instanssi, jota Freetube käyttää.
     Thumbnail Preference: Kaikki pikkukuvat Freetubessa korvataan ruudulla videosta sumennettuna tai piilotettuna alkuperäisen pikkukuvan sijaan.
-    Fallback to Non-Preferred Backend on Failure: Kun valitsemasi API kohtaa ongelman, Freetube yrittää automaattisestia käyttää toissijaista vaihtoehtoa.
     External Link Handling: "Valitse oletuskäyttäytyminen, kun linkkiä, jota ei voi avata FreeTubessa, napsautetaan.\nOletusarvoisesti FreeTube avaa napsautetun linkin oletusselaimessasi.\n"
     Open Deep Links In New Window: FreeTubeen syötetyt URL:t, esimerkiksi selaimen uudelleenohjauslisäosista tai komentoriviargumenteista johtuen, avataan uudessa ikkunassa.
   Subscription Settings:
@@ -995,7 +960,6 @@ Tooltips:
     Fetch Automatically: Kun tämä on käytössä, FreeTube hakee automaattisesti tilauksesi syötteen, kun uusi ikkuna avataan.
   Player Settings:
     Default Media Format: Aseta videon toistamisessa käytätettävä formaatti. DASH-formaatit toistavat korkealaatuisempia videoita. Legacy-formaatit ovat rajoitettu 360p-resoluutioon, mutta käyttävät vähemmän dataa. Audioformaatit ovat vain äänistriimeihin.
-    Proxy Videos Through Invidious: Yhdistää Invidious-palvelimeen suoran YouTuben-yhteyden sijaan.
     Scroll Playback Rate Over Video Player: Kursorin ollessa videon päällä, paina Ctrl (Komentopainike Mac-tietokoneessa) pohjaan ja käytä hiiren rullaa muuttaaksesi toiston nopeutta. Palataksesi alkuperäiseen toistonopeuteen (1x ellei toisin määritelty asetuksissa), pidä Ctrl-painike (Komentopainike Mac-tietokoneessa) painettuna ja paina hiiren vasenta näppäintä.
     Skip by Scrolling Over Video Player: Käytä vieritysrullaa videon selaamiseen, MPV-tyyliin.
   External Player Settings:
@@ -1020,8 +984,6 @@ More: Lisää
 Playing Next Video Interval: Seuraava video alkaa. Klikkaa peruuttaaksesi. |Seuraava video alkaa {nextVideoInterval} sekunnin kuluttua. Klikkaa peruuttaaksesi. | Seuraava video alkaa {nextVideoInterval} sekunnin kuluttua. Klikkaa peruuttaaksesi.
 Open New Window: Avaa uusi ikkuna
 Unknown YouTube url type, cannot be opened in app: Tuntematon YouTube-videon osoitemuoto, ei voida avata sovelluksessa
-Default Invidious instance has been cleared: Oletusarvoinen Invidious-palveluntarjoaja on tyhjennetty
-Default Invidious instance has been set to {instance}: Oletusarvoinen Invidious-palveluntarjoaja on jatkossa {instance}
 Search Bar:
   Clear Input: Tyhjennä syöte
   Remove: Poista

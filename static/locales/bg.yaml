@@ -108,7 +108,6 @@ Trending:
   Trending Tabs: Популярни раздели
   Gaming: Игри
   Sports: Спорт
-Most Popular: 'Най-популярни'
 Playlists: 'Плейлисти'
 User Playlists:
   Your Playlists: 'Вашите плейлисти'
@@ -211,14 +210,9 @@ Settings:
   General Settings:
     General Settings: 'Общи'
     Check for Updates: 'Проверка за актуализации'
-    Fallback to Non-Preferred Backend on Failure: 'При грешка, връщане към непредпочитан интерфейс'
     Enable Search Suggestions: 'Активиране на препоръките при търсене'
     Default Landing Page: 'Страница по подразбиране'
     Locale Preference: 'Език'
-    Preferred API Backend:
-      Preferred API Backend: 'Предпочитан вътрешен интерфейс'
-      Local API: 'Локален'
-      Invidious API: 'Invidious'
     Video View Type:
       Video View Type: 'Подредба на видеата'
       Grid: 'Решетка'
@@ -233,14 +227,7 @@ Settings:
       Blur: Размазано
     Region for Trending: 'Регион за набиращи популярност'
         #! List countries
-    View all Invidious instance information: Преглед на пълна информация за Invidious обекта
     System Default: Стандартен за системата
-    Clear Default Instance: Изчистване на сървъра по подразбиране
-    Set Current Instance as Default: Задаване на текущият сървър като по подразбиране
-    Current instance will be randomized on startup: Текущият сървър при стартиране ще бъде случаен
-    No default instance has been set: Няма зададен сървър по подразбиране
-    The currently set default instance is {instance}: Текущо зададеният сървър по подразбиране е {instance}
-    Current Invidious Instance: Текущ Invidious сървър
     External Link Handling:
       No Action: Без действие
       Ask Before Opening Link: Питане, преди отворяне на връзка
@@ -375,7 +362,6 @@ Settings:
     Play Next Video: 'Автоматично пускане на препоръчаните видеа'
     Turn on Subtitles by Default: 'Включване на субтитрите по подразбиране'
     Autoplay Videos: 'Автоматично пускане на видеата'
-    Proxy Videos Through Invidious: 'Прекарване на видеата през Invidious'
     Autoplay Playlists: 'Автоматично пускане на видеата в плейлистите'
     Enable Theatre Mode by Default: 'Активиране на широкоекранен режим по подразбиране'
     Default Volume: 'Сила на звука'
@@ -516,7 +502,6 @@ Settings:
     Non-transferable setting key: 'Непрехвърляем ключ за настройка: {key}'
   Distraction Free Settings:
     Hide Live Chat: Скриване на чата на живо
-    Hide Popular Videos: Скриване на популярните видеа
     Hide Trending Videos: Скриване на набиращите популярност видеа
     Hide Recommended Videos: Скриване на препоръчаните видеа
     Hide Comment Likes: Скриване оценките на коментарите
@@ -654,7 +639,6 @@ About:
   Please read the {roomRulesLink}: Моля, прочетете {roomRulesLink}
   FreeTube is made possible by {creditsPageLink}: FreeTube е възможен, благодарение на {creditsPageLink}
 Profile:
-  Profile Select: 'Избор на профил'
   All Channels: 'Всички канали'
   Profile Manager: 'Управление на профили'
   Create New Profile: 'Създаване на нов профил'
@@ -674,7 +658,6 @@ Profile:
   Your default profile has been set to {profile}: 'Вашият профил по подразбиране беше указан да е {profile}'
   Removed {profile} from your profiles: '{profile} е премахнат от вашите профили'
   Your default profile has been changed to your primary profile: 'Профилът по подразбиране е променен на вашия първоначален профил'
-  '{profile} is now the active profile': 'Активният профил сега е {profile}'
   Subscription List: 'Списък с абонаменти'
   Other Channels: 'Други канали'
   '{number} selected': '{number} избран(и)'
@@ -689,7 +672,6 @@ Profile:
 #On Channel Page
   Profile Filter: Профилен филтър
   Profile Settings: Профил
-  Toggle Profile List: Превключване на списъка с профили
   Profile Name: Име на профила
   Open Profile Dropdown: Отваряне на падащото меню на профила
   Close Profile Dropdown: Затваряне на падащото меню на профила
@@ -732,7 +714,6 @@ Channel:
     Reveal Answers: Разкриване на отговорите
     Hide Answers: Скриване на отговорите
     Video hidden by FreeTube: Видео, скрито от FreeTube
-    Viewing Posts Only Supported By Invidious: Преглеждането на публикации се поддържа само от Invidious. Отидете в раздела на общността на канала, за да видите съдържанието там без Invidious.
     View Full Post: Преглед на цялата публикация
   This channel does not exist: Каналът не съществува
   This channel does not allow searching: Каналът не позволява търсене
@@ -765,8 +746,6 @@ Video:
   Copy YouTube Link: 'Копиране на връзка за YouTube'
   Open YouTube Embedded Player: 'Отваряне на вградения YouTube плейър'
   Copy YouTube Embedded Player Link: 'Копиране на връзка за вградения YouTube плейър'
-  Open in Invidious: 'Отваряне в Invidious'
-  Copy Invidious Link: 'Копиране на връзка за Invidious'
   Views: 'Показвания'
   Loop Playlist: 'Повтаряне на плейлиста'
   Shuffle Playlist: 'Разбъркване на плейлиста'
@@ -780,16 +759,11 @@ Video:
   Live: 'На живо'
   Live Now: 'На живо сега'
   Live Chat: 'Чат на живо'
-  Enable Live Chat: 'Активиране чата на живо'
-  Live Chat is currently not supported in this build.: 'Чатът на живо не се поддръжа в тази версия.'
   Live chat is enabled. Chat messages will appear here once sent.: 'Чатът на живо е активиран. Съобщенията ще се появят тук когато бъдат изпратени.'
-  'Live Chat is currently not supported with the Invidious API. A direct connection to YouTube is required.': 'Чатът на живо не се поддържа от интерфейса на Invidious. Изисква се директна връзка с YouTube.'
   Published:
     In less than a minute: След по-малко от минута
   Published on: 'Публикувано на'
 #& Videos
-  Copy Invidious Channel Link: Копиране на връзка за канала в Invidious
-  Open Channel in Invidious: Отваряне на канала в Invidious
   Copy YouTube Channel Link: Копиране на връзка за канала в YouTube
   Open Channel in YouTube: Отваряне на канала в YouTube
   Started streaming on: Начало на предаването
@@ -911,12 +885,9 @@ Share:
   Copy Embed: 'Копиране за вграждане'
   Open Embed: 'Отваряне на връзка за вграждане'
   # On Click
-  Invidious URL copied to clipboard: 'Invidious адресът е копиран'
-  Invidious Embed URL copied to clipboard: 'Invidious адресът за вграждане е копиран'
   YouTube URL copied to clipboard: 'YouTube адресът е копиран'
   YouTube Embed URL copied to clipboard: 'YouTube адресът за вграждане е копиран'
   YouTube Channel URL copied to clipboard: YouTube адресът на канала е копиран
-  Invidious Channel URL copied to clipboard: Invidious адресът на канала е копиран
   Share Channel: Споделяне на канал
   Share Post: Споделяне на публикация
 Mini Player: 'Мини плейър'
@@ -945,9 +916,6 @@ Up Next: 'Следващ'
 
 # Toast Messages
 Local API Error (Click to copy): 'Грешка в локалния интерфейс (щракнете за копиране)'
-Invidious API Error (Click to copy): 'Грешка в Invidious интерфейса (щракнете за копиране)'
-Falling back to Invidious API: 'Връщане към Invidious интерфейса'
-Falling back to Local API: 'Връщане към локалния интерфейс'
 This video is unavailable because of missing formats. This can happen due to country unavailability.: 'Видеото не е достъпно поради липсващи формати. Това може да се дължи на ограничен достъп за страната.'
 Loop is now disabled: 'Повтарянето е изключено'
 Loop is now enabled: 'Повтарянето е включено'
@@ -967,15 +935,11 @@ Tooltips:
     Fetch Automatically: FreeTube автоматично ще извлича абонаментите при стартиране и при отваряне на нов прозорец.
   Player Settings:
     Default Media Format: Настройка на използваните формати. DASH форматите могат да показват видеа с по-високо качество. Старите формати са ограничени до макс. 360р, но пък генерират по-малък трафик. Аудио форматите предават само звук.
-    Proxy Videos Through Invidious: Ще се свърже с Invidious, за да изтегли видеото, вместо да прави дирекна връзка с YouTube.
     Scroll Playback Rate Over Video Player: Докато курсорът е върху видеото, натиснете и задръжте клавиша Control (Command Key за Mac) и превъртете колелцето на мишката напред или назад, за да контролирате скоростта на възпроизвеждане. Натиснете и задръжте клавиша Control (Command Key за Mac) и щракнете с левия бутон на мишката, за да се върнете бързо към стандартната скорост на възпроизвеждане (1x, освен ако не е променена в настройките).
     Skip by Scrolling Over Video Player: Използване колелцето на мишката за превъртане на видео в стил MPV.
   General Settings:
     Region for Trending: Регионът на набиращите популярност дава възможност да се избере страната, за която това се отнася.
-    Invidious Instance: Сървър на Invidious, към който FreeTube ще се свързва.
     Thumbnail Preference: Всички миниатюри във FreeTube ще бъдат подменени с кадър от видеото, замъглени или скрити, вместо тези по подразбиране.
-    Fallback to Non-Preferred Backend on Failure: Когато избраният интерфейс срещне проблем, FreeTube ще опита да премине автоматично към друг метод, ако има избран такъв.
-    Preferred API Backend: Избиране на начина, по който FreeTube получава данните. Локалният интерфейс има вградено извличане. Invidious интерфейсът изисква Invidious сървър, към който да се свърже.
     External Link Handling: "Избор на поведението по подразбиране, когато щракнете върху връзка, която не може да бъде отворена във FreeTube.\nПо подразбиране FreeTube ще отвори връзката в браузъра по подразбиране.\n"
     Open Deep Links In New Window: URL адресите, преминаващи през FreeTube, например чрез разширения на браузъра или аргументи от командния ред, се отварят в нов прозорец.
   External Player Settings:
@@ -999,8 +963,6 @@ More: Още
 Playing Next Video Interval: Пускане на следващото видео веднага. Щракнете за отказ. | Пускане на следващото видео след {nextVideoInterval} секунда. Щракнете за отказ. | Пускане на следващото видео след {nextVideoInterval} секунди. Щракнете за отказ.
 Unknown YouTube url type, cannot be opened in app: Неизвестен тип URL адрес за YouTube, не може да се отвори в приложението
 Open New Window: Отвори нов прозорец
-Default Invidious instance has been cleared: Сървъра по подразбиране за Invidious е изчистен
-Default Invidious instance has been set to {instance}: Сървъра по подразбиране за Invidious е зададен на {instance}
 External link opening has been disabled in the general settings: Отварянето на външни връзки е изключено в общите настройки
 Search Bar:
   Clear Input: Изчисти въведеното

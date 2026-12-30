@@ -11,7 +11,6 @@ import {
 const state = {
   outlinesHidden: true,
   sessionSearchHistory: [],
-  popularCache: null,
   trendingCache: {
     gaming: null,
     sports: null,
@@ -41,7 +40,6 @@ const state = {
   externalPlayerNames: [],
   externalPlayerValues: [],
   externalPlayerCmdArguments: {},
-  lastPopularRefreshTimestamp: '',
   lastTrendingRefreshTimestamp: {
     gaming: '',
     sports: '',
@@ -68,10 +66,6 @@ const getters = {
 
   getDeArrowCache: (state) => {
     return state.deArrowCache
-  },
-
-  getPopularCache(state) {
-    return state.popularCache
   },
 
   getTrendingCache(state) {
@@ -148,10 +142,6 @@ const getters = {
 
   getLastTrendingRefreshTimestamp(state) {
     return state.lastTrendingRefreshTimestamp
-  },
-
-  getLastPopularRefreshTimestamp(state) {
-    return state.lastPopularRefreshTimestamp
   },
 
   getSubscriptionForVideosFirstAutoFetchRun(state) {
@@ -434,7 +424,7 @@ const actions = {
           url.searchParams.delete('search_query')
         }
         if (url.searchParams.has('q')) {
-          // https://redirect.invidious.io/search?q={QUERY}
+          // https://www.youtube.com/search?q={QUERY}
           searchQuery = url.searchParams.get('q')
           url.searchParams.delete('q')
         }
@@ -568,14 +558,14 @@ const actions = {
             subPath = 'videos'
             break
           default:
-            subPath = rootState.settings.backendPreference === 'local' && !rootState.settings.hideChannelHome ? 'home' : 'videos'
+            subPath = !rootState.settings.hideChannelHome ? 'home' : 'videos'
             break
         }
         return {
           urlType: 'channel',
           channelId,
           subPath,
-          // The original URL could be from Invidious.
+          // The original URL can have another host.
           // We need to make sure it starts with youtube.com, so that YouTube's resolve endpoint can recognise it
           url: `https://www.youtube.com${url.pathname}`
         }
@@ -586,10 +576,9 @@ const actions = {
 
         if (feedType === 'playlists' || feedType === 'you' || feedType === 'library') {
           return { urlType: 'userplaylists' }
-        } else if (process.env.SUPPORTS_LOCAL_API || feedType !== 'trending') {
+        } else {
           return { urlType: feedType }
         }
-        // Can fall through if a trending URL is detected in a build without the local API
       }
 
       default: {
@@ -671,11 +660,7 @@ const mutations = {
     if (sameSearch !== -1) {
       state.sessionSearchHistory[sameSearch].data = payload.data
       if (payload.nextPageRef) {
-        // Local API
         state.sessionSearchHistory[sameSearch].nextPageRef = payload.nextPageRef
-      } else if (payload.searchPage) {
-        // Invidious API
-        state.sessionSearchHistory[sameSearch].searchPage = payload.searchPage
       }
     } else {
       state.sessionSearchHistory.push(payload)
@@ -713,10 +698,6 @@ const mutations = {
     state.newPlaylistVideoObject = payload
   },
 
-  setPopularCache (state, value) {
-    state.popularCache = value
-  },
-
   setTrendingCache (state, { value, page }) {
     state.trendingCache[page] = value
   },
@@ -727,10 +708,6 @@ const mutations = {
    */
   setLastTrendingRefreshTimestamp (state, { page, timestamp }) {
     state.lastTrendingRefreshTimestamp[page] = timestamp
-  },
-
-  setLastPopularRefreshTimestamp (state, timestamp) {
-    state.lastPopularRefreshTimestamp = timestamp
   },
 
   /**

@@ -10,7 +10,7 @@ import router from '../../renderer/router/index'
 import store from '../../renderer/store/index'
 import { orderTranslation, translateVideo } from '../../main/yandex'
 import { ask, listen, send } from '../bridge'
-import { takeOffered } from '../relay'
+import { getOffered } from '../relay'
 import { toVtt } from './captions'
 import { getSource, loadCaptions, loadItem, SourceError } from './load'
 import { fileOf, filesOf, findOrphans, keyOf, mayLoad, nextItem, savedList, wantedSongs } from './rules'
@@ -132,7 +132,7 @@ async function save(item) {
   tell()
   try {
     await ask('offlineRemove', { files: filesOf(item) })
-    const saved = await loadItem(item, item.tries ? null : takeOffered(item.id), {
+    const saved = await loadItem(item, item.tries ? null : getOffered(item.id), {
       onProgress: (part) => {
         const isNews = Math.round(part * 100) !== Math.round(offline.progress * 100)
         offline.progress = part

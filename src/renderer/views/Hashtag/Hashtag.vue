@@ -60,7 +60,6 @@ import { useRoute } from 'vue-router'
 import { getHashtagLocal, parseLocalListVideo } from '../../helpers/api/local'
 import { copyToClipboard, showToast } from '../../helpers/utils'
 import { isNullOrEmpty } from '../../helpers/strings'
-import { getHashtagInvidious } from '../../helpers/api/invidious'
 import { useI18n } from 'vue-i18n'
 const { t } = useI18n()
 
@@ -69,23 +68,10 @@ const route = useRoute()
 const hashtag = ref('')
 const hashtagContinuationData = shallowRef(null)
 const videos = shallowRef([])
-/** @type {import('vue').Ref<'local' | 'invidious'>} */
-const apiUsed = ref('local')
-const pageNumber = ref(1)
 const isLoading = ref(true)
 
-/** @type {import('vue').ComputedRef<'local' | 'invidious'>} */
-const backendPreference = computed(() => {
-  return store.getters.getBackendPreference
-})
-
-/** @type {import('vue').ComputedRef<boolean>} */
-const backendFallback = computed(() => {
-  return store.getters.getBackendFallback
-})
-
 const showFetchMoreButton = computed(() => {
-  return !isNullOrEmpty(hashtagContinuationData.value) || apiUsed.value === 'invidious'
+  return !isNullOrEmpty(hashtagContinuationData.value)
 })
 
 onMounted(() => {
@@ -102,51 +88,18 @@ function resetData() {
   hashtag.value = ''
   hashtagContinuationData.value = null
   videos.value = []
-  apiUsed.value = 'local'
-  pageNumber.value = 1
 }
 
 async function getHashtag() {
   hashtag.value = decodeURIComponent(route.params.hashtag)
-  if (process.env.SUPPORTS_LOCAL_API && backendPreference.value === 'local') {
-    await getLocalHashtag()
-  } else {
-    await getInvidiousHashtag()
-  }
+  await getLocalHashtag()
   store.commit('setAppTitle', `#${hashtag.value}`)
-}
-
-/**
- * @param {number} page
- */
-async function getInvidiousHashtag(page = 1) {
-  try {
-    const fetchedVideos = await getHashtagInvidious(hashtag.value, page)
-    isLoading.value = false
-    apiUsed.value = 'invidious'
-    videos.value = videos.value.concat(fetchedVideos)
-    pageNumber.value += 1
-  } catch (error) {
-    console.error(error)
-    const errorMessage = t('Invidious API Error (Click to copy)')
-    showToast(`${errorMessage}: ${error}`, 10000, () => {
-      copyToClipboard(error)
-    })
-    if (process.env.SUPPORTS_LOCAL_API && backendPreference.value === 'invidious' && backendFallback.value) {
-      showToast(t('Falling back to Local API'))
-      resetData()
-      getLocalHashtag()
-    } else {
-      isLoading.value = false
-    }
-  }
 }
 
 async function getLocalHashtag() {
   try {
     const hashtagData = await getHashtagLocal(hashtag.value)
     videos.value = hashtagData.videos.map((video) => parseLocalListVideo(video)).filter(_ => _)
-    apiUsed.value = 'local'
     hashtagContinuationData.value = hashtagData.has_continuation ? hashtagData : null
     isLoading.value = false
   } catch (error) {
@@ -155,13 +108,7 @@ async function getLocalHashtag() {
     showToast(`${errorMessage}: ${error}`, 10000, () => {
       copyToClipboard(error)
     })
-    if (backendPreference.value === 'local' && backendFallback.value) {
-      showToast(t('Falling back to Invidious API'))
-      resetData()
-      getInvidiousHashtag()
-    } else {
-      isLoading.value = false
-    }
+    isLoading.value = false
   }
 }
 
@@ -177,22 +124,12 @@ async function getLocalHashtagMore() {
     showToast(`${errorMessage}: ${error}`, 10000, () => {
       copyToClipboard(error)
     })
-    if (backendPreference.value === 'local' && backendFallback.value) {
-      showToast(t('Falling back to Invidious API'))
-      resetData()
-      getInvidiousHashtag()
-    } else {
-      isLoading.value = false
-    }
+    isLoading.value = false
   }
 }
 
 function handleFetchMore() {
-  if (process.env.SUPPORTS_LOCAL_API && apiUsed.value === 'local') {
-    getLocalHashtagMore()
-  } else if (apiUsed.value === 'invidious') {
-    getInvidiousHashtag(pageNumber.value)
-  }
+  getLocalHashtagMore()
 }
 </script>
 <style scoped src="./Hashtag.css" />

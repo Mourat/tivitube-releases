@@ -99,7 +99,6 @@ Trending:
   Trending: 'زۆر باسکراو'
   Trending Tabs: تابەکانی ترێندنگ
   Gaming: یاریکردن
-Most Popular: 'بەناوبانگترین'
 Playlists: 'پلەیلیست'
 User Playlists:
   Your Playlists: 'پلیەلیستەکانت'
@@ -197,11 +196,8 @@ Settings:
   General Settings:
     General Settings: 'دەستکاریکردنی گشتی'
     Check for Updates: 'بزانە تازەکاری هاتووە'
-    Fallback to Non-Preferred Backend on Failure: 'گەڕانەوە بۆ سیستەمە ناخوازراوەکە لەکاتی فەشەلدا'
     Enable Search Suggestions: 'پێشنیارکردن بەکاربخە لەکاتی گەڕاندا'
     Locale Preference: پەسەندکردنی ناوچەیی
-    Set Current Instance as Default: نمونەی ئێستا وەک گریمانەیی ڕێک بخە
-    Current instance will be randomized on startup: نمونەی ئێستا بە هەڕەمەکی دەکرێت لە دەستپێک
     Auto Load Next Page:
       Label: بارکردنی خۆکار پەڕەی داهاتوو
       Tooltip: بارکردنی لاپەڕە زیادەکان و لێدوانەکان بە شێوەیەکی خۆکار.
@@ -209,17 +205,10 @@ Settings:
       External Link Handling: چارەسەرکردنی لینکی دەرەکی
       Ask Before Opening Link: پرسیار بکە پێش کردنەوەی بەستەر
     Open Deep Links In New Window: بەستەرە کراوەکان لە پەنجەرەیەکی نوێدا نێردراون بۆ FreeTube
-    No default instance has been set: هیچ حاڵەتێکی بنەڕەت دانەنراوە
-    Preferred API Backend:
-      Preferred API Backend: پشتەوەی پەسەندکراوی API
-      Invidious API: API ی ئینڤیدیۆس
-      Local API: API ناوخۆیی
     Video View Type:
       Video View Type: جۆری پیشاندانی ڤیدیۆ
       Grid: تۆڕ
       List: لیست
-    The currently set default instance is {instance}: نمونەی بنەڕەتی دانراوی ئێستاکە بریتییە لە {instance}
-    Clear Default Instance: سڕینەوەی نموونەی گریمانەیی
     Thumbnail Preference:
       Thumbnail Preference: هەڵبژاردنی وێنەی بچووک
     Default Landing Page: لاپەڕەی نیشتنەوەی پێشوەختە
@@ -342,7 +331,6 @@ About:
   Source code: سەرچاوەی کۆد
   Beta: تاقیکارییە
 Profile:
-  Profile Select: 'پرۆفایلەکە دیاریکە'
   All Channels: 'هەموو کەناڵەکان'
   Profile Manager: 'ڕێخەری پڕۆفایل'
   Create New Profile: 'پڕۆفایلێکی نوێ دروستبکە'
@@ -361,13 +349,11 @@ Profile:
   Profile has been updated: 'پرۆفایلەکە تازەکرایەوە'
   Your default profile has been set to {profile}: 'پرۆفایلە ئاساییەکەت دانراوە بۆ {profile}'
   Removed {profile} from your profiles: 'سڕاوەتەوە لە پرۆفایلەکانت {profile}'
-  Toggle Profile List: گۆڕینی رەوشی لیستی پرۆفایل
   Your default profile has been changed to your primary profile: پرۆفایلە گریمانەیەکەت گۆڕدرا بۆ پرۆفایلی سەرەکیت
   No channel(s) have been selected: هیچ کەناڵێکی دیاری نەکراوە
   Edit Profile Name: بڵاوکردنەوەی ناوی پرۆفایل
   ? This is your primary profile.  Are you sure you want to delete the selected channels?  The same channels will be deleted in any profile they are found in.
   : ئەمە هەژماری سەرەکی تۆیە. ئایا تۆ پشتڕاستیت کە دەتەوێت کەناڵە دەسنیشانکراوەکان بسڕیتەوە؟ هەمان کەناڵەکان لە هەر پرۆفایلێکدا کە تێیدا دەدۆزرێنەوە دەسڕێنەوە.
-  '{profile} is now the active profile': '{profile} ئێستا پرۆفایلی چالاکە'
   Are you sure you want to delete the selected channels?  This will not delete the channel from any other profile.: ئایا تۆ پشتڕاستیت کە دەتەوێت کەناڵە دەسنیشانکراوەکان بسڕیتەوە؟ ئەمە کەناڵەکە لە هیچ پرۆفایلێکی تر ناسڕێتەوە.
   Select All: دیاریکردنی هەمووی
 Channel:

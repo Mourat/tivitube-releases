@@ -3,12 +3,10 @@
 import { buildSabrFormat, EnabledTrackTypes } from 'googlevideo/utils'
 
 import i18n from '../../renderer/i18n/index'
-import store from '../../renderer/store/index'
-import { convertInvidiousToLocalFormat, invidiousGetVideoInformation } from '../../renderer/helpers/api/invidious'
 import { isRefused } from '../../renderer/helpers/api/kept-session'
 import { getLocalVideoInfo } from '../../renderer/helpers/api/local'
 import { createStream, getAudioFormat, getVideoFormats } from '../../renderer/helpers/downloads'
-import { getSabrData, hasSabr } from '../../renderer/helpers/player/sabr-start'
+import { getSabrData, hasAddresses, hasSabr } from '../../renderer/helpers/player/sabr-start'
 import { ask, toBase64 } from '../bridge'
 import { chooseCaptions, readCues } from './captions'
 import { chooseFormat, fileOf } from './rules'
@@ -28,21 +26,11 @@ export class SourceError extends Error {
 
 /** @param {string} id @returns {Promise<import('../relay').Source>} */
 export async function getSource(id) {
-  if (store.getters.getBackendPreference !== 'invidious') {
-    const source = await getLocalVideoInfo(id)
-    const { playability_status: playability, basic_info: basic } = source.info
-    if (playability.status !== 'OK' || !hasSabr(source.info)) { throw new SourceError(playability.reason ?? playability.status, isRefused(playability)) }
-    if (basic.is_live) { throw new SourceError('A live stream has no end') }
-    return source
-  }
-
-  const result = await invidiousGetVideoInformation(id)
-  const info = {
-    captions: { caption_tracks: result.captions?.map(caption => ({ base_url: new URL(caption.url, store.getters.getCurrentInvidiousInstanceUrl).href, name: { text: caption.label }, language_code: caption.language_code })) },
-    basic_info: { title: result.title, author: result.author, channel_id: result.authorId, short_description: result.description, duration: result.lengthSeconds },
-    streaming_data: { adaptive_formats: result.adaptiveFormats.map(format => convertInvidiousToLocalFormat({ ...format, bitrate: parseInt(format.bitrate) })) }
-  }
-  return { info }
+  const source = await getLocalVideoInfo(id)
+  const { playability_status: playability, basic_info: basic } = source.info
+  if (playability.status !== 'OK' || !(hasSabr(source.info) || hasAddresses(source.info))) { throw new SourceError(playability.reason ?? playability.status, isRefused(playability)) }
+  if (basic.is_live) { throw new SourceError('A live stream has no end') }
+  return source
 }
 
 /** @param {string} id @param {{ info: object, poToken?: string, clientInfo?: object }} source @param {object[]} chosen the formats, the sound last */

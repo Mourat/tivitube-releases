@@ -70,54 +70,6 @@
           />
         </template>
       </div>
-
-      <template v-if="showInvidiousOptions">
-        <div class="divider" />
-
-        <div
-          id="invidiousShare"
-          class="header invidious"
-        >
-          <span class="invidiousLogo" /> Invidious
-        </div>
-
-        <div class="buttons">
-          <FtButton
-            aria-describedby="invidiousShare"
-            class="action"
-            :icon="['fas', 'copy']"
-            :label="t('Share.Copy Link')"
-            @click="copyInvidious"
-          />
-          <FtButton
-            aria-describedby="invidiousShare"
-            class="action"
-            :icon="['fas', 'globe']"
-            :label="t('Share.Open Link')"
-            @click="openInvidious"
-          />
-          <template
-            v-if="isVideo || isPlaylist"
-          >
-            <FtButton
-              aria-describedby="invidiousShare"
-              class="action"
-              background-color="var(--accent-color-active)"
-              :icon="['fas', 'copy']"
-              :label="t('Share.Copy Embed')"
-              @click="copyInvidiousEmbed"
-            />
-            <FtButton
-              aria-describedby="invidiousShare"
-              class="action"
-              background-color="var(--accent-color-active)"
-              :icon="['fas', 'globe']"
-              :label="t('Share.Open Embed')"
-              @click="openInvidiousEmbed"
-            />
-          </template>
-        </div>
-      </template>
     </div>
   </FtIconButton>
 </template>
@@ -199,14 +151,6 @@ const shareTitle = computed(() => {
   return t('Share.Share Video')
 })
 
-const currentInvidiousInstanceUrl = computed(() => {
-  return store.getters.getCurrentInvidiousInstanceUrl
-})
-
-const showInvidiousOptions = computed(() => {
-  return store.getters.getBackendPreference === 'invidious' || store.getters.getBackendFallback
-})
-
 const selectedUserPlaylist = computed(() => {
   if (props.playlistId == null || props.playlistId === '') { return null }
 
@@ -217,32 +161,6 @@ const playlistSharable = computed(() => {
   // `playlistId` can be undefined
   // User playlist ID should not be shared
   return props.playlistId && props.playlistId.length !== 0 && selectedUserPlaylist.value == null
-})
-
-const invidiousURL = computed(() => {
-  if (isChannel.value) {
-    return `${currentInvidiousInstanceUrl.value}/channel/${props.id}`
-  }
-  if (isPlaylist.value) {
-    return `${currentInvidiousInstanceUrl.value}/playlist?list=${props.id}`
-  }
-  if (isPost.value) {
-    return `${currentInvidiousInstanceUrl.value}/post/${props.id}`
-  }
-  let videoUrl = `${currentInvidiousInstanceUrl.value}/watch?v=${props.id}`
-  // `playlistId` can be undefined
-  if (playlistSharable.value) {
-    // `index` seems can be ignored
-    videoUrl += `&list=${props.playlistId}`
-  }
-  return videoUrl
-})
-
-const invidiousEmbedURL = computed(() => {
-  if (isPlaylist.value) {
-    return `${currentInvidiousInstanceUrl.value}/embed/videoseries?list=${props.id}`
-  }
-  return `${currentInvidiousInstanceUrl.value}/embed/${props.id}`
 })
 
 const youtubeChannelUrl = computed(() => {
@@ -307,16 +225,6 @@ function share() {
   if (isAndroid) { window.ftElectron.share(youtubeShareURL.value) }
 }
 
-function openInvidious() {
-  openExternalLink(getFinalUrl(invidiousURL.value))
-  iconButton.value.hideDropdown()
-}
-
-function copyInvidious() {
-  copyToClipboard(getFinalUrl(invidiousURL.value), { messageOnSuccess: t('Share.Invidious URL copied to clipboard') })
-  iconButton.value.hideDropdown()
-}
-
 function openYoutube() {
   openExternalLink(getFinalUrl(youtubeURL.value))
   iconButton.value.hideDropdown()
@@ -334,16 +242,6 @@ function openYoutubeEmbed() {
 
 function copyYoutubeEmbed() {
   copyToClipboard(getFinalUrl(youtubeEmbedURL.value), { messageOnSuccess: t('Share.YouTube Embed URL copied to clipboard') })
-  iconButton.value.hideDropdown()
-}
-
-function openInvidiousEmbed() {
-  openExternalLink(getFinalUrl(invidiousEmbedURL.value))
-  iconButton.value.hideDropdown()
-}
-
-function copyInvidiousEmbed() {
-  copyToClipboard(getFinalUrl(invidiousEmbedURL.value), { messageOnSuccess: t('Share.Invidious Embed URL copied to clipboard') })
   iconButton.value.hideDropdown()
 }
 

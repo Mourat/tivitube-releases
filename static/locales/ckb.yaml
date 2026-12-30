@@ -118,7 +118,6 @@ Trending:
   Gaming: 'یاری'
   Trending Tabs: ''
   Sports: وەرزش
-Most Popular: 'باوترین'
 Playlists: 'پێڕستی لێدانەکان'
 User Playlists:
   Your Playlists: 'پێڕستی لێدانەکانت'
@@ -206,15 +205,10 @@ Settings:
   General Settings:
     General Settings: 'گشتیی'
     Check for Updates: 'بۆ وەشانی نوێ بپشکنە'
-    Fallback to Non-Preferred Backend on Failure: ''
     Enable Search Suggestions: 'کاراکردنی پێشنیارەکانی گەڕان'
     Default Landing Page: ''
     Locale Preference: ''
     System Default: 'بنەڕەتی سیستەم'
-    Preferred API Backend:
-      Preferred API Backend: ''
-      Local API: ''
-      Invidious API: ''
     Video View Type:
       Video View Type: ''
       Grid: 'خانەخانە'
@@ -227,13 +221,6 @@ Settings:
       End: 'کۆتایی'
       Hidden: 'شاراوە'
       Blur: 'لێڵ'
-    Current Invidious Instance: ''
-    The currently set default instance is {instance}: ''
-    No default instance has been set: ''
-    Current instance will be randomized on startup: ''
-    Set Current Instance as Default: ''
-    Clear Default Instance: ''
-    View all Invidious instance information: ''
     Region for Trending: ''
     #! List countries
     External Link Handling:
@@ -307,7 +294,6 @@ Settings:
     Play Next Video: 'خۆلێدانی ڤیدیۆی پێشنیارکراو'
     Turn on Subtitles by Default: 'هەڵکردنی ژێرنووس بە بنەڕەت'
     Autoplay Videos: 'دەستپێکردنی خۆکارانەی ڤیدیۆ'
-    Proxy Videos Through Invidious: ''
     Autoplay Playlists: 'خۆلێدانی پێڕستی لێدان'
     Enable Theatre Mode by Default: 'کاراکردنی بنەڕەتیی شێوازی شانۆیی'
     Scroll Volume Over Video Player: ''
@@ -408,7 +394,6 @@ Settings:
     Hide Comment Likes: 'شاردنەوەی بەدڵبوونەکانی سەرنج'
     Hide Recommended Videos: 'شاردنەوەی ڤیدیۆ پێشنیازکراوەکان'
     Hide Trending Videos: 'شاردنەوەی ڤیدیۆ باوەکان'
-    Hide Popular Videos: 'شاردنەوەی ڤیدیۆ جەماوەرییەکان'
     Hide Playlists: 'شاردنەوەی پێڕستی لێدان'
     Hide Live Chat: 'شاردنەوەی دەمەتەقێی ڕاستەوخۆ'
     Hide Active Subscriptions: ''
@@ -540,8 +525,6 @@ About:
   AGPLv3: ''
 Profile:
   Profile Settings: ''
-  Toggle Profile List: ''
-  Profile Select: ''
   Profile Filter: ''
   All Channels: 'هەموو کەناڵەکان'
   Profile Manager: ''
@@ -562,7 +545,6 @@ Profile:
   Your default profile has been set to {profile}: ''
   Removed {profile} from your profiles: ''
   Your default profile has been changed to your primary profile: ''
-  '{profile} is now the active profile': ''
   Subscription List: ''
   Other Channels: ''
   '{number} selected': '{number} دیاریکراوە'
@@ -638,12 +620,8 @@ Video:
   Copy YouTube Link: 'بەستەری یوتیوب لەبەر بگرەوە'
   Open YouTube Embedded Player: ''
   Copy YouTube Embedded Player Link: ''
-  Open in Invidious: ''
-  Copy Invidious Link: ''
   Open Channel in YouTube: 'کردنەوەی کەناڵ لە یوتیوب'
   Copy YouTube Channel Link: 'لەبەرگرتنەوەی بەستەری کەناڵی یوتیوب'
-  Open Channel in Invidious: ''
-  Copy Invidious Channel Link: ''
   Views: 'بینراو'
   Loop Playlist: ''
   Shuffle Playlist: ''
@@ -659,10 +637,7 @@ Video:
   Live: ''
   Live Now: ''
   Live Chat: ''
-  Enable Live Chat: ''
-  Live Chat is currently not supported in this build.: ''
   Live chat is enabled. Chat messages will appear here once sent.: 'دەمەتەقێی ڕاستەوخۆ کارایە. کە پەیامەکان نێدران لێرە دەردەکەون.'
-  'Live Chat is currently not supported with the Invidious API. A direct connection to YouTube is required.': ''
   'Live Chat is unavailable for this stream. It may have been disabled by the uploader.': ''
   Show Super Chat Comment: ''
   Scroll to Bottom: ''
@@ -731,9 +706,6 @@ Share:
   Copy Embed: ''
   Open Embed: ''
   # On Click
-  Invidious URL copied to clipboard: ''
-  Invidious Embed URL copied to clipboard: ''
-  Invidious Channel URL copied to clipboard: ''
   YouTube URL copied to clipboard: ''
   YouTube Embed URL copied to clipboard: ''
   YouTube Channel URL copied to clipboard: ''
@@ -766,14 +738,10 @@ Up Next: ''
 #Tooltips
 Tooltips:
   General Settings:
-    Preferred API Backend: ''
-    Fallback to Non-Preferred Backend on Failure: ''
     Thumbnail Preference: ''
-    Invidious Instance: ''
     Region for Trending: ''
     External Link Handling: |
   Player Settings:
-    Proxy Videos Through Invidious: ''
     Default Media Format: ''
     Scroll Playback Rate Over Video Player: ''
     Skip by Scrolling Over Video Player: ''
@@ -796,9 +764,6 @@ Tooltips:
 
 # Toast Messages
 Local API Error (Click to copy): ''
-Invidious API Error (Click to copy): ''
-Falling back to Invidious API: ''
-Falling back to Local API: ''
 This video is unavailable because of missing formats. This can happen due to country unavailability.: ''
 Unknown YouTube url type, cannot be opened in app: ''
 Loop is now disabled: ''
@@ -811,8 +776,6 @@ Playing Previous Video: 'لێدانی ڤیدیۆی پێشوو'
 Playing Next Video Interval: ''
 Canceled next video autoplay: ''
 
-Default Invidious instance has been set to {instance}: ''
-Default Invidious instance has been cleared: ''
 'The playlist has ended. Enable loop to continue playing': ''
 External link opening has been disabled in the general settings: ''
 Screenshot Success: ''

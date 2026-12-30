@@ -11,7 +11,6 @@
           @change="updateBarColor"
         />
         <FtToggleSwitch
-          v-if="usingElectron"
           :label="$t('Settings.Theme Settings.Disable Smooth Scrolling')"
           compact
           :default-value="disableSmoothScrollingToggleValue"
@@ -33,19 +32,17 @@
         />
       </div>
     </div>
-    <template v-if="usingElectron">
-      <FtFlexBox>
-        <FtSlider
-          :label="$t('Settings.Theme Settings.UI Scale')"
-          :default-value="uiScale"
-          :min-value="UI_SCALE.MIN"
-          :max-value="UI_SCALE.MAX"
-          :step="UI_SCALE.STEP"
-          value-extension="%"
-          @change="updateUiScale"
-        />
-      </FtFlexBox>
-    </template>
+    <FtFlexBox>
+      <FtSlider
+        :label="$t('Settings.Theme Settings.UI Scale')"
+        :default-value="uiScale"
+        :min-value="UI_SCALE.MIN"
+        :max-value="UI_SCALE.MAX"
+        :step="UI_SCALE.STEP"
+        value-extension="%"
+        @change="updateUiScale"
+      />
+    </FtFlexBox>
     <FtFlexBox>
       <FtSelect
         :placeholder="$t('Settings.Theme Settings.Base Theme.Base Theme')"
@@ -253,9 +250,6 @@ function updateUiScale(value) {
   store.dispatch('updateUiScale', value)
 }
 
-/** @type {boolean} */
-const usingElectron = process.env.IS_ELECTRON
-
 const RESTART_PROMPT_VALUES = [
   'restart',
   'cancel'
@@ -289,12 +283,10 @@ function handleSmoothScrolling(value) {
     return
   }
 
-  if (process.env.IS_ELECTRON) {
-    store.dispatch('updateDisableSmoothScrolling',
-      disableSmoothScrollingToggleValue.value
-    ).then(() => {
-      window.ftElectron.relaunch()
-    })
-  }
+  store.dispatch('updateDisableSmoothScrolling',
+    disableSmoothScrollingToggleValue.value
+  ).then(() => {
+    window.ftElectron.relaunch()
+  })
 }
 </script>

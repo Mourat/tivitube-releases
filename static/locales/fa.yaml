@@ -85,7 +85,6 @@ Trending:
   Gaming: 'بازی'
   Trending Tabs: 'سربرگ پربازدید ها'
   Sports: ورزش
-Most Popular: 'پر طرفدارترین ها'
 Playlists: 'لیست های پخش'
 User Playlists:
   Your Playlists: 'لیست های پخش شما'
@@ -187,15 +186,10 @@ Settings:
   General Settings:
     General Settings: 'عمومی'
     Check for Updates: 'بررسی برای به روزرسانی ها'
-    Fallback to Non-Preferred Backend on Failure: 'بازگشت به Backend غیر ترجیحی در صورت شکست'
     Enable Search Suggestions: 'فعال کردن پیشنهادات جستجو'
     Default Landing Page: 'صفحه اول پیشفرض'
     Locale Preference: 'تغیر زبان سیستم'
     System Default: 'پیشفرض سیستم'
-    Preferred API Backend:
-      Preferred API Backend: 'API پشتیبان ترجیح داده شده'
-      Local API: 'ای پی ای داخلی'
-      Invidious API: 'ای پی ای Invidious'
     Video View Type:
       Video View Type: 'طرز نمایش ویدیو'
       Grid: 'شبکه'
@@ -208,13 +202,6 @@ Settings:
       End: 'انتها'
       Hidden: مخفی
       Blur: تاری
-    Current Invidious Instance: 'نمونه فعلی Invidious'
-    The currently set default instance is {instance}: 'در حال حاضر نمونه Invidious پیشفرض {instance} است'
-    No default instance has been set: 'هیچ نمونه پیشفرضی تنظیم نشده'
-    Current instance will be randomized on startup: 'نمونه فعلی هنگام شروع برنامه تصادفی خواهد بود'
-    Set Current Instance as Default: 'تنظیم نمونه فعلی به عنوان نمونه پیشفرض'
-    Clear Default Instance: 'پاک کردن نمونه پیشفرض'
-    View all Invidious instance information: 'دیدن تمام اطلاعات نمونه Invidious'
     Region for Trending: 'منطقه برای پربازدید ها'
         #! List countries
     External Link Handling:
@@ -348,7 +335,6 @@ Settings:
     Play Next Video: 'پخش اتوماتیک ویدیو پیشنهادی'
     Turn on Subtitles by Default: 'فعال کردن زیرنویس به عنوان پیشفرض'
     Autoplay Videos: 'شروع خودکار ویدیوها'
-    Proxy Videos Through Invidious: 'پروکسی ویدیو ها از طریق Invidious'
     Autoplay Playlists: 'پخش خودکار فهرست پخش'
     Enable Theatre Mode by Default: 'فعال کردن حالت تئاتر به عنوان پیشفرض'
     Scroll Volume Over Video Player: 'کنترل صدا با حرکت اسکرول موس روی پخش کننده ویدیو'
@@ -449,7 +435,6 @@ Settings:
     Hide Comment Likes: 'مخفی کردن لایک های نظرات'
     Hide Recommended Videos: 'مخفی کردن ویدیو های پیشنهادی'
     Hide Trending Videos: 'مخفی کردن ویدیو های پر بازدید'
-    Hide Popular Videos: 'مخفی کردن ویدیو های پر طرفدار'
     Hide Playlists: 'مخفی کردن فهرست های پخش'
     Hide Live Chat: 'مخفی کردن چت لایو'
     Hide Active Subscriptions: 'مخفی کردن دنبال کنندگان فعال'
@@ -605,7 +590,6 @@ Channel:
     Hide Answers: پنهان کردن پاسخ ها
     View Full Post: مشاهده کامل پست
     Video hidden by FreeTube: ویدیو توسط FreeTube مخفی شده
-    Viewing Posts Only Supported By Invidious: مشاهده پست ها فقط توسط Invidious پشتیبانی می شود. برای مشاهده محتوا بدون Invidious، به برگه انجمن کانال بروید.
   Removed subscription from {count} other channel(s): اشتراک از {count} کانال(های) دیگر حذف شد
   About:
     Tags:
@@ -653,13 +637,11 @@ Video:
     OpeningTemplate: باز کردن {videoOrPlaylist} در {externalPlayer}...
   Published:
     In less than a minute: در کمتر از یک دقیقه
-  Copy Invidious Link: لینک Invidious را کپی کنید
   Previous: قبلی
   Autoplay: پخش خودکار
   Started streaming on: پخش جریانی را شروع کرد
   Copy YouTube Channel Link: لینک کانال یوتیوب را کپی کنید
   Views: دیده شده ها
-  Live Chat is currently not supported in this build.: گفتگوی زنده در حال حاضر در این ساخت پشتیبانی نمی شود.
   Sponsor Block category:
     sponsor: حامی
     intro: معرفی
@@ -672,12 +654,9 @@ Video:
   Loop Playlist: حلقه پخش لیست
   Live Now: زنده هم اکنون
   Save Video: ذخیره ویدیو
-  Open in Invidious: در Invidious باز کنید
   Video has been removed from your saved list: ویدیو از لیست ذخیره شده شما حذف شده است
   Open in YouTube: در یوتیوب باز کنید
   Next: بعدی
-  Open Channel in Invidious: کانال را در Invidious باز کنید
-  Copy Invidious Channel Link: لینک کانال Invidious را کپی کنید
   Watched: دیده شده
   Open Channel in YouTube: کانال را در یوتیوب باز کنید
   Copy YouTube Link: لینک یوتیوب را کپی کنید
@@ -687,11 +666,9 @@ Video:
   Starting soon, please refresh the page to check again: به زودی شروع می شود، لطفاً برای بررسی دوباره صفحه را بازخوانی کنید
   Live: زنده
   Live Chat: چت زنده
-  Enable Live Chat: فعال کردن چت زنده
   Streamed on: پخش جریانی
   Published on: منتشر شده در
   Video has been saved: ویدیو ذخیره شده است
-  'Live Chat is currently not supported with the Invidious API. A direct connection to YouTube is required.': گفتگوی زنده در حال حاضر با Invidious API پشتیبانی نمی شود. اتصال مستقیم به YouTube مورد نیاز است.
   Premieres: نخستین نمایش
   Upcoming: نزدیک
   Live chat is enabled. Chat messages will appear here once sent.: چت زنده فعال است. پیام‌های گپ پس از ارسال در اینجا ظاهر می‌شوند.
@@ -750,9 +727,6 @@ Tooltips:
     External Link Handling: "وقتی روی پیوندی که در FreeTube باز نمی شود، روی آن کلیک می شود، رفتار پیش فرض را انتخاب کنید.\nبه طور پیش فرض FreeTube پیوند کلیک شده را در مرورگر پیش فرض شما باز می کند.\n"
     Region for Trending: منطقه گرایش‌ها به شما امکان می‌دهد ویدیوهای پرطرفدار کشوری را که می‌خواهید نمایش دهید انتخاب کنید.
     Thumbnail Preference: تمام تصاویر کوچک در سراسر FreeTube با یک قاب از ویدیو، به جای تصویر کوچک پیش‌فرض، محو یا پنهان می‌شوند.
-    Invidious Instance: نمونه Invidious که FreeTube برای تماس های API به آن متصل می شود.
-    Fallback to Non-Preferred Backend on Failure: هنگامی که API ترجیحی شما با مشکل مواجه شود، FreeTube به طور خودکار سعی می کند از API غیر ترجیحی شما به عنوان روش بازگشتی در صورت فعال شدن استفاده کند.
-    Preferred API Backend: پس زمینه ای را انتخاب کنید که FreeTube برای به دست آوردن داده ها استفاده می کند. API محلی یک استخراج کننده داخلی است. Invidious API برای اتصال به سرور Invidious نیاز دارد.
     Open Deep Links In New Window: نشانی هایی که به FreeTube ارسال می شوند، مانند پسوندهای مرورگر تغییر مسیر یا برهان های خط فرمان، در یک پنجره جدید باز می شوند.
   SponsorBlock Settings:
     UseDeArrowTitles: عناوین ویدیویی را با عناوین ارسال شده توسط کاربر از DeArrow جایگزین کنید.
@@ -760,7 +734,6 @@ Tooltips:
   Player Settings:
     Skip by Scrolling Over Video Player: از چرخ اسکرول برای رد شدن از ویدیو، سبک MPV استفاده کنید.
     Scroll Playback Rate Over Video Player: در حالی که مکان نما روی ویدیو است، کلید کنترل (کلید فرمان در مک) را فشار داده و نگه دارید و چرخ ماوس را به جلو یا عقب ببرید تا سرعت پخش را کنترل کنید. کلید کنترل (کلید فرمان در مک) را فشار داده و نگه دارید و روی ماوس کلیک چپ کنید تا به سرعت به سرعت پخش پیش فرض برگردید (مگر اینکه در تنظیمات تغییر نکرده باشد).
-    Proxy Videos Through Invidious: به جای اتصال مستقیم به YouTube، به Invidious متصل می شود تا ویدیوها را ارائه دهد.
     Default Media Format: فرمت‌های مورد استفاده هنگام پخش ویدیو را تنظیم کنید. فرمت‌های DASH می‌توانند کیفیت‌های بالاتری را پخش کنند. فرمت‌های قدیمی حداکثر به 360p محدود می‌شوند اما از پهنای باند کمتری استفاده می‌کنند. فرمت‌های صوتی فقط جریان‌های صوتی هستند.
   Subscription Settings:
     Fetch Feeds from RSS: وقتی این گزینه فعال باشد، FreeTube به جای روش پیش‌فرض خود برای دریافت فید اشتراک شما از RSS استفاده می‌کند. RSS سریع‌تر است و از مسدود شدن IP جلوگیری می‌کند، اما اطلاعات خاصی مانند مدت زمان ویدیو، وضعیت پخش زنده یا پست‌ها را ارائه نمی‌دهد
@@ -833,17 +806,14 @@ Share:
   Share Playlist: لیست پخش را به اشتراک بگذارید
   Share Channel: اشتراک گذاری کانال
   Copy Embed: کپی کردن لینک کوتاه
-  Invidious Embed URL copied to clipboard: آدرس کوتاه Invidious در کلیپ بورد کپی شد
   YouTube URL copied to clipboard: لینک یوتیوب در کلیپ بورد کپی شد
   Copy Link: لینک را کپی کنید
   Share Video: اشتراک گذاری ویدیو
   Include Timestamp: شامل مهر زمانی
-  Invidious Channel URL copied to clipboard: آدرس کانال Invidious در کلیپ بورد کپی شد
   YouTube Embed URL copied to clipboard: لینک کوتاه یوتیوب در کلیپ بورد کپی شد
   YouTube Channel URL copied to clipboard: لینک کانال یوتیوب در کلیپ بورد کپی شد
   Open Link: بازکردن لینک
   Open Embed: بازکردن لینک کوتاه
-  Invidious URL copied to clipboard: آدرس Invidious در کلیپ بورد کپی شد
 Change Format:
   Change Media Formats: تغییر فرمت های رسانه
   Dash formats are not available for this video: فرما های دش برای این ویدیو در دسترس نیستند
@@ -884,13 +854,10 @@ Comments:
   There are no comments available for this post: هیچ نظری برای این پست موجود نیست
   Subscribed: دنبال شده
 The playlist has been reversed: لیست پخش معکوس شده است
-Default Invidious instance has been cleared: نمونه پیش فرض Invidious پاک شده است
 Profile:
   Your default profile has been set to {profile}: نمایه پیش فرض شما روی {profile} تنظیم شده است
   Removed {profile} from your profiles: '{profile} از نمایه‌های شما حذف شد'
-  '{profile} is now the active profile': '{profile} اکنون نمایه فعال است'
   '{number} selected': '{number} انتخاب شد'
-  Toggle Profile List: فهرست نمایه را تغییر دهید
   ? This is your primary profile.  Are you sure you want to delete the selected channels?  The same channels will be deleted in any profile they are found in.
   : این نمایه اصلی شماست. آیا مطمئن هستید که می خواهید کانال های انتخاب شده را حذف کنید؟ همان کانال ها در هر نمایه ای که در آن یافت می شوند حذف می شوند.
   Profile Settings: نمایه
@@ -920,7 +887,6 @@ Profile:
   Your profile name cannot be empty: نام پروفایل شما نمی تواند خالی باشد
   Other Channels: کانال های دیگر
   Your default profile has been changed to your primary profile: پروفایل پیش فرض شما به پروفایل اصلی شما تغییر یافته است
-  Profile Select: پروفایل را انتخاب کنید
   Edit Profile Name: ویرایش نام نمایه
   Create Profile Name: ایجاد نام نمایه
   Profile Name: نام نمایه
@@ -930,17 +896,13 @@ Screenshot Success: عکس‌صفحه ذخیره شد
 Ok: تایید
 Loop is now enabled: حلقه اکنون فعال است
 Shuffle is now enabled: Shuffle اکنون فعال است
-Falling back to Invidious API: بازگشت به Invidious API
 Local API Error (Click to copy): خطای Local API (برای کپی کلیک کنید)
 Shuffle is now disabled: Shuffle اکنون غیرفعال است
 Canceled next video autoplay: پخش خودکار ویدیوی بعدی لغو شد
 Unknown YouTube url type, cannot be opened in app: نوع URL ناشناخته YouTube، در برنامه باز نمی شود
-Falling back to Local API: بازگشت به API محلی
 This video is unavailable because of missing formats. This can happen due to country unavailability.: این ویدیو به دلیل عدم وجود قالب در دسترس نیست. این ممکن است به دلیل در دسترس نبودن کشور اتفاق بیفتد.
 Playing Previous Video: پخش ویدیوی قبلی
-Default Invidious instance has been set to {instance}: نمونه پیش‌فرض Invidious روی {instance} تنظیم شده است
 Yes: بلی
-Invidious API Error (Click to copy): خطای Invidious API (برای کپی کلیک کنید)
 No: خیر
 Playlist:
   Last Updated On: آخرین بروز رسانی در تاریخ

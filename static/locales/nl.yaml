@@ -105,7 +105,6 @@ Trending:
   Trending Tabs: Trending
   Gaming: Gaming
   Sports: Sport
-Most Popular: 'Populairste'
 Playlists: 'Afspeellĳsten'
 User Playlists:
   Your Playlists: 'Jouw afspeellĳsten'
@@ -205,14 +204,9 @@ Settings:
   Settings: 'Instellingen'
   General Settings:
     General Settings: 'Algemeen'
-    Fallback to Non-Preferred Backend on Failure: 'Terugvallen op alternatieve backend bij problemen'
     Enable Search Suggestions: 'Zoeksuggesties inschakelen'
     Default Landing Page: 'Standaard startscherm'
     Locale Preference: 'Regiovoorkeur'
-    Preferred API Backend:
-      Preferred API Backend: 'Voorkeurs-API-back-end'
-      Local API: 'Lokale API'
-      Invidious API: 'Invidious-API'
     Video View Type:
       Video View Type: 'Type videoweergave'
       Grid: 'Raster'
@@ -228,14 +222,7 @@ Settings:
     Region for Trending: 'Regio voor trending'
         #! List countries
     Check for Updates: Controleer op updates
-    View all Invidious instance information: Bekijk alle Invidious-instantiegegevens
     System Default: Systeemstandaard
-    Current Invidious Instance: Huidige Invidious-instantie
-    Clear Default Instance: Standaardinstantie wissen
-    Set Current Instance as Default: Huidige instantie instellen als standaard
-    Current instance will be randomized on startup: Instantie zal willekeurig worden gekozen bij het starten
-    No default instance has been set: Er is geen standaardinstantie ingesteld
-    The currently set default instance is {instance}: '{instance} is momenteel de standaard instantie'
     External Link Handling:
       Ask Before Opening Link: Vragen bij het openen van koppelingen
       No Action: Geen actie
@@ -370,7 +357,6 @@ Settings:
     Play Next Video: 'Aanbevolen video''s automatisch afspelen'
     Turn on Subtitles by Default: 'Ondertiteling Standaard Inschakelen'
     Autoplay Videos: 'Video''s Automatisch Afspelen'
-    Proxy Videos Through Invidious: 'Video''s via Invidious-proxy afspelen'
     Autoplay Playlists: 'Afspeellijsten Automatisch Afspelen'
     Enable Theatre Mode by Default: 'Theater­modus standaard inschakelen'
     Default Volume: 'Standaardvolume'
@@ -496,7 +482,6 @@ Settings:
     All search history has been successfully exported: De gehele zoekgeschiedenis is succesvol geëxporteerd
   Distraction Free Settings:
     Hide Live Chat: Live­chat verbergen
-    Hide Popular Videos: Populaire video's verbergen
     Hide Trending Videos: Trending video's verbergen
     Hide Recommended Videos: Aanbevolen video's verbergen
     Hide Comment Likes: Likes op opmerkingen verbergen
@@ -675,7 +660,6 @@ Channel:
     votes: '{votes} stemmen'
     This channel currently does not have any posts: Dit kanaal heeft momenteel geen posts
     Video hidden by FreeTube: Video verborgen door FreeTube
-    Viewing Posts Only Supported By Invidious: Posts bekijken wordt alleen ondersteund door Invidious. Ga naar het community-tabblad van een kanaal om content te bekijken zonder Invidious.
     View Full Post: Volledige Post Weergeven
   Releases:
     Releases: Uitgaven
@@ -700,18 +684,13 @@ Video:
   Copy YouTube Link: 'YouTube-link kopiëren'
   Open YouTube Embedded Player: 'Embedded YouTube videospeler openen'
   Copy YouTube Embedded Player Link: 'YouTube videospeler-insluitlink kopiëren'
-  Open in Invidious: 'In Invidious openen'
-  Copy Invidious Link: 'Invidious-link kopiëren'
   Views: 'Weergaven'
   Watched: 'Bekeken'
   # As in a Live Video
   Live: 'Live'
   Live Now: 'Nu live'
   Live Chat: 'Livechat'
-  Enable Live Chat: 'Livechat inschakelen'
-  Live Chat is currently not supported in this build.: 'Livechat wordt in deze versie nog niet ondersteund.'
   Live chat is enabled. Chat messages will appear here once sent.: 'Livechat is ingeschakeld. Chats zullen hier verschijnen.'
-  'Live Chat is currently not supported with the Invidious API. A direct connection to YouTube is required.': 'Livechat wordt momenteel niet ondersteund door de Invidious API. Een directe verbinding met YouTube is nodig.'
   Published:
     In less than a minute: In minder dan één minuut
   Published on: 'Gepubliceerd op'
@@ -723,8 +702,6 @@ Video:
   Shuffle Playlist: Afspeellijst in willekeurige volgorde afspelen
   Loop Playlist: Playlist herhalen
   Starting soon, please refresh the page to check again: Start binnenkort, vernieuw de pagina om opnieuw te controleren
-  Copy Invidious Channel Link: Kopieer Invidious-kanaallink
-  Open Channel in Invidious: Open Kanaal op Invidious
   Copy YouTube Channel Link: Link naar YouTubekanaal kopiëren
   Open Channel in YouTube: YouTube-kanaal openen
   Started streaming on: Gestart met streamen op
@@ -840,13 +817,10 @@ Share:
   Copy Embed: 'Insluitlink kopiëren'
   Open Embed: 'Insluitlink openen'
   # On Click
-  Invidious URL copied to clipboard: 'Invidious-URL is naar het klembord gekopieerd'
-  Invidious Embed URL copied to clipboard: 'Invidious Insluitlink is naar het klembord gekopieerd'
   YouTube URL copied to clipboard: 'YouTube-URL is naar het klembord gekopieerd'
   YouTube Embed URL copied to clipboard: 'YouTube Insluitlink is gekopieerd naar het klemboard'
   Include Timestamp: Inclusief tijdstempel
   YouTube Channel URL copied to clipboard: YouTube URL is gekopieerd naar het klembord
-  Invidious Channel URL copied to clipboard: Invidiouskanaal-URL is naar het klembord gekopieerd
   Share Channel: Kanaal delen
   Share Post: Post delen
 Mini Player: 'Mini­speler'
@@ -874,9 +848,6 @@ Up Next: 'Volgende'
 
 # Toast Messages
 Local API Error (Click to copy): 'Fout in lokale API (Klik om te kopiëren)'
-Invidious API Error (Click to copy): 'Fout in API van Invidious (Klik op te kopiëren)'
-Falling back to Invidious API: 'Terugvallen op Invidious API'
-Falling back to Local API: 'Terugvallen op lokale API'
 Loop is now disabled: 'Herhalen is nu uitgeschakeld'
 Loop is now enabled: 'Herhalen is nu ingeschakeld'
 Shuffle is now disabled: 'Willekeurig afspelen is nu uitgeschakeld'
@@ -890,7 +861,6 @@ Yes: 'Ja'
 No: 'Nee'
 The playlist has been reversed: De afspeellijst is omgedraaid
 Profile:
-  '{profile} is now the active profile': '{profile} is nu het actieve profiel'
   Your default profile has been changed to your primary profile: Uw standaardprofiel is veranderd naar uw hoofdprofiel
   Removed {profile} from your profiles: '{profile} is verwijderd uit uw profielen'
   Your default profile has been set to {profile}: Uw standaard profiel is ingesteld op {profile}
@@ -910,7 +880,6 @@ Profile:
   Create New Profile: Nieuw profiel aanmaken
   Profile Manager: Profiel­beheer
   All Channels: Alle kanalen
-  Profile Select: Profiel­selectie
   Are you sure you want to delete the selected channels?  This will not delete the channel from any other profile.: Weet u zeker dat u de geselecteerde kanalen wil verwijderen? Deze actie zal de geselecteerde kanalen niet uit andere profielen verwijderen.
   ? This is your primary profile.  Are you sure you want to delete the selected channels?  The same channels will be deleted in any profile they are found in.
   : Dit is u primaire profiel. Weet u zeker dat u de geselecteerde kanalen wil verwijderen? Dezelfde kanalen zullen worden verwijderd uit andere profielen.
@@ -924,7 +893,6 @@ Profile:
   Subscription List: Abonnementen
   Profile Filter: Profielfilter
   Profile Settings: Profiel
-  Toggle Profile List: Profiellijst omschakelen
   Profile Name: Profiel­naam
   Edit Profile Name: Profiel­naam wijzigen
   Create Profile Name: Profiel­naam aanmaken
@@ -936,17 +904,13 @@ This video is unavailable because of missing formats. This can happen due to cou
 Tooltips:
   Player Settings:
     Default Media Format: Selecteer de video indeling die wordt gebruikt wanneer u een video afspeelt. DASH kan video's afspelen met hogere kwaliteitsinstellingen. Legacy gaat niet hoger dan 360p maar gebruikt minder bandbreedte. Audio zal alleen het geluid streamen.
-    Proxy Videos Through Invidious: FreeTube zal verbinden met Invidious en daar de video's downloaden in de plaats van de video's rechtstreeks bij YouTube vandaan te halen.
     Scroll Playback Rate Over Video Player: Terwijl de muis zich over de video bevindt, houd de Control-toets (Command-toets op Mac) ingedrukt en scroll met de muis om de afspeelsnelheid te besturen. Houd de Control-toets (Command-toets op Mac) ingedrukt en klik met de linker muisknop om snel terug te schakelen naar de standaard afspeelsnelheid (1x tenzij aangepast in de instellingen).
     Skip by Scrolling Over Video Player: Gebruik het scroll-wieltje om door de video te spoelen, zoals bij MPV.
   Subscription Settings:
     Fetch Feeds from RSS: Wanneer ingeschakeld zal FreeTube RSS gebruiken in plaats van de standaard­methode om uw abonnementen­feed op te halen. RSS is sneller en voorkomt IP-blokkering, maar geeft geen toegang tot sommige informatie zoals de video­duur, live-status en berichten
     Fetch Automatically: Indien ingeschakeld, haalt FreeTube automatisch uw abonnementen­feed op bĳ het opstarten en wanneer een nieuw venster wordt geopend.
   General Settings:
-    Invidious Instance: Dit is de Invidious-instantie waar FreeTube mee zal verbinden om API calls te maken.
     Thumbnail Preference: Alle miniaturen in FreeTube zullen worden vervangen met een moment­opname uit de video, worden vervaagd, of worden verborgen, in plaats van de standaard­miniatuur.
-    Fallback to Non-Preferred Backend on Failure: Wanneer het API met voorkeur problemen geeft dan zal FreeTube automatisch terugvallen op het alternatieve niet-voorkeur API wanneer deze instelling is ingeschakeld.
-    Preferred API Backend: Kies de backend die FreeTube gebruikt om data te verzamelen. De lokale API is een ingebouwde inhoudsverzamelaar. De Invidious API moet worden verbonden met een Invidious server.
     Region for Trending: Met trend regio kan je instellen uit welk land je trending video's je wil zien.
     External Link Handling: "Kies het standaard gedrag voor wanneer een link dat niet kan worden geopend in FreeTube is aangeklikt.\nStandaard zal FreeTube de aangeklikte link openen in je standaardbrowser.\n"
     Open Deep Links In New Window: URLs die aan FreeTube doorgegeven worden zoals doorverwijzingen van browser extensies of opdrachtenprompt argumenten worden geopend in een nieuw venster.
@@ -971,8 +935,6 @@ Playing Next Video Interval: Volgende video wordt afgespeeld. Klik om te onderbr
 More: Meer
 Unknown YouTube url type, cannot be opened in app: Onbekende YouTube-URL; de URL kan niet worden geopend in de app
 Open New Window: Nieuw venster openen
-Default Invidious instance has been cleared: Standaard Invidious-instantie is verwijderd
-Default Invidious instance has been set to {instance}: Standaard Invidious-instantie is ingesteld op {instance}
 Are you sure you want to open this link?: Weet u zeker dat u deze link wilt openen?
 Search Bar:
   Clear Input: Invoer wissen

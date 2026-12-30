@@ -32,7 +32,7 @@ export function prepareShorts() {
   setTimeout(async () => {
     const askAccount = await getAccountFeed()
     const isBusy = isVideoOpen.value || pageRoute.path.startsWith('/shorts')
-    if (!isBusy && store.getters.getBackendPreference === 'local') { prepareFirstShort(store.getters.getHistoryCacheById, loadShort, store.getters.getChannelsHiddenIdSet, askAccount) }
+    if (!isBusy) { prepareFirstShort(store.getters.getHistoryCacheById, loadShort, store.getters.getChannelsHiddenIdSet, askAccount) }
   }, SHORTS_DELAY)
 }
 

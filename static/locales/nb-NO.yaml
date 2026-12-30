@@ -108,7 +108,6 @@ Trending:
   Trending Tabs: På vei opp-faner
   Gaming: Videospill
   Sports: Sport
-Most Popular: 'Mest populære'
 Playlists: 'Spillelister'
 User Playlists:
   Your Playlists: 'Dine spillelister'
@@ -211,14 +210,9 @@ Settings:
   Settings: 'Innstillinger'
   General Settings:
     General Settings: 'Generelle'
-    Fallback to Non-Preferred Backend on Failure: 'Tilbakefall til alternativ bakende ved feil'
     Enable Search Suggestions: 'Slå på søkeforslag'
     Default Landing Page: 'Standard landingsside'
     Locale Preference: 'Språkinnstillinger'
-    Preferred API Backend:
-      Preferred API Backend: 'Foretrukket API-bakende'
-      Local API: 'Lokalt API'
-      Invidious API: 'Invidious-API'
     Video View Type:
       Video View Type: 'Videovisningstype'
       Grid: 'Rutenett'
@@ -234,14 +228,7 @@ Settings:
     Region for Trending: 'Region for «På vei opp»'
         #! List countries
     Check for Updates: Se etter oppdateringer
-    View all Invidious instance information: Vis informasjon om alle Invidious-instanser
     System Default: Standardinnstillinger
-    Clear Default Instance: Fjern standardinstans
-    Set Current Instance as Default: Bruk den gjeldende instansen som standard
-    Current instance will be randomized on startup: Den valgte instansen vil bli valgt tilfeldig ved oppstart
-    No default instance has been set: Ingen standard instans har blitt valgt
-    The currently set default instance is {instance}: Valgt instans er {instance}
-    Current Invidious Instance: Gjeldende Invidious-instans
     External Link Handling:
       No Action: Ingen handling
       Ask Before Opening Link: Spør før lenker åpnes
@@ -376,7 +363,6 @@ Settings:
     Play Next Video: 'Spill av neste anbefalte video automatisk'
     Turn on Subtitles by Default: 'Skru på undertekster som standard'
     Autoplay Videos: 'Start videoer automatisk'
-    Proxy Videos Through Invidious: 'Hent videoer gjennom Invidious-proxy'
     Autoplay Playlists: 'Spill av videoer i spillelister automatisk'
     Enable Theatre Mode by Default: 'Kinomodus som forvalg'
     Default Volume: 'Standardvolum'
@@ -542,7 +528,6 @@ Settings:
     Hide Recommended Videos: Skjul anbefalte videoer
     Hide Comment Likes: Skjul antall liker på kommentarer
     Hide Channel Subscribers: Skjul kanalabonnementer
-    Hide Popular Videos: Skjul «Mest populære»
     Hide Video Views: Skjul videovisninger
     Hide Live Chat: Skjul direktechat
     Hide Playlists: Skjul spillelister
@@ -712,7 +697,6 @@ Channel:
     votes: '{votes} stemmer'
     View Full Post: Se hele innlegget
     Video hidden by FreeTube: Video skjult av FreeTube
-    Viewing Posts Only Supported By Invidious: Innlegg kan bare vises gjennom Invidious. Gå til kanalens fellesskapside for å se innholdet der uten Invidious.
     Reveal Answers: Vis svar
   Shorts:
     This channel does not currently have any shorts: Denne kanalen har ingen Shorts-videoer
@@ -744,25 +728,19 @@ Video:
   Copy YouTube Link: 'Kopier YouTube-lenke'
   Open YouTube Embedded Player: 'Åpne innebygd YouTube-avspiller'
   Copy YouTube Embedded Player Link: 'Kopier lenke til innebygd YouTube-avspiller'
-  Open in Invidious: 'Åpne i Invidious'
-  Copy Invidious Link: 'Kopier Invidious-lenke'
   Views: 'Visninger'
   Watched: 'Sett'
   # As in a Live Video
   Live: 'Direkte'
   Live Now: 'Direkte'
   Live Chat: 'Direktechat'
-  Enable Live Chat: 'Slå på direktechat'
-  Live Chat is currently not supported in this build.: 'Direktechat støttes ikke i denne versjonen.'
   Live chat is enabled. Chat messages will appear here once sent.: 'Direktechat er påslått.  Meldinger vil vises her når de er sendt.'
-  'Live Chat is currently not supported with the Invidious API. A direct connection to YouTube is required.': 'Direktechat støttes for tiden ikke med Invidious-API-et. Direkte tilkobling til YouTube kreves.'
   Published:
     In less than a minute: Om mindre enn ett minutt
   Published on: 'Publisert'
 #& Videos
   Video has been saved: Videoen har blitt lagret
   Save Video: Lagre video
-  Copy Invidious Channel Link: Kopier Invidious-kanallenke
   Reverse Playlist: Snu spillelisten
   Started streaming on: Startet strømming
   Streamed on: Strømmet
@@ -770,7 +748,6 @@ Video:
   Autoplay: Automatisk avspilling
   Shuffle Playlist: Spill av spillelisten i tilfeldig rekkefølge
   Loop Playlist: Gjenta spilleliste
-  Open Channel in Invidious: Åpne kanal i Invidious
   Copy YouTube Channel Link: Kopier YouTube-kanallenke
   Video has been removed from your saved list: Videoen har blitt fjernet fra din liste over lagrede videoer
   Open Channel in YouTube: Åpne kanal i YouTube
@@ -902,13 +879,10 @@ Share:
   Copy Embed: 'Kopier innebyggingslenke'
   Open Embed: 'Åpne innebyggingslenke'
   # On Click
-  Invidious URL copied to clipboard: 'Invidious-nettadresse kopiert til utklippstavle'
-  Invidious Embed URL copied to clipboard: 'Innebyggingslenke til Invidious kopiert til utklippstavle'
   YouTube URL copied to clipboard: 'YouTube-nettadresse kopiert til utklippstavle'
   YouTube Embed URL copied to clipboard: 'Innebygd YouTube-nettadresse kopiert til utklippstavle'
   YouTube Channel URL copied to clipboard: YouTube-kanalnettadresse kopiert til utklippstavle
   Include Timestamp: Inkluder tidsstempel
-  Invidious Channel URL copied to clipboard: Invidious-kanalnettadresse kopiert til utklippstavle
   Share Channel: Del kanal
   Share Post: Del innlegg
 Mini Player: 'Miniavspiller'
@@ -939,9 +913,6 @@ Up Next: 'Neste'
 
 # Toast Messages
 Local API Error (Click to copy): 'Lokal API-feil (Klikk her for å kopiere)'
-Invidious API Error (Click to copy): 'Invidious-API-feil (Klikk her for å kopiere)'
-Falling back to Invidious API: 'Faller tilbake til Invidious-API-et'
-Falling back to Local API: 'Faller tilbake til det lokale API-et'
 Loop is now disabled: 'Gjenta er nå deaktivert'
 Loop is now enabled: 'Gjenta er nå aktivert'
 Shuffle is now disabled: 'Tilfeldig avspilling er nå deaktivert'
@@ -954,7 +925,6 @@ Canceled next video autoplay: 'Avbryter automatisk avspilling av neste video'
 Yes: 'Ja'
 No: 'Nei'
 Profile:
-  '{profile} is now the active profile': '{profile} er nå den aktive profilen'
   Your default profile has been changed to your primary profile: Standardprofilen din har blitt endret til din hovedprofil
   Removed {profile} from your profiles: Fjernet {profile} fra dine profiler
   Your default profile has been set to {profile}: 'Standardprofilen din har blitt satt som {profile}'
@@ -972,7 +942,6 @@ Profile:
   '{number} selected': '{number} valgt'
   Other Channels: Andre kanaler
   Color Picker: Fargevelger
-  Profile Select: Velg profil
   Create Profile: Lag profil
   Edit Profile: Rediger profil
   Create New Profile: Lag ny profil
@@ -988,21 +957,16 @@ Profile:
   Custom Color: Egendefinert farge
   Profile Filter: Profilfilter
   Profile Settings: Profil
-  Toggle Profile List: Slå av/på profilliste
   Profile Name: Profilnavn
   Create Profile Name: Lag profilnavn
   Edit Profile Name: Endre profilnavn
   Close Profile Dropdown: Lukk profilrullgardinmenyen
   Open Profile Dropdown: Åpne profilrullgardinmenyen
-  Go To Profile Manager: Gå til profiladministrasjon
 This video is unavailable because of missing formats. This can happen due to country unavailability.: Denne videoen er utilgjengelig på grunn av manglende formater. Dette kan skyldes tilgangbegrensninger i landet ditt.
 Tooltips:
   General Settings:
-    Invidious Instance: Invidious-forekomsten som FreeTube kobler seg til for API-påkalling. Endringer i denne innstillingen gjelder bare for gjeldende vindu med mindre du angir denne forekomsten som standard.
     Thumbnail Preference: Alle miniatyrbilder i FreeTube vil bli erstattet av et enkeltbilde fra videoen som har blitt skjult eller blurret, i stedet for standard miniatyrbildet.
-    Fallback to Non-Preferred Backend on Failure: Når ditt foretrukne API har et problem, vil FreeTube automatisk prøve å bruke ditt ikke-foretrukne API som en reservemetode dersom det er aktivert.
     Region for Trending: Trendregionen lar deg enkelt velge hvilket lands populære videoer du ønsker å se.
-    Preferred API Backend: Velg metoden FreeTube bruker til å hente data. Det lokale API-et er en innebygd utpakker. Invidious-API-et krever en Invidious-tjener å koble til.
     External Link Handling: "Velg hva som skjer når en link som ikke kan åpnes i FreeTube klikkes.\nSom standard vil FreeTube åpne lenken i nettleseren din.\n"
     Open Deep Links In New Window: Lenker sent til FreeTube, som for eksempel via omdirigeringer fra nettleseren eller via terminalprosesser, åpnes i et nytt vindu.
   Subscription Settings:
@@ -1010,7 +974,6 @@ Tooltips:
     Fetch Automatically: Hent abonnementer når programmet starter og når et nytt vindu åpnes.
   Player Settings:
     Default Media Format: Velg formater som blir brukt når en video spilles. DASH-formater kan spilles i høyere kvalitet. Foreldede formater er begrenset opptil 360p, men bruker mindre båndbredde. Lydformater er kun lydstrømmer.
-    Proxy Videos Through Invidious: Kobler til Invidious for å servere videoer istedenfor å koble direkte til YouTube.
     Skip by Scrolling Over Video Player: Bruk rullehjulet for å hoppe rundt gjennom videoen i MPV-stil.
     Scroll Playback Rate Over Video Player: Når pekeren er over videoen kan du trykke og holde Ctrl-tasten (⌘ på Mac) og rulle musehjulet forover eller bakover for å kontrollere avspillingshastigheten. Trykk og hold Ctrl-tasten (⌘ på Mac) og venstreklikk på musen for å gå tilbake til den vanlige avspillingshastighet (1x med mindre det har blitt endret i innstillingene).
   External Player Settings:
@@ -1038,8 +1001,6 @@ Playing Next Video Interval: Spiller av neste video nå. Klikk her for å avbryt
 More: Mer
 Unknown YouTube url type, cannot be opened in app: Ukjent YouTube-nettadressetype, kan ikke åpnes i programmet
 Open New Window: Åpne et nytt vindu
-Default Invidious instance has been cleared: Fjernet standard Invidious-instans
-Default Invidious instance has been set to {instance}: Standard Invidious-instans satt til {instance}
 External link opening has been disabled in the general settings: Åpning av eksterne lenker er skrudd av i de generelle innstillingene
 Search Bar:
   Clear Input: Tøm inndata

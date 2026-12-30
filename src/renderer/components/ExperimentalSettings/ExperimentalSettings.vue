@@ -54,11 +54,9 @@ let disableHardwareAccelerationRunningState = null
 const showRestartPrompt = ref(false)
 
 onMounted(async () => {
-  if (process.env.IS_ELECTRON) {
-    [replaceHttpCache.value, disableHardwareAcceleration.value] =
-      [replaceHttpCacheRunningState, disableHardwareAccelerationRunningState] =
-        await Promise.all([window.ftElectron.getReplaceHttpCache(), window.ftElectron.getDisableHardwareAcceleration()])
-  }
+  [replaceHttpCache.value, disableHardwareAcceleration.value] =
+    [replaceHttpCacheRunningState, disableHardwareAccelerationRunningState] =
+      await Promise.all([window.ftElectron.getReplaceHttpCache(), window.ftElectron.getDisableHardwareAcceleration()])
 
   replaceHttpCacheLoading.value = false
   disableHardwareAccelerationLoading.value = false
@@ -92,12 +90,10 @@ function handleRestartPrompt(value) {
     return
   }
 
-  if (process.env.IS_ELECTRON) {
-    if (replaceHttpCache.value !== replaceHttpCacheRunningState) {
-      window.ftElectron.toggleReplaceHttpCache()
-    } else if (disableHardwareAcceleration.value !== disableHardwareAccelerationRunningState) {
-      window.ftElectron.toggleDisableHardwareAcceleration()
-    }
+  if (replaceHttpCache.value !== replaceHttpCacheRunningState) {
+    window.ftElectron.toggleReplaceHttpCache()
+  } else if (disableHardwareAcceleration.value !== disableHardwareAccelerationRunningState) {
+    window.ftElectron.toggleDisableHardwareAcceleration()
   }
 }
 </script>

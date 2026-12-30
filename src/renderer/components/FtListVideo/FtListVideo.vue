@@ -529,12 +529,6 @@ const thumbnailPreference = computed(() => store.getters.getThumbnailPreference)
 /** @type {import('vue').ComputedRef<boolean>} */
 const blurThumbnails = computed(() => store.getters.getBlurThumbnails)
 
-/** @type {import('vue').ComputedRef<'local' | 'invidious'>} */
-const backendPreference = computed(() => store.getters.getBackendPreference)
-
-/** @type {import('vue').ComputedRef<string>} */
-const currentInvidiousInstanceUrl = computed(() => store.getters.getCurrentInvidiousInstanceUrl)
-
 const showPlaylists = computed(() => !store.getters.getHidePlaylists)
 
 const inHistory = computed(() => {
@@ -580,9 +574,6 @@ const playlistSharable = computed(() => {
 
 /** @type {import('vue').ComputedRef<boolean>} */
 const hideSharingActions = computed(() => store.getters.getHideSharingActions)
-
-/** @type {import('vue').ComputedRef<boolean>} */
-const showInvidiousShareOptions = computed(() => backendPreference.value === 'invidious' || store.getters.getBackendFallback)
 
 const signedIn = computed(() => store.getters.getSignedIn)
 
@@ -647,12 +638,6 @@ const dropdownOptions = computed(() => {
         label: t('Video.Copy YouTube Embedded Player Link'),
         value: 'copyYoutubeEmbed'
       },
-      ...showInvidiousShareOptions.value
-        ? [{
-            label: t('Video.Copy Invidious Link'),
-            value: 'copyInvidious'
-          }]
-        : [],
       {
         type: 'divider'
       },
@@ -664,12 +649,6 @@ const dropdownOptions = computed(() => {
         label: t('Video.Open YouTube Embedded Player'),
         value: 'openYoutubeEmbed'
       },
-      ...showInvidiousShareOptions.value
-        ? [{
-            label: t('Video.Open in Invidious'),
-            value: 'openInvidious'
-          }]
-        : [],
     )
     if (channelId.value !== null) {
       options.push(
@@ -680,12 +659,6 @@ const dropdownOptions = computed(() => {
           label: t('Video.Copy YouTube Channel Link'),
           value: 'copyYoutubeChannel'
         },
-        ...showInvidiousShareOptions.value
-          ? [{
-              label: t('Video.Copy Invidious Channel Link'),
-              value: 'copyInvidiousChannel'
-            }]
-          : [],
         {
           type: 'divider'
         },
@@ -693,12 +666,6 @@ const dropdownOptions = computed(() => {
           label: t('Video.Open Channel in YouTube'),
           value: 'openYoutubeChannel'
         },
-        ...showInvidiousShareOptions.value
-          ? [{
-              label: t('Video.Open Channel in Invidious'),
-              value: 'openInvidiousChannel'
-            }]
-          : [],
       )
     }
   }
@@ -754,20 +721,6 @@ function getYoutubeEmbedUrl() {
 
 function getYoutubeChannelUrl() {
   return `https://youtube.com/channel/${channelId.value}`
-}
-
-function getInvidiousUrl() {
-  const videoUrl = `${currentInvidiousInstanceUrl.value}/watch?v=${id.value}`
-  // `playlistId` can be undefined
-  if (playlistSharable.value) {
-    // `index` seems can be ignored
-    return videoUrl + `&list=${playlistIdFinal.value}`
-  }
-  return videoUrl
-}
-
-function getInvidiousChannelUrl() {
-  return `${currentInvidiousInstanceUrl.value}/channel/${channelId.value}`
 }
 
 /**
@@ -828,23 +781,11 @@ function handleOptionsClick(option) {
     case 'openYoutubeEmbed':
       openExternalLink(getYoutubeEmbedUrl())
       break
-    case 'copyInvidious':
-      copyToClipboard(getInvidiousUrl(), { messageOnSuccess: t('Share.Invidious URL copied to clipboard') })
-      break
-    case 'openInvidious':
-      openExternalLink(getInvidiousUrl())
-      break
     case 'copyYoutubeChannel':
       copyToClipboard(getYoutubeChannelUrl(), { messageOnSuccess: t('Share.YouTube Channel URL copied to clipboard') })
       break
     case 'openYoutubeChannel':
       openExternalLink(getYoutubeChannelUrl())
-      break
-    case 'copyInvidiousChannel':
-      copyToClipboard(getInvidiousChannelUrl(), { messageOnSuccess: t('Share.Invidious Channel URL copied to clipboard') })
-      break
-    case 'openInvidiousChannel':
-      openExternalLink(getInvidiousChannelUrl())
       break
     case 'hideChannel': {
       const name = collaborators.value.length > 0 ? collaborators.value[0].name : channelName.value
@@ -874,12 +815,7 @@ const thumbnail = computed(() => {
     return deArrowCache.value.thumbnail
   }
 
-  let baseUrl
-  if (backendPreference.value === 'invidious') {
-    baseUrl = currentInvidiousInstanceUrl.value
-  } else {
-    baseUrl = 'https://i.ytimg.com'
-  }
+  const baseUrl = 'https://i.ytimg.com'
 
   switch (thumbnailPreference.value) {
     case 'start':
@@ -903,7 +839,7 @@ const externalPlayer = computed(() => store.getters.getExternalPlayer)
 
 /** @type {import('vue').ComputedRef<boolean>} */
 const externalPlayerIsDefaultViewingMode = computed(() => {
-  return process.env.IS_ELECTRON && externalPlayer.value !== '' && store.getters.getDefaultViewingMode === 'external_player'
+  return externalPlayer.value !== '' && store.getters.getDefaultViewingMode === 'external_player'
 })
 
 /** @type {import('vue').ComputedRef<number>} */
@@ -986,8 +922,7 @@ let wasHeld = false
 
 /** @param {Element} target */
 function canPrepare(target) {
-  return process.env.SUPPORTS_LOCAL_API && backendPreference.value === 'local' &&
-    !isLive.value && !isUpcoming.value && !isStation.value && !target.closest('button, [role="button"], input')
+  return !isLive.value && !isUpcoming.value && !isStation.value && !target.closest('button, [role="button"], input')
 }
 
 /** A long press prepares the video in the background */
@@ -1242,9 +1177,7 @@ function handleExternalPlayer() {
     })
   }
 
-  if (process.env.IS_ELECTRON) {
-    window.ftElectron.openInExternalPlayer(payload)
-  }
+  window.ftElectron.openInExternalPlayer(payload)
 
   if (rememberHistory.value) {
     markAsWatched()

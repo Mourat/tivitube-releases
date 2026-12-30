@@ -186,7 +186,6 @@ import {
   deduplicateAudioTracks,
   findMostSimilarAudioBandwidth,
   getSponsorBlockSegments,
-  hlsProxiedUrlReplacer,
   logShakaError,
   manifestPreprocessorTXml,
   patchLiveHlsMainManifest,
@@ -438,7 +437,7 @@ const playerDimensions = computed(() => ({
 
 // #region settings
 
-const startPaused = process.env.IS_ELECTRON && window.ftElectron.takeStartPaused()
+const startPaused = window.ftElectron.takeStartPaused()
 
 /** @type {import('vue').ComputedRef<boolean>} */
 const autoplayVideos = computed(() => {
@@ -1313,9 +1312,7 @@ const hasEnded = ref(false)
 function handlePlay() {
   hasEnded.value = false
 
-  if (process.env.IS_ELECTRON) {
-    window.ftElectron.startPowerSaveBlocker()
-  }
+  window.ftElectron.startPowerSaveBlocker()
 
   if ('mediaSession' in navigator) {
     navigator.mediaSession.playbackState = 'playing'
@@ -1346,7 +1343,7 @@ function handleEnded() {
 
 function handleCanPlay() {
   // PiP can only be activated once the video's readState and video track are populated
-  if (startInPip && props.format !== 'audio' && ui.getControls().isPiPAllowed() && process.env.IS_ELECTRON) {
+  if (startInPip && props.format !== 'audio' && ui.getControls().isPiPAllowed()) {
     startInPip = false
     window.ftElectron.requestPiP()
   }
@@ -1444,7 +1441,7 @@ function handleLeavePictureInPicture() {
   pipWindowWidth.value = null
   pipWindowHeight.value = null
 
-  if (process.env.IS_ELECTRON) { setTimeout(showWindowAgain, 200) }
+  setTimeout(showWindowAgain, 200)
 }
 
 /** The button of the picture that leads back keeps the video as it is, the cross pauses it */
@@ -1477,7 +1474,7 @@ let sabrStream
 /** @type {AbortController | undefined} */
 let sabrAbortController
 
-if (process.env.SUPPORTS_LOCAL_API && props.sabrData) {
+if (props.sabrData) {
   sabrStream = /** @__NOINLINE__ */ setupSabrScheme(props.sabrData, () => player, () => sabrManifest, playerWidth, playerHeight)
   sabrAbortController = new AbortController()
   // Since there can be 2 requests at the same time (video + audio), we throttle the listener to only show the message once
@@ -1555,23 +1552,9 @@ async function responseFilter(type, response, context) {
 
     let modifiedText
 
-    // Fixes proxied HLS manifests, as Invidious replaces the path parameters with query parameters,
-    // so shaka-player isn't able to infer the mime type from the `/file/seg.ts` part like it does for non-proxied HLS manifests.
-    // Shaka-player does attempt to detect it with HEAD request but the `Content-Type` header is `application/octet-stream`,
-    // which still doesn't tell shaka-player how to handle the stream because that's the equivalent of saying "binary data".
-    if (url.searchParams.has('local')) {
-      const stringBody = new TextDecoder().decode(response.data)
-
-      modifiedText = stringBody.replaceAll(/https?:\/\/.+$/gm, hlsProxiedUrlReplacer)
-    }
-
     // The audio-only streams are actually raw AAC, so correct the file extension from `.ts` to `.aac`
     if (/\/itag\/23[34]\//.test(url.pathname) || url.searchParams.get('itag') === '233' || url.searchParams.get('itag') === '234') {
-      if (!modifiedText) {
-        modifiedText = new TextDecoder().decode(response.data)
-      }
-
-      modifiedText = modifiedText.replaceAll('/file/seg.ts', '/file/seg.aac')
+      modifiedText = new TextDecoder().decode(response.data).replaceAll('/file/seg.ts', '/file/seg.aac')
     }
 
     if (modifiedText) {
@@ -1856,7 +1839,7 @@ async function takeScreenshot() {
     return
   }
 
-  // Need to set crossorigin="anonymous" for LegacyFormat on Invidious
+  // Needs crossorigin="anonymous" for the legacy format
   // https://developer.mozilla.org/en-US/docs/Web/HTML/CORS_enabled_image
   const canvas = document.createElement('canvas')
   canvas.width = width
@@ -1870,7 +1853,7 @@ async function takeScreenshot() {
   const imageQuality = screenshotQuality.value / 100
 
   const wasPlaying = !video_.paused
-  if ((!process.env.IS_ELECTRON || screenshotMode.value === 'prompt_folder') && wasPlaying) {
+  if (screenshotMode.value === 'prompt_folder' && wasPlaying) {
     video_.pause()
   }
 
@@ -1897,7 +1880,7 @@ async function takeScreenshot() {
 
       const filenameWithExtension = `${filename}.${format}`
 
-      if (!process.env.IS_ELECTRON || screenshotMode.value === 'prompt_folder') {
+      if (screenshotMode.value === 'prompt_folder') {
         const saved = await writeFileWithPicker(
           filenameWithExtension,
           blob,
@@ -1925,7 +1908,7 @@ async function takeScreenshot() {
   } finally {
     canvas.remove()
 
-    if ((!process.env.IS_ELECTRON || screenshotMode.value === 'prompt_folder') && wasPlaying) {
+    if (screenshotMode.value === 'prompt_folder' && wasPlaying) {
       video_.play()
     }
   }
@@ -2813,7 +2796,7 @@ let ignoreErrors = false
  */
 function handleError(error, context, details) {
   // These two errors are just wrappers around another error, so use the original error instead
-  // As they can be nested (e.g. multiple googlevideo redirects because the Invidious server was far away from the user) we should pick the inner most one
+  // As they can be nested (e.g. multiple googlevideo redirects because the server was far away from the user) we should pick the inner most one
   while (error.code === ErrorCode.REQUEST_FILTER_ERROR || error.code === ErrorCode.RESPONSE_FILTER_ERROR) {
     error = error.data[0]
   }
@@ -3022,10 +3005,8 @@ onMounted(async () => {
 
   player.configure(getPlayerConfig(props.format, defaultQuality.value === 'auto'))
 
-  if (process.env.SUPPORTS_LOCAL_API) {
-    player.getNetworkingEngine().registerRequestFilter(requestFilter)
-    player.getNetworkingEngine().registerResponseFilter(responseFilter)
-  }
+  player.getNetworkingEngine().registerRequestFilter(requestFilter)
+  player.getNetworkingEngine().registerResponseFilter(responseFilter)
 
   await setLocale(locale.value)
 
@@ -3114,7 +3095,7 @@ onUnmounted(() => {
 })
 
 async function performFirstLoad() {
-  if (process.env.SUPPORTS_LOCAL_API && sabrStream) {
+  if (sabrStream) {
     // Longer timeout for receiving larger responses
     player.configure({
       streaming: {
@@ -3193,13 +3174,13 @@ async function handleLoaded() {
   // getAudioTracks() returns an empty array when no variant is active, so we can't do this in the `streaming` event
   hasMultipleAudioTracks.value = deduplicateAudioTracks(player.getAudioTracks()).size > 1
 
-  if (process.env.SUPPORTS_LOCAL_API && props.format !== 'legacy' && props.manifestMimeType === MANIFEST_TYPE_SABR) {
+  if (props.format !== 'legacy' && props.manifestMimeType === MANIFEST_TYPE_SABR) {
     sabrManifest = player.getManifest()
     if (process.env.IS_ANDROID && props.format === 'dash') { rememberFormats(player.getVariantTracks().find(track => track.active)) }
   }
 
   // For SABR we include the thumbnails, chapters and subtitles in the manifest
-  if (!process.env.SUPPORTS_LOCAL_API || props.format === 'legacy' || props.manifestMimeType !== MANIFEST_TYPE_SABR) {
+  if (props.format === 'legacy' || props.manifestMimeType !== MANIFEST_TYPE_SABR) {
     const promises = []
 
     for (const caption of props.captions) {
@@ -3298,7 +3279,7 @@ async function handleLoaded() {
     createChapterMarkers()
   }
 
-  if (startInFullscreen && process.env.IS_ELECTRON) {
+  if (startInFullscreen) {
     startInFullscreen = false
     window.ftElectron.requestFullscreen()
   }
@@ -3542,7 +3523,7 @@ async function destroyPlayer() {
     player = null
   }
 
-  if (process.env.SUPPORTS_LOCAL_API && sabrStream) {
+  if (sabrStream) {
     sabrStream.cleanup()
     sabrAbortController?.abort()
   }

@@ -28,29 +28,9 @@
   white-space: initial;
 }
 
-.divider {
-  background: var(--tertiary-text-color);
-  grid-row: span 3;
-  margin-block: 0;
-  margin-inline: 12px;
-  inline-size: 1px;
-}
-
 .youtubeLogo {
   block-size: 18px;
   inline-size: auto;
-}
-
-.invidious {
-  letter-spacing: -0.4px;
-}
-
-.invidiousLogo {
-  background-size: cover;
-  display: inline-block;
-  block-size: 20px;
-  margin-inline-end: 2px;
-  inline-size: 20px;
 }
 
 @media only screen and (width <= 450px) {
@@ -61,16 +41,8 @@
     max-inline-size: max-content;
   }
 
-  .header.invidious {
-    margin-block-start: 20px;
-  }
-
   .buttons {
     max-inline-size: min-content;
     min-inline-size: 180px;
-  }
-
-  .divider {
-    display: none;
   }
 }

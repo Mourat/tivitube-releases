@@ -317,21 +317,6 @@ import {
 } from '../../helpers/utils'
 import { isNullOrEmpty } from '../../helpers/strings'
 import {
-  getInvidiousChannelLive,
-  getInvidiousChannelPlaylists,
-  getInvidiousChannelPodcasts,
-  getInvidiousChannelReleases,
-  getInvidiousChannelCourses,
-  getInvidiousChannelShows,
-  getInvidiousChannelShorts,
-  getInvidiousChannelVideos,
-  invidiousGetChannelId,
-  invidiousGetChannelInfo,
-  invidiousGetCommunityPosts,
-  searchInvidiousChannel,
-  youtubeImageUrlToInvidious
-} from '../../helpers/api/invidious'
-import {
   getLocalChannel,
   getLocalChannelId,
   getLocalArtistTopicChannelReleases,
@@ -357,8 +342,6 @@ let skipRouteChangeWatcherOnce = false
 let autoRefreshOnSortByChangeEnabled = false
 /** @type {import('youtubei.js').YT.Channel|null} */
 let channelInstance = null
-/** @type {'local' | 'invidious' | ''} */
-let apiUsed = ''
 let mayContainContentFromOtherChannels = false
 
 const isLoading = ref(true)
@@ -446,19 +429,8 @@ const channelTabs = shallowRef([
   'about'
 ])
 
-/** @type {import('vue').ComputedRef<'local' | 'invidious'>} */
-const backendPreference = computed(() => store.getters.getBackendPreference)
-
-/** @type {import('vue').ComputedRef<boolean>} */
-const backendFallback = computed(() => store.getters.getBackendFallback)
-
 /** @type {import('vue').ComputedRef<boolean>} */
 const showFamilyFriendlyOnly = computed(() => store.getters.getShowFamilyFriendlyOnly)
-
-/** @type {import('vue').ComputedRef<string>} */
-const currentInvidiousInstanceUrl = computed(() => {
-  return store.getters.getCurrentInvidiousInstanceUrl
-})
 
 const activeProfile = computed(() => store.getters.getActiveProfile)
 
@@ -582,7 +554,6 @@ watch(route, () => {
   autoRefreshOnSortByChangeEnabled = false
 
   id.value = route.params.id
-  searchPage = 1
   channelAboutLinks.value = []
   relatedChannels.value = []
   latestVideos.value = []
@@ -597,7 +568,6 @@ watch(route, () => {
   latestReleases.value = []
   latestCommunityPosts.value = []
   searchResults.value = []
-  apiUsed = ''
   channelInstance = null
   mayContainContentFromOtherChannels = false
   isArtistTopicChannel.value = false
@@ -627,15 +597,9 @@ watch(route, () => {
   errorMessage.value = ''
 
   // Re-enable auto refresh on sort value change AFTER update done
-  if (!process.env.SUPPORTS_LOCAL_API || backendPreference.value === 'invidious') {
-    getChannelInfoInvidious().finally(() => {
-      autoRefreshOnSortByChangeEnabled = true
-    })
-  } else {
-    getChannelLocal().finally(() => {
-      autoRefreshOnSortByChangeEnabled = true
-    })
-  }
+  getChannelLocal().finally(() => {
+    autoRefreshOnSortByChangeEnabled = true
+  })
 }, { deep: true })
 
 onMounted(async () => {
@@ -655,15 +619,9 @@ onMounted(async () => {
   }
 
   // Enable auto refresh on sort value change AFTER initial update done
-  if (!process.env.SUPPORTS_LOCAL_API || backendPreference.value === 'invidious') {
-    await getChannelInfoInvidious().finally(() => {
-      autoRefreshOnSortByChangeEnabled = true
-    })
-  } else {
-    await getChannelLocal().finally(() => {
-      autoRefreshOnSortByChangeEnabled = true
-    })
-  }
+  await getChannelLocal().finally(() => {
+    autoRefreshOnSortByChangeEnabled = true
+  })
 
   const oldQuery = route.query.searchQueryText ?? ''
   if (oldQuery !== '') {
@@ -676,13 +634,7 @@ onMounted(async () => {
  * @param {string|undefined} tab
  */
 async function resolveChannelUrl(url, tab = undefined) {
-  let id
-
-  if (!process.env.SUPPORTS_LOCAL_API || backendPreference.value === 'invidious') {
-    id = await invidiousGetChannelId(url)
-  } else {
-    id = await getLocalChannelId(url)
-  }
+  let id = await getLocalChannelId(url)
 
   if (id === null) {
     // the channel page shows an error about the channel not existing when the id is @@@
@@ -714,7 +666,6 @@ async function ensureChannelInstance() {
 }
 
 async function getChannelLocal() {
-  apiUsed = 'local'
   isLoading.value = true
   const expectedId = id.value
 
@@ -882,12 +833,7 @@ async function getChannelLocal() {
     showToast(`${errorMessage}: ${err}`, 10000, () => {
       copyToClipboard(err)
     })
-    if (backendPreference.value === 'local' && backendFallback.value) {
-      showToast(t('Falling back to Invidious API'))
-      getChannelInfoInvidious()
-    } else {
-      isLoading.value = false
-    }
+    isLoading.value = false
   }
 }
 
@@ -933,12 +879,7 @@ async function getChannelAboutLocal() {
     showToast(`${errorMessage}: ${err}`, 10000, () => {
       copyToClipboard(err)
     })
-    if (backendPreference.value === 'local' && backendFallback.value) {
-      showToast(t('Falling back to Invidious API'))
-      getChannelInfoInvidious()
-    } else {
-      isLoading.value = false
-    }
+    isLoading.value = false
   }
 }
 
@@ -996,118 +937,6 @@ function getChannelHomeLocal() {
   }
 }
 
-async function getChannelInfoInvidious() {
-  isLoading.value = true
-  apiUsed = 'invidious'
-  channelInstance = null
-  channelAboutLinks.value = []
-
-  const expectedId = id.value
-  try {
-    const response = await invidiousGetChannelInfo(id.value)
-
-    if (expectedId !== id.value) {
-      return
-    }
-
-    const channelName_ = response.author
-    const channelId = response.authorId
-    channelName.value = channelName_
-    store.commit('setAppTitle', channelName_)
-    id.value = channelId
-    isFamilyFriendly.value = response.isFamilyFriendly
-    subCount.value = response.subCount
-    const thumbnail = response.authorThumbnails[3].url
-    thumbnailUrl.value = youtubeImageUrlToInvidious(thumbnail, currentInvidiousInstanceUrl.value)
-    store.dispatch('updateSubscriptionDetails', { channelThumbnailUrl: thumbnail, channelName: channelName_, channelId })
-    description.value = autolinker.link(response.description)
-    viewCount.value = response.totalViews
-    videoCount.value = null
-    joined.value = response.joined * 1000
-    relatedChannels.value = response.relatedChannels.map((channel) => {
-      const thumbnailUrl = channel.authorThumbnails.at(-1).url
-
-      return {
-        name: channel.author,
-        id: channel.authorId,
-        thumbnailUrl: youtubeImageUrlToInvidious(thumbnailUrl, currentInvidiousInstanceUrl.value)
-      }
-    })
-
-    if (Array.isArray(response.authorBanners) && response.authorBanners.length > 0) {
-      bannerUrl.value = youtubeImageUrlToInvidious(response.authorBanners[0].url, currentInvidiousInstanceUrl.value)
-    } else {
-      bannerUrl.value = null
-    }
-
-    errorMessage.value = ''
-
-    // some channels only have a few tabs
-    // here are all possible values: home, videos, shorts, streams, playlists, podcasts, releases, courses, shows community, channels, about
-
-    const tabs = ['about', ...response.tabs]
-
-    channelTabs.value = SUPPORTED_CHANNEL_TABS.filter(tab => {
-      return tabs.includes(tab) && tab !== 'home'
-    })
-
-    currentTab.value = currentOrFirstTab(route.params.currentTab)
-
-    if (tabs.includes('videos')) {
-      channelInvidiousVideos()
-    }
-
-    if (!hideChannelShorts.value && tabs.includes('shorts')) {
-      channelInvidiousShorts()
-    }
-
-    if (!hideLiveStreams.value && tabs.includes('live')) {
-      channelInvidiousLive()
-    }
-
-    if (!hideChannelPodcasts.value && tabs.includes('podcasts')) {
-      channelInvidiousPodcasts()
-    }
-
-    if (!hideChannelReleases.value && tabs.includes('releases')) {
-      channelInvidiousReleases()
-    }
-
-    if (!hideChannelCourses.value && tabs.includes('courses')) {
-      channelInvidiousCourses()
-    }
-
-    if (!hideChannelShows.value && tabs.includes('shows')) {
-      channelInvidiousShows()
-    }
-
-    if (!hideChannelPlaylists.value && tabs.includes('playlists')) {
-      getPlaylistsInvidious()
-    }
-
-    if (!hideChannelCommunity.value && tabs.includes('community')) {
-      getCommunityPostsInvidious()
-    }
-
-    isLoading.value = false
-  } catch (err) {
-    setErrorMessage(err)
-    console.error(err)
-
-    const errorMessage = t('Invidious API Error (Click to copy)')
-    showToast(`${errorMessage}: ${err}`, 10000, () => {
-      copyToClipboard(err)
-    })
-
-    if (process.env.SUPPORTS_LOCAL_API && backendPreference.value === 'invidious' && backendFallback.value) {
-      showToast(t('Falling back to Local API'))
-      getChannelLocal()
-    } else {
-      isLoading.value = false
-    }
-  }
-}
-
 const latestVideos = shallowRef([])
 const videoContinuationData = shallowRef(null)
 const showVideoSortBy = ref(true)
@@ -1144,11 +973,7 @@ watch(videoSortBy, () => {
   latestVideos.value = []
   videoContinuationData.value = null
 
-  if (process.env.SUPPORTS_LOCAL_API && apiUsed === 'local') {
-    getChannelVideosLocal()
-  } else {
-    channelInvidiousVideos(true)
-  }
+  getChannelVideosLocal()
 })
 
 async function getChannelVideosLocal() {
@@ -1209,12 +1034,7 @@ async function getChannelVideosLocal() {
     showToast(`${errorMessage}: ${err}`, 10000, () => {
       copyToClipboard(err)
     })
-    if (backendPreference.value === 'local' && backendFallback.value) {
-      showToast(t('Falling back to Invidious API'))
-      getChannelInfoInvidious()
-    } else {
-      isLoading.value = false
-    }
+    isLoading.value = false
   }
 }
 
@@ -1244,46 +1064,6 @@ async function getChannelVideosLocalMore() {
   }
 }
 
-/**
- * @param {boolean} sortByChanged
- */
-async function channelInvidiousVideos(sortByChanged = false) {
-  if (sortByChanged) {
-    videoContinuationData.value = null
-  }
-
-  let more = false
-  if (videoContinuationData.value) {
-    more = true
-  } else {
-    isElementListLoading.value = true
-  }
-
-  try {
-    const response = await getInvidiousChannelVideos(id.value, videoSortBy.value, videoContinuationData.value)
-    if (more) {
-      latestVideos.value = latestVideos.value.concat(response.videos)
-    } else {
-      latestVideos.value = response.videos
-    }
-    videoContinuationData.value = response.continuation || null
-    isElementListLoading.value = false
-
-    if (isSubscribedInAnyProfile.value && !more && latestVideos.value.length > 0 && videoSortBy.value === 'newest') {
-      store.dispatch('updateSubscriptionVideosCacheByChannel', {
-        channelId: id.value,
-        videos: latestVideos.value
-      })
-    }
-  } catch (err) {
-    console.error(err)
-    const errorMessage = t('Invidious API Error (Click to copy)')
-    showToast(`${errorMessage}: ${err}`, 10000, () => {
-      copyToClipboard(err)
-    })
-  }
-}
-
 const latestShorts = shallowRef([])
 const shortContinuationData = shallowRef(null)
 const showShortSortBy = ref(true)
@@ -1296,11 +1076,7 @@ watch(shortSortBy, () => {
   latestShorts.value = []
   shortContinuationData.value = null
 
-  if (process.env.SUPPORTS_LOCAL_API && apiUsed === 'local') {
-    getChannelShortsLocal()
-  } else {
-    channelInvidiousShorts(true)
-  }
+  getChannelShortsLocal()
 })
 
 async function getChannelShortsLocal() {
@@ -1350,12 +1126,7 @@ async function getChannelShortsLocal() {
     showToast(`${errorMessage}: ${err}`, 10000, () => {
       copyToClipboard(err)
     })
-    if (backendPreference.value === 'local' && backendFallback.value) {
-      showToast(t('Falling back to Invidious API'))
-      getChannelInfoInvidious()
-    } else {
-      isLoading.value = false
-    }
+    isLoading.value = false
   }
 }
 
@@ -1385,50 +1156,6 @@ async function getChannelShortsLocalMore() {
   }
 }
 
-/**
- * @param {boolean} sortByChanged
- */
-async function channelInvidiousShorts(sortByChanged = false) {
-  if (sortByChanged) {
-    shortContinuationData.value = null
-  }
-
-  let more = false
-  if (shortContinuationData.value) {
-    more = true
-  } else {
-    isElementListLoading.value = true
-  }
-
-  try {
-    const response = await getInvidiousChannelShorts(id.value, shortSortBy.value, shortContinuationData.value)
-    if (more) {
-      latestShorts.value = latestShorts.value.concat(response.videos)
-    } else {
-      latestShorts.value = response.videos
-    }
-    shortContinuationData.value = response.continuation || null
-    isElementListLoading.value = false
-
-    if (isSubscribedInAnyProfile.value && !more && latestShorts.value.length > 0 && shortSortBy.value === 'newest') {
-      // As the shorts tab API response doesn't include the published dates,
-      // we can't just write the results to the subscriptions cache like we do with videos and live (can't sort chronologically without the date).
-      // However we can still update the metadata in the cache e.g. adding the duration, as that isn't included in the RSS feeds
-      // and updating the view count and title that might have changed since it was cached
-      store.dispatch('updateSubscriptionShortsCacheWithChannelPageShorts', {
-        channelId: id.value,
-        videos: latestShorts.value
-      })
-    }
-  } catch (err) {
-    console.error(err)
-    const errorMessage = t('Invidious API Error (Click to copy)')
-    showToast(`${errorMessage}: ${err}`, 10000, () => {
-      copyToClipboard(err)
-    })
-  }
-}
-
 const latestLive = shallowRef([])
 const liveContinuationData = shallowRef(null)
 const showLiveSortBy = ref(true)
@@ -1441,11 +1168,7 @@ watch(liveSortBy, () => {
   latestLive.value = []
   liveContinuationData.value = null
 
-  if (process.env.SUPPORTS_LOCAL_API && apiUsed === 'local') {
-    getChannelLiveLocal()
-  } else {
-    channelInvidiousLive(true)
-  }
+  getChannelLiveLocal()
 })
 
 async function getChannelLiveLocal() {
@@ -1493,12 +1216,7 @@ async function getChannelLiveLocal() {
     showToast(`${errorMessage}: ${err}`, 10000, () => {
       copyToClipboard(err)
     })
-    if (backendPreference.value === 'local' && backendFallback.value) {
-      showToast(t('Falling back to Invidious API'))
-      getChannelInfoInvidious()
-    } else {
-      isLoading.value = false
-    }
+    isLoading.value = false
   }
 }
 
@@ -1520,46 +1238,6 @@ async function getChannelLiveLocalMore() {
   }
 }
 
-/**
- * @param {boolean} sortByChanged
- */
-async function channelInvidiousLive(sortByChanged) {
-  if (sortByChanged) {
-    liveContinuationData.value = null
-  }
-
-  let more = false
-  if (liveContinuationData.value) {
-    more = true
-  } else {
-    isElementListLoading.value = true
-  }
-
-  try {
-    const response = await getInvidiousChannelLive(id.value, liveSortBy.value, liveContinuationData.value)
-    if (more) {
-      latestLive.value = latestLive.value.concat(response.videos)
-    } else {
-      latestLive.value = response.videos
-    }
-    liveContinuationData.value = response.continuation || null
-    isElementListLoading.value = false
-
-    if (isSubscribedInAnyProfile.value && !more && latestLive.value.length > 0 && liveSortBy.value === 'newest') {
-      store.dispatch('updateSubscriptionLiveCacheByChannel', {
-        channelId: id.value,
-        videos: latestLive.value
-      })
-    }
-  } catch (err) {
-    console.error(err)
-    const errorMessage = t('Invidious API Error (Click to copy)')
-    showToast(`${errorMessage}: ${err}`, 10000, () => {
-      copyToClipboard(err)
-    })
-  }
-}
-
 const latestPlaylists = shallowRef([])
 const playlistContinuationData = shallowRef(null)
 const showPlaylistSortBy = ref(true)
@@ -1572,11 +1250,7 @@ watch(playlistSortBy, () => {
   latestPlaylists.value = []
   playlistContinuationData.value = null
 
-  if (process.env.SUPPORTS_LOCAL_API && apiUsed === 'local') {
-    getChannelPlaylistsLocal()
-  } else {
-    getPlaylistsInvidious(true)
-  }
+  getChannelPlaylistsLocal()
 })
 
 async function getChannelPlaylistsLocal() {
@@ -1625,12 +1299,7 @@ async function getChannelPlaylistsLocal() {
     showToast(`${errorMessage}: ${err}`, 10000, () => {
       copyToClipboard(err)
     })
-    if (backendPreference.value === 'local' && backendFallback.value) {
-      showToast(t('Falling back to Invidious API'))
-      getPlaylistsInvidious()
-    } else {
-      isLoading.value = false
-    }
+    isLoading.value = false
   }
 }
 
@@ -1647,45 +1316,6 @@ async function getChannelPlaylistsLocalMore() {
   } catch (err) {
     console.error(err)
     const errorMessage = t('Local API Error (Click to copy)')
-    showToast(`${errorMessage}: ${err}`, 10000, () => {
-      copyToClipboard(err)
-    })
-  }
-}
-
-async function getPlaylistsInvidious() {
-  isElementListLoading.value = true
-
-  try {
-    const response = await getInvidiousChannelPlaylists(id.value, playlistSortBy.value)
-    playlistContinuationData.value = response.continuation || null
-    latestPlaylists.value = response.playlists
-    isElementListLoading.value = false
-  } catch (err) {
-    console.error(err)
-    const errorMessage = t('Invidious API Error (Click to copy)')
-    showToast(`${errorMessage}: ${err}`, 10000, () => {
-      copyToClipboard(err)
-    })
-    if (process.env.SUPPORTS_LOCAL_API && backendPreference.value === 'invidious' && backendFallback.value) {
-      showToast(t('Falling back to Local API'))
-      getChannelPlaylistsLocal()
-    } else {
-      isLoading.value = false
-    }
-  }
-}
-
-async function getPlaylistsInvidiousMore() {
-  try {
-    const response = await getInvidiousChannelPlaylists(id.value, playlistSortBy.value, playlistContinuationData.value)
-    playlistContinuationData.value = response.continuation || null
-    latestPlaylists.value = latestPlaylists.value.concat(response.playlists)
-    isElementListLoading.value = false
-  } catch (err) {
-    console.error(err)
-
-    const errorMessage = t('Invidious API Error (Click to copy)')
     showToast(`${errorMessage}: ${err}`, 10000, () => {
       copyToClipboard(err)
     })
@@ -1730,12 +1360,7 @@ async function getChannelReleasesLocal() {
       copyToClipboard(err)
     })
 
-    if (backendPreference.value === 'local' && backendFallback.value) {
-      showToast(t('Falling back to Invidious API'))
-      channelInvidiousReleases()
-    } else {
-      isLoading.value = false
-    }
+    isLoading.value = false
   }
 }
 
@@ -1769,44 +1394,6 @@ async function getChannelReleasesLocalMore() {
   }
 }
 
-async function channelInvidiousReleases() {
-  isElementListLoading.value = true
-
-  try {
-    const response = await getInvidiousChannelReleases(id.value)
-    releaseContinuationData.value = response.continuation || null
-    latestReleases.value = response.playlists
-    isElementListLoading.value = false
-  } catch (err) {
-    console.error(err)
-    const errorMessage = t('Invidious API Error (Click to copy)')
-    showToast(`${errorMessage}: ${err}`, 10000, () => {
-      copyToClipboard(err)
-    })
-    if (process.env.SUPPORTS_LOCAL_API && backendPreference.value === 'invidious' && backendFallback.value) {
-      showToast(t('Falling back to Local API'))
-      getChannelReleasesLocal()
-    } else {
-      isLoading.value = false
-    }
-  }
-}
-
-async function channelInvidiousReleasesMore() {
-  try {
-    const response = await getInvidiousChannelReleases(id.value, releaseContinuationData.value)
-    releaseContinuationData.value = response.continuation || null
-    latestReleases.value = latestReleases.value.concat(response.playlists)
-    isElementListLoading.value = false
-  } catch (err) {
-    console.error(err)
-    const errorMessage = t('Invidious API Error (Click to copy)')
-    showToast(`${errorMessage}: ${err}`, 10000, () => {
-      copyToClipboard(err)
-    })
-  }
-}
-
 const latestPodcasts = shallowRef([])
 const podcastContinuationData = shallowRef(null)
 
@@ -1832,12 +1419,7 @@ async function getChannelPodcastsLocal() {
     showToast(`${errorMessage}: ${err}`, 10000, () => {
       copyToClipboard(err)
     })
-    if (backendPreference.value === 'local' && backendFallback.value) {
-      showToast(t('Falling back to Invidious API'))
-      channelInvidiousPodcasts()
-    } else {
-      isLoading.value = false
-    }
+    isLoading.value = false
   }
 }
 
@@ -1854,46 +1436,6 @@ async function getChannelPodcastsLocalMore() {
   } catch (err) {
     console.error(err)
     const errorMessage = t('Local API Error (Click to copy)')
-    showToast(`${errorMessage}: ${err}`, 10000, () => {
-      copyToClipboard(err)
-    })
-  }
-}
-
-async function channelInvidiousPodcasts() {
-  isElementListLoading.value = true
-
-  try {
-    const response = await getInvidiousChannelPodcasts(id.value)
-    podcastContinuationData.value = response.continuation || null
-    latestPodcasts.value = response.playlists
-    isElementListLoading.value = false
-  } catch (err) {
-    console.error(err)
-
-    const errorMessage = t('Invidious API Error (Click to copy)')
-    showToast(`${errorMessage}: ${err}`, 10000, () => {
-      copyToClipboard(err)
-    })
-
-    if (process.env.SUPPORTS_LOCAL_API && backendPreference.value === 'invidious' && backendFallback.value) {
-      showToast(t('Falling back to Local API'))
-      getChannelPodcastsLocal()
-    } else {
-      isLoading.value = false
-    }
-  }
-}
-
-async function channelInvidiousPodcastsMore() {
-  try {
-    const response = await getInvidiousChannelPodcasts(id.value, podcastContinuationData.value)
-    podcastContinuationData.value = response.continuation || null
-    latestPodcasts.value = latestPodcasts.value.concat(response.playlists)
-    isElementListLoading.value = false
-  } catch (err) {
-    console.error(err)
-    const errorMessage = t('Invidious API Error (Click to copy)')
     showToast(`${errorMessage}: ${err}`, 10000, () => {
       copyToClipboard(err)
     })
@@ -1927,12 +1469,7 @@ async function getChannelCoursesLocal() {
       copyToClipboard(err)
     })
 
-    if (backendPreference.value === 'local' && backendFallback.value) {
-      showToast(t('Falling back to Invidious API'))
-      channelInvidiousCourses()
-    } else {
-      isLoading.value = false
-    }
+    isLoading.value = false
   }
 }
 
@@ -1949,46 +1486,6 @@ async function getChannelCoursesLocalMore() {
   } catch (err) {
     console.error(err)
     const errorMessage = t('Local API Error (Click to copy)')
-    showToast(`${errorMessage}: ${err}`, 10000, () => {
-      copyToClipboard(err)
-    })
-  }
-}
-
-async function channelInvidiousCourses() {
-  isElementListLoading.value = true
-
-  try {
-    const response = await getInvidiousChannelCourses(id.value)
-    coursesContinuationData.value = response.continuation || null
-    latestCourses.value = response.playlists
-    isElementListLoading.value = false
-  } catch (err) {
-    console.error(err)
-
-    const errorMessage = t('Invidious API Error (Click to copy)')
-    showToast(`${errorMessage}: ${err}`, 10000, () => {
-      copyToClipboard(err)
-    })
-
-    if (process.env.SUPPORTS_LOCAL_API && backendPreference.value === 'invidious' && backendFallback.value) {
-      showToast(t('Falling back to Local API'))
-      getChannelCoursesLocal()
-    } else {
-      isLoading.value = false
-    }
-  }
-}
-
-async function channelInvidiousCoursesMore() {
-  try {
-    const response = await getInvidiousChannelCourses(id.value, coursesContinuationData.value)
-    coursesContinuationData.value = response.continuation || null
-    latestCourses.value = latestCourses.value.concat(response.playlists)
-    isElementListLoading.value = false
-  } catch (err) {
-    console.error(err)
-    const errorMessage = t('Invidious API Error (Click to copy)')
     showToast(`${errorMessage}: ${err}`, 10000, () => {
       copyToClipboard(err)
     })
@@ -2022,12 +1519,7 @@ async function getChannelShowsLocal() {
       copyToClipboard(err)
     })
 
-    if (backendPreference.value === 'local' && backendFallback.value) {
-      showToast(t('Falling back to Invidious API'))
-      channelInvidiousShows()
-    } else {
-      isLoading.value = false
-    }
+    isLoading.value = false
   }
 }
 
@@ -2044,46 +1536,6 @@ async function getChannelShowsLocalMore() {
   } catch (err) {
     console.error(err)
     const errorMessage = t('Local API Error (Click to copy)')
-    showToast(`${errorMessage}: ${err}`, 10000, () => {
-      copyToClipboard(err)
-    })
-  }
-}
-
-async function channelInvidiousShows() {
-  isElementListLoading.value = true
-
-  try {
-    const response = await getInvidiousChannelShows(id.value)
-    showsContinuationData.value = response.continuation || null
-    latestShows.value = response.playlists
-    isElementListLoading.value = false
-  } catch (err) {
-    console.error(err)
-
-    const errorMessage = t('Invidious API Error (Click to copy)')
-    showToast(`${errorMessage}: ${err}`, 10000, () => {
-      copyToClipboard(err)
-    })
-
-    if (process.env.SUPPORTS_LOCAL_API && backendPreference.value === 'invidious' && backendFallback.value) {
-      showToast(t('Falling back to Local API'))
-      getChannelShowsLocal()
-    } else {
-      isLoading.value = false
-    }
-  }
-}
-
-async function channelInvidiousShowsMore() {
-  try {
-    const response = await getInvidiousChannelShows(id.value, showsContinuationData.value)
-    showsContinuationData.value = response.continuation || null
-    latestShows.value = latestShows.value.concat(response.playlists)
-    isElementListLoading.value = false
-  } catch (err) {
-    console.error(err)
-    const errorMessage = t('Invidious API Error (Click to copy)')
     showToast(`${errorMessage}: ${err}`, 10000, () => {
       copyToClipboard(err)
     })
@@ -2133,12 +1585,7 @@ async function getCommunityPostsLocal() {
       copyToClipboard(err)
     })
 
-    if (backendPreference.value === 'local' && backendFallback.value) {
-      showToast(t('Falling back to Invidious API'))
-      getCommunityPostsInvidious()
-    } else {
-      isLoading.value = false
-    }
+    isLoading.value = false
   }
 }
 
@@ -2168,40 +1615,6 @@ async function getCommunityPostsLocalMore() {
   }
 }
 
-async function getCommunityPostsInvidious() {
-  const more = !isNullOrEmpty(communityContinuationData.value)
-
-  try {
-    const { posts, continuation } = await invidiousGetCommunityPosts(id.value, communityContinuationData.value)
-    if (more) {
-      latestCommunityPosts.value = latestCommunityPosts.value.concat(posts)
-    } else {
-      latestCommunityPosts.value = posts
-    }
-    communityContinuationData.value = continuation
-
-    if (isSubscribedInAnyProfile.value && !more && latestCommunityPosts.value.length > 0) {
-      store.dispatch('updateSubscriptionPostsCacheByChannel', {
-        channelId: id.value,
-        posts: latestCommunityPosts.value
-      })
-    }
-  } catch (err) {
-    console.error(err)
-
-    const errorMessage = t('Invidious API Error (Click to copy)')
-    showToast(`${errorMessage}: ${err}`, 10000, () => {
-      copyToClipboard(err)
-    })
-
-    if (process.env.SUPPORTS_LOCAL_API && backendPreference.value === 'invidious' && backendFallback.value) {
-      showToast(t('Falling back to Local API'))
-      getCommunityPostsLocal()
-    }
-  }
-}
-
-let searchPage = 1
 const lastSearchQuery = ref('')
 const searchResults = shallowRef([])
 const searchContinuationData = shallowRef(null)
@@ -2257,40 +1670,6 @@ async function searchChannelLocal() {
     })
 
     if (isNewSearch) {
-      if (backendPreference.value === 'local' && backendFallback.value) {
-        showToast(t('Falling back to Invidious API'))
-        searchChannelInvidious()
-      } else {
-        isLoading.value = false
-      }
-    }
-  }
-}
-
-async function searchChannelInvidious() {
-  try {
-    const response = await searchInvidiousChannel(id.value, lastSearchQuery.value, searchPage)
-
-    if (hideChannelPlaylists.value) {
-      searchResults.value = searchResults.value.concat(response.filter(item => item.type !== 'playlist'))
-    } else {
-      searchResults.value = searchResults.value.concat(response)
-    }
-
-    isSearchTabLoading.value = false
-    searchPage++
-  } catch (err) {
-    console.error(err)
-
-    const errorMessage = t('Invidious API Error (Click to copy)')
-    showToast(`${errorMessage}: ${err}`, 10000, () => {
-      copyToClipboard(err)
-    })
-
-    if (process.env.SUPPORTS_LOCAL_API && backendPreference.value === 'invidious' && backendFallback.value) {
-      showToast(t('Falling back to Local API'))
-      searchChannelLocal()
-    } else {
       isLoading.value = false
     }
   }
@@ -2303,15 +1682,10 @@ function newSearch(query) {
   lastSearchQuery.value = query
   searchContinuationData.value = null
   isSearchTabLoading.value = true
-  searchPage = 1
   searchResults.value = []
   changeTab('search')
 
-  if (process.env.SUPPORTS_LOCAL_API && apiUsed === 'local') {
-    searchChannelLocal()
-  } else {
-    searchChannelInvidious()
-  }
+  searchChannelLocal()
 }
 
 /**
@@ -2405,74 +1779,34 @@ async function handleFetchMore() {
 
   switch (currentTab.value) {
     case 'videos':
-      if (process.env.SUPPORTS_LOCAL_API && apiUsed === 'local') {
-        await getChannelVideosLocalMore()
-      } else {
-        await channelInvidiousVideos()
-      }
+      await getChannelVideosLocalMore()
       break
     case 'shorts':
-      if (process.env.SUPPORTS_LOCAL_API && apiUsed === 'local') {
-        await getChannelShortsLocalMore()
-      } else {
-        await channelInvidiousShorts()
-      }
+      await getChannelShortsLocalMore()
       break
     case 'live':
-      if (process.env.SUPPORTS_LOCAL_API && apiUsed === 'local') {
-        await getChannelLiveLocalMore()
-      } else {
-        await channelInvidiousLive()
-      }
+      await getChannelLiveLocalMore()
       break
     case 'releases':
-      if (process.env.SUPPORTS_LOCAL_API && apiUsed === 'local') {
-        await getChannelReleasesLocalMore()
-      } else {
-        await channelInvidiousReleasesMore()
-      }
+      await getChannelReleasesLocalMore()
       break
     case 'podcasts':
-      if (process.env.SUPPORTS_LOCAL_API && apiUsed === 'local') {
-        await getChannelPodcastsLocalMore()
-      } else {
-        await channelInvidiousPodcastsMore()
-      }
+      await getChannelPodcastsLocalMore()
       break
     case 'courses':
-      if (process.env.SUPPORTS_LOCAL_API && apiUsed === 'local') {
-        await getChannelCoursesLocalMore()
-      } else {
-        await channelInvidiousCoursesMore()
-      }
+      await getChannelCoursesLocalMore()
       break
     case 'shows':
-      if (process.env.SUPPORTS_LOCAL_API && apiUsed === 'local') {
-        await getChannelShowsLocalMore()
-      } else {
-        await channelInvidiousShowsMore()
-      }
+      await getChannelShowsLocalMore()
       break
     case 'playlists':
-      if (process.env.SUPPORTS_LOCAL_API && apiUsed === 'local') {
-        await getChannelPlaylistsLocalMore()
-      } else {
-        await getPlaylistsInvidiousMore()
-      }
+      await getChannelPlaylistsLocalMore()
       break
     case 'search':
-      if (process.env.SUPPORTS_LOCAL_API && apiUsed === 'local') {
-        await searchChannelLocal()
-      } else {
-        await searchChannelInvidious()
-      }
+      await searchChannelLocal()
       break
     case 'community':
-      if (process.env.SUPPORTS_LOCAL_API && apiUsed === 'local') {
-        await getCommunityPostsLocalMore()
-      } else {
-        await getCommunityPostsInvidious()
-      }
+      await getCommunityPostsLocalMore()
       break
     default:
       console.error(currentTab.value)

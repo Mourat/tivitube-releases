@@ -34,7 +34,6 @@ import store from '../../store/index'
 
 import { copyToClipboard, getRelativeTimeFromDate, showToast } from '../../helpers/utils.js'
 import { getLocalChannelCommunity } from '../../helpers/api/local.js'
-import { invidiousGetCommunityPosts } from '../../helpers/api/invidious.js'
 
 const { t } = useI18n()
 
@@ -46,12 +45,6 @@ const attemptedFetch = ref(false)
 const lastRemoteRefreshSuccessTimestamp = ref(null)
 
 let alreadyLoadedRemotely = false
-
-/** @type {import('vue').ComputedRef<'local' | 'invidious'>} */
-const backendPreference = computed(() => store.getters.getBackendPreference)
-
-/** @type {import('vue').ComputedRef<'local' | 'invidious'>} */
-const backendFallback = computed(() => store.getters.getBackendFallback)
 
 /** @type {import('vue').ComputedRef<boolean>} */
 const subscriptionCacheReady = computed(() => store.getters.getSubscriptionCacheReady)
@@ -210,12 +203,7 @@ async function loadPostsForSubscriptionsFromRemote() {
   const postListFromRemote = []
 
   const processChannel = async (channel) => {
-    let posts
-    if (!process.env.SUPPORTS_LOCAL_API || backendPreference.value === 'invidious') {
-      posts = await getChannelPostsInvidious(channel)
-    } else {
-      posts = await getChannelPostsLocal(channel)
-    }
+    let posts = await getChannelPostsLocal(channel)
 
     channelCount++
     const percentageComplete = (channelCount / channelsToLoadFromRemote.length) * 100
@@ -293,33 +281,7 @@ async function getChannelPostsLocal(channel) {
       copyToClipboard(err)
     })
 
-    if (backendPreference.value === 'local' && backendFallback.value) {
-      showToast(t('Falling back to Invidious API'))
-      return await getChannelPostsInvidious(channel)
-    }
-
     return []
-  }
-}
-
-async function getChannelPostsInvidious(channel) {
-  try {
-    const result = await invidiousGetCommunityPosts(channel.id)
-
-    return result.posts
-  } catch (err) {
-    console.error(err)
-    const errorMessage = t('Invidious API Error (Click to copy)')
-    showToast(`${errorMessage}: ${err}`, 10000, () => {
-      copyToClipboard(err)
-    })
-
-    if (process.env.SUPPORTS_LOCAL_API && backendPreference.value === 'invidious' && backendFallback.value) {
-      showToast(t('Falling back to Local API'))
-      return await getChannelPostsLocal(channel)
-    } else {
-      return []
-    }
   }
 }
 </script>

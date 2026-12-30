@@ -58,18 +58,6 @@ export default {
     ipcRenderer.send(IpcChannels.DISABLE_PROXY)
   },
 
-  /**
-   * @param {string} authorization
-   * @param {string} url
-   */
-  setInvidiousAuthorization: (authorization, url) => {
-    ipcRenderer.send(IpcChannels.SET_INVIDIOUS_AUTHORIZATION, authorization, url)
-  },
-
-  clearInvidiousAuthorization: () => {
-    ipcRenderer.send(IpcChannels.SET_INVIDIOUS_AUTHORIZATION, null)
-  },
-
   startPowerSaveBlocker: () => {
     ipcRenderer.send(IpcChannels.START_POWER_SAVE_BLOCKER)
   },

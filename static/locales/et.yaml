@@ -111,7 +111,6 @@ Trending:
   Trending Tabs: Populaarsust koguvad kaardid
   Gaming: Arvutimängud
   Sports: Sport
-Most Popular: 'Populaarseimad'
 Playlists: 'Esitusloendid'
 User Playlists:
   Your Playlists: 'Sinu esitusloendid'
@@ -215,14 +214,9 @@ Settings:
   General Settings:
     General Settings: 'Üldist'
     Check for Updates: 'Kontrolli uuendusi'
-    Fallback to Non-Preferred Backend on Failure: 'Luba vigade korral kasutada teist taustateenust'
     Enable Search Suggestions: 'Kasuta otsingusoovitusi'
     Default Landing Page: 'Vaikimisi avaleht'
     Locale Preference: 'Lokaadi eelistus'
-    Preferred API Backend:
-      Preferred API Backend: 'Eelistatud taustateenuste API'
-      Local API: 'API kohalikus arvutis'
-      Invidious API: 'API Invidious''e veebirakenduses'
     Video View Type:
       Video View Type: 'Kasutatav videote vaade'
       Grid: 'Ruudustik'
@@ -238,13 +232,6 @@ Settings:
     Region for Trending: 'Mis geograafia alusel tuvastame hetkel menukad ehk populaarsust koguvad videod'
         #! List countries
     System Default: Arvuti vaikeseadistused
-    View all Invidious instance information: Vaata kõike teavet kasutatava Invidious'e veebirakenduse kohta
-    Clear Default Instance: Eemalda vaikimisi teenus
-    Set Current Instance as Default: Vali praegune teenus vaikimisi teenuseks
-    Current instance will be randomized on startup: Hetkel kasutatav vaikimisi teenus valitakse rakenduse käivitamisel juhuslikult
-    No default instance has been set: Vaikimisi kasutatav teenus on seadistamata
-    The currently set default instance is {instance}: Hetkel kehtiv vaikimisi teenus on {instance}
-    Current Invidious Instance: Hetkel kasutusel olev Invidious'e teenuse server
     External Link Handling:
       No Action: Tegevus puudub
       External Link Handling: Rakenduseväline lingikäsitlus
@@ -380,7 +367,6 @@ Settings:
     Play Next Video: 'Esita soovitatud videoid automaatselt'
     Turn on Subtitles by Default: 'Vaikimisi näita subtiitreid'
     Autoplay Videos: 'Alusta videote esitust automaatselt'
-    Proxy Videos Through Invidious: 'Puhverda videosid Invidious''e veebiteenuse kaudu'
     Autoplay Playlists: 'Mängi esitusloendi videoid automaatselt'
     Enable Theatre Mode by Default: 'Vaikimisi kasuta teatrivaadet (laia vaadet)'
     Default Volume: 'Vaikimisi helivaljus'
@@ -524,7 +510,6 @@ Settings:
     Hide Active Subscriptions: Peida aktiivsed tellimused
     Hide Live Chat: Peida veebivestlused
     Hide Playlists: Peida esitusloendid
-    Hide Popular Videos: Peida enimvaadatud videod
     Hide Trending Videos: Peida hetkel menukad ehk populaarsust koguvad videod
     Hide Recommended Videos: Peida soovitatud videod
     Hide Comment Likes: Peida kommentaaride meeldimised
@@ -672,7 +657,6 @@ About:
   Please read the {roomRulesLink}: 'Palun loe: {roomRulesLink}'
   Licensed under the {licenseLink}: 'Kasutusel litsents: {licenseLink}'
 Profile:
-  Profile Select: 'Vali profiil'
   All Channels: 'Kõik kanalid'
   Profile Manager: 'Profiilihaldur'
   Create New Profile: 'Loo uus profiil'
@@ -692,7 +676,6 @@ Profile:
   Your default profile has been set to {profile}: 'Määrasin {profile} sinu vaikimisi profiiliks'
   Removed {profile} from your profiles: 'Kustutasin {profile} sinu profiilide loendist'
   Your default profile has been changed to your primary profile: 'Muutsin sinu esmase profiili vaikimisi kasutatavaks profiiliks'
-  '{profile} is now the active profile': '{profile} on nüüd kasutusel olev profiil'
   Subscription List: 'Tellimuste loend'
   Other Channels: 'Muud kanalid'
   '{number} selected': '{number} on valitud'
@@ -707,13 +690,11 @@ Profile:
 #On Channel Page
   Profile Filter: Sirvi profiile
   Profile Settings: Profiil
-  Toggle Profile List: Lülita profiilide loend sisse/välja
   Profile Name: Profiili nimi
   Edit Profile Name: Muuda profiili nime
   Create Profile Name: Loo profiilile nimi
   Open Profile Dropdown: Ava profiili rippmenüü
   Close Profile Dropdown: Sulge profiili rippmenüü
-  Go To Profile Manager: Ava profiilihaldur
 Channel:
   Subscribe: 'Telli'
   Unsubscribe: 'Lõpeta tellimus'
@@ -761,7 +742,6 @@ Channel:
     votes: '{votes} häält'
     Video hidden by FreeTube: FreeTube'i poolt peidetud video
     View Full Post: Vaata kogu postitust
-    Viewing Posts Only Supported By Invidious: Postituste vaatamine toimib vaid Invidiouse liidestusega. Ilma selleta saad lugeda sisu, mida näed kanali kogukonna vaatest.
   This channel does not exist: Sellist kanalit ei leidu
   This channel is age-restricted and currently cannot be viewed in FreeTube.: Sellel kanalil on vanusega seotud piirangud ja teda ei saa hetkel FreeTube'i vahendusel vaadata.
   Podcasts:
@@ -789,8 +769,6 @@ Video:
   Copy YouTube Link: 'Kopeeri YouTube''i link'
   Open YouTube Embedded Player: 'Ava YouTube''i lõimitud meediamängija'
   Copy YouTube Embedded Player Link: 'Kopeeri YouTube''i lõimitud meediamängija link'
-  Open in Invidious: 'Ava Invidious''e veebirakenduses'
-  Copy Invidious Link: 'Kopeeri Invidious''e veebirakenduse link'
   Views: 'Vaatamist'
   Loop Playlist: 'Korda esitusloendit'
   Shuffle Playlist: 'Sega esitusloend'
@@ -804,16 +782,11 @@ Video:
   Live: 'Otse eetris'
   Live Now: 'Hetkel otseeetris'
   Live Chat: 'Vestlus reaalajas'
-  Enable Live Chat: 'Luba reaalajas vestlust'
-  Live Chat is currently not supported in this build.: 'Reaalajas vestlus ei ole selles versioonis toetatud.'
   Live chat is enabled. Chat messages will appear here once sent.: 'Reaalajas vestlus on kasutusel. Sõnumid on nähtaval kohe pärast saatmist.'
-  'Live Chat is currently not supported with the Invidious API. A direct connection to YouTube is required.': 'Kui kasutad Invidious''e veebiteenuse-põhist API''t, siis reaalajas vestlus ei ole toetatud. Selleks on vajalik otseliidestus YouTube''ga.'
   Published:
     In less than a minute: Vähem kui minuti pärast
   Published on: 'Avaldatud'
 #& Videos
-  Copy Invidious Channel Link: Kopeeri kanali link Invidious'e veebirakenduses
-  Open Channel in Invidious: Ava kanal Invidious'e veebirakenduses
   Copy YouTube Channel Link: Kopeeri YouTube'i kanali link
   Open Channel in YouTube: Ava kanal YouTube'is
   Video has been removed from your saved list: Video on kustutatud sinu salvestatud videote loendist
@@ -948,12 +921,9 @@ Share:
   Copy Embed: 'Kopeeri lõiming'
   Open Embed: 'Ava lõiming'
   # On Click
-  Invidious URL copied to clipboard: 'Kopeerisin Invidious''e API aadressi lõikelauale'
-  Invidious Embed URL copied to clipboard: 'Kopeerisin Invidious''e API aadressi lõikelauale'
   YouTube URL copied to clipboard: 'Kopeerisin YouTube''i aadressi lõikelauale'
   YouTube Embed URL copied to clipboard: 'Kopeerisin YouTube''i lõimingu aadressi lõikelauale'
   YouTube Channel URL copied to clipboard: Kopeerisin YouTube'i kanali aadressi lõikelauale
-  Invidious Channel URL copied to clipboard: Kopeerisin kanali aadressi Invidious'e API'st lõikelauale
   Share Channel: Jaga kanalit
   Share Post: Jaga postitust
 Mini Player: 'Kompaktne vaade'
@@ -985,9 +955,6 @@ Up Next: 'Järgmisena'
 
 # Toast Messages
 Local API Error (Click to copy): 'Kohaliku API viga (kopeerimiseks klõpsi)'
-Invidious API Error (Click to copy): 'Invidious''e API viga (kopeerimiseks klõpsi)'
-Falling back to Invidious API: 'Varuvariandina kasutan Invidious''e API''t'
-Falling back to Local API: 'Varuvariandina kasutan kohalikku API''t'
 This video is unavailable because of missing formats. This can happen due to country unavailability.: 'Kuna vajalikke vorminguid ei leidu, siis see video pole saadaval. Niisugune viga võib juhtuda ka maapiirangute tõttu.'
 Loop is now disabled: 'Esituse kordamine ei ole nüüd kasutusel'
 Loop is now enabled: 'Esituse kordamine on nüüd kasutusel'
@@ -1018,14 +985,10 @@ Tooltips:
   General Settings:
     Region for Trending: Piirkond, mille alusel kuvame hetkel menukad ehk populaarsust koguvad videod.
     Thumbnail Preference: Vaikimisi pisipildi asemel kuvab FreeTube kõikjal läbi rakenduse kaadrit videost ja seda hägusena ja peidetuna.
-    Fallback to Non-Preferred Backend on Failure: Kui sinu eelistatud APi ei toimi, siis kui vähegi võimalik, FreeTube üritab kasutada alternatiivi.
-    Preferred API Backend: Vali taustateenus, mida FreeTube kasutab andmete laadimisel. Kohalik API on rakenduses olemas ja Invidious'e API eeldab välise teenuseserveri kasutamist.
-    Invidious Instance: Invidious'e teenuse server, mida FreeTube kasutab API-päringute tegemisel. Kui sa just ei määra seda serverit vaikimisi serveriks, siis antud seadistuse muudatus kehtib vaid praeguse akna jaoks.
     External Link Handling: "Vali vaikekäitumine, kui vajutatakse linki, mida ei saa avada FreeTubes.\nVaikimisi avaneb link kasutaja vaikebrauseris.\n"
     Open Deep Links In New Window: FreeTube'ile brauseritest või käsurealt antud võrguaadressid avatakse uues aknas.
   Player Settings:
     Default Media Format: Vali kasutatavad videovormingud. DASH-vormingutel on üldjuhul parem kvaliteet. Pärandvormingute kvaliteedi ülempiir on 360p ja seetõttu kasutavad nad vähem ribalaiust. Helivormingud kehtivad vaid helifailide jaoks.
-    Proxy Videos Through Invidious: Kasutab videote esitamiseks Invidious'e teenust ega tee päringuid otse YouTube serveri pihta.
     Scroll Playback Rate Over Video Player: Kui kursor on video kohal, siis vajuta Ctrl klahvi (Mac'is ⌘ klahvi) ja taasesituse kiiruse muutmiseks keri hiireratast edasi ja tagasi. Tavakiiruse taastamiseks (kui sa seda seadistustest pole muutnud, siis on see 1x) hoia all Ctrl klahvi (Mac'is ⌘ klahvi) ja klõpsi hiire vasakut nuppu.
     Skip by Scrolling Over Video Player: MPV-stiilis video läbilappamiseks kasuta hiire ratast.
   Distraction Free Settings:
@@ -1040,8 +1003,6 @@ Tooltips:
     UseDeArrowTitles: Asenda video nimi kasutajate poolt DeArrow teenusesse lisatud nimega (pealkirjaga).
     UseDeArrowThumbnails: Asenda video pisipildid DeArrow teenuse loodud pisipiltidega.
 Playing Next Video Interval: Kohe esitan järgmist videot. Tühistamiseks klõpsi. | {nextVideoInterval} sekundi möödumisel esitan järgmist videot. Tühistamiseks klõpsi. | {nextVideoInterval} sekundi möödumisel esitan järgmist videot. Tühistamiseks klõpsi.
-Default Invidious instance has been cleared: Vaikimisi kasutatav Invidious'e teenus on kustutatud
-Default Invidious instance has been set to {instance}: Vaikimisi kasutatav Invidious'e teenus on {instance}
 Search Bar:
   Clear Input: Kustuta sisend
   Remove: Eemalda

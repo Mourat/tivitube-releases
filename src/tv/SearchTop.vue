@@ -54,7 +54,6 @@ import { useI18n } from 'vue-i18n'
 import Keyboard from './Keyboard.vue'
 
 import store from '../renderer/store/index'
-import { getInvidiousSearchSuggestions } from '../renderer/helpers/api/invidious'
 import { getLocalSearchSuggestions } from '../renderer/helpers/api/local'
 import { showToast } from '../renderer/helpers/utils'
 import { hasVoice, isListening, listenToVoice, stopVoice } from './voice'
@@ -86,7 +85,7 @@ watch(text, (value) => {
   if (!value.trim() || isListening.value) { return }
   timer = setTimeout(async () => {
     try {
-      const list = store.getters.getBackendPreference === 'invidious' ? (await getInvidiousSearchSuggestions(value)).suggestions : await getLocalSearchSuggestions(value)
+      const list = await getLocalSearchSuggestions(value)
       if (value === text.value) { found.value = list }
     } catch (error) {
       console.error(error)

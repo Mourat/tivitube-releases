@@ -106,7 +106,6 @@ Trending:
   Gaming: Trò chơi
   Trending Tabs: Trang Xu hướng
   Sports: Thể thao
-Most Popular: 'Phổ biến nhất'
 Playlists: 'Danh sách phát'
 User Playlists:
   Your Playlists: 'Danh sách phát của bạn'
@@ -209,14 +208,9 @@ Settings:
   Settings: 'Cài đặt'
   General Settings:
     General Settings: 'Chung'
-    Fallback to Non-Preferred Backend on Failure: 'Trở về Backend không mong muốn khi có lỗi'
     Enable Search Suggestions: 'Bật gợi ý tìm kiếm'
     Default Landing Page: 'Trang mặc định'
     Locale Preference: 'Ngôn ngữ'
-    Preferred API Backend:
-      Preferred API Backend: 'API Backend'
-      Local API: 'API địa phương'
-      Invidious API: 'API Invidious'
     Video View Type:
       Video View Type: 'Kiểu xem video'
       Grid: 'Lưới'
@@ -232,18 +226,11 @@ Settings:
     Region for Trending: 'Phổ biến theo quốc gia'
         #! List countries
     Check for Updates: Kiểm tra cập nhật
-    Current Invidious Instance: Phiên bản Invidious hiện tại
-    The currently set default instance is {instance}: Phiên bản Invidious mặc định hiện được đặt thành {instance}
-    No default instance has been set: Không có phiên bản mặc định nào được đặt
-    Current instance will be randomized on startup: Phiên bản hiện tại sẽ được chọn ngẫu nhiên khi khởi động
-    Set Current Instance as Default: Đặt Phiên bản hiện tại làm Mặc định
-    Clear Default Instance: Xóa phiên bản mặc định
     External Link Handling:
       Open Link: Mở liên kết
       Ask Before Opening Link: Hỏi trước khi mở liên kết
       No Action: Không hành động
       External Link Handling: Xử lý liên kết bên ngoài
-    View all Invidious instance information: Xem tất cả thông tin phiên bản Invidious
     System Default: Mặc định hệ thống
     Auto Load Next Page:
       Tooltip: Tự động tải các trang video và bình luận.
@@ -374,7 +361,6 @@ Settings:
     Play Next Video: 'Tự động phát video được đề xuất'
     Turn on Subtitles by Default: 'Bật phụ đề theo mặc định'
     Autoplay Videos: 'Tự phát video'
-    Proxy Videos Through Invidious: 'Proxy video qua Invidious'
     Autoplay Playlists: 'Tự động phát danh sách phát Video'
     Enable Theatre Mode by Default: 'Bật chế độ rạp hát theo mặc định'
     Default Volume: 'Âm lượng mặc định'
@@ -486,7 +472,6 @@ Settings:
     All settings have been successfully exported: Tất cả cài đặt đã được xuất thành công
   Distraction Free Settings:
     Hide Live Chat: Ẩn chat trực tiếp
-    Hide Popular Videos: Ẩn video phổ biến
     Hide Trending Videos: Ẩn video xu hướng
     Hide Recommended Videos: Ẩn video tiếp theo
     Hide Comment Likes: Ẩn lượt thích bình luận
@@ -702,7 +687,6 @@ Channel:
     Hide Answers: Ẩn Câu trả lời
     Video hidden by FreeTube: FreeTube đã ẩn video này
     View Full Post: Mở rộng bài đăng
-    Viewing Posts Only Supported By Invidious: Việc xem các bài đăng chỉ được hỗ trợ qua Invidious. Hãy đi đến trang Cộng đồng của kênh để xem nội dung này mà không cần Invidious.
   Releases:
     Releases: Xuất bản
     This channel does not currently have any releases: Kênh này hiện không có bất kỳ bản phát hành nào
@@ -725,18 +709,13 @@ Video:
   Copy YouTube Link: 'Sao chép liên kết Youtube'
   Open YouTube Embedded Player: 'Mở trình phát Youtube Embedded'
   Copy YouTube Embedded Player Link: 'Sao chép liên kết trình phát YouTube đã được nhúng vào'
-  Open in Invidious: 'Mở trong Invidious'
-  Copy Invidious Link: 'Sao chép liên kết Invidious'
   Views: 'Lượt xem'
   Watched: 'Đã xem'
   # As in a Live Video
   Live: 'Trực tiếp'
   Live Now: 'Đang trực tiếp'
   Live Chat: 'Chat trực tiếp'
-  Enable Live Chat: 'Bật chat trực tiếp'
-  Live Chat is currently not supported in this build.: 'Chat trực tiếp không được hỗ trợ trong bản build này.'
   Live chat is enabled. Chat messages will appear here once sent.: 'Chat trực tiếp đã bật. Thông điệp chat sẽ hiện ra ở đây khi gửi.'
-  'Live Chat is currently not supported with the Invidious API. A direct connection to YouTube is required.': 'Chat trực tiếp hiện tại không hỗ trợ với Invidious API. Một đường truyền trực tiếp đến Youtube là cần thiết.'
   Published:
     In less than a minute: Trong khoảng ít hơn 1 phút
   Published on: 'Phát hành vào'
@@ -779,8 +758,6 @@ Video:
     UnsupportedActionTemplate: '{externalPlayer} không hổ trợ: {action}'
     OpenInTemplate: Mở trong {externalPlayer}
     video: video
-  Open Channel in Invidious: Mở kênh ưu tiên
-  Copy Invidious Channel Link: Sao chép liên kết kênh Invidious
   Video has been removed from your saved list: Video đã bị xoá khỏi danh sách lưu trữ của bạn
   Video has been saved: Video đã được lưu
   Save Video: Lưu Video
@@ -880,13 +857,10 @@ Share:
   Copy Embed: 'Sao chép đã nhúng'
   Open Embed: 'Mở đã nhúng'
   # On Click
-  Invidious URL copied to clipboard: 'Invidious URL sao chép đến bộ nhớ tạm'
-  Invidious Embed URL copied to clipboard: 'Invidious Embed URL sao chép đến bộ nhớ tạm'
   YouTube URL copied to clipboard: 'Youtube URL sao chép đến clipboard'
   YouTube Embed URL copied to clipboard: 'Youtube Embed URL sao chép đến clipboard'
   Include Timestamp: Có kèm dấu thời gian
   YouTube Channel URL copied to clipboard: Đã sao chép liên kết kênh Youtube
-  Invidious Channel URL copied to clipboard: URL của kênh ưu tiên đã được sao chép
   Share Channel: Chia sẻ kênh
   Share Post: Chia sẻ bài viết
 Mini Player: 'Trình phát Mini'
@@ -914,9 +888,6 @@ Up Next: 'Tiếp theo'
 
 # Toast Messages
 Local API Error (Click to copy): 'Local API lỗi (Nhấn để copy)'
-Invidious API Error (Click to copy): 'Invidious API lỗi (Nhấn để copy)'
-Falling back to Invidious API: 'Quay trở về Invidious API'
-Falling back to Local API: 'Quay trở về local API'
 Loop is now disabled: 'Lặp lại hiện đã tắt'
 Loop is now enabled: 'Lặp lại hiện đã bật'
 Shuffle is now disabled: 'Xáo trộn hiện đã tắt'
@@ -942,7 +913,6 @@ Profile:
   '{number} selected': '{number} đã chọn'
   Other Channels: Các kênh khác
   Subscription List: Danh sách đăng ký
-  '{profile} is now the active profile': '{profile} bây giờ là hoạt động profile'
   Your default profile has been changed to your primary profile: Profile mặc định của bạn đã thay đổi thành profile chính
   Removed {profile} from your profiles: Đã xóa {profile} khỏi Profile của bạn
   Your default profile has been set to {profile}: 'Profile mặc định của bạn đã được chỉnh về {profile}'
@@ -962,16 +932,13 @@ Profile:
   Create New Profile: Tạo hồ sơ mới
   Profile Manager: Quản lý hồ sơ
   All Channels: Tất cả kênh
-  Profile Select: Chọn hồ sơ
   Profile Filter: Bộ lọc hồ sơ
   Profile Settings: Hồ sơ
-  Toggle Profile List: Mở/đóng danh sách hồ sơ
   Edit Profile Name: Chỉnh sửa tên hồ sơ
   Profile Name: Tên hồ sơ
   Open Profile Dropdown: Mở danh sách hồ sơ
   Create Profile Name: Tạo tên hồ sơ
   Close Profile Dropdown: Đóng danh sách hồ sơ
-  Go To Profile Manager: Đi đến trình quản lí hồ sơ
 Download From Site: Tải từ website
 Version {versionNumber} is now available!  Click for more details: Phiên bản {versionNumber} đã có! Click để xem chi tiết
 Open New Window: Mở cửa sổ mới
@@ -994,13 +961,9 @@ Tooltips:
   General Settings:
     Thumbnail Preference: Tất cả các hình thu nhỏ trên FreeTube sẽ được thay thế bằng khung hình của video, làm mờ hoặc ẩn thay vì hình thu nhỏ mặc định.
     External Link Handling: "Chọn tác vụ mặc định khi một liên kết không thể mở được nhập vào FreeTube.\nTheo mặc định, FreeTube sẽ mở liên kết này trong trình duyệt mặc định của bạn.\n"
-    Fallback to Non-Preferred Backend on Failure: Khi API ưu tiên của bạn gặp sự cố, FreeTube sẽ tự động sử dụng API không ưu tiên của bạn làm phương án dự phòng khi nó được bật lên.
-    Preferred API Backend: Chọn backend mà FreeTube sử dụng để lấy dữ liệu. API cục bộ là một trình trích xuất tích hợp sẵn. API Invidious yêu cầu máy chủ Invidious để kết nối.
-    Invidious Instance: Phiên bản Invidious mà FreeTube sẽ kết nối với để gọi các lệnh API.
     Region for Trending: Xu hướng khu vực cho phép bạn chọn các video thịnh hành của quốc gia mà bạn muốn hiển thị.
     Open Deep Links In New Window: Các URL được truyền đến FreeTube, chẳng hạn như thông qua các trình mở rộng trình duyệt tự động chuyển hướng hay đối số khị mở qua dòng lệnh, sẽ được mở trên một cửa sổ mới.
   Player Settings:
-    Proxy Videos Through Invidious: Sẽ kết nối với Invidious để cung cấp video thay vì kết nối trực tiếp với YouTube.
     Default Media Format: Cài đặt các định dạng được dùng khi phát video. Định dạng DASH có thể phát với chất lượng cao hơn. Các định dạng cũ được giới hạn ở mức tối đa là 360p nhưng chúng tiêu tốn ít băng thông hơn. Định dạng âm thanh là những luồng chỉ phát âm thanh.
     Scroll Playback Rate Over Video Player: Khi con trỏ chuột ở trên video, hãy nhấn và giữ phím Control (Phím Command trên máy Mac) và cuộn con lăn chuột tới hoặc lui để kiểm soát tốc độ phát. Nhấn và giữ phím Control (Phím Command trên Mac) và nhấp chuột trái để lập tức trở về tốc độ phát mặc định (1x trừ khi nó đã được thay đổi trong cài đặt).
     Skip by Scrolling Over Video Player: Sử dụng con lăn chuột để bỏ qua video, kiểu MPV.
@@ -1026,10 +989,8 @@ Tooltips:
     Replace HTTP Cache: Tắt bộ nhớ đệm HTTP dựa trên đĩa của Electron và bật bộ nhớ đệm hình ảnh trong bộ nhớ tùy chỉnh. Sẽ dẫn đến việc sử dụng RAM tăng lên.
 Playing Next Video Interval: Phát video tiếp theo ngay lập tức. Nhấn vào để hủy. | Phát video tiếp theo sau {nextVideoInterval} giây nữa. Nhấn vào để hủy. | Phát video tiếp theo sau {nextVideoInterval} giây. Nhấn vào để hủy.
 External link opening has been disabled in the general settings: Tính năng mở liên kết bên ngoài đã bị tắt trong cài đặt chung
-Default Invidious instance has been cleared: Phiên bản Invidious mặc định đã bị xóa
 Screenshot Success: Ảnh chụp màn hình đã lưu
 Screenshot Error: Chụp màn hình không thành công. {error}
-Default Invidious instance has been set to {instance}: Phiên bản Invidious mặc định đã được đặt thành {instance}
 Unknown YouTube url type, cannot be opened in app: Dạng YouTube URL không xác định, không thể mở trong ứng dụng này
 Ok: Ok
 Clipboard:

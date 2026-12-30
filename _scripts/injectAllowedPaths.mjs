@@ -9,7 +9,6 @@ import { closeSync, ftruncateSync, openSync, readFileSync, readdirSync, writeSyn
 import { join, relative, resolve } from 'path'
 
 const distDirectory = resolve(import.meta.dirname, '..', 'dist')
-const webDirectory = join(distDirectory, 'web')
 
 const paths = readdirSync(distDirectory, {
   recursive: true,
@@ -25,9 +24,7 @@ const paths = readdirSync(distDirectory, {
       dirent.name !== 'preload.js' &&
       dirent.name !== 'tabsPreload.js' &&
       // disallow the renderer process/browser windows to read the botGuardScript.js file
-      dirent.name !== 'botGuardScript.js' &&
-      // filter out any web build files, in case the dist directory contains a web build
-      !dirent.parentPath.startsWith(webDirectory)
+      dirent.name !== 'botGuardScript.js'
   })
   .map(dirent => {
     const joined = join(dirent.parentPath, dirent.name)

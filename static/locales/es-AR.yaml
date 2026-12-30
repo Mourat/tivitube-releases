@@ -85,7 +85,6 @@ Trending:
   Gaming: Juegos
   Trending Tabs: Lo más destacado
   Sports: Deportes
-Most Popular: 'Más popular'
 Playlists: 'Listas de reproducción'
 User Playlists:
   Your Playlists: 'Tus listas de reproducción'
@@ -181,14 +180,9 @@ Settings:
   Settings: 'Configuraciones'
   General Settings:
     General Settings: 'General'
-    Fallback to Non-Preferred Backend on Failure: 'Usar una Alternativa en Caso de Problemas con la Opción Preferida'
     Enable Search Suggestions: 'Habilitar sugerencias de búsqueda'
     Default Landing Page: 'Página de destino predeterminada'
     Locale Preference: 'Preferencia regional'
-    Preferred API Backend:
-      Preferred API Backend: 'Backend de API preferido'
-      Local API: 'API local'
-      Invidious API: 'API de Invidious'
     Video View Type:
       Video View Type: 'Tipo de vista de video'
       Grid: 'Cuadrícula'
@@ -203,14 +197,7 @@ Settings:
       Blur: Desenfocar
     Region for Trending: 'Región para Tendencias'
         #! List countries
-    View all Invidious instance information: Ver toda la información sobre la instancia de Invidious
     Check for Updates: Buscar actualizaciones
-    Set Current Instance as Default: Definir Instancia Actual como Por Defecto
-    Clear Default Instance: Limpiar Instancia Por Defecto
-    Current Invidious Instance: Instancia Actual de Individuous
-    The currently set default instance is {instance}: La instancia actual es {instance}
-    No default instance has been set: No se ha elegido ninguna instancia
-    Current instance will be randomized on startup: La instancia actual será aleatorizada en el inicio
     System Default: Por defecto del Sistema
     External Link Handling:
       No Action: Sin Acción
@@ -292,7 +279,6 @@ Settings:
     Play Next Video: 'Reproducción automática de videos recomendados'
     Turn on Subtitles by Default: 'Activar subtítulos por defecto'
     Autoplay Videos: 'Iniciar videos automáticamente'
-    Proxy Videos Through Invidious: 'Redirigir Videos a Través de Invidious'
     Autoplay Playlists: 'Reproducción automática de videos de la lista de reproducción'
     Enable Theatre Mode by Default: 'Habilitar modo cine por defecto'
     Default Volume: 'Volumen por defecto'
@@ -412,7 +398,6 @@ Settings:
   Distraction Free Settings:
     Hide Active Subscriptions: Ocultar suscripciones activas
     Hide Live Chat: Ocultar chat en vivo
-    Hide Popular Videos: Ocultar videos populares
     Hide Trending Videos: Ocultar videos en tendencia
     Hide Recommended Videos: Ocultar videos recomendados
     Hide Comment Likes: Ocultar los "Me gusta" de comentarios

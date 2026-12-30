@@ -29,7 +29,6 @@ import Rows from './Rows.vue'
 import SearchTop from './SearchTop.vue'
 
 import store from '../renderer/store/index'
-import { getInvidiousSearchResults } from '../renderer/helpers/api/invidious'
 import { getLocalSearchContinuation, getLocalSearchResults } from '../renderer/helpers/api/local'
 import { focusIn } from './focus'
 import { toResultRows } from './lines'
@@ -47,18 +46,15 @@ const router = useRouter()
 const results = ref([])
 const isLoading = ref(false)
 const hasFailed = ref(false)
-/** For the next page: what the local API needs, or the number of the page */
+/** What YouTube wants for the next page */
 let next = null
 
-const isInvidious = computed(() => store.getters.getBackendPreference === 'invidious')
 const rows = computed(() => toResultRows(results.value))
 
 /** @param {string} value */
 function search(value) {
   if (value === props.query) { load() } else { router.replace(`/search/${encodeURIComponent(value)}`) }
 }
-
-const settings = () => store.getters.getSearchSettings
 
 onMounted(() => { if (props.query) { load() } })
 
@@ -68,14 +64,9 @@ async function load() {
   if (store.getters.getRememberSearchHistory) { store.dispatch('updateSearchHistoryEntry', { _id: props.query, lastUpdatedAt: Date.now() }) }
 
   try {
-    if (isInvidious.value) {
-      results.value = (await getInvidiousSearchResults(props.query, 1, settings())).results ?? []
-      next = 2
-    } else {
-      const page = await getLocalSearchResults(props.query, settings(), store.getters.getShowFamilyFriendlyOnly)
-      results.value = page.results
-      next = page.continuationData
-    }
+    const page = await getLocalSearchResults(props.query, store.getters.getSearchSettings, store.getters.getShowFamilyFriendlyOnly)
+    results.value = page.results
+    next = page.continuationData
   } catch (error) {
     console.error(error)
     hasFailed.value = true
@@ -91,15 +82,9 @@ async function loadMore() {
   const from = next
   next = null
   try {
-    if (isInvidious.value) {
-      const page = (await getInvidiousSearchResults(props.query, from, settings())).results ?? []
-      results.value.push(...page)
-      next = page.length > 0 ? from + 1 : null
-    } else {
-      const page = await getLocalSearchContinuation(from)
-      results.value.push(...page.results)
-      next = page.continuationData
-    }
+    const page = await getLocalSearchContinuation(from)
+    results.value.push(...page.results)
+    next = page.continuationData
   } catch (error) {
     console.error(error)
     // The next key asks again

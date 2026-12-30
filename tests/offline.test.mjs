@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 
+import { Innertube, YT } from 'youtubei.js'
+
+import { subscribersOf } from '../src/renderer/helpers/api/owner.js'
 import { parseTvPage, parseTvRows } from '../src/renderer/helpers/api/tv-parser.js'
 import { answer, source } from './offline/answers.mjs'
 
@@ -30,5 +33,54 @@ test('the parts of a made-up video', () => {
 })
 
 test('an unknown address gets nothing', () => {
-  assert.equal(answer(new URL('https://www.youtube.com/watch?v=testvid0001')).status, 404)
+  assert.equal(answer(new URL('https://www.youtube.com/unknown')).status, 404)
+})
+
+/** YouTube.js with the made-up YouTube behind it */
+const innertube = await Innertube.create({
+  generate_session_locally: true,
+  retrieve_player: false,
+  retrieve_innertube_config: false,
+  fetch: async (input, init) => {
+    const request = new Request(input, init)
+    const { status = 200, headers, body } = answer(new URL(request.url), await request.text())
+    return new Response(body, { status, headers })
+  }
+})
+
+async function loadVideo(videoId) {
+  const answers = await Promise.all(['/player', '/next'].map(path => innertube.actions.execute(path, { videoId })))
+  return new YT.VideoInfo(answers, innertube.actions, 'offline')
+}
+
+test('a made-up video has the form that YouTube.js reads', async () => {
+  const video = await loadVideo('testvid0102')
+
+  assert.equal(video.basic_info.title, video.primary_info.title.text)
+  assert.equal(video.basic_info.duration, 60)
+  assert.equal(video.streaming_data.adaptive_formats.length, 6)
+  assert.equal(video.watch_next_feed.length, 30)
+  assert.equal(subscribersOf(video.secondary_info.owner), '1.2M subscribers')
+  assert.match(video.secondary_info.owner.author.best_thumbnail.url, /testvid0102/)
+})
+
+test('a video of two channels has a stack of pictures, and the subscribers in the list of its channels', async () => {
+  const { owner } = (await loadVideo('testvid0103')).secondary_info
+
+  assert.equal(owner.author.best_thumbnail, undefined)
+  assert.equal(owner.avatar_stack.avatars.length, 2)
+  assert.match(subscribersOf(owner), /5\.26K subscribers/)
+  assert.equal(subscribersOf(undefined), '')
+})
+
+test('the made-up comments, their replies and the search', async () => {
+  const comments = await innertube.getComments('testvid0102')
+  assert.equal(comments.contents.length, 20)
+  assert.equal(comments.contents[0].comment.author.name, '@user-1')
+  assert.equal((await comments.getContinuation()).contents.length, 20)
+  assert.equal((await comments.contents[0].getReplies()).replies.length, 3)
+
+  const search = await innertube.search('anything')
+  assert.equal(search.results.filter(({ type }) => type === 'Video').length, 30)
+  assert.equal((await search.getContinuation()).results.filter(({ type }) => type === 'Video').length, 30)
 })

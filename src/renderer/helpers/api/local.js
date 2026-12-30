@@ -1,4 +1,4 @@
-import { ClientType, Constants, Innertube, Misc, Mixins, Parser, Platform, Player, Session, UniversalCache, Utils, YT, YTNodes } from 'youtubei.js'
+import { ClientType, Constants, Innertube, Misc, Mixins, Parser, Platform, Player, Session, Utils, YT, YTNodes } from 'youtubei.js'
 import Autolinker from 'autolinker'
 import { parseLooseJSON } from 'bgutils-js/utils'
 
@@ -39,43 +39,35 @@ function getYouTubeRedirectTarget(url) {
   return url.searchParams.get('q')
 }
 
-if (process.env.SUPPORTS_LOCAL_API) {
-  Platform.shim.eval = (data) => {
-    return new Promise((resolve, reject) => {
-      const code = data.output
+Platform.shim.eval = (data) => {
+  return new Promise((resolve, reject) => {
+    const code = data.output
 
-      // Generate a unique ID, as there may be multiple eval calls going on at the same time (e.g. DASH manifest generation)
-      const messageId = process.env.IS_ELECTRON || crypto.randomUUID
-        ? crypto.randomUUID()
-        : `${Date.now()}-${Math.floor(Math.random() * 10000)}`
+    // Generate a unique ID, as there may be multiple eval calls going on at the same time (e.g. DASH manifest generation)
+    const messageId = crypto.randomUUID()
 
-      if (process.env.IS_ELECTRON) {
-        const iframe = document.getElementById('sigFrame')
+    const iframe = document.getElementById('sigFrame')
 
-        /** @param {MessageEvent} event */
-        const listener = (event) => {
-          if (event.source === iframe.contentWindow && typeof event.data === 'string') {
-            const data = JSON.parse(event.data)
+    /** @param {MessageEvent} event */
+    const listener = (event) => {
+      if (event.source === iframe.contentWindow && typeof event.data === 'string') {
+        const data = JSON.parse(event.data)
 
-            if (data.id === messageId) {
-              window.removeEventListener('message', listener)
+        if (data.id === messageId) {
+          window.removeEventListener('message', listener)
 
-              if (data.error) {
-                reject(data.error)
-              } else {
-                resolve(data.result)
-              }
-            }
+          if (data.error) {
+            reject(data.error)
+          } else {
+            resolve(data.result)
           }
         }
-
-        window.addEventListener('message', listener)
-        iframe.contentWindow.postMessage(JSON.stringify({ id: messageId, code }), '*')
-      } else {
-        reject(new Error('Please setup the eval function for the n/sig deciphering'))
       }
-    })
-  }
+    }
+
+    window.addEventListener('message', listener)
+    iframe.contentWindow.postMessage(JSON.stringify({ id: messageId, code }), '*')
+  })
 }
 
 /**
@@ -90,11 +82,7 @@ if (process.env.SUPPORTS_LOCAL_API) {
 async function createSession({ withPlayer = false, location = undefined, safetyMode = false, clientType = undefined, generateSessionLocally = true, fetchFunc = null } = {}) {
   let cache
   if (withPlayer) {
-    if (process.env.IS_ELECTRON) {
-      cache = new PlayerCache()
-    } else {
-      cache = new UniversalCache(false)
-    }
+    cache = new PlayerCache()
   }
 
   return await Session.create({
@@ -407,15 +395,9 @@ async function getHTMLPage(url, kind) {
       headers: {
         // We need to be able to parse the localised strings in the /next response data (e.g. view counts and published dates)
         'Accept-Language': 'en-US',
-        ...(
-          // The "Cookie" header is forbidden by the fetch spec, so we set it as X-Cookie here
-          // and then convert it to the Cookie header in the main process
-          process.env.IS_ELECTRON
-            ? {
-                'X-Cookie': `PREF=tz=${Intl.DateTimeFormat().resolvedOptions().timeZone.replace('/', '.')}`
-              }
-            : {}
-        )
+        // The "Cookie" header is forbidden by the fetch spec, so we set it as X-Cookie here
+        // and then convert it to the Cookie header in the main process
+        'X-Cookie': `PREF=tz=${Intl.DateTimeFormat().resolvedOptions().timeZone.replace('/', '.')}`
       }
     }
   )
@@ -672,7 +654,7 @@ async function requestVideoInfo(id, session) {
   responseTime = Date.now()
 
   const player = await Player.create(
-    process.env.IS_ELECTRON ? new PlayerCache() : new UniversalCache(false),
+    new PlayerCache(),
     (input, init) => fetch(input, init),
     undefined,
     // If we found the player ID in the HTML we can pass it in to save one request inside Player.create()
@@ -684,7 +666,7 @@ async function requestVideoInfo(id, session) {
 
   if (session) {
     player.po_token = contentPoToken = await window.ftElectron.mintPoToken(id)
-  } else if (process.env.IS_ELECTRON) {
+  } else {
     try {
       contentPoToken = await window.ftElectron.generatePoToken(
         id,
@@ -824,20 +806,18 @@ async function requestVideoInfo(id, session) {
 
     const htmlExtracts = await getWatchHTMLWatchPage(trailerInfo.basic_info.id, fetchFunc, true)
 
-    if (process.env.IS_ELECTRON) {
-      try {
-        contentPoToken = await window.ftElectron.generatePoToken(
-          trailerInfo.basic_info.id,
-          JSON.stringify(htmlExtracts.session.context),
-          JSON.stringify(htmlExtracts.initialAttestationData),
-          JSON.stringify(htmlExtracts.ytConfig)
-        )
+    try {
+      contentPoToken = await window.ftElectron.generatePoToken(
+        trailerInfo.basic_info.id,
+        JSON.stringify(htmlExtracts.session.context),
+        JSON.stringify(htmlExtracts.initialAttestationData),
+        JSON.stringify(htmlExtracts.ytConfig)
+      )
 
-        player.po_token = contentPoToken
-      } catch (error) {
-        console.error('Local API, poToken generation failed', error)
-        throw error
-      }
+      player.po_token = contentPoToken
+    } catch (error) {
+      console.error('Local API, poToken generation failed', error)
+      throw error
     }
 
     // don't override the timestamp of when the video will premiere for upcoming videos
@@ -2342,7 +2322,6 @@ function parseListItem(item, channelId, channelName) {
 
       // see upstream TODO: https://github.com/LuanRT/YouTube.js/blob/main/src/parser/classes/Channel.ts#L33
 
-      // according to https://github.com/iv-org/invidious/issues/3514#issuecomment-1368080392
       // the response can be the new or old one, so we currently need to handle both here
       let subscribers = null
       let videos = null

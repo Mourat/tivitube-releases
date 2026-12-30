@@ -202,7 +202,6 @@ import {
   untilEndOfLocalPlayList,
 } from '../../helpers/api/local'
 import { getAccountPlaylist, getTvPage, PRIVATE_PLAYLISTS } from '../../helpers/api/account'
-import { invidiousGetPlaylistInfo, fetchAllInvidiousPlaylistVideos } from '../../helpers/api/invidious'
 import { getSortedPlaylistItems, SORT_BY_VALUES } from '../../helpers/playlists'
 
 const props = defineProps({
@@ -252,15 +251,6 @@ let savedScrollTop = 0
 let lastScrolledVideoId = null
 let prevVideoBeforeDeletion = null
 let getPlaylistInfoRun = false
-
-/** @type {import('vue').ComputedRef<'local' | 'invidious'>} */
-const backendPreference = computed(() => store.getters.getBackendPreference)
-
-/** @type {import('vue').ComputedRef<boolean>} */
-const backendFallback = computed(() => store.getters.getBackendFallback)
-
-/** @type {import('vue').ComputedRef<string>} */
-const currentInvidiousInstanceUrl = computed(() => store.getters.getCurrentInvidiousInstanceUrl)
 
 const isUserPlaylist = computed(() => props.playlistType === 'user')
 
@@ -341,10 +331,7 @@ const previewVideoThumbnail = computed(() => {
     const videoId = playlistItems.value[index].videoId
 
     if (videoId) {
-      const baseUrl = backendPreference.value === 'invidious'
-        ? currentInvidiousInstanceUrl.value
-        : 'https://i.ytimg.com'
-      return `${baseUrl}/vi/${videoId}/default.jpg`
+      return `https://i.ytimg.com/vi/${videoId}/default.jpg`
     }
   }
 
@@ -406,7 +393,6 @@ watch(isLoading, (newVal, oldVal) => {
   // This component is loaded/rendered before watch view loaded
   if (oldVal && !newVal) {
     // Scroll after this component loaded, otherwise doesn't work
-    // Mainly for Invidious API
     // `nextTick` is required (tested via reloading)
     nextTick(scrollToCurrentVideo)
   }
@@ -484,11 +470,7 @@ async function getPlaylistInformation() {
   const isPrivate = props.playlistType === 'account' || props.playlistId in PRIVATE_PLAYLISTS
   if (isPrivate && await getPlaylistInformationOfAccount()) { return }
 
-  if (!process.env.SUPPORTS_LOCAL_API || backendPreference.value === 'invidious') {
-    getPlaylistInformationInvidious()
-  } else {
-    getPlaylistInformationLocal()
-  }
+  getPlaylistInformationLocal()
 }
 
 function saveScrollState() {
@@ -659,12 +641,6 @@ async function loadCachedPlaylistInformation(cachedPlaylist) {
   if (props.playlistType === 'account') {
     await addPagesOfAccount(videos, cachedPlaylist.continuationData)
     playlistTotalVideoCount.value = videos.length
-  } else if (!process.env.SUPPORTS_LOCAL_API || backendPreference.value === 'invidious') {
-    const nextIndex = cachedPlaylist.nextIndex
-    if (nextIndex !== -1) {
-      const remainingVideos = await fetchAllInvidiousPlaylistVideos(cachedPlaylist.id, nextIndex)
-      videos.push(...remainingVideos)
-    }
   } else if (cachedPlaylist.continuationData !== null) {
     const continuationData = await getLocalCachedFeedContinuation('playlist', cachedPlaylist.continuationData)
     videos.push(...parseLocalPlaylistVideos(continuationData.items))
@@ -754,45 +730,7 @@ async function getPlaylistInformationLocal() {
     showToast(`${errorMessage}: ${err}`, 10000, () => {
       copyToClipboard(err)
     })
-    if (backendPreference.value === 'local' && backendFallback.value) {
-      showToast(t('Falling back to Invidious API'))
-      getPlaylistInformationInvidious()
-    } else {
-      isLoading.value = false
-    }
-  }
-}
-
-async function getPlaylistInformationInvidious() {
-  isLoading.value = true
-
-  try {
-    const { playlist: result, nextIndex } = await invidiousGetPlaylistInfo(props.playlistId)
-
-    playlistTitle.value = result.title
-    playlistTotalVideoCount.value = result.videoCount
-    channelName.value = result.author
-    channelId.value = result.authorId
-
-    const videos = result.videos
-    const remainingVideos = await fetchAllInvidiousPlaylistVideos(result.playlistId, nextIndex)
-    videos.push(...remainingVideos)
-
-    playlistItems.value = videos
-
     isLoading.value = false
-  } catch (err) {
-    console.error(err)
-    const errorMessage = t('Invidious API Error (Click to copy)')
-    showToast(`${errorMessage}: ${err}`, 10000, () => {
-      copyToClipboard(err)
-    })
-    if (process.env.SUPPORTS_LOCAL_API && backendPreference.value === 'invidious' && backendFallback.value) {
-      showToast(t('Falling back to Local API'))
-      getPlaylistInformationLocal()
-    } else {
-      isLoading.value = false
-    }
   }
 }
 

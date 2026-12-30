@@ -81,7 +81,7 @@ async function check(id) {
   const { storyboards, streaming_data: { adaptive_formats: formats } } = source.info
   if (!hasRateOfMovement(formats.map(format => ({ mimeType: format.mime_type, width: format.width, height: format.height, rate: format.average_bitrate ?? format.bitrate })))) { return false }
 
-  // One sheet with small pictures of the whole video, the same as over the seek bar. Invidious gives none here
+  // One sheet with small pictures of the whole video, the same as over the seek bar
   const sheet = storyboards?.boards?.[0]
   if (!sheet) { return !hasSabr(source.info) }
   const { type, body } = await ask('fetch', { method: 'GET', url: sheet.template_url.replace('$M', '0'), headers: {} })

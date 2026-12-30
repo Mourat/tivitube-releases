@@ -111,10 +111,7 @@ function getPicture(id, deArrow) {
   if (preference === 'hidden') { return null }
   if (store.getters.getUseDeArrowThumbnails && deArrow?.thumbnail) { return deArrow.thumbnail }
 
-  const host = store.getters.getBackendPreference === 'invidious'
-    ? store.getters.getCurrentInvidiousInstanceUrl
-    : 'https://i.ytimg.com'
-  return `${host}/vi/${id}/${PICTURES[preference] ?? 'hqdefault'}.jpg`
+  return `https://i.ytimg.com/vi/${id}/${PICTURES[preference] ?? 'hqdefault'}.jpg`
 }
 </script>
 

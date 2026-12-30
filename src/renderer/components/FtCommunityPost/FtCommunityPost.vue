@@ -192,7 +192,6 @@ import {
   getRelativeTimeFromDate,
   isNumberRounded,
 } from '../../helpers/utils'
-import { youtubeImageUrlToInvidious } from '../../helpers/api/invidious'
 
 const props = defineProps({
   data: {
@@ -225,11 +224,6 @@ const hideVideo = computed(() => {
 
 /** @type {import('vue').ComputedRef<boolean>} */
 const hideSharingActions = computed(() => store.getters.getHideSharingActions)
-
-/** @type {import('vue').ComputedRef<'local' | 'invidious'>} */
-const backendPreference = computed(() => {
-  return store.getters.getBackendPreference
-})
 
 /** @type {import('vue').ComputedRef<boolean>} */
 const hideComments = computed(() => {
@@ -274,10 +268,6 @@ function parseCommunityData() {
 
     authorThumbnail = 'https://yt3.ggpht.com/ytc/AAUvwnjm-0qglHJkAHqLFsCQQO97G7cCNDuDLldsrn25Lg=s88-c-k-c0x00ffffff-no-rj'
 
-    if (!process.env.SUPPORTS_LOCAL_API || backendPreference.value === 'invidious') {
-      authorThumbnail = youtubeImageUrlToInvidious(authorThumbnail)
-    }
-
     return
   }
 
@@ -292,9 +282,7 @@ function parseCommunityData() {
 
   authorThumbnail = getBestQualityImage(props.data.authorThumbnails)
 
-  if (!process.env.SUPPORTS_LOCAL_API || backendPreference.value === 'invidious') {
-    authorThumbnail = youtubeImageUrlToInvidious(authorThumbnail)
-  } else if (authorThumbnail.startsWith('//')) {
+  if (authorThumbnail.startsWith('//')) {
     authorThumbnail = 'https:' + authorThumbnail
   }
 }

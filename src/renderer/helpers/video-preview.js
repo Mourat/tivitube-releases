@@ -1,7 +1,5 @@
 import { ref } from 'vue'
 
-import store from '../store/index'
-import { invidiousGetVideoInformation } from './api/invidious'
 import { isRefused } from './api/kept-session'
 import { getLocalVideoInfo } from './api/local'
 import { getPreloadedShort, preloadShort } from './api/shorts'
@@ -18,11 +16,6 @@ let refusedUntil = 0
  * @returns {Promise<{ url: string, startAt: number, loudness: number } | null>}
  */
 export async function loadPreview(id) {
-  if (!process.env.SUPPORTS_LOCAL_API || store.getters.getBackendPreference !== 'local') {
-    const { formatStreams: [format] } = await invidiousGetVideoInformation(id)
-    return format ? { url: format.url, startAt: 0, loudness: 0 } : null
-  }
-
   if (Date.now() < refusedUntil) { return null }
   if (!getPreloadedShort(id)) { preloadShort(id, getLocalVideoInfo) }
   const { info, adEndTimeUnixMs = 0 } = await getPreloadedShort(id)

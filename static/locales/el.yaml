@@ -107,7 +107,6 @@ Trending:
   Gaming: Παιχνίδια
   Trending Tabs: Καρτέλες Τάσεων
   Sports: Αθλητικά
-Most Popular: 'Δημοφιλέστερα'
 Playlists: 'Λίστες αναπαραγωγής'
 User Playlists:
   Your Playlists: 'Προσωπικές Λίστες αναπαραγωγής'
@@ -210,14 +209,9 @@ Settings:
   Settings: 'Ρυθμίσεις'
   General Settings:
     General Settings: 'Γενικά'
-    Fallback to Non-Preferred Backend on Failure: 'Εναλλαγή σε μη προτιμώμενο σύστημα υποστήριξης σε περίπτωση αποτυχίας'
     Enable Search Suggestions: 'Ενεργοποίηση προτάσεων αναζήτησης'
     Default Landing Page: 'Προεπιλεγμένη σελίδα προορισμού'
     Locale Preference: 'Προτιμήσεις γλώσσας'
-    Preferred API Backend:
-      Preferred API Backend: 'Προτιμώμενο σύστημα (API)'
-      Local API: 'Τοπική διεπαφή προγραμματισμού εφαρμογών (API)'
-      Invidious API: 'Διεπαφή προγραμματισμού εφαρμογής Invidious (*API)'
     Video View Type:
       Video View Type: 'Τύπος προβολής βίντεο'
       Grid: 'Πλέγμα'
@@ -233,19 +227,12 @@ Settings:
     Region for Trending: 'Περιοχή που καθορίζει την καρτέλα των τάσεων'
         #! List countries
     Check for Updates: Έλεγχος για ενημερώσεις
-    View all Invidious instance information: Δείτε όλες τις πληροφορίες προσβλητικών περιπτώσεων
     System Default: Προεπιλογή συστήματος
-    Current Invidious Instance: Τρέχων στιγμιότυπο Invidious
-    The currently set default instance is {instance}: 'Το τρέχον προεπιλεγμένο στιγμιότυπο είναι {instance}'
-    No default instance has been set: Δεν έχει οριστεί κανένα προεπιλεγμένο στιγμιότυπο
     External Link Handling:
       External Link Handling: Χειρισμός εξωτερικών συνδέσμων
       Open Link: Άνοιγμα συνδέσμου
       Ask Before Opening Link: Ερώτηση πριν από το άνοιγμα του συνδέσμου
       No Action: Καμία ενέργεια
-    Current instance will be randomized on startup: Η τρέχων διακομιστής θα τυχαιοποιηθεί κατά την εκκίνηση
-    Set Current Instance as Default: Ορίστε τον τρέχων διακομιστή ως προεπιλεγμένο
-    Clear Default Instance: Εκκαθάριση Προεπιλεγμένου διακομιστή
     Auto Load Next Page:
       Label: Αυτόματη φόρτωση επόμενης σελίδας
       Tooltip: Φόρτωση πρόσθετων σελίδων και σχολίων αυτόματα.
@@ -375,7 +362,6 @@ Settings:
     Play Next Video: 'Αναπαραγωγή Προτεινόμενου Βίντεο'
     Turn on Subtitles by Default: 'Ενεργοποίηση υπότιτλων από προεπιλογή'
     Autoplay Videos: 'Εκκίνηση Αυτόματης αναπαραγωγής βίντεο'
-    Proxy Videos Through Invidious: 'Βίντεο μέσω του διακομιστή μεσολάβησης Invidious'
     Autoplay Playlists: 'Αυτόματη αναπαραγωγή Βίντεο λίστας αναπαραγωγής'
     Enable Theatre Mode by Default: 'Ενεργοποίηση λειτουργίας κινηματογράφου από προεπιλογή'
     Default Volume: 'Προεπιλεγμένο επίπεδο έντασης'
@@ -518,7 +504,6 @@ Settings:
   Distraction Free Settings:
     Distraction Free Settings: Χωρίς απόσπαση
     Hide Live Chat: Απόκρυψη Ζωντανής συνομιλίας
-    Hide Popular Videos: Απόκρυψη δημοφιλών βίντεο
     Hide Trending Videos: Απόκρυψη των βίντεο Τάσεις
     Hide Recommended Videos: Απόκρυψη προτεινόμενων Βίντεο
     Hide Comment Likes: Απόκρυψη των "μου αρέσει" από τα σχόλια
@@ -656,7 +641,6 @@ About:
   Please read the {roomRulesLink}: Παρακαλώ διαβάστε τους {roomRulesLink}
   FreeTube is made possible by {creditsPageLink}: Το FreeTube υποστηρίζεται από τους {creditsPageLink}
 Profile:
-  Profile Select: 'Επιλογή Προφίλ'
   All Channels: 'Όλα τα κανάλια'
   Profile Manager: 'Διαχειριστής Προφίλ'
   Create New Profile: 'Δημιουργία νέου Προφίλ'
@@ -676,7 +660,6 @@ Profile:
   Your default profile has been set to {profile}: 'Το {profile} έχει οριστεί ως το προεπιλεγμένο σας προφίλ'
   Removed {profile} from your profiles: 'Το {profile} έχει αφαιρεθεί από τα προφίλ σας'
   Your default profile has been changed to your primary profile: 'Το κύριο προφίλ σας έχει οριστεί ως το προεπιλεγμένο'
-  '{profile} is now the active profile': 'Το {profile} είναι τώρα το ενεργό προφίλ'
   Subscription List: 'Λίστα Συνδρομών/Εγγραφών'
   Other Channels: 'Άλλα κανάλια'
   '{number} selected': '{number} επιλεγμένο'
@@ -691,13 +674,11 @@ Profile:
 #On Channel Page
   Profile Filter: Φίλτρο προφίλ
   Profile Settings: Προφίλ
-  Toggle Profile List: Εναλλαγή Λίστας Προφίλ
   Profile Name: Όνομα προφίλ
   Edit Profile Name: Επεξεργασία ονόματος προφίλ
   Create Profile Name: Δημιουργία ονόματος προφίλ
   Open Profile Dropdown: Ανοίξτε το αναπτυσσόμενο μενού προφίλ
   Close Profile Dropdown: Κλείστε το αναπτυσσόμενο μενού προφίλ
-  Go To Profile Manager: Μετάβαση στη Διαχείριση προφίλ
 Channel:
   Subscribe: 'Εγγραφή'
   Unsubscribe: 'Απεγγραφή'
@@ -742,7 +723,6 @@ Channel:
     votes: '{votes} ψήφοι'
     View Full Post: Προβολή πλήρους δημοσίευσης
     Video hidden by FreeTube: Βίντεο κρυμμένο από FreeTube
-    Viewing Posts Only Supported By Invidious: Η προβολή αναρτήσεων υποστηρίζεται μόνο από το Invidious. Μεταβείτε στην καρτέλα της κοινότητας ενός καναλιού για να δείτε το περιεχόμενο εκεί χωρίς το Invidious.
   Live:
     Live: Ζωντανά
     This channel does not currently have any live streams: Αυτό το κανάλι δεν έχει προς το παρόν ζωντανές ροές
@@ -770,8 +750,6 @@ Video:
   Copy YouTube Link: 'Αντιγραφή συνδέσμου YouTube'
   Open YouTube Embedded Player: 'Άνοιγμα ενσωματωμένου προγράμματος αναπαραγωγής YouTube'
   Copy YouTube Embedded Player Link: 'Αντιγραφή συνδέσμου του ενσωματωμένου προγράμματος αναπαραγωγής από το YouTube'
-  Open in Invidious: 'Άνοιγμα στο Invidious'
-  Copy Invidious Link: 'Αντιγραφή συνδέσμου Invidious'
   Views: 'Προβολές'
   Loop Playlist: 'Επανάληψη λίστας αναπαραγωγής'
   Shuffle Playlist: 'Τυχαία σειρά στη λίστα αναπαραγωγής'
@@ -784,20 +762,15 @@ Video:
   Live: 'Ζωντανά'
   Live Now: 'Ζωντανά τώρα'
   Live Chat: 'Ζωντανή συνομιλία'
-  Enable Live Chat: 'Ενεργοποίηση Ζωντανής συνομιλίας'
-  Live Chat is currently not supported in this build.: 'Η ζωντανή συνομιλία δεν υποστηρίζεται προς το παρόν σε αυτήν την έκδοση.'
   Live chat is enabled. Chat messages will appear here once sent.: 'Η ζωντανή συνομιλία είναι ενεργοποιημένη.  Τα μηνύματα συνομιλίας θα εμφανίζονται εδώ μόλις σταλούν.'
-  'Live Chat is currently not supported with the Invidious API. A direct connection to YouTube is required.': 'Η ζωντανή συνομιλία δεν υποστηρίζεται προς το παρόν με το Invidious API. Απαιτείται άμεση σύνδεση με το YouTube.'
   Published:
     In less than a minute: Σε λιγότερο από ένα λεπτό
   Published on: 'Δημοσιεύθηκε στις'
 #& Videos
   Starting soon, please refresh the page to check again: Έναρξη σύντομα, παρακαλούμε κάντε ανανέωση της σελίδας για επανέλεγχο
-  Copy Invidious Channel Link: Αντιγραφή συνδέσμου καναλιού Invidious
   Copy YouTube Channel Link: Αντιγραφή συνδέσμου καναλιού YouTube
   Started streaming on: Ξεκίνησε να μεταδίδει ζωντανά την
   Streamed on: Μεταδίδεται ζωντανά σε
-  Open Channel in Invidious: Άνοιγμα καναλιού στο Invidious
   Open Channel in YouTube: Άνοιγμα καναλιού στο YouTube
   Video has been removed from your saved list: Το βίντεο καταργήθηκε από την αποθηκευμένη λίστα σας
   Video has been saved: Το βίντεο έχει αποθηκευτεί
@@ -925,12 +898,9 @@ Share:
   Copy Embed: 'Αντιγραφή ενσωματωμένης έκδοσης'
   Open Embed: 'Άνοιγμα ενσωματωμένης έκδοσης'
   # On Click
-  Invidious URL copied to clipboard: 'Η διεύθυνση Invidious αντιγράφηκε στο πρόχειρο'
-  Invidious Embed URL copied to clipboard: 'Η ενσωματωμένη διεύθυνση Invidious αντιγράφηκε στο πρόχειρο'
   YouTube URL copied to clipboard: 'Η διεύθυνση YouTube αντιγράφηκε στο πρόχειρο'
   YouTube Embed URL copied to clipboard: 'Η ενσωματωμένη διεύθυνση Youtube αντιγράφηκε στο πρόχειρο'
   YouTube Channel URL copied to clipboard: Ο σύνδεσμος καναλιού Youtube αντιγράφηκε στο πρόχειρο
-  Invidious Channel URL copied to clipboard: Ο σύνδεσμος καναλιού Invidious αντιγράφηκε στο πρόχειρο
   Share Channel: Κοινή χρήση Καναλιού
   Share Post: Κοινοποίηση Ανάρτησης
 Mini Player: 'Μικρή πλατφόρμα αναπαραγωγής'
@@ -960,9 +930,6 @@ Up Next: 'Επόμενο'
 
 # Toast Messages
 Local API Error (Click to copy): 'Τοπικό σφάλμα Διεπαφής προγραμματισμού εφαρμογής (*API) (Κάντε κλικ για αντιγραφή)'
-Invidious API Error (Click to copy): 'Σφάλμα Διεπαφής προγραμματισμού εφαρμογής Invidious(*API) (Κάντε κλικ για αντιγραφή)'
-Falling back to Invidious API: 'Επιστροφή στο Invidious API'
-Falling back to Local API: 'Επιστροφή στη τοπική Διεπαφή προγραμματισμού εφαρμογής (API)'
 Loop is now disabled: 'Η επανάληψη είναι πλέον απενεργοποιημένη'
 Loop is now enabled: 'Η επανάληψη έχει ενεργοποιηθεί'
 Shuffle is now disabled: 'Η τυχαία αναπαραγωγή είναι πλέον απενεργοποιημένη'
@@ -984,15 +951,11 @@ Tooltips:
     Fetch Automatically: Όταν ενεργοποιηθεί, το FreeTube θα ανακτήσει αυτόματα τη ροή συνδρομής σας κατά την εκκίνηση και όταν ανοίξει ένα νέο παράθυρο.
   Player Settings:
     Default Media Format: Ορίστε τις μορφές που χρησιμοποιούνται κατά την αναπαραγωγή ενός βίντεο. Οι μορφές DASH μπορούν να αναπαράγουν υψηλότερες ποιότητες. Οι μορφές παλαιού τύπου περιορίζονται σε μέγιστο 360p, αλλά χρησιμοποιούν μικρότερο εύρος ζώνης. Οι μορφές ήχου είναι ροές μόνο ήχου.
-    Proxy Videos Through Invidious: Θα συνδεθεί με το Invidious για να εξυπηρετήσει τα βίντεο αντί να κάνει μια άμεση σύνδεση με το YouTube.
     Scroll Playback Rate Over Video Player: Ενώ ο δρομέας βρίσκεται πάνω από το βίντεο, πατήστε και κρατήστε πατημένο το πλήκτρο Control (Command Key σε Mac) και μετακινηθείτε με τον τροχό του ποντικιού προς τα εμπρός ή προς τα πίσω για να ελέγξετε το ρυθμό αναπαραγωγής. Πατήστε παρατεταμένα το πλήκτρο Control (Command Key σε Mac) και κάντε αριστερό κλικ στο ποντίκι για να επιστρέψετε γρήγορα στον προεπιλεγμένο ρυθμό αναπαραγωγής (1x εκτός αν έχει αλλάξει στις ρυθμίσεις).
     Skip by Scrolling Over Video Player: Χρησιμοποιήστε τον τροχό κύλισης για να παρακάμψετε το βίντεο, στυλ MPV.
   General Settings:
     Region for Trending: Η περιοχή των τάσεων σας επιτρέπει να επιλέξετε τα δημοφιλή βίντεο της χώρας που θέλετε να εμφανίζονται.
     Thumbnail Preference: Όλες οι μικρογραφίες σε όλο το FreeTube θα αντικατασταθούν με ένα πλαίσιο του βίντεο, θολό ή κρυφό αντί για την προεπιλεγμένη μικρογραφία.
-    Fallback to Non-Preferred Backend on Failure: Όταν το προτιμώμενο API αντιμετωπίζει πρόβλημα, το FreeTube θα προσπαθήσει να χρησιμοποιήσει το μη προτιμώμενο API ως εναλλακτική μέθοδο όταν ενεργοποιηθεί.
-    Preferred API Backend: Επέλεξε το σύστημα με το οποίο το Freetube θα συλλέγει δεδομένα. Το τοπικό API είναι ένα ενσωματωμένο εργαλείο. Ενώ το Invidious API απαιτεί έναν Invidious server για να συνδεθεί.
-    Invidious Instance: Το στιγμιότυπο Invidious στο οποίο το FreeTube θα συνδεθεί για κλήσεις διεπαφής.
     External Link Handling: "Επιλέξτε την προεπιλεγμένη συμπεριφορά όταν κάνετε κλικ σε έναν σύνδεσμο, ο οποίος δεν μπορεί να ανοίξει στο FreeTube.\nΑπό προεπιλογή, το FreeTube θα ανοίξει τον σύνδεσμο που έχει πατηθεί στο προεπιλεγμένο πρόγραμμα περιήγησης.\n"
     Open Deep Links In New Window: Οι διευθύνσεις URL που μεταβιβάζονται στο FreeTube, όπως από επεκτάσεις του προγράμματος περιήγησης redirect ή από ορίσματα της γραμμής εντολών, ανοίγουν σε ένα νέο παράθυρο.
   External Player Settings:
@@ -1022,8 +985,6 @@ Search Bar:
   Open Search Container: Άνοιγμα Δοχείου Αναζήτησης
   Search: Αναζήτηση
 Open New Window: Άνοιγμα Νέου παραθύρου
-Default Invidious instance has been set to {instance}: Το προεπιλεγμένο στιγμιότυπο Invidious έχει οριστεί σε {instance}
-Default Invidious instance has been cleared: Το προεπιλεγμένο στιγμιότυπο Invidious έχει διαγραφεί
 External link opening has been disabled in the general settings: Το άνοιγμα εξωτερικών συνδέσμων έχει απενεργοποιηθεί στις γενικές ρυθμίσεις
 Are you sure you want to open this link?: Θέλετε σίγουρα να ανοίξετε αυτόν το σύνδεσμο;
 Channels:

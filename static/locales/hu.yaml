@@ -113,7 +113,6 @@ Trending:
   Trending Tabs: Felkapott lapok
   Gaming: Játék
   Sports: Sportok
-Most Popular: 'Legnépszerűbb'
 Playlists: 'Lejátszási listák'
 User Playlists:
   Your Playlists: 'Saját lejátszási listák'
@@ -217,14 +216,9 @@ Settings:
   General Settings:
     General Settings: 'Általános'
     Check for Updates: 'Frissítések keresése'
-    Fallback to Non-Preferred Backend on Failure: 'Nem előnyben részesített háttéralkalmazásra történő visszatérés hiba esetén'
     Enable Search Suggestions: 'Keresési javaslatok engedélyezése'
     Default Landing Page: 'Alapértelmezett kezdőlap'
     Locale Preference: 'Területi beállítás'
-    Preferred API Backend:
-      Preferred API Backend: 'Előnyben részesített háttér API'
-      Local API: 'Helyi API'
-      Invidious API: 'Invidious API'
     Video View Type:
       Video View Type: 'Videónézet típusa'
       Grid: 'Rács'
@@ -239,14 +233,7 @@ Settings:
       Blur: Elhomályosítás
     Region for Trending: 'Felkapottak régiója'
         #! List countries
-    View all Invidious instance information: Invidious példányok listájának megtekintése
     System Default: Rendszer alapértelmezett
-    Current Invidious Instance: Jelenlegi Invidious példány
-    Clear Default Instance: Alapértelmezett példány eltávolítása
-    Set Current Instance as Default: Jelenlegi példány beállítása alapértelmezettként
-    Current instance will be randomized on startup: Véletlenszerű jelenlegi példány használata indításkor
-    No default instance has been set: Nincs alapértelmezett példány beállítva
-    The currently set default instance is {instance}: 'A jelenleg beállított alapértelmezett példány: {instance}'
     External Link Handling:
       No Action: Nincs művelet
       Ask Before Opening Link: Kérdés hivatkozás megnyitása előtt
@@ -382,7 +369,6 @@ Settings:
     Play Next Video: 'Ajánlott videók automatikus lejátszása'
     Turn on Subtitles by Default: 'Feliratok engedélyezése alapértelmezetten'
     Autoplay Videos: 'Videók automatikus elindítása'
-    Proxy Videos Through Invidious: 'Videók közvetítése az Invidiouson keresztül'
     Autoplay Playlists: 'Lejátszási lista videóinak automatikus lejátszása'
     Enable Theatre Mode by Default: 'A mozimód bekapcsolása alapértelmezetten'
     Default Volume: 'Alapértelmezett hangerő'
@@ -525,7 +511,6 @@ Settings:
     Playlists have been successfully imported: Az 1/{total} lejátszási lista sikeresen importálva lett | {count}/{total} lejátszási lista sikeresen importálva lett
   Distraction Free Settings:
     Hide Live Chat: Élő csevegés elrejtése
-    Hide Popular Videos: Népszerű videók elrejtése
     Hide Trending Videos: Felkapott videók elrejtése
     Hide Recommended Videos: Ajánlott videók elrejtése
     Hide Comment Likes: Hozzászólások kedveléseinek elrejtése
@@ -678,7 +663,6 @@ About:
   Please read the {roomRulesLink}: 'Olvassa el a következőt: {roomRulesLink}'
   FreeTube is made possible by {creditsPageLink}: A FreeTube {creditsPageLink} jóvoltából jöhetett létre
 Profile:
-  Profile Select: 'Profil kiválasztása'
   All Channels: 'Összes csatorna'
   Profile Manager: 'Profilkezelő'
   Create New Profile: 'Új profil létrehozása'
@@ -698,7 +682,6 @@ Profile:
   Your default profile has been set to {profile}: 'Az alapértelmezett profil a következőre lett beállítva: {profile}'
   Removed {profile} from your profiles: 'A(z) {profile} nevű profilja el lett távolítva a profiljaiból'
   Your default profile has been changed to your primary profile: 'Az alapértelmezett profil az elsődleges profilra változott'
-  '{profile} is now the active profile': 'A(z) {profile} most az aktív profil'
   Subscription List: 'Feliratkozási lista'
   Other Channels: 'Egyéb csatornák'
   '{number} selected': '{number} kiválasztva'
@@ -713,13 +696,11 @@ Profile:
 #On Channel Page
   Profile Filter: Profilszűrő
   Profile Settings: Profil
-  Toggle Profile List: Profillista be-/kikapcsolása
   Profile Name: Profilnév
   Edit Profile Name: Profilnév szerkesztése
   Create Profile Name: Profilnév létrehozása
   Open Profile Dropdown: Profil legördülő menü megnyitása
   Close Profile Dropdown: Profil legördülő menü bezárása
-  Go To Profile Manager: Lépjen a Profilkezelőbe
 Channel:
   Subscribe: 'Feliratkozás'
   Unsubscribe: 'Leiratkozás'
@@ -765,7 +746,6 @@ Channel:
     votes: '{votes} szavazat'
     Video hidden by FreeTube: FreeTube által rejtett videó
     View Full Post: Teljes bejegyzés megtekintése
-    Viewing Posts Only Supported By Invidious: A hozzászólások megtekintését csak az Invidious támogatja. Az Invidious nélkül is megtekintheti a csatornák közösségi fülét.
   Shorts:
     This channel does not currently have any shorts: Ezen a csatornán jelenleg nincsenek rövidek
   This channel does not exist: Nem létezik ez a csatorna
@@ -795,8 +775,6 @@ Video:
   Copy YouTube Link: 'YouTube-hivatkozás másolása'
   Open YouTube Embedded Player: 'YouTube beágyazott lejátszó megnyitása'
   Copy YouTube Embedded Player Link: 'YouTube beágyazott lejátszói hivatkozás másolása'
-  Open in Invidious: 'Invidious megnyitása'
-  Copy Invidious Link: 'Invidious-hivatkozás másolása'
   Views: 'Megtekintés'
   Loop Playlist: 'Lejátszási lista folyamatos lejátszása'
   Shuffle Playlist: 'Véletlen sorrendű lejátszás'
@@ -810,18 +788,13 @@ Video:
   Live: 'Élő'
   Live Now: 'Élő most'
   Live Chat: 'Élő csevegés'
-  Enable Live Chat: 'Élő csevegés engedélyezése'
-  Live Chat is currently not supported in this build.: 'Az élő csevegés jelenleg nem támogatott ebben a összeállításban.'
   Live chat is enabled. Chat messages will appear here once sent.: 'Élő csevegés engedélyezve. A csevegőüzenetek itt jelennek meg, miután elküldték.'
-  'Live Chat is currently not supported with the Invidious API. A direct connection to YouTube is required.': 'Az élő csevegést jelenleg nem támogatja az Invidious API. Közvetlen kapcsolat szükséges a YouTube-hoz.'
   Published:
     In less than a minute: Kevesebb, mint egy perce
   Published on: 'Közzétéve ekkor:'
 #& Videos
-  Copy Invidious Channel Link: Invidious-csatorna hivatkozásának másolása
   Copy YouTube Channel Link: YouTube-csatorna hivatkozásának másolása
   Open Channel in YouTube: Csatorna megnyitása a YouTube-on
-  Open Channel in Invidious: Csatorna megnyitása az Invidiouson
   Started streaming on: 'Elkezdte a közvetítést ekkor:'
   Streamed on: 'Közvetítve ekkor:'
   Video has been removed from your saved list: Videó eltávolítva a mentett listáról
@@ -954,12 +927,9 @@ Share:
   Copy Embed: 'Beágyazás másolása'
   Open Embed: 'Beágyazás megnyitása'
   # On Click
-  Invidious URL copied to clipboard: 'Invidious webcím a vágólapra másolva'
-  Invidious Embed URL copied to clipboard: 'Invidious beágyazott webcím a vágólapra másolva'
   YouTube URL copied to clipboard: 'YouTube-webcím a vágólapra másolva'
   YouTube Embed URL copied to clipboard: 'YouTube beágyazott webcím a vágólapra másolva'
   YouTube Channel URL copied to clipboard: YouTube-csatorna webcíme a vágólapra másolva
-  Invidious Channel URL copied to clipboard: Invidious-csatorna webcíme a vágólapra másolva
   Share Channel: Csatorna megosztása
   Share Post: Bejegyzés megosztása
 Mini Player: 'Minilejátszó'
@@ -991,9 +961,6 @@ Up Next: 'Következő'
 
 # Toast Messages
 Local API Error (Click to copy): 'Helyi API hiba (kattintson a másoláshoz)'
-Invidious API Error (Click to copy): 'Invidious API hiba (Kattintson a másoláshoz)'
-Falling back to Invidious API: 'Invidious API-ra visszatérve'
-Falling back to Local API: 'Helyi API-ra visszatérve'
 This video is unavailable because of missing formats. This can happen due to country unavailability.: 'Ez a videó hiányzó formátumok miatt nem érhető el. Ez az ország nem elérhetősége miatt következhet be.'
 Loop is now disabled: 'Folyamatos lejátszás letiltva'
 Loop is now enabled: 'Folyamatos lejátszás engedélyezve'
@@ -1009,11 +976,8 @@ Yes: 'Igen'
 No: 'Nem'
 Tooltips:
   General Settings:
-    Preferred API Backend: Válassza ki a háttéralkalmazást, amelyet a FreeTube használ az adatok megszerzéséhez. A helyi API egy beépített kinyerő. Az Invidious API használatához Invidious-kiszolgáló szükséges.
     Region for Trending: A felkapottak régiója lehetővé teszi a választást, hogy melyik ország felkapott videóit szeretné megtekinteni.
-    Invidious Instance: Az Invidious példány, amelyhez a FreeTube API-hívások céljából kapcsolódik. A beállítás módosításai csak a jelenlegi ablakra vonatkoznak, kivéve, ha ezt a példányt alapértelmezettként állítja be.
     Thumbnail Preference: A FreeTube-ban minden videó bélyegképe az alapértelmezett miniatűr helyett a videóból kiválasztott képkockára lesz cserélve, amely elmosódott vagy rejtett is lehet.
-    Fallback to Non-Preferred Backend on Failure: Ha a választott API-val probléma adódik, a FreeTube automatikusan megpróbálja a nem előnyben részesített API-t használni tartalék módszerként, ha ez a funkció engedélyezve van.
     External Link Handling: "Válassza ki az alapértelmezett viselkedést, amikor egy olyan hivatkozásra kattint, amelyet FreeTube nem tud megnyitni.\nA FreeTube alapértelmezés szerint megnyitja a kattintott hivatkozást az alapértelmezett böngészőben.\n"
     Open Deep Links In New Window: A FreeTube-nak átadott webcímek, például a böngészőbővítmények vagy parancssori argumentumok átirányításával, új ablakban nyílnak meg.
   Subscription Settings:
@@ -1021,7 +985,6 @@ Tooltips:
     Fetch Automatically: Ha engedélyezve van, a FreeTube automatikusan lekéri a feliratkozási hírcsatornát indításkor, valamint új ablak megnyitásakor.
   Player Settings:
     Default Media Format: A videóhoz használt formátumok beállítása. A DASH-formátumok magasabb minőségű lejátszást tesznek lehetővé. A régebbi formátumok legfeljebb 360p felbontásúak, de kevesebb sávszélességet igényelnek. A hangformátumok kizárólag hangadatfolyamokat tartalmaznak.
-    Proxy Videos Through Invidious: A videók lejátszásához a YouTube helyett az Invidioust használja.
     Scroll Playback Rate Over Video Player: Amíg a kurzor a videó felett van, nyomja meg és tartsa lenyomva a Control billentyűt (Mac számítógépen a Command billentyű), és görgesse az egér görgőjét előre vagy hátra a lejátszási sebesség szabályozásához. Tartsa lenyomva a Control billentyűt (Mac számítógépen a Command billentyű), majd kattintson az egér bal gombjával az alapértelmezett lejátszási sebesség gyors visszatéréséhez (1x, hacsak nem módosították a beállításokban).
     Skip by Scrolling Over Video Player: Használja az egérgörgőt a videóban való előre- és visszaugráshoz, MPV-stílusban.
   External Player Settings:
@@ -1046,8 +1009,6 @@ Playing Next Video Interval: A következő videó lejátszása folyamatban van. 
 More: Több
 Unknown YouTube url type, cannot be opened in app: Ismeretlen YouTube-webcím, nem nyitható meg az alkalmazásban
 Open New Window: Új ablak megnyitása
-Default Invidious instance has been cleared: Alapértelmezett Invidious példány eltávolítva
-Default Invidious instance has been set to {instance}: 'Alapértelmezett Invidious példány {instance} beállítva'
 Search Bar:
   Clear Input: Bemenet törlése
   Remove: Eltávolítás

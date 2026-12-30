@@ -290,23 +290,20 @@ router.isReady().then(() => {
   app.mount('#app')
 })
 
-// to avoid accessing electron api from web app build
-if (process.env.IS_ELECTRON) {
-  window.ftElectron.handleChangeView((route) => {
-    router.push(route)
-  })
+window.ftElectron.handleChangeView((route) => {
+  router.push(route)
+})
 
-  window.ftElectron.handleOpenInExternalPlayerResult(
-    (externalPlayer, unsupportedActions, isPlaylist) => {
-      for (const action of unsupportedActions) {
-        showExternalPlayerUnsupportedActionToast(externalPlayer, action)
-      }
-
-      const videoOrPlaylist = isPlaylist
-        ? i18n.global.t('Video.External Player.playlist')
-        : i18n.global.t('Video.External Player.video')
-
-      showToast(i18n.global.t('Video.External Player.OpeningTemplate', { videoOrPlaylist, externalPlayer }))
+window.ftElectron.handleOpenInExternalPlayerResult(
+  (externalPlayer, unsupportedActions, isPlaylist) => {
+    for (const action of unsupportedActions) {
+      showExternalPlayerUnsupportedActionToast(externalPlayer, action)
     }
-  )
-}
+
+    const videoOrPlaylist = isPlaylist
+      ? i18n.global.t('Video.External Player.playlist')
+      : i18n.global.t('Video.External Player.video')
+
+    showToast(i18n.global.t('Video.External Player.OpeningTemplate', { videoOrPlaylist, externalPlayer }))
+  }
+)

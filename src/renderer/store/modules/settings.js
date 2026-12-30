@@ -167,14 +167,11 @@ const state = {
   clipAutoplay: false,
   /** Only on a phone: also with the internet of the mobile operator */
   downloadOverMobile: false,
-  backendFallback: false,
-  backendPreference: !process.env.SUPPORTS_LOCAL_API ? 'invidious' : 'local',
   barColor: false,
   baseTheme: 'system',
   mainColor: 'Red',
   secColor: 'Blue',
   defaultAutoplayInterruptionIntervalHours: 3,
-  defaultCaptionSettings: '{}',
   defaultInterval: 5,
   defaultPlayback: 1,
   defaultProfile: MAIN_PROFILE_ID,
@@ -218,7 +215,6 @@ const state = {
   hideLiveStreams: false,
   hideHeaderLogo: false,
   hidePlaylists: false,
-  hidePopularVideos: false,
   hideRecommendedVideos: false,
   hideSearchBar: false,
   hideSharingActions: false,
@@ -249,7 +245,6 @@ const state = {
   proxyUsername: '',
   proxyPassword: '',
   proxyProtocol: 'socks5',
-  proxyVideos: !process.env.SUPPORTS_LOCAL_API,
   region: 'US',
   rememberHistory: true,
   rememberSearchHistory: true,
@@ -327,7 +322,6 @@ const state = {
 
   // The settings below have side effects
   currentLocale: 'system',
-  defaultInvidiousInstance: '',
   defaultVolume: 1,
   uiScale: 100,
   userPlaylistsSortBy: 'latest_played_first',
@@ -401,12 +395,6 @@ const sideEffectHandlers = {
     await dispatch('getRegionData', targetLocale)
   },
 
-  defaultInvidiousInstance: ({ commit, rootState }, value) => {
-    if (value !== '' && rootState.invidious.currentInvidiousInstance !== value) {
-      commit('setCurrentInvidiousInstance', value)
-    }
-  },
-
   defaultVolume: (_, value) => {
     sessionStorage.setItem('volume', value)
     value === 0 ? sessionStorage.setItem('muted', 'true') : sessionStorage.setItem('muted', 'false')
@@ -414,9 +402,7 @@ const sideEffectHandlers = {
   },
 
   uiScale: (_, value) => {
-    if (process.env.IS_ELECTRON) {
-      window.ftElectron.setZoomFactor(value / 100)
-    }
+    window.ftElectron.setZoomFactor(value / 100)
   },
 
   maxVideoPlaybackRate: ({ dispatch, state }, value) => {
@@ -437,7 +423,7 @@ const sideEffectHandlers = {
 const settingsWithSideEffects = Object.keys(sideEffectHandlers)
 
 export const NON_TRANSFERABLE_SETTINGS = new Set([
-  /* Depends on process.env.IS_ELECTRON */
+  /* Depends on this computer */
   // ProxySettings
   'useProxy',
   'proxyProtocol',
@@ -457,11 +443,6 @@ export const NON_TRANSFERABLE_SETTINGS = new Set([
   'hideToTrayOnMinimize',
   'screenshotAskPath',
   'screenshotFolderPath',
-
-  /* Depends on process.env.SUPPORTS_LOCAL_API */
-  'backendFallback',
-  'backendPreference',
-  'proxyVideos',
 ])
 
 const customState = {
@@ -503,6 +484,9 @@ const customActions = {
       const alreadyTriggeredSideEffects = []
 
       for (const { _id, value } of userSettings) {
+        // An older version can have saved a page that does not exist any more
+        if (_id === 'landingPage' && value === 'popular') { continue }
+
         if (settingsWithSideEffects.includes(_id)) {
           dispatch(defaultSideEffectsTriggerId(_id), value)
           alreadyTriggeredSideEffects.push(_id)
@@ -525,183 +509,181 @@ const customActions = {
 
   // Should be a root action, but we'll tolerate
   setupListenersToSyncWindows: ({ commit, dispatch }) => {
-    if (process.env.IS_ELECTRON) {
-      window.ftElectron.handleSyncSettings((event, data) => {
-        switch (event) {
-          case SyncEvents.GENERAL.UPSERT:
-            if (settingsWithSideEffects.includes(data._id)) {
-              dispatch(defaultSideEffectsTriggerId(data._id), data.value)
-            }
-
-            commit(defaultMutationId(data._id), data.value)
-            break
-
-          default:
-            console.error('settings: invalid sync event received')
-        }
-      })
-
-      window.ftElectron.handleSyncHistory((event, data) => {
-        switch (event) {
-          case SyncEvents.GENERAL.UPSERT:
-            commit('upsertToHistoryCache', data)
-            break
-
-          case SyncEvents.GENERAL.OVERWRITE: {
-            const byId = {}
-            data.forEach(video => {
-              byId[video.videoId] = video
-            })
-
-            // It comes pre-sorted, so we don't have to sort it here
-            commit('setHistoryCacheSorted', data)
-            commit('setHistoryCacheById', byId)
-            break
+    window.ftElectron.handleSyncSettings((event, data) => {
+      switch (event) {
+        case SyncEvents.GENERAL.UPSERT:
+          if (settingsWithSideEffects.includes(data._id)) {
+            dispatch(defaultSideEffectsTriggerId(data._id), data.value)
           }
 
-          case SyncEvents.HISTORY.UPDATE_WATCH_PROGRESS:
-            commit('updateRecordWatchProgressInHistoryCache', data)
-            break
+          commit(defaultMutationId(data._id), data.value)
+          break
 
-          case SyncEvents.HISTORY.UPDATE_PLAYLIST:
-            commit('updateRecordLastViewedPlaylistIdInHistoryCache', data)
-            break
+        default:
+          console.error('settings: invalid sync event received')
+      }
+    })
 
-          case SyncEvents.GENERAL.DELETE:
-            commit('removeFromHistoryCacheById', data)
-            break
+    window.ftElectron.handleSyncHistory((event, data) => {
+      switch (event) {
+        case SyncEvents.GENERAL.UPSERT:
+          commit('upsertToHistoryCache', data)
+          break
 
-          case SyncEvents.GENERAL.DELETE_ALL:
-            commit('setHistoryCacheSorted', [])
-            commit('setHistoryCacheById', {})
-            break
+        case SyncEvents.GENERAL.OVERWRITE: {
+          const byId = {}
+          data.forEach(video => {
+            byId[video.videoId] = video
+          })
 
-          default:
-            console.error('history: invalid sync event received')
+          // It comes pre-sorted, so we don't have to sort it here
+          commit('setHistoryCacheSorted', data)
+          commit('setHistoryCacheById', byId)
+          break
         }
-      })
 
-      window.ftElectron.handleSyncSearchHistory((event, data) => {
-        switch (event) {
-          case SyncEvents.GENERAL.UPSERT:
-            commit('upsertSearchHistoryEntryToList', data)
-            break
+        case SyncEvents.HISTORY.UPDATE_WATCH_PROGRESS:
+          commit('updateRecordWatchProgressInHistoryCache', data)
+          break
 
-          case SyncEvents.GENERAL.OVERWRITE:
-            // It comes pre-sorted, so we don't have to sort it here
-            commit('setSearchHistoryEntries', data)
-            break
+        case SyncEvents.HISTORY.UPDATE_PLAYLIST:
+          commit('updateRecordLastViewedPlaylistIdInHistoryCache', data)
+          break
 
-          case SyncEvents.GENERAL.DELETE:
-            commit('removeSearchHistoryEntryFromList', data)
-            break
+        case SyncEvents.GENERAL.DELETE:
+          commit('removeFromHistoryCacheById', data)
+          break
 
-          case SyncEvents.GENERAL.DELETE_ALL:
-            commit('setSearchHistoryEntries', [])
-            break
+        case SyncEvents.GENERAL.DELETE_ALL:
+          commit('setHistoryCacheSorted', [])
+          commit('setHistoryCacheById', {})
+          break
 
-          default:
-            console.error('search history: invalid sync event received')
-        }
-      })
+        default:
+          console.error('history: invalid sync event received')
+      }
+    })
 
-      window.ftElectron.handleSyncProfiles((event, data) => {
-        switch (event) {
-          case SyncEvents.GENERAL.CREATE:
-            commit('addProfileToList', data)
-            break
+    window.ftElectron.handleSyncSearchHistory((event, data) => {
+      switch (event) {
+        case SyncEvents.GENERAL.UPSERT:
+          commit('upsertSearchHistoryEntryToList', data)
+          break
 
-          case SyncEvents.GENERAL.UPSERT:
-            commit('upsertProfileToList', data)
-            break
+        case SyncEvents.GENERAL.OVERWRITE:
+          // It comes pre-sorted, so we don't have to sort it here
+          commit('setSearchHistoryEntries', data)
+          break
 
-          case SyncEvents.PROFILES.ADD_CHANNEL:
-            commit('addChannelToProfiles', data)
-            break
+        case SyncEvents.GENERAL.DELETE:
+          commit('removeSearchHistoryEntryFromList', data)
+          break
 
-          case SyncEvents.PROFILES.REMOVE_CHANNEL:
-            commit('removeChannelFromProfiles', data)
-            break
+        case SyncEvents.GENERAL.DELETE_ALL:
+          commit('setSearchHistoryEntries', [])
+          break
 
-          case SyncEvents.GENERAL.DELETE:
-            commit('removeProfileFromList', data)
-            break
+        default:
+          console.error('search history: invalid sync event received')
+      }
+    })
 
-          default:
-            console.error('profiles: invalid sync event received')
-        }
-      })
+    window.ftElectron.handleSyncProfiles((event, data) => {
+      switch (event) {
+        case SyncEvents.GENERAL.CREATE:
+          commit('addProfileToList', data)
+          break
 
-      window.ftElectron.handleSyncPlaylists((event, data) => {
-        switch (event) {
-          case SyncEvents.GENERAL.CREATE:
-            commit('addPlaylists', data)
-            break
+        case SyncEvents.GENERAL.UPSERT:
+          commit('upsertProfileToList', data)
+          break
 
-          case SyncEvents.GENERAL.DELETE:
-            commit('removePlaylist', data)
-            break
+        case SyncEvents.PROFILES.ADD_CHANNEL:
+          commit('addChannelToProfiles', data)
+          break
 
-          case SyncEvents.GENERAL.UPSERT:
-            commit('upsertPlaylistToList', data)
-            break
+        case SyncEvents.PROFILES.REMOVE_CHANNEL:
+          commit('removeChannelFromProfiles', data)
+          break
 
-          case SyncEvents.PLAYLISTS.UPSERT_VIDEO:
-            commit('addVideo', data)
-            break
+        case SyncEvents.GENERAL.DELETE:
+          commit('removeProfileFromList', data)
+          break
 
-          case SyncEvents.PLAYLISTS.UPSERT_VIDEOS:
-            commit('addVideos', data)
-            break
+        default:
+          console.error('profiles: invalid sync event received')
+      }
+    })
 
-          case SyncEvents.PLAYLISTS.DELETE_VIDEO:
-            commit('removeVideo', data)
-            break
+    window.ftElectron.handleSyncPlaylists((event, data) => {
+      switch (event) {
+        case SyncEvents.GENERAL.CREATE:
+          commit('addPlaylists', data)
+          break
 
-          case SyncEvents.PLAYLISTS.DELETE_VIDEOS:
-            commit('removeVideos', data)
-            break
+        case SyncEvents.GENERAL.DELETE:
+          commit('removePlaylist', data)
+          break
 
-          default:
-            console.error('playlists: invalid sync event received')
-        }
-      })
+        case SyncEvents.GENERAL.UPSERT:
+          commit('upsertPlaylistToList', data)
+          break
 
-      window.ftElectron.handleSyncSubscriptionCache((event, data) => {
-        switch (event) {
-          case SyncEvents.SUBSCRIPTION_CACHE.UPDATE_VIDEOS_BY_CHANNEL:
-            commit('updateVideoCacheByChannel', data)
-            break
+        case SyncEvents.PLAYLISTS.UPSERT_VIDEO:
+          commit('addVideo', data)
+          break
 
-          case SyncEvents.SUBSCRIPTION_CACHE.UPDATE_LIVE_STREAMS_BY_CHANNEL:
-            commit('updateLiveCacheByChannel', data)
-            break
+        case SyncEvents.PLAYLISTS.UPSERT_VIDEOS:
+          commit('addVideos', data)
+          break
 
-          case SyncEvents.SUBSCRIPTION_CACHE.UPDATE_SHORTS_BY_CHANNEL:
-            commit('updateShortsCacheByChannel', data)
-            break
+        case SyncEvents.PLAYLISTS.DELETE_VIDEO:
+          commit('removeVideo', data)
+          break
 
-          case SyncEvents.SUBSCRIPTION_CACHE.UPDATE_SHORTS_WITH_CHANNEL_PAGE_SHORTS_BY_CHANNEL:
-            commit('updateShortsCacheWithChannelPageShorts', data)
-            break
+        case SyncEvents.PLAYLISTS.DELETE_VIDEOS:
+          commit('removeVideos', data)
+          break
 
-          case SyncEvents.SUBSCRIPTION_CACHE.UPDATE_COMMUNITY_POSTS_BY_CHANNEL:
-            commit('updatePostsCacheByChannel', data)
-            break
+        default:
+          console.error('playlists: invalid sync event received')
+      }
+    })
 
-          case SyncEvents.GENERAL.DELETE_MULTIPLE:
-            commit('clearCachesForManyChannels', data)
-            break
+    window.ftElectron.handleSyncSubscriptionCache((event, data) => {
+      switch (event) {
+        case SyncEvents.SUBSCRIPTION_CACHE.UPDATE_VIDEOS_BY_CHANNEL:
+          commit('updateVideoCacheByChannel', data)
+          break
 
-          case SyncEvents.GENERAL.DELETE_ALL:
-            commit('clearCaches', data)
-            break
+        case SyncEvents.SUBSCRIPTION_CACHE.UPDATE_LIVE_STREAMS_BY_CHANNEL:
+          commit('updateLiveCacheByChannel', data)
+          break
 
-          default:
-            console.error('subscription-cache: invalid sync event received')
-        }
-      })
-    }
+        case SyncEvents.SUBSCRIPTION_CACHE.UPDATE_SHORTS_BY_CHANNEL:
+          commit('updateShortsCacheByChannel', data)
+          break
+
+        case SyncEvents.SUBSCRIPTION_CACHE.UPDATE_SHORTS_WITH_CHANNEL_PAGE_SHORTS_BY_CHANNEL:
+          commit('updateShortsCacheWithChannelPageShorts', data)
+          break
+
+        case SyncEvents.SUBSCRIPTION_CACHE.UPDATE_COMMUNITY_POSTS_BY_CHANNEL:
+          commit('updatePostsCacheByChannel', data)
+          break
+
+        case SyncEvents.GENERAL.DELETE_MULTIPLE:
+          commit('clearCachesForManyChannels', data)
+          break
+
+        case SyncEvents.GENERAL.DELETE_ALL:
+          commit('clearCaches', data)
+          break
+
+        default:
+          console.error('subscription-cache: invalid sync event received')
+      }
+    })
   }
 }
 

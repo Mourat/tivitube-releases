@@ -105,7 +105,6 @@ Trending:
   Trending Tabs: Вкладки В тренде
   Gaming: Игры
   Sports: Спорт
-Most Popular: 'Самые популярные'
 Playlists: 'Плейлисты'
 User Playlists:
   Your Playlists: 'Ваши плейлисты'
@@ -211,14 +210,9 @@ Settings:
   Settings: 'Настройки'
   General Settings:
     General Settings: 'Общие'
-    Fallback to Non-Preferred Backend on Failure: 'Откатить к непредпочтительному движку при сбое'
     Enable Search Suggestions: 'Включить поисковые предложения'
     Default Landing Page: 'Страница по умолчанию'
     Locale Preference: 'Язык приложения'
-    Preferred API Backend:
-      Preferred API Backend: 'Предпочитаемый движок API'
-      Local API: 'Локальный API'
-      Invidious API: 'Клиент Invidious API'
     Video View Type:
       Video View Type: 'Способ отображения видео'
       Grid: 'Сеткой'
@@ -234,14 +228,7 @@ Settings:
     Region for Trending: 'Регион для В тренде'
         #! List countries
     Check for Updates: Проверять наличие новых версий
-    View all Invidious instance information: Просмотреть все инстанции Invidious
     System Default: Системные настройки по умолчанию
-    Clear Default Instance: Очистить инстанцию по умолчанию
-    Set Current Instance as Default: Установить текущую инстанцию по умолчанию
-    Current instance will be randomized on startup: Текущая инстанция при запуске будет выбрана случайно
-    No default instance has been set: Не установлена инстанция по умолчанию
-    The currently set default instance is {instance}: 'Текущая установленная инстанция по умолчанию: {instance}'
-    Current Invidious Instance: Текущая инстанция Invidious
     External Link Handling:
       No Action: Ничего не делать
       Ask Before Opening Link: Спрашивать перед переходом по ссылке
@@ -376,7 +363,6 @@ Settings:
     Play Next Video: 'Автоматическое воспроизведение рекомендуемых видеороликов'
     Turn on Subtitles by Default: 'Субтитры по умолчанию включены'
     Autoplay Videos: 'Автовоспроизведение видео'
-    Proxy Videos Through Invidious: 'Смотреть видео через прокси Invidious'
     Autoplay Playlists: 'Автовоспроизведение видео из плейлиста'
     Enable Theatre Mode by Default: 'Включать режим широкого экрана'
     Default Volume: 'Громкость по умолчанию'
@@ -520,7 +506,6 @@ Settings:
     Hide Channel Shows: 'Скрыть вкладку «Шоу» на каналах'
     More Items Count: '+{count}…'
     Hide Live Chat: Скрыть чат прямой трансляции
-    Hide Popular Videos: Скрыть популярные видео
     Hide Trending Videos: Скрыть Видео в Тренде
     Hide Recommended Videos: Скрыть Рекомендуемые Видео
     Distraction Free Settings: Ничего Лишнего
@@ -714,7 +699,6 @@ Channel:
     Hide Answers: Скрыть ответы
     Reveal Answers: Раскрыть ответы
     Video hidden by FreeTube: Видео скрыто FreeTube'ом
-    Viewing Posts Only Supported By Invidious: Просмотр постов поддерживается только в Invidious. Перейдите на вкладку "Сообщество" канала, чтобы просматривать контент там без Invidious.
     View Full Post: Просмотреть полный пост
   Live:
     Live: Трансляции
@@ -743,18 +727,13 @@ Video:
   Copy YouTube Link: 'Скопировать ссылку YouTube'
   Open YouTube Embedded Player: 'Открыть встроенный проигрыватель YouTube'
   Copy YouTube Embedded Player Link: 'Скопировать ссылку на встроенный проигрыватель YouTube'
-  Open in Invidious: 'Открыть в Invidious'
-  Copy Invidious Link: 'Скопировать ссылку Invidious'
   Views: 'Просмотров'
   Watched: 'Просмотрено'
   # As in a Live Video
   Live: 'Трансляция'
   Live Now: 'Трансляция'
   Live Chat: 'Чат трансляции'
-  Enable Live Chat: 'Включить чат трансляции'
-  Live Chat is currently not supported in this build.: 'В настоящее время чат трансляции в этой версии не поддерживается.'
   Live chat is enabled. Chat messages will appear here once sent.: 'Чат трансляции включён. Сообщения чата будут отображаться здесь после отправки.'
-  'Live Chat is currently not supported with the Invidious API. A direct connection to YouTube is required.': 'Чат трансляции в настоящее время не поддерживается Invidious API. Требуется прямое подключение к YouTube.'
   Published:
     In less than a minute: Меньше чем через минуту
   Published on: 'Размещено'
@@ -766,8 +745,6 @@ Video:
   Shuffle Playlist: Перемешать плейлист
   Loop Playlist: Повторять плейлист
   Starting soon, please refresh the page to check again: Скоро начнется, обновите страницу, чтобы проверить ещё раз
-  Copy Invidious Channel Link: Скопировать ссылку на канал Invidious
-  Open Channel in Invidious: Открыть канал в Invidious
   Copy YouTube Channel Link: Скопировать ссылку на канал YouTube
   Open Channel in YouTube: Открыть канал в YouTube
   Streamed on: Транслировано
@@ -902,13 +879,10 @@ Share:
   Copy Embed: 'Скопировать встраиваемые'
   Open Embed: 'Открыть встраиваемые'
   # On Click
-  Invidious URL copied to clipboard: 'Адрес Invidious скопирован в буфер обмена'
-  Invidious Embed URL copied to clipboard: 'Адрес Invidious Embed скопирован в буфер обмена'
   YouTube URL copied to clipboard: 'Адрес YouTube скопирован в буфер обмена'
   YouTube Embed URL copied to clipboard: 'Адрес YouTube Embed скопирован в буфер обмена'
   Include Timestamp: Включить отметку времени
   YouTube Channel URL copied to clipboard: Адрес канала YouTube скопирован в буфер обмена
-  Invidious Channel URL copied to clipboard: Адрес канала Invidious скопирован в буфер обмена
   Share Channel: Поделиться каналом
   Share Post: Поделиться записью
 Mini Player: 'Мини-проигрыватель'
@@ -939,9 +913,6 @@ Up Next: 'Следующий'
 
 # Toast Messages
 Local API Error (Click to copy): 'Ошибка локального набора функций (Нажмите, чтобы скопировать)'
-Invidious API Error (Click to copy): 'Ошибка набора функций Invidious (Нажмите, чтобы скопировать)'
-Falling back to Invidious API: 'Возврат к набору функций Invidious'
-Falling back to Local API: 'Возврат к локальному набору функций'
 Loop is now disabled: 'Повторение теперь отключено'
 Loop is now enabled: 'Повторение теперь включено'
 Shuffle is now disabled: 'Перемешивание теперь отключено'
@@ -955,7 +926,6 @@ Yes: 'Да'
 No: 'Нет'
 Locale Name: Русский
 Profile:
-  '{profile} is now the active profile': Теперь {profile} активный профиль
   Your default profile has been changed to your primary profile: Профиль по умолчанию был изменен на ваш основной
   Profile has been updated: Профиль был обновлён
   Removed {profile} from your profiles: Теперь {profile} удалён из профилей
@@ -975,7 +945,6 @@ Profile:
   Create New Profile: Создать новый профиль
   Profile Manager: Менеджер профилей
   All Channels: Все каналы
-  Profile Select: Выбор профиля
   Are you sure you want to delete the selected channels?  This will not delete the channel from any other profile.: Хотите удалить выбранные каналы? Это не приведёт к удалению каналов из любого другого профиля.
   ? This is your primary profile.  Are you sure you want to delete the selected channels?  The same channels will be deleted in any profile they are found in.
   : Это ваш основной профиль.  Вы уверены, что хотите удалить выбранные каналы?  Те же каналы будут удалены из любого профиля, в котором они находятся.
@@ -989,13 +958,11 @@ Profile:
   Subscription List: Подписки
   Profile Filter: Фильтр профилей
   Profile Settings: Профиль
-  Toggle Profile List: Переключить список профилей
   Create Profile Name: Создать название профия
   Profile Name: Название профиля
   Edit Profile Name: Изменить название профиля
   Close Profile Dropdown: Закрыть выпадающий список профилей
   Open Profile Dropdown: Открыть выпадающий список профилей
-  Go To Profile Manager: Перейти в менеджер профилей
 The playlist has been reversed: Порядок плейлиста был обёрнут
 Download From Site: Скачать с сайта
 Version {versionNumber} is now available!  Click for more details: Версия {versionNumber} теперь доступна!  Нажмите для получения более подробной информации
@@ -1003,9 +970,6 @@ This video is unavailable because of missing formats. This can happen due to cou
 Tooltips:
   General Settings:
     Thumbnail Preference: Все заставки на FreeTube будут заменены снимком из видео, размытым или скрытым, вместо заставки по умолчанию.
-    Invidious Instance: Экземпляр Invidious, к которому FreeTube будет подключаться для вызовов API. Изменения этой настройки применяются только к текущему окну, если только вы не сделаете этот экземпляр экземпляром по умолчанию.
-    Fallback to Non-Preferred Backend on Failure: Если у вашего предпочитаемого набора функций есть проблема, FreeTube автоматически попытается использовать ваш нежелательный набор функций в качестве запасного метода, если он включен.
-    Preferred API Backend: Выберите движок, который FreeTube будет использовать для получения данных. Локальный набор функций — это встроенный экстрактор. Набор функций Invidious требует подключения к серверу Invidious.
     Region for Trending: Регион трендов позволяет выбрать, в какой стране будут отображаться трендовые видео.
     External Link Handling: "Выберите действие при нажатии на ссылку, которая не может быть открыта во FreeTube.\nПо умолчанию, FreeTube откроет ссылку в браузере по умолчанию.\n"
     Open Deep Links In New Window: URL-адреса, передаваемые FreeTube, например, с помощью расширений браузера или аргументов командной строки, открываются в новом окне.
@@ -1014,21 +978,20 @@ Tooltips:
     Fetch Automatically: Если эта функция включена, FreeTube будет автоматически загружать ленту вашей подписки при запуске и при открытии нового окна.
   Player Settings:
     Default Media Format: Устанавливает форматы, используемые при воспроизведении видео. Формат DASH может воспроизводить более высокое качество. Устаревшие форматы ограничены пределом в 360p, но используют меньшую пропускную способность. Звуковые форматы — только звуковые потоки.
-    Proxy Videos Through Invidious: Будет подключаться к Invidious для показа видео вместо прямого подключения к YouTube.
     Scroll Playback Rate Over Video Player: Пока указатель мыши находится над видео, нажмите и удерживайте клавишу Control (клавиша Command на Mac) и прокрутите колесо мыши вперед или назад, чтобы изменять скорость воспроизведения. Нажмите и удерживайте клавишу Control (клавиша Command на Mac) и щелкните левой кнопкой мыши, чтобы быстро вернуться к обычной скорости воспроизведения (1x, если она не была изменена в настройках).
     Skip by Scrolling Over Video Player: Используйте колесо прокрутки, чтобы пропустить видео в стиле MPV.
   External Player Settings:
     Custom External Player Arguments: Любые пользовательские аргументы командной строки, которые вы хотите передать внешнему проигрывателю.
     Ignore Warnings: Скрыть предупреждения, когда текущий внешний проигрыватель не поддерживает текущее действие (например, обратный порядок плейлистов и т.д.).
     Custom External Player Executable: По умолчанию FreeTube будет считать, что выбранный внешний проигрыватель можно найти через переменную окружения PATH. При необходимости здесь можно задать собственный путь.
-    External Player: При выборе внешнего проигрывателя на миниатюре появится значок, позволяющий открыть видео (плейлист, если поддерживается) во внешнем проигрывателе. Внимание, настройки Invidious не применяются ко внешним проигрывателям.
+    External Player: При выборе внешнего проигрывателя на миниатюре появится значок, позволяющий открыть видео (плейлист, если поддерживается) во внешнем проигрывателе.
     DefaultCustomArgumentsTemplate: "(По умолчанию: '{defaultCustomArguments}')"
     Ignore Default Arguments: 'Не передавать никаких аргументов внешнему проигрывателю по умолчанию, кроме адреса видео (напр.: частота проигрывания, адрес плейлиста и т. д.). Пользовательские аргументы всё ещё будут передаваться.'
   Experimental Settings:
     Replace HTTP Cache: Отключает дисковый HTTP-кэш Electron и включает пользовательский кэш изображений в памяти. Приведёт к увеличению использования оперативной памяти.
     Disable Hardware Acceleration: Отключает аппаратное ускорение ГП. Может исправить графические проблемы, но, вероятно, будет работать медленнее.
   Distraction Free Settings:
-    Hide Channels: Введите ID канала, чтобы скрыть все видео, плейлисты и сам канал от появления в результатах поиска, трендах, самых популярных и рекомендуемых. Введенный ID канала должен полностью совпадать и чувствителен к регистру.
+    Hide Channels: Введите ID канала, чтобы скрыть все видео, плейлисты и сам канал от появления в результатах поиска, трендах и рекомендуемых. Введенный ID канала должен полностью совпадать и чувствителен к регистру.
     Hide Subscriptions Live: Эта настройка переопределена общей настройкой «{appWideSetting}», в подразделе «{subsection}» раздела «{settingsSection}»
     Hide Videos, Playlists and Channels Containing Text: 'Вставьте слово, часть слова, или выражение (вне зависимости от регистра), чтобы скрыть все видео и плейлисты, в чьих названиях содержится что-либо вставленное сюда; за исключением только: истории, плейлистов и видео в плейлистах.'
     Hide Videos on Watch: Скрывает просмотренные видео из вкладок Видео, Шортс и Трансляции на страницах подписок и индивидуальных каналов. Это не влияет на Главную вкладку на страницах каналов
@@ -1039,8 +1002,6 @@ More: Больше
 Playing Next Video Interval: Воспроизведение следующего видео без задержки. Нажмите для отмены. | Воспроизведение следующего видео через {nextVideoInterval} сек. Нажмите для отмены. | Воспроизведение следующего видео через {nextVideoInterval} сек. Нажмите для отмены.
 Unknown YouTube url type, cannot be opened in app: Неизвестный тип адреса YouTube, невозможно открыть в приложении
 Open New Window: Открыть новое окно
-Default Invidious instance has been cleared: Образец Invidious по умолчанию очищен
-Default Invidious instance has been set to {instance}: Образец Invidious по умолчанию установлен на {instance}
 External link opening has been disabled in the general settings: Открытие внешних ссылок отключено в настройках
 Search Bar:
   Clear Input: Очистить

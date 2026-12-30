@@ -146,17 +146,6 @@ const sponsorBlockExcludedChannels = computed(() => JSON.parse(store.getters.get
 /** @type {import('vue').ComputedRef<boolean>} */
 const sponsorBlockShowExcludedChannels = computed(() => store.getters.getSponsorBlockShowExcludedChannels)
 
-/** @type {import('vue').ComputedRef<'local' | 'invidious'>} */
-const backendPreference = computed(() => store.getters.getBackendPreference)
-
-/** @type {import('vue').ComputedRef<boolean>} */
-const backendFallback = computed(() => store.getters.getBackendFallback)
-
-const backendOptions = computed(() => ({
-  preference: backendPreference.value,
-  fallback: backendFallback.value
-}))
-
 onMounted(() => {
   verifySponsorBlockExcludedChannels()
 })
@@ -249,7 +238,7 @@ function cleanupUrl(url) {
  * @param {string} text
  */
 async function findChannelTagInfoWrapper(text) {
-  return await findChannelTagInfo(text, backendOptions.value)
+  return await findChannelTagInfo(text)
 }
 
 async function verifySponsorBlockExcludedChannels() {

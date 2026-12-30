@@ -111,7 +111,6 @@ Trending:
   Gaming: Bermain game
   Trending Tabs: Tab Trending
   Sports: Olahraga
-Most Popular: 'Paling Populer'
 Playlists: 'Daftar Putar'
 User Playlists:
   Your Playlists: 'Daftar Putar Anda'
@@ -215,14 +214,9 @@ Settings:
   General Settings:
     General Settings: 'Umum'
     Check for Updates: 'Cek Pembaruan'
-    Fallback to Non-Preferred Backend on Failure: 'Beralih ke Layanan Cadangan saat terjadi Kegagalan'
     Enable Search Suggestions: 'Aktifkan Saran Pencarian'
     Default Landing Page: 'Halaman Awal Baku'
     Locale Preference: 'Bahasa'
-    Preferred API Backend:
-      Preferred API Backend: 'Dukungan API yang Dipilih'
-      Local API: 'API Lokal'
-      Invidious API: 'API Invidious'
     Video View Type:
       Video View Type: 'Tipe Tampilan Video'
       Grid: 'Kotak²'
@@ -237,19 +231,12 @@ Settings:
       Blur: Buramkan
     Region for Trending: 'Wilayah untuk Sedang Tren'
         #! List countries
-    View all Invidious instance information: Tampilkan informasi semua peladen Invidious
     System Default: Sistem standar
-    Current instance will be randomized on startup: Situs akan diacak saat aplikasi dijalankan
-    Current Invidious Instance: Situs Invidious Saat Ini
     External Link Handling:
       External Link Handling: Penanganan Tautan Eksternal
       Open Link: Buka Tautan
       Ask Before Opening Link: Tanya Sebelum Membuka Tautan
       No Action: Tidak ada
-    The currently set default instance is {instance}: Instans default yang saat ini disetel adalah {instance}
-    No default instance has been set: Tidak ada instans default yang disetel
-    Set Current Instance as Default: Tetapkan Instans Saat Ini sebagai Default
-    Clear Default Instance: Hapus Peladen Baku
     Auto Load Next Page:
       Label: Otomatis Memuat Halaman Selanjutnya
       Tooltip: Muat halaman dan komentar tambahan secara otomatis.
@@ -379,7 +366,6 @@ Settings:
     Play Next Video: 'Putar Otomatis Video Rekomendasi'
     Turn on Subtitles by Default: 'Aktifkan Subtitel Secara Default'
     Autoplay Videos: 'Mulai Video Secara Otomatis'
-    Proxy Videos Through Invidious: 'Proksi Video Lewat Invidious'
     Autoplay Playlists: 'Putar Otomatis Daftar Video'
     Enable Theatre Mode by Default: 'Aktifkan Mode Teater'
     Default Volume: 'Volume Bawaan'
@@ -526,7 +512,6 @@ Settings:
     Hide Recommended Videos: Sembunyikan Video yang Direkomendasikan
     Hide Trending Videos: Sembunyikan Video yang Sedang Tren
     Hide Live Chat: Sembunyikan Obrolan Langsung
-    Hide Popular Videos: Sembunyikan Video Populer
     Distraction Free Settings: Bebas Gangguan
     Hide Video Likes And Dislikes: Sembunyikan Suka dan Tidak Suka Video
     Hide Video Views: Sembunyikan Tinjauan Video
@@ -671,7 +656,6 @@ About:
   Please read the {roomRulesLink}: Silahkan baca {roomRulesLink}
   FreeTube is made possible by {creditsPageLink}: FreeTube dapat dibuat atas dukungan dari {creditsPageLink}
 Profile:
-  Profile Select: 'Pilih Profil'
   All Channels: 'Semua Kanal'
   Profile Manager: 'Pengelola Profil'
   Create New Profile: 'Buat Profil Baru'
@@ -691,7 +675,6 @@ Profile:
   Your default profile has been set to {profile}: 'Profil baku Anda telah diatur ke {profile}'
   Removed {profile} from your profiles: '{profile} dihapus dari profil Anda'
   Your default profile has been changed to your primary profile: 'Profil baku Anda telah diubah ke profil utama Anda'
-  '{profile} is now the active profile': '{profile} adalah profil aktif sekarang'
   Subscription List: 'Daftar Langganan'
   Other Channels: 'Kanal Lain'
   '{number} selected': '{number} terpilih'
@@ -711,8 +694,6 @@ Profile:
   Create Profile Name: Buat Nama Profil
   Close Profile Dropdown: Tutup Profil Dropdown
   Open Profile Dropdown: Buka Menu Dropdown Profil
-  Toggle Profile List: Beralih Daftar Profil
-  Go To Profile Manager: Buka Pengelola Profil
 Channel:
   Subscribe: 'Langganan'
   Unsubscribe: 'Berhenti Berlangganan'
@@ -755,7 +736,6 @@ Channel:
     This channel currently does not have any posts: Kanal ini belum memiliki pos apa pun
     votes: '{votes} memilih'
     View Full Post: Lihat Postingan Lengkap
-    Viewing Posts Only Supported By Invidious: Melihat Postingan hanya didukung oleh Invidious. Buka tab komunitas saluran untuk melihat konten di sana tanpa Invidious.
   Releases:
     Releases: Rilis
     This channel does not currently have any releases: Kanal ini belum memiliki rilis apa pun
@@ -787,8 +767,6 @@ Video:
   Copy YouTube Link: 'Salin Tautan YouTube'
   Open YouTube Embedded Player: 'Buka di Pemutar Tersemat YouTube'
   Copy YouTube Embedded Player Link: 'Salin Tautan Pemutar Tersemat YouTube'
-  Open in Invidious: 'Buka di Invidious'
-  Copy Invidious Link: 'Salin Tautan Invidious'
   Views: 'Ditonton'
   Loop Playlist: 'Ulangi Daftar Putar'
   Shuffle Playlist: 'Acak Daftar Putar'
@@ -801,15 +779,10 @@ Video:
   Live: 'Siaran Langsung'
   Live Now: 'Sedang Siaran Langsung'
   Live Chat: 'Obrolan Langsung'
-  Enable Live Chat: 'Aktifkan Obrolan Langsung'
-  Live Chat is currently not supported in this build.: 'Obrolan Langsung belum didukung dalam versi ini.'
   Live chat is enabled. Chat messages will appear here once sent.: 'Obrolan langsung diaktifkan. Pesan akan muncul di sini saat terkirim.'
-  'Live Chat is currently not supported with the Invidious API. A direct connection to YouTube is required.': 'Obrolan Langsung belum didukung dengan API Invidious. Koneksi langsung dengan YouTube dibutuhkan.'
   Published on: 'Dipublikasi pada'
 #& Videos
   Starting soon, please refresh the page to check again: Segera dimulai, silakan muat ulang halaman untuk mengeceknya kembali
-  Copy Invidious Channel Link: Salin Tautan Kanal Invidious
-  Open Channel in Invidious: Buka Kanal di Invidious
   Copy YouTube Channel Link: Salin Tautan Kanal YouTube
   Open Channel in YouTube: Buka Kanal di YouTube
   Started streaming on: Siaran langsung dimulai pada
@@ -946,12 +919,9 @@ Share:
   Copy Embed: 'Salin Tersemat'
   Open Embed: 'Buka Tersemat'
   # On Click
-  Invidious URL copied to clipboard: 'URL Invidious tersalin ke papan klip'
-  Invidious Embed URL copied to clipboard: 'URL Tersemat Invidious tersalin ke papan klip'
   YouTube URL copied to clipboard: 'URL YouTube tersalin ke papan clip'
   YouTube Embed URL copied to clipboard: 'URL Tersemat YouTube tersalin ke papan klip'
   YouTube Channel URL copied to clipboard: URL Kanal YouTube disalin ke papan klip
-  Invidious Channel URL copied to clipboard: URL Kanal Invidious disalin ke papan klip
   Share Channel: Bagikan Kanal
   Share Post: Bagikan Postingan
 Mini Player: 'Pemutar Kecil'
@@ -983,9 +953,6 @@ Up Next: 'Akan Datang'
 
 # Toast Messages
 Local API Error (Click to copy): 'API Lokal Galat (Klik untuk menyalin)'
-Invidious API Error (Click to copy): 'API Invidious Galat (Klik untuk menyalin)'
-Falling back to Invidious API: 'Kembali ke API Invidious'
-Falling back to Local API: 'Kembali ke API lokal'
 Loop is now disabled: 'Putar-Ulang sekarang dimatikan'
 Loop is now enabled: 'Putar-Ulang sekarang diaktifkan'
 Shuffle is now disabled: 'Acak sekarang dimatikan'
@@ -1005,16 +972,12 @@ Tooltips:
     Fetch Automatically: Ketika dinyalakan, FreeTube akan mengambil secara otomatis umpan langganan Anda saat memulai ketika jendala baru dibuka.
   Player Settings:
     Default Media Format: Atur format ketika video dimainkan. Format DASH dapat memutar kualitas yang lebih tinggi. Format lama terbatas ke maksimum 720p tetapi dengan bandwidth yang lebih rendah. Format audio hanya berisi aliran audio.
-    Proxy Videos Through Invidious: Akan menyambung ke Invidious daripada YouTube.
     Scroll Playback Rate Over Video Player: Ketika kursor berada di atas video, tekan dan tahan tombol Control (tombol Command di Mac) dan scroll roda mouse ke depan atau ke belakang untuk mengontrol laju pemutaran. Tekan dan tahan tombol Control (tombol Command di Mac) dan klik kiri mouse untuk dengan cepat kembali ke laju pemutaran default (1x kecuali telah diubah dalam pengaturan).
     Allow DASH AV1 formats: Format DASH AV1 mungkin terlihat lebih baik daripada format DASH H.264. Format DASH AV1 memerlukan lebih banyak energi untuk pemutaran! Format itu juga tidak tersedia di semua video, yang mana pemutar akan menggunakan format DASH H.264.
     Skip by Scrolling Over Video Player: Gunakan guliran tetikus untuk melewati lewat video, seperti MPV.
   General Settings:
     Region for Trending: Wilayah tren memungkinkan Anda memilih video yang sedang ngetren dari negara tersebut untuk ditampilkan.
-    Invidious Instance: Instance Invidious yang akan dihubungkan oleh FreeTube untuk panggilan API. Perubahan pada pengaturan ini hanya berlaku untuk jendela saat ini, kecuali Anda menetapkan instance ini sebagai default.
     Thumbnail Preference: Semua gambar mini di dalam aplikasi FreeTube akan diganti dengan frame dari video, diburamkan atau disembunyikan alih-alih menggunakan gambar mini bawaan.
-    Fallback to Non-Preferred Backend on Failure: Ketika API yang Anda pilih memiliki masalah, FreeTube akan secara otomatis menggunakan layanan API lainnya sebagai cadangan jika diaktifkan.
-    Preferred API Backend: Pilih layanan yang digunakan oleh FreeTube untuk mengambil data. API lokal adalah ekstraktor bawaan. API Invidious membutuhkan sambungan ke server Invidious.
     External Link Handling: "Pilih perilaku default ketika tautan, yang tidak dapat dibuka di FreeTube, diklik.\nSecara default FreeTube akan membuka tautan yang diklik dengan browser default Anda.\n"
     Open Deep Links In New Window: URL yang diteruskan ke FreeTube, seperti melalui ekstensi browser pengalihan atau argumen baris perintah, dibuka di jendela baru.
   External Player Settings:
@@ -1046,8 +1009,6 @@ Search Bar:
   Search: Cari
 External link opening has been disabled in the general settings: Pembukaan tautan eksternal telah dimatikan pada pengaturan umum
 Are you sure you want to open this link?: Yakin ingin membuka tautan ini?
-Default Invidious instance has been set to {instance}: 'Situs Invidious baku telah di atur ke {instance}'
-Default Invidious instance has been cleared: Peladen Invidious yang baku telah disetel ulang
 New Window: Jendela Baru
 Channels:
   Channels: Kanal

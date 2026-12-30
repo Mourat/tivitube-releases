@@ -104,7 +104,6 @@ Trending:
   Gaming: Ludismo
   Sports: Sportoj
   Trending Tabs: Tendencaj langetoj
-Most Popular: 'Plej popularaj'
 Playlists: 'Ludlistoj'
 User Playlists:
   Your Playlists: 'Viaj ludlistoj'
@@ -222,7 +221,6 @@ Settings:
       Hidden: Kaŝita
       Blur: Nebula
     System Default: Operaciuma defaŭlto
-    Fallback to Non-Preferred Backend on Failure: Retropaŝi al malpreferita interna API post malsukceso
     Open Deep Links In New Window: Malfermi URL-ojn donitajn al FreeTube en nova fenestro
     Minimize to system tray: Minimumigi al la taskopleto
     Auto Load Next Page:
@@ -230,17 +228,6 @@ Settings:
       Tooltip: Aŭtomate ŝargi pliajn paĝojn kaj komentojn.
     Default Landing Page: Defaŭlta eka paĝo
     Locale Preference: Lokaĵaro
-    Preferred API Backend:
-      Preferred API Backend: Preferita interna API
-      Local API: Loka API
-      Invidious API: API de Invidious
-    Current Invidious Instance: Aktuala Invidious-servilo
-    The currently set default instance is {instance}: La aktuala defaŭlta servilo estas {instance}
-    No default instance has been set: Neniu defaŭlta servilo difinita
-    Current instance will be randomized on startup: La aktuala servilo estos hazardigita je startigo
-    Set Current Instance as Default: Difini aktualan servilon kiel defaŭlta
-    Clear Default Instance: Viŝi defaŭltan servilon
-    View all Invidious instance information: Vidi informojn de ĉiuj Invidious-serviloj
     Region for Trending: Regiono por tendencoj
     External Link Handling:
       External Link Handling: Traktado de eksteraj ligiloj
@@ -372,7 +359,6 @@ Settings:
     Autoplay Playlists: Aŭtomate ludi videaĵojn de ludlistoj
     Autoplay Videos: Aŭtomate komenci videaĵojn
     Turn on Subtitles by Default: Defaŭlte ŝalti subtekstojn
-    Proxy Videos Through Invidious: Uzi Invidious kiel prokurilo
     Default Viewing Mode:
       Theater: Teatro
       Default Viewing Mode: Defaŭlta spektoreĝimo
@@ -484,7 +470,6 @@ Settings:
     Hide Comment Likes: Kaŝi ŝatojn de komentoj
     Hide Recommended Videos: Kaŝi rekomenditajn videaĵojn
     Hide Trending Videos: Kaŝi tendencajn videaĵojn
-    Hide Popular Videos: Kaŝi popularajn videaĵojn
     Hide Playlists: Kaŝi ludlistojn
     Hide Live Chat: Kaŝi tujelsendan babilejon
     Hide Active Subscriptions: Kaŝi aktivajn abonojn
@@ -738,12 +723,8 @@ Video:
   Copy YouTube Link: Kopii ligilon de YouTube
   Open YouTube Embedded Player: Malfermi per enkorpa ludilo de YouTube
   Copy YouTube Embedded Player Link: Kopii ligilon de enkorpa ludilo de YouTube
-  Open in Invidious: Malfermi per Invidious
-  Copy Invidious Link: Kopii ligilon de Invidious
   Open Channel in YouTube: Malfermi kanalon per YouTube
   Copy YouTube Channel Link: Kopii ligilon de kanalo de YouTube
-  Open Channel in Invidious: Malfermi kanalon per Invidious
-  Copy Invidious Channel Link: Kopii ligilon de kanalo de Invidious
   Hide Channel: Kaŝi kanalon
   Unhide Channel: Montri kanalon
   Views: Rigardoj
@@ -761,11 +742,8 @@ Video:
   Live: Tujelsendo
   Live Now: Elsendas nun
   Live Chat: Tujelsenda babilejo
-  Enable Live Chat: Ŝalti tujelsendan babilejon
   Popout Live Chat: Malfermi babilejon en nova fenestro
-  Live Chat is currently not supported in this build.: La tujelsenda babilejo ne estas subtenita en tiu ĉi versio.
   Live chat is enabled. Chat messages will appear here once sent.: La tujelsenda babilejo estas ŝaltita.  Mesaĝoj aperos ĉi tie post esti senditaj.
-  'Live Chat is currently not supported with the Invidious API. A direct connection to YouTube is required.': La tujelsenda babilejo aktuale ne estas subtenite kun la API de Invidious.  Rekta konekto al YouTube estas postulata.
   'Live Chat is unavailable for this stream. It may have been disabled by the uploader.': La tujelsenda babilejo ne disponeblas por tiu ĉi fluo. La alŝutanto eble malŝaltis ĝin.
   Show Super Chat Comment: Montri komenton de Super Chat
   Scroll to Bottom: Rulumi al malsupro
@@ -860,8 +838,6 @@ Actual size: Fakta grandeco
 Profile:
   Select All: Elekti ĉiujn
   Profile Settings: Profilo
-  Toggle Profile List: Baskuli profiloliston
-  Profile Select: Elekti profilon
   Profile Filter: Filtrado de profiloj
   All Channels: Ĉiuj kanaloj
   Profile Manager: Profiloadministrilo
@@ -885,7 +861,6 @@ Profile:
   Your default profile has been set to {profile}: Via defaŭlta profilo estis difinita kiel {profile}
   Removed {profile} from your profiles: Forigis {profile} el viaj profiloj
   Your default profile has been changed to your primary profile: Via defaŭlta profilo estis ŝanĝita al via ĉefa profilo
-  '{profile} is now the active profile': '{profile} nun estas la aktiva profilo'
   Subscription List: Abonolisto
   Other Channels: Aliaj kanaloj
   '{number} selected': '{number} elektita(j)'
@@ -898,7 +873,6 @@ Profile:
   Are you sure you want to delete the selected channels?  This will not delete the channel from any other profile.: Ĉi vi certas, ke vi volas forigi la elektitajn kanalojn?  Tio ĉi ne forigas kanalon el iu ajn alia profilo.
   Close Profile Dropdown: Fermi profilan falmenuon
   Open Profile Dropdown: Malfermi profilan falmenuon
-  Go To Profile Manager: Iri al profiloadministrilo
 KeyboardShortcutPrompt:
   Zoom In: Zomi
   Zoom Out: Malzomi
@@ -1011,9 +985,6 @@ Share:
   Open Link: Malfermi ligilon
   Copy Embed: Kopii enkorpan
   Open Embed: Malfermi enkorpan
-  Invidious URL copied to clipboard: URL de Invidious kopiita al la tondujo
-  Invidious Embed URL copied to clipboard: Enkorpa URL de Invidious kopiita al la tondujo
-  Invidious Channel URL copied to clipboard: URL de kanalo de Invidious kopiita al la tondujo
   YouTube URL copied to clipboard: URL de YouTube kopiita al la tondujo
   YouTube Embed URL copied to clipboard: Enkorpa URL de YouTube kopiita al la tondujo
   YouTube Channel URL copied to clipboard: URL de kanalo de YouTube kopiita al la tondujo
@@ -1052,17 +1023,13 @@ Description:
   Collapse Description: Montri malpli
 Tooltips:
   General Settings:
-    Preferred API Backend: Elektu la internan API ke FreeTube uzas por akiri datumojn. La loka API estas integrita elĉerpilo. La API de Invidious bezonas Invidious-servilon al kiu konektiĝi.
-    Fallback to Non-Preferred Backend on Failure: Kiam via prefera API havas problemon, FreeTube aŭtomate klopodos uzi la nepreferitan API kiel retropaŝo kiam ŝaltita.
     Thumbnail Preference: Ĉiuj bildetoj en FreeTube estos anstataŭigitaj de bildo de la videaĵo, nebuligitaj, aŭ kaŝitaj anstataŭ la defaŭltaj bildetoj.
-    Invidious Instance: La Invidious-servilo al kiu FreeTube konektiĝos por API-vokoj. Ŝanĝoj al tiu ĉi agordo nur afektas la aktualan fenestron, krom se vi difinas tiun ĉi servilon kiel la defaŭlta.
     Region for Trending: La regiono de tendencoj permesas al vi elekti la landon kies plej popularaj videaĵoj estos montrataj.
     External Link Handling: |
       Elektu la defaŭltan agon kiam ligilo kiu ne malfermeblas per FreeTube estas alklakita.
       Defaŭlte, FreeTube malfermos la alklakitan ligilon per via defaŭlta retumilo.
     Open Deep Links In New Window: URL-oj donataj al FreeTube, ekzemple de retumilaj etendaĵoj de alidirekto aŭ de komandliniaj argumentoj, estos malfermitaj en nova fenestro.
   Player Settings:
-    Proxy Videos Through Invidious: Konektiĝos al Invidious por servi videaĵojn anstataŭ konektiĝi rekte al YouTube.
     Default Media Format: Difinas la videaĵoformojn uzatajn por la ludado. DASH-aj formoj ofertas pli altajn kvalitojn. Heredaĵaj formoj estas limigitaj al 360p maksimume sed uzas malpli da kapacito. Aŭdiaj formoj nur enhavas sonon.
     Scroll Playback Rate Over Video Player: Kiam la kursoro estas sur la videaĵo, ade premu la stirklavon (komandklavon sur Mac) kaj rulumi supre aŭ malsupre por regi la ludrapidon. Ade premu la stirklavon (komandklavon sur Mac) kaj alklaku por tuje reveni al la defaŭlta ludrapido (1x krom se tio estis ŝanĝita en la agordoj).
     Skip by Scrolling Over Video Player: Rulumi por salti tra la videaĵo, kiel MPV.
@@ -1088,9 +1055,6 @@ Tooltips:
     UseDeArrowTitles: Anstataŭigi titolojn de videaĵoj per titoloj provizitaj de uzantoj de DeArrow.
     UseDeArrowThumbnails: Anstataŭigi videaĵajn bildetojn per bildetoj de DeArrow.
 Local API Error (Click to copy): Eraro de loka API (alklaku por kopii)
-Invidious API Error (Click to copy): Eraro de API de Invidious (alklaku por kopii)
-Falling back to Invidious API: Retropaŝo al la API de Invidious
-Falling back to Local API: Retropaŝo al la loka API
 This video is unavailable because of missing formats. This can happen due to country unavailability.: Tiu ĉi videaĵo ne disponeblas pro mankantaj videaĵoformoj. Tio ĉi povas okazi pro blokado de specifaj landoj.
 Unknown YouTube url type, cannot be opened in app: Nerekonata tipo de URL de YouTube. Ne malfermeblas per la aplikaĵo
 Loop is now disabled: Ripetado nun estas malŝaltita
@@ -1103,8 +1067,6 @@ Playing Previous Video: Ludado de la malsekva videaĵo
 Playing Next Video Interval: Tuja ludado de la sekva videaĵo. Alklaku por nuligi. | Ludado de la sekva videaĵo en {nextVideoInterval} sekundo. Alklaku por nuligi. | Ludado de la sekva videaĵo en {nextVideoInterval} sekundoj. Alklaku por nuligi.
 Canceled next video autoplay: Nuligis aŭtomatan ludadon de la sekva videaĵo
 Autoplay Interruption Timer: Aŭtomata ludado nuligita pro {autoplayInterruptionIntervalHours} horoj de malaktiveco
-Default Invidious instance has been set to {instance}: La defaŭlta Invidious-servilo estis difinita kiel {instance}
-Default Invidious instance has been cleared: La defaŭlta Invidious-servilo estis viŝita
 'The playlist has ended. Enable loop to continue playing': La ludlisto finiĝis.  Ŝaltu la ripetadon por ade ludi
 Age Restricted:
   This channel is age restricted: Tiu ĉi kanalo estas limigita de aĝo

@@ -85,7 +85,6 @@ Trending:
   Trending: 'Tendències'
   Gaming: Jocs
   Trending Tabs: Pestanyes de tendència
-Most Popular: 'Més populars'
 Playlists: 'Llistes de reproducció'
 User Playlists:
   Your Playlists: 'Les teves llistes de reproducció'
@@ -104,14 +103,9 @@ Settings:
   General Settings:
     General Settings: 'Paràmetres generals'
     Check for Updates: 'Comprovar si hi ha actualitzacions'
-    Fallback to Non-Preferred Backend on Failure: 'Torna al motor per defecte en cas d''error'
     Enable Search Suggestions: 'Habilitar els suggeriments de cerca'
     Default Landing Page: 'Pàgina d''aterratge per defecte'
     Locale Preference: 'Preferència de configuració regional'
-    Preferred API Backend:
-      Preferred API Backend: 'Motor de l''API preferit'
-      Local API: 'API local'
-      Invidious API: 'API d''Invidious'
     Video View Type:
       Video View Type: 'Tipus de vista de vídeo'
       Grid: 'Quadrícula'
@@ -124,19 +118,12 @@ Settings:
       End: 'Final'
     Region for Trending: 'Regió per a les tendències'
         #! List countries
-    View all Invidious instance information: Mostra tota la informació de la instància Invidious
     System Default: Per defecte del sistema
-    Clear Default Instance: Esborra la instància per defecte
-    Current Invidious Instance: Instància actual d'Invidious
-    The currently set default instance is {instance}: La instància per defecte establerta actualment és {instance}
-    No default instance has been set: No s'ha definit cap instància per defecte
     External Link Handling:
       Open Link: Obre l'enllaç
       External Link Handling: Gestió d'enllaços externs
       Ask Before Opening Link: Pregunta abans d'obrir l'enllaç
       No Action: Sense acció
-    Current instance will be randomized on startup: La instància actual es farà aleatòriament a l'inici
-    Set Current Instance as Default: Defineix l'actual com a instància per defecte
   Theme Settings:
     Theme Settings: 'Paràmetres del tema'
     Match Top Bar with Main Color: 'Fer coincidir la barra superior amb el color principal'
@@ -182,7 +169,6 @@ Settings:
     Play Next Video: 'Reprodueix el vídeo següent'
     Turn on Subtitles by Default: 'Activa els subtítols per defecte'
     Autoplay Videos: 'Reprodueix automàticament els vídeos'
-    Proxy Videos Through Invidious: 'Fes servir Invidious com a intermediari per baixar els vídeos'
     Autoplay Playlists: 'Reprodueix automàticament les llistes de reproducció'
     Enable Theatre Mode by Default: 'Activa el mode teatre per defecte'
     Default Volume: 'Volum per defecte'
@@ -290,7 +276,6 @@ Settings:
     Hide Channel Subscribers: Amaga les subscripcions del canal
     Hide Comment Likes: Amaga els "M'agrada" dels comentaris
     Distraction Free Settings: Configuració del mode sense distraccions
-    Hide Popular Videos: Amaga els vídeos populars
     Hide Videos on Watch: 'Oculta els vídeos visualitzats'
 
 About:
@@ -316,7 +301,6 @@ About:
   GitHub releases: Llançaments del GitHub
   FreeTube Wiki: FreeTube Wiki
 Profile:
-  Profile Select: 'Selecciona perfil'
   All Channels: 'Tots els canals'
   Profile Manager: 'Gestor de perfils'
   Create New Profile: 'Crea un Nou Perfil'
@@ -336,7 +320,6 @@ Profile:
   Your default profile has been set to {profile}: 'El vostre perfil predeterminat s''ha establert a {profile}'
   Removed {profile} from your profiles: 'S''ha eliminat {profile} dels teus perfils'
   Your default profile has been changed to your primary profile: 'El perfil per defecte s''ha canviat al perfil principal'
-  '{profile} is now the active profile': '{profile} és ara el perfil actiu'
   Subscription List: 'Llista de subscripcions'
   Other Channels: 'Altres Canals'
   '{number} selected': '{number} seleccionat'
@@ -385,8 +368,6 @@ Video:
   Copy YouTube Link: 'Copia Enllaç de YouTube'
   Open YouTube Embedded Player: 'Obri Reproductor de YouTube Incrustat'
   Copy YouTube Embedded Player Link: 'Copia l''enllaç del reproductor de YouTube incrustat'
-  Open in Invidious: 'Obra a Invidious'
-  Copy Invidious Link: 'Copia l''enllaç d''Invidious'
   Views: 'Visualitzacions'
   Loop Playlist: 'Llista de reproducció en bucle'
   Shuffle Playlist: 'Llista de reproducció en aleatori'
@@ -399,10 +380,7 @@ Video:
   Live: 'Directe'
   Live Now: 'Ara en directe'
   Live Chat: 'Xat en directe'
-  Enable Live Chat: 'Activa el xat en directe'
-  Live Chat is currently not supported in this build.: 'No s’admet el xat en directe en aquesta construcció.'
   Live chat is enabled. Chat messages will appear here once sent.: 'El Xat En Directe està activat. Els missatges del Xat apareixeran ací una vegada s''envien.'
-  'Live Chat is currently not supported with the Invidious API. A direct connection to YouTube is required.': 'El xat en directe no està actualment suportat per l''API d''Invidious.  Es requereix una connexió directa a YouTube.'
   Published on: 'Publicat el'
 #& Videos
   Started streaming on: Retransmissió iniciada el
@@ -427,8 +405,6 @@ Video:
   Video has been removed from your saved list: S'ha suprimit el vídeo de la llista desada
   Open Channel in YouTube: Obri Canal a YouTube
   Copy YouTube Channel Link: Copia l'enllaç del canal de YouTube
-  Open Channel in Invidious: Obra el canal a Invidious
-  Copy Invidious Channel Link: Copia l'enllaç del canal d'Invidious
   Starting soon, please refresh the page to check again: Començant prompte, si us plau recàrrega la pàgina per comprovar-ho de nou
   Streamed on: Retransmès en directe el
 #& Playlists
@@ -456,11 +432,8 @@ Share:
   Copy Embed: 'Copia Incrustat'
   Open Embed: 'Obri Incrustat'
   # On Click
-  Invidious URL copied to clipboard: 'S''ha copiat l''URL d''Invidious al porta-retalls'
-  Invidious Embed URL copied to clipboard: 'S''ha copiat l''URL d''incrustació d''Invidious al porta-retalls'
   YouTube URL copied to clipboard: 'URL de YouTube copiada al porta-retalls'
   YouTube Embed URL copied to clipboard: 'URL d''Incrustació de YouTube copiada al porta-retalls'
-  Invidious Channel URL copied to clipboard: S'ha copiat l'URL del canal d'Invidious al porta-retalls
 Yes: 'Sí'
 No: 'No'
 More: Més
@@ -474,8 +447,6 @@ Channels:
   Search bar placeholder: Cerca canals
   Channels: Canals
   Title: Llista de canals
-Falling back to Invidious API: Recorrent a l'API d'Invidious
-Invidious API Error (Click to copy): S'ha produït un error en l'API d'Invidious (feu clic per copiar-lo)
 Moments Ago: fa un moment
 Search Listing:
   Label:

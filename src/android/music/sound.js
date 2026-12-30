@@ -6,11 +6,9 @@
 import shaka from 'shaka-player'
 import { computed, markRaw } from 'vue'
 
-import store from '../../renderer/store/index'
-import { convertInvidiousToLocalFormat, generateInvidiousDashManifestLocally, invidiousGetVideoInformation } from '../../renderer/helpers/api/invidious'
 import { isRefused } from '../../renderer/helpers/api/kept-session'
 import { getLocalVideoInfo } from '../../renderer/helpers/api/local'
-import { getSabrData, getSabrFormats, hasSabr } from '../../renderer/helpers/player/sabr-start'
+import { getSabrData, getSabrFormats, hasAddresses, hasSabr } from '../../renderer/helpers/player/sabr-start'
 import { buildFormatId, createMediaSegmentIndex, MANIFEST_TYPE_SABR } from '../../renderer/helpers/player/SabrManifestParser'
 import { createSabrSession, requestEarly, setupSabrScheme } from '../../renderer/helpers/player/SabrSchemePlugin'
 import { loudnessGain, setGain } from '../../renderer/helpers/player/sound'
@@ -53,19 +51,12 @@ async function loadSound(id) {
   const saved = getSaved('song', id)
   if (saved) { return { uri: manifestOf(saved), type: 'application/dash+xml', loudness: saved.loudness } }
 
-  if (store.getters.getBackendPreference === 'invidious') {
-    const { adaptiveFormats } = await invidiousGetVideoInformation(id)
-    const all = adaptiveFormats.map(format => convertInvidiousToLocalFormat({ ...format, bitrate: parseInt(format.bitrate) }))
-    const formats = all.filter(format => format.mime_type.startsWith('audio/'))
-    return {
-      uri: `data:application/dash+xml;charset=UTF-8,${encodeURIComponent(await generateInvidiousDashManifestLocally(formats))}`,
-      type: 'application/dash+xml',
-      source: { info: { streaming_data: { adaptive_formats: all } } }
-    }
-  }
-
   const { info, poToken, clientInfo } = await getLocalVideoInfo(id)
   const { status, reason } = info.playability_status
+  if (status === 'OK' && hasAddresses(info)) {
+    const list = await info.toDash({ format_filter: format => format.has_video })
+    return { uri: `data:application/dash+xml;charset=UTF-8,${encodeURIComponent(list)}`, type: 'application/dash+xml', source: { info } }
+  }
   if (status !== 'OK' || !hasSabr(info)) { throw new SongError(reason ?? status, isRefused(info.playability_status)) }
 
   const { duration, formats } = getSabrFormats(info)

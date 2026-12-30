@@ -140,7 +140,7 @@ it can be safely elided. This looks quite pleasant on this theme. */
 
 /* stylelint-disable no-descending-specificity */
 
-/* Dark theme Youtube and Invidious logo styling (in FtShareButton) */
+/* Dark theme YouTube logo styling (in FtShareButton) */
 .system[data-system-theme*='dark'],
 .dark,
 .dracula,
@@ -156,10 +156,6 @@ it can be safely elided. This looks quite pleasant on this theme. */
 .valyrian {
   --primary-shadow-color: rgb(0 0 0 / 75%);
 
-  .invidiousLogo {
-    background-image: url('./assets/img/invidious-logo-dark.svg');
-  }
-
   .youtubeLogo {
     filter: brightness(0.868);
   }
@@ -167,10 +163,6 @@ it can be safely elided. This looks quite pleasant on this theme. */
 
 .black .youtubeLogo {
   filter: brightness(0.933);
-}
-
-.black .invidiousLogo {
-  background-image: url('./assets/img/invidious-logo-dark.svg');
 }
 
 
@@ -187,11 +179,7 @@ it can be safely elided. This looks quite pleasant on this theme. */
   --primary-shadow-color: rgb(255 255 255 / 75%);
 }
 
-/* Light theme Youtube and Invidious logo styling (in FtShareButton) */
-.invidiousLogo {
-  background-image: url('./assets/img/invidious-logo-light.svg');
-}
-
+/* Light theme YouTube logo styling (in FtShareButton) */
 .youtubeLogo {
   filter: invert(0.87);
 }

@@ -49,13 +49,6 @@
   font-size: 100px;
 }
 
-.enableLiveChat {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-}
-
 .superChatComments {
   inline-size: 100%;
   block-size: 50px;

@@ -89,7 +89,7 @@ window.ftElectron = {
 
 // What a phone has no use for: windows, the proxy, zoom, an external player, and the messages between windows
 for (const name of [
-  'enableProxy', 'disableProxy', 'setInvidiousAuthorization', 'clearInvidiousAuthorization', 'setZoomFactor', 'openInExternalPlayer',
+  'enableProxy', 'disableProxy', 'setZoomFactor', 'openInExternalPlayer',
   'handleOpenInExternalPlayerResult', 'handleChangeView', 'handleUpdateSearchInputText', 'handleSyncSettings', 'handleSyncHistory',
   'handleSyncSearchHistory', 'handleSyncProfiles', 'handleSyncPlaylists', 'handleSyncSubscriptionCache'
 ]) { window.ftElectron[name] = nothing }

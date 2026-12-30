@@ -5,8 +5,7 @@
  *   node tests/offline/android.mjs certificate   once, before the debug build: that build trusts it
  *   node tests/offline/android.mjs <serial of the emulator>
  *
- * The proxy is for the whole emulator, and is taken away at the end. The app's own settings must name the
- * Invidious server https://offline.test (see prepare() below, done through the debugger of WebView).
+ * The proxy is for the whole emulator, and is taken away at the end.
  * Needs `openssl` and `adb`. OFFLINE_SLOW and OFFLINE_UPDATE as in start.mjs.
  */
 import { execFileSync } from 'node:child_process'
@@ -18,7 +17,7 @@ import { fileURLToPath } from 'node:url'
 import { offlineServer } from './server.mjs'
 
 const PROXY_PORT = 8899
-const NAMES = ['youtube.com', '*.youtube.com', '*.googlevideo.com', '*.ytimg.com', '*.ggpht.com', '*.google.com', 'github.com', 'api.github.com', 'media.test', 'offline.test', '*.yandex.ru', 'api.browser.yandex.ru', '*.ajay.app']
+const NAMES = ['youtube.com', '*.youtube.com', '*.googlevideo.com', '*.ytimg.com', '*.ggpht.com', '*.google.com', 'github.com', 'api.github.com', 'media.test', '*.yandex.ru', 'api.browser.yandex.ru', '*.ajay.app']
 
 const file = (name) => fileURLToPath(new URL(name, import.meta.url))
 const folder = file('../../.tmp/offline/')

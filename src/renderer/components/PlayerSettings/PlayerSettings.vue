@@ -5,14 +5,6 @@
     <div class="switchColumnGrid">
       <div class="switchColumn">
         <FtToggleSwitch
-          :label="t('Settings.Player Settings.Proxy Videos Through Invidious')"
-          :compact="true"
-          :default-value="showProxyVideosAsDisabled ? false : proxyVideos"
-          :disabled="showProxyVideosAsDisabled"
-          :tooltip="t('Tooltips.Player Settings.Proxy Videos Through Invidious')"
-          @change="updateProxyVideos"
-        />
-        <FtToggleSwitch
           :label="t('Settings.Player Settings.Turn on Subtitles by Default')"
           :compact="true"
           :default-value="enableSubtitlesByDefault"
@@ -237,7 +229,7 @@
         />
       </FtFlexBox>
       <FtFlexBox
-        v-if="USING_ELECTRON && screenshotMode === 'default_folder'"
+        v-if="screenshotMode === 'default_folder'"
       >
         <p class="screenshotLabel">
           {{ t('Settings.Player Settings.Screenshot.Folder Label') }}
@@ -298,23 +290,6 @@ import FtTooltip from '../FtTooltip/FtTooltip.vue'
 import store from '../../store/index'
 
 const { t } = useI18n()
-
-/** @type {boolean} */
-const USING_ELECTRON = process.env.IS_ELECTRON
-
-/** @type {import('vue').ComputedRef<boolean>} */
-const proxyVideos = computed(() => store.getters.getProxyVideos)
-
-const showProxyVideosAsDisabled = computed(() => {
-  return store.getters.getBackendPreference !== 'invidious' && !store.getters.getBackendFallback
-})
-
-/**
- * @param {boolean} value
- */
-function updateProxyVideos(value) {
-  store.dispatch('updateProxyVideos', value)
-}
 
 /** @type {import('vue').ComputedRef<boolean>} */
 const enableSubtitlesByDefault = computed(() => store.getters.getEnableSubtitlesByDefault)
@@ -453,8 +428,7 @@ const defaultViewingMode = computed(() => {
   /** @type {'default' | 'theatre' | 'fullwindow' | 'fullscreen' | 'pip' | 'external_player'} */
   const defaultViewingMode = store.getters.getDefaultViewingMode
 
-  if ((defaultViewingMode === 'external_player' && (!process.env.IS_ELECTRON || externalPlayer.value === '')) ||
-    (!process.env.IS_ELECTRON && (defaultViewingMode === 'fullscreen' || defaultViewingMode === 'pip'))) {
+  if (defaultViewingMode === 'external_player' && externalPlayer.value === '') {
     return 'default'
   }
 
@@ -468,16 +442,12 @@ const viewingModeNames = computed(() => {
     t('Video.Player.Full Window'),
     t('Settings.Player Settings.Default Viewing Mode.Full Window (Always On)'),
 
-    ...process.env.IS_ELECTRON
-      ? [
-          t('Settings.Player Settings.Default Viewing Mode.Full Screen'),
-          t('Settings.Player Settings.Default Viewing Mode.Full Screen (Always On)'),
-          t('Settings.Player Settings.Default Viewing Mode.Picture in Picture')
-        ]
-      : []
+    t('Settings.Player Settings.Default Viewing Mode.Full Screen'),
+    t('Settings.Player Settings.Default Viewing Mode.Full Screen (Always On)'),
+    t('Settings.Player Settings.Default Viewing Mode.Picture in Picture')
   ]
 
-  if (process.env.IS_ELECTRON && externalPlayer.value !== '') {
+  if (externalPlayer.value !== '') {
     viewingModeNames.push(
       t('Settings.Player Settings.Default Viewing Mode.External Player', { externalPlayerName: externalPlayer.value })
     )
@@ -493,16 +463,12 @@ const viewingModeValues = computed(() => {
     'fullwindow',
     'fullwindow_always_on',
 
-    ...process.env.IS_ELECTRON
-      ? [
-          'fullscreen',
-          'fullscreen_always_on',
-          'pip',
-        ]
-      : []
+    'fullscreen',
+    'fullscreen_always_on',
+    'pip',
   ]
 
-  if (process.env.IS_ELECTRON && externalPlayer.value !== '') {
+  if (externalPlayer.value !== '') {
     viewingModeValues.push('external_player')
   }
 
@@ -672,12 +638,12 @@ async function handleUpdateScreenshotFormat(format) {
 
 const screenshotModeNames = computed(() => [
   t('Settings.Player Settings.Screenshot.Modes.Ask Path'),
-  ...process.env.IS_ELECTRON ? [t('Settings.Player Settings.Screenshot.Modes.Save To Folder')] : [],
+  t('Settings.Player Settings.Screenshot.Modes.Save To Folder'),
   t('Settings.Player Settings.Screenshot.Modes.Clipboard'),
 ])
 const screenshotModeValues = computed(() => [
   'prompt_folder',
-  ...process.env.IS_ELECTRON ? ['default_folder'] : [],
+  'default_folder',
   'clipboard'
 ])
 
@@ -705,10 +671,7 @@ function updateScreenshotQuality(value) {
 const screenshotFolder = computed(() => store.getters.getScreenshotFolderPath)
 
 function chooseScreenshotFolder() {
-  // only use with electron
-  if (process.env.IS_ELECTRON) {
-    window.ftElectron.chooseDefaultFolder()
-  }
+  window.ftElectron.chooseDefaultFolder()
 }
 
 /** @type {import('vue').ComputedRef<string>} */

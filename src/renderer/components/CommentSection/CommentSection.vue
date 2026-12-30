@@ -33,7 +33,7 @@
       {{ $t("Comments.Click to View Comments") }}
     </h4>
     <Teleport
-      v-if="commentData.length > 0 && !isLoading && showComments && showSortBy"
+      v-if="commentData.length > 0 && !isLoading && showComments"
       defer
       to=".shortsPanel .headerActions"
       :disabled="!inPanel"
@@ -75,8 +75,6 @@
         :channel-name="channelName"
         :channel-thumbnail="channelThumbnail"
         :autoload-this-reply-level="false"
-        :can-fallback-to-invidious="canFallbackToInvidious"
-        :get-invidious-comment-replies="getInvidiousCommentReplies"
         :video-id="isPostComments ? '' : id"
         @delete="removeComment(comment)"
         @timestamp-event="onTimestamp"
@@ -148,12 +146,6 @@ import store from '../../store/index'
 
 import { copyToClipboard, showToast } from '../../helpers/utils'
 import { getLocalCommunityPostComments, getLocalComments, parseLocalComment, parseLocalSubscriberCount } from '../../helpers/api/local'
-import {
-  getInvidiousCommunityPostCommentReplies,
-  getInvidiousCommunityPostComments,
-  invidiousGetCommentReplies,
-  invidiousGetComments
-} from '../../helpers/api/invidious'
 
 const { t } = useI18n()
 
@@ -181,10 +173,6 @@ const props = defineProps({
   postAuthorId: {
     type: String,
     default: null
-  },
-  showSortBy: {
-    type: Boolean,
-    default: true,
   },
   count: {
     type: String,
@@ -216,21 +204,6 @@ const commentData = shallowRef([])
 
 /** @type {import('youtubei.js').YT.Comments | undefined} */
 let localCommentsInstance
-
-/** @type {import('vue').ComputedRef<'local' | 'invidious'>} */
-const backendPreference = computed(() => {
-  return store.getters.getBackendPreference
-})
-
-/** @type {import('vue').ComputedRef<boolean>} */
-const backendFallback = computed(() => {
-  return store.getters.getBackendFallback
-})
-
-/** @type {import('vue').ComputedRef<boolean>} */
-const canFallbackToInvidious = computed(() => {
-  return backendFallback.value && backendPreference.value === 'local'
-})
 
 /** @type {import('vue').ComputedRef<boolean>} */
 const generalAutoLoadMorePaginatedItemsEnabled = computed(() => {
@@ -309,15 +282,7 @@ function getCommentData() {
   isLoading.value = true
   areCommentsDisabled.value = false
 
-  if (!process.env.SUPPORTS_LOCAL_API || backendPreference.value === 'invidious') {
-    if (!props.isPostComments) {
-      getCommentDataInvidious()
-    } else {
-      getPostCommentsInvidious()
-    }
-  } else {
-    getCommentDataLocal()
-  }
+  getCommentDataLocal()
 }
 
 async function getMoreComments() {
@@ -328,15 +293,7 @@ async function getMoreComments() {
 
     isMoreCommentsLoading.value = true
 
-    if (!process.env.SUPPORTS_LOCAL_API || backendPreference.value === 'invidious') {
-      if (!props.isPostComments) {
-        await getCommentDataInvidious()
-      } else {
-        await getPostCommentsInvidious()
-      }
-    } else {
-      await getCommentDataLocal(true)
-    }
+    await getCommentDataLocal(true)
 
     isMoreCommentsLoading.value = false
   }
@@ -401,116 +358,6 @@ async function getCommentDataLocal(more = false) {
     showToast(`${errorMessage}: ${err}`, 10000, () => {
       copyToClipboard(err)
     })
-    if (backendFallback.value && backendPreference.value === 'local') {
-      localCommentsInstance = undefined
-      showToast(t('Falling back to Invidious API'))
-      if (props.isPostComments) {
-        await getPostCommentsInvidious()
-      } else {
-        await getCommentDataInvidious()
-      }
-    } else {
-      isLoading.value = false
-    }
-  }
-}
-
-async function getCommentDataInvidious() {
-  try {
-    const { response, commentData: comments } = await invidiousGetComments({
-      id: props.id,
-      nextPageToken: nextPageToken.value,
-      sortNewest: sortNewest.value
-    })
-
-    commentData.value = commentData.value.concat(comments)
-    nextPageToken.value = response.continuation
-    isLoading.value = false
-    showComments.value = true
-  } catch (err) {
-    // region No comment detection
-    // No comment related info when video info requested earlier in parent component
-    if (err.message.includes('Comments not found')) {
-      // For videos without any comment (comment disabled?)
-      // e.g. https://youtu.be/8NBSwDEf8a8
-      commentData.value = []
-      nextPageToken.value = null
-      isLoading.value = false
-      showComments.value = true
-      areCommentsDisabled.value = true
-      return
-    }
-    // endregion No comment detection
-
-    console.error(err)
-    const errorMessage = t('Invidious API Error (Click to copy)')
-    showToast(`${errorMessage}: ${err}`, 10000, () => {
-      copyToClipboard(err)
-    })
-
-    if (process.env.SUPPORTS_LOCAL_API && backendFallback.value && backendPreference.value === 'invidious') {
-      showToast(t('Falling back to Local API'))
-      await getCommentDataLocal()
-    } else {
-      isLoading.value = false
-    }
-  }
-}
-
-async function getPostCommentsInvidious() {
-  try {
-    const fetchComments = nextPageToken.value == null
-      ? getInvidiousCommunityPostComments({ postId: props.id, authorId: props.postAuthorId })
-      : getInvidiousCommunityPostCommentReplies({ postId: props.id, replyToken: nextPageToken.value, authorId: props.postAuthorId })
-
-    const { response, commentData: comments, continuation } = await fetchComments
-
-    commentData.value = commentData.value.concat(comments)
-    nextPageToken.value = response?.continuation ?? continuation
-    isLoading.value = false
-    showComments.value = true
-  } catch (err) {
-    if (err.message.includes('Comments not found')) {
-      commentData.value = []
-      nextPageToken.value = null
-      isLoading.value = false
-      showComments.value = true
-      areCommentsDisabled.value = true
-      return
-    }
-
-    console.error(err)
-    const errorMessage = t('Invidious API Error (Click to copy)')
-    showToast(`${errorMessage}: ${err}`, 10000, () => {
-      copyToClipboard(err)
-    })
-
-    if (process.env.SUPPORTS_LOCAL_API && backendFallback.value && backendPreference.value === 'invidious') {
-      showToast(t('Falling back to Local API'))
-      await getCommentDataLocal()
-    } else {
-      isLoading.value = false
-    }
-  }
-}
-
-/**
- * Pure function for use inside FtComment
- * @param {string} replyToken
- */
-async function getInvidiousCommentReplies(replyToken) {
-  try {
-    return !props.isPostComments
-      ? await invidiousGetCommentReplies({ id: props.id, replyToken })
-      : await getInvidiousCommunityPostCommentReplies({ postId: props.id, replyToken, authorId: props.postAuthorId })
-  } catch (error) {
-    console.error(error)
-    const errorMessage = t('Invidious API Error (Click to copy)')
-    showToast(`${errorMessage}: ${error}`, 10000, () => {
-      copyToClipboard(error)
-    })
-    return null
-  } finally {
     isLoading.value = false
   }
 }

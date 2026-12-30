@@ -24,7 +24,6 @@ import {
   getRelativeTimeFromDate,
   showToast
 } from '../helpers/utils'
-import { getInvidiousChannelLive, invidiousFetch } from '../helpers/api/invidious'
 import { getLocalChannelLiveStreams } from '../helpers/api/local'
 import { parseYouTubeRSSFeed, updateVideoListAfterProcessing } from '../helpers/subscriptions'
 
@@ -38,15 +37,6 @@ const attemptedFetch = ref(false)
 const lastRemoteRefreshSuccessTimestamp = ref(null)
 
 let alreadyLoadedRemotely = false
-
-/** @type {import('vue').ComputedRef<'local' | 'invidious'>} */
-const backendPreference = computed(() => store.getters.getBackendPreference)
-
-/** @type {import('vue').ComputedRef<'local' | 'invidious'>} */
-const backendFallback = computed(() => store.getters.getBackendFallback)
-
-/** @type {import('vue').ComputedRef<string>} */
-const currentInvidiousInstanceUrl = computed(() => store.getters.getCurrentInvidiousInstanceUrl)
 
 /** @type {import('vue').ComputedRef<boolean>} */
 const subscriptionCacheReady = computed(() => store.getters.getSubscriptionCacheReady)
@@ -198,18 +188,10 @@ async function loadVideosForSubscriptionsFromRemote() {
   const processChannel = async (channel) => {
     let videos, name, thumbnailUrl
 
-    if (!process.env.SUPPORTS_LOCAL_API || backendPreference.value === 'invidious') {
-      if (useRss) {
-        ({ videos, name, thumbnailUrl } = await getChannelLiveInvidiousRSS(channel))
-      } else {
-        ({ videos, name, thumbnailUrl } = await getChannelLiveInvidious(channel))
-      }
+    if (useRss) {
+      ({ videos, name, thumbnailUrl } = await getChannelLiveLocalRSS(channel))
     } else {
-      if (useRss) {
-        ({ videos, name, thumbnailUrl } = await getChannelLiveLocalRSS(channel))
-      } else {
-        ({ videos, name, thumbnailUrl } = await getChannelLiveLocal(channel))
-      }
+      ({ videos, name, thumbnailUrl } = await getChannelLiveLocal(channel))
     }
 
     channelCount++
@@ -282,17 +264,6 @@ async function getChannelLiveLocal(channel, failedAttempts = 0) {
     switch (failedAttempts) {
       case 0:
         return await getChannelLiveLocalRSS(channel, failedAttempts + 1)
-      case 1:
-        if (backendFallback.value) {
-          showToast(t('Falling back to Invidious API'))
-          return await getChannelLiveInvidious(channel, failedAttempts + 1)
-        } else {
-          return {
-            videos: []
-          }
-        }
-      case 2:
-        return await getChannelLiveLocalRSS(channel, failedAttempts + 1)
       default:
         return {
           videos: []
@@ -342,114 +313,6 @@ async function getChannelLiveLocalRSS(channel, failedAttempts = 0) {
     switch (failedAttempts) {
       case 0:
         return await getChannelLiveLocal(channel, failedAttempts + 1)
-      case 1:
-        if (backendFallback.value) {
-          showToast(t('Falling back to Invidious API'))
-          return await getChannelLiveInvidiousRSS(channel, failedAttempts + 1)
-        } else {
-          return {
-            videos: []
-          }
-        }
-      case 2:
-        return await getChannelLiveLocal(channel, failedAttempts + 1)
-      default:
-        return {
-          videos: []
-        }
-    }
-  }
-}
-
-async function getChannelLiveInvidious(channel, failedAttempts = 0) {
-  try {
-    const result = await getInvidiousChannelLive(channel.id)
-
-    let name
-
-    if (result.videos.length > 0) {
-      name = result.videos.find(video => video.type === 'video' && video.author).author
-    }
-
-    return {
-      name,
-      videos: result.videos
-    }
-  } catch (err) {
-    console.error(err)
-    const errorMessage = t('Invidious API Error (Click to copy)')
-    showToast(`${errorMessage}: ${err}`, 10000, () => {
-      copyToClipboard(err)
-    })
-
-    switch (failedAttempts) {
-      case 0:
-        return await getChannelLiveInvidiousRSS(channel, failedAttempts + 1)
-      case 1:
-        if (process.env.SUPPORTS_LOCAL_API && backendFallback.value) {
-          showToast(t('Falling back to Local API'))
-          return await getChannelLiveLocal(channel, failedAttempts + 1)
-        } else {
-          return {
-            videos: []
-          }
-        }
-      case 2:
-        return await getChannelLiveInvidiousRSS(channel, failedAttempts + 1)
-      default:
-        return {
-          videos: []
-        }
-    }
-  }
-}
-
-async function getChannelLiveInvidiousRSS(channel, failedAttempts = 0) {
-  const playlistId = getChannelPlaylistId(channel.id, 'live', 'newest')
-  const feedUrl = `${currentInvidiousInstanceUrl.value}/feed/playlist/${playlistId}`
-
-  try {
-    const response = await invidiousFetch(feedUrl)
-
-    if (response.status === 404) {
-      // playlists don't exist if the channel was terminated but also if it doesn't have the tab,
-      // so we need to check the channel feed too before deciding it errored, as that only 404s if the channel was terminated
-
-      const response2 = await fetch(`${currentInvidiousInstanceUrl.value}/feed/channel/${channel.id}`, {
-        method: 'GET'
-      })
-
-      if (response2.status === 404) {
-        errorChannels.value.push(channel)
-      }
-
-      return {
-        videos: []
-      }
-    }
-
-    return await parseYouTubeRSSFeed(await response.text(), channel.id)
-  } catch (error) {
-    console.error(error)
-    const errorMessage = t('Invidious API Error (Click to copy)')
-    showToast(`${errorMessage}: ${error}`, 10000, () => {
-      copyToClipboard(error)
-    })
-
-    switch (failedAttempts) {
-      case 0:
-        return await getChannelLiveInvidious(channel, failedAttempts + 1)
-      case 1:
-        if (process.env.SUPPORTS_LOCAL_API && backendFallback.value) {
-          showToast(t('Falling back to Local API'))
-          return await getChannelLiveLocalRSS(channel, failedAttempts + 1)
-        } else {
-          return {
-            videos: []
-          }
-        }
-      case 2:
-        return await getChannelLiveInvidious(channel, failedAttempts + 1)
       default:
         return {
           videos: []

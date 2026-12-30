@@ -244,9 +244,7 @@ const showResult = computed(() => {
     if (hideUpcomingPremieres.value &&
         // Observed for premieres in Local API Channels.
         (props.data.premiereDate != null ||
-          // Invidious API
-          // `premiereTimestamp` only available on premiered videos
-          // https://docs.invidious.io/api/common_types/#videoobject
+          // Kept for videos cached by an older version
           props.data.premiereTimestamp != null ||
           // viewCount is our only method of detecting premieres in RSS
           // data without sending an additional request.
@@ -278,8 +276,7 @@ const showResult = computed(() => {
       // Local API
       props.data.id,
       props.data.name,
-      // Invidious API
-      // https://docs.invidious.io/api/common_types/#channelobject
+      // Field names of data cached by an older version, and of videos
       props.data.author,
       props.data.authorId,
     ]
@@ -304,8 +301,7 @@ const showResult = computed(() => {
       // Local API
       props.data.channelId,
       props.data.channelName,
-      // Invidious API
-      // https://docs.invidious.io/api/common_types/#playlistobject
+      // Field names of data cached by an older version, and of videos
       props.data.author,
       props.data.authorId,
     ]

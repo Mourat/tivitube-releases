@@ -42,8 +42,6 @@ export function translateWindowTitle(title) {
       return i18n.global.t('Channels.Title')
     case 'Trending':
       return i18n.global.t('Trending.Trending')
-    case 'Most Popular':
-      return i18n.global.t('Most Popular')
     case 'Your Playlists':
       return i18n.global.t('User Playlists.Your Playlists')
     case 'History':

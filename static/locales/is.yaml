@@ -112,7 +112,6 @@ Trending:
   Trending Tabs: Vinsælir flipar
   Gaming: Leikir
   Sports: Íþróttir
-Most Popular: 'Vinsælast'
 Playlists: 'Spilunarlistar'
 User Playlists:
   Your Playlists: 'Spilunarlistarnir þínir'
@@ -217,14 +216,9 @@ Settings:
   General Settings:
     General Settings: 'Almennt'
     Check for Updates: 'Athuga með uppfærslur'
-    Fallback to Non-Preferred Backend on Failure: 'Nota varaleið um ekki-forgangsbakenda þegar villa kemur upp'
     Enable Search Suggestions: 'Virkja tillögur í leit'
     Default Landing Page: 'Sjálfgefin upphafssíða'
     Locale Preference: 'Umbeðin staðfærsla'
-    Preferred API Backend:
-      Preferred API Backend: 'Forgangsbakendi API-kerfisviðmóts'
-      Local API: 'Staðvært API-kerfisviðmót'
-      Invidious API: 'Invidious API-kerfisviðmót'
     Video View Type:
       Video View Type: 'Tegund myndskeiðsskoðunar'
       Grid: 'Reitir'
@@ -237,16 +231,9 @@ Settings:
       End: 'Endir'
       Hidden: Falið
       Blur: Móska
-    View all Invidious instance information: 'Skoða allar upplýsingar um Invidious-tilvik'
     Region for Trending: 'Landssvæði sem skal miða vinsældir við'
         #! List countries
     System Default: Sjálfgefið í kerfinu
-    Clear Default Instance: Hreinsa út sjálfgefið tilvik
-    Set Current Instance as Default: Stilla fyrirliggjandi tilvik sem sjálfgefið
-    Current instance will be randomized on startup: Fyrirliggjandi tilvik verður tilgreint af handahófi í ræsingu
-    No default instance has been set: Ekkert sjálfgefið tilvik hefur verið stillt
-    The currently set default instance is {instance}: 'Fyrirliggjandi sjálfgefna tilvikið er {instance}'
-    Current Invidious Instance: Fyrirliggjandi Invidious-tilvik
     External Link Handling:
       No Action: Ekkert gert
       Ask Before Opening Link: Spyrja áður en tengill er opnaður
@@ -381,7 +368,6 @@ Settings:
     Play Next Video: 'Spila sjálfkrafa myndskeið sem mælt er með'
     Turn on Subtitles by Default: 'Sjálfgefið virkja skjátexta'
     Autoplay Videos: 'Ræsa myndskeið sjálfkrafa'
-    Proxy Videos Through Invidious: 'Beina myndskeiðum í gegnum Invidious-milliþjón'
     Autoplay Playlists: 'Spila sjálfkrafa myndskeið í spilunarlista'
     Enable Theatre Mode by Default: 'Sjálfgefið virkja bíóham (theater mode)'
     Default Volume: 'Sjálfgefinn hljóðstyrkur'
@@ -478,7 +464,6 @@ Settings:
     Hide Comment Likes: 'Fela hve mörgum líkar athugasemdir'
     Hide Recommended Videos: 'Fela myndskeið sem mælt er með'
     Hide Trending Videos: 'Fela myndskeið í umræðunni'
-    Hide Popular Videos: 'Fela vinsæl myndskeið'
     Hide Playlists: 'Fela spilunarlista'
     Hide Live Chat: 'Fela spjall í beinni'
     Hide Active Subscriptions: 'Fela virkar áskriftir'
@@ -667,7 +652,6 @@ About:
   Please read the {roomRulesLink}: Þú ættir endilega að lesa {roomRulesLink}
   FreeTube is made possible by {creditsPageLink}: FreeTube er gert mögulegt af {creditsPageLink}
 Profile:
-  Profile Select: 'Val á notkunarsniði'
   Profile Filter: 'Sía notkunarsnið'
   All Channels: 'Allar rásir'
   Profile Manager: 'Sýsla með notkunarsnið'
@@ -688,7 +672,6 @@ Profile:
   Your default profile has been set to {profile}: 'Sjálfgefið notandasnið þitt hefur stillt sem {profile}'
   Removed {profile} from your profiles: 'Fjarlægði {profile} úr notkunarsniðunum þínum'
   Your default profile has been changed to your primary profile: 'Sjálfgefið notandasnið þitt hefur stillt á aðalnotkunarsniðið þitt'
-  '{profile} is now the active profile': '{profile} er núna virka notkunarsniðið'
   Subscription List: 'Áskriftalisti'
   Other Channels: 'Aðrar rásir'
   '{number} selected': '{number} valið'
@@ -702,13 +685,11 @@ Profile:
   Are you sure you want to delete the selected channels?  This will not delete the channel from any other profile.: 'Ertu viss um að þú viljir eyða völdu rásunum? Þetta mun ekki eyða rásunum úr öðrum notkunarsniðum.'
 #On Channel Page
   Profile Settings: Notkunarsnið
-  Toggle Profile List: Víxla lista með notkunarsniðum af/á
   Profile Name: Heiti notkunarsniðs
   Edit Profile Name: Breyta heiti notkunarsniðs
   Create Profile Name: Útbúa heiti á notkunarsnið
   Open Profile Dropdown: Opna fellivalmynd notkunarsniðs
   Close Profile Dropdown: Loka fellivalmynd notkunarsniðs
-  Go To Profile Manager: Fara í umsýslu notkunarsniða
 Channel:
   Subscribe: 'Gerast áskrifandi'
   Unsubscribe: 'Segja upp áskrift'
@@ -756,7 +737,6 @@ Channel:
     votes: '{votes} atkvæði'
     Video hidden by FreeTube: Myndskeið falið af FreeTube
     View Full Post: Skoða alla færsluna
-    Viewing Posts Only Supported By Invidious: Einungis er hægt að skoða innsendar færslur á Invidious. Farðu á samfélagsflipa rásar til að skoða efni þar án Invidious.
   Shorts:
     This channel does not currently have any shorts: Þessi rás er í augnablikinu ekki með neinar símamyndir
   Releases:
@@ -787,12 +767,8 @@ Video:
   Copy YouTube Link: 'Afrita YouTube-tengil'
   Open YouTube Embedded Player: 'Opna ívafinn YouTube-spilara'
   Copy YouTube Embedded Player Link: 'Afrita tengil á ívafinn YouTube-spilara'
-  Open in Invidious: 'Opna í Invidious'
-  Copy Invidious Link: 'Afrita Invidious-tengil'
   Open Channel in YouTube: 'Opna rás í YouTube'
   Copy YouTube Channel Link: 'Afrita tengil YouTube-rásar'
-  Open Channel in Invidious: 'Opna rás í Invidious'
-  Copy Invidious Channel Link: 'Afrita tengil Invidious-rásar'
   Views: 'Áhorf'
   Loop Playlist: 'Endurtaka spilunarlista endalaust'
   Shuffle Playlist: 'Stokka spilunarlista'
@@ -806,10 +782,7 @@ Video:
   Live: 'Beint'
   Live Now: 'Í beinni útsendingu núna'
   Live Chat: 'Spjall í beinni'
-  Enable Live Chat: 'Virkja spjall í beinni'
-  Live Chat is currently not supported in this build.: 'Spjall í beinni er ekki stutt í þessari byggingarútgáfu.'
   Live chat is enabled. Chat messages will appear here once sent.: 'Beint spjall er virkt. Skilaboð spjallsins munu birtast hér.'
-  'Live Chat is currently not supported with the Invidious API. A direct connection to YouTube is required.': 'Spjall í beinni er ekki stutt í Invidious API-kerfisviðmótinu. Nauðsynlegt er að vera með beina tengingu við YouTube.'
   Published:
     In less than a minute: eftir minna en mínútu
   Published on: 'Gefið út'
@@ -943,9 +916,6 @@ Share:
   Copy Embed: 'Afrita ívafið'
   Open Embed: 'Opna ívafið'
   # On Click
-  Invidious URL copied to clipboard: 'Invidious-slóð afrituð á klippispjaldið'
-  Invidious Embed URL copied to clipboard: 'Ívafin Invidious-slóð afrituð á klippispjaldið'
-  Invidious Channel URL copied to clipboard: 'Slóð Invidious-rásar afrituð á klippispjaldið'
   YouTube URL copied to clipboard: 'YouTube-slóð afrituð á klippispjaldið'
   YouTube Embed URL copied to clipboard: 'Ívafin YouTube-slóð afrituð á klippispjaldið'
   YouTube Channel URL copied to clipboard: 'Slóð YouTube-rásar afrituð á klippispjaldið'
@@ -982,15 +952,11 @@ Up Next: 'Næst í spilun'
 #Tooltips
 Tooltips:
   General Settings:
-    Preferred API Backend: 'Veldu bakendann sem FreeTube notar til að ná í gögn. Staðværa API-kerfisviðmótið er innbyggður skrapari. Invidious API-kerfisviðmótið krefst tengingar við Invidious-netþjón.'
-    Fallback to Non-Preferred Backend on Failure: 'Þegar forgangsbakendi API-kerfisviðmóts á í vandræðum, mun FreeTube reyna sjálfkrafa að nota ekki-forgangsbakenda API-kerfisviðmóts sem varaleið, þegar þetta er virkjað.'
     Thumbnail Preference: 'Öllum smámyndum í FreeTube verður skipt út fyrir ramma með myndskeiðinu, móskaðan eða falinn, í stað sjálfgefinnar smámyndar.'
-    Invidious Instance: 'Tilvik Invidious-netþjóns sem FreeTube mun tengjast fyrir beiðnir í API-kerfisviðmót. Breytingar á þessari stillingu eiga einungis við fyrirliggjandi glugga, nema þú setjir þetta tilvik sem sjálfgefið.'
     Region for Trending: 'Landssvæði sem skal miða vinsældir við gerir þér kleift að velja í hvaða landi aukning á vinsældum í umræðunni skal miða við.'
     External Link Handling: "Veldu sjálfgefna hegðun þegar smellt er á tengil sem ekki er hægt að opna í FreeTube.\nSjálfgefið mun FreeTube opna viðkomandi tengil í sjálfgefna vafranum þínum.\n"
     Open Deep Links In New Window: Slóðir sem beint er til FreeTube, til dæmis með endurbeiningum vafraviðbóta eða skipanalínuviðföngum, verða opnaðar í nýjum glugga.
   Player Settings:
-    Proxy Videos Through Invidious: 'Mun tengjast við Invidious til að miðla myndskeiðum í stað þess að tengjast beint við YouTube.'
     Default Media Format: 'Stillu skráasniðin sem notuð eru við afspilun myndskeiða. DASH-snið (Dynamic Adaptive Streaming over HTTP) er hægt að spila í meiri gæðum. Eldri snið takmarkast við 360p en nota minni bandbreidd. Hljóðsnið eru streymi einungis með hljóði.'
     Scroll Playback Rate Over Video Player: Á meðan bendillinn er yfir myndspilaranum, ýttu og haltu niðri Ctrl-lyklinum ('Command' slaufulykill á Mac) og skrunaðu með músarhjólinu áfram eða afturábak til að stýra hraða afspilunar. Ýttu og haltu niðri Ctrl-lyklinum ('Command' slaufulykill á Mac) og smelltu með vinstri músarhnappnum til að snúa aftur í sjálfgefinn hraða (1x nema ef því hefur verið breytt í stillingunum).
     Skip by Scrolling Over Video Player: Nota skrunhjólið til að fletta í gegnum myndskeið, svipað og í MPV.
@@ -1018,9 +984,6 @@ Tooltips:
     UseDeArrowTitles: Skipta út titlum myndskeiða fyrir titla sem notendur hafa sent inn á DeArrow.
     UseDeArrowThumbnails: Skipta út smámyndum myndskeiða fyrir smámyndir frá DeArrow.
 Local API Error (Click to copy): 'Villa í staðværu API-kerfisviðmóti (smella til að afrita)'
-Invidious API Error (Click to copy): 'Villa í Invidious API-kerfisviðmóti (smella til að afrita)'
-Falling back to Invidious API: 'Nota til vara Invidious API-kerfisviðmót'
-Falling back to Local API: 'Nota til vara staðvært API-kerfisviðmót'
 This video is unavailable because of missing formats. This can happen due to country unavailability.: 'Þetta myndskeiðer ekki tiltækt vegna þess að það vantar skráasnið. Þetta getur gest ef þau eru ekki tiltæk í viðkomandi landi.'
 Loop is now disabled: 'Endurtekning er núna óvirk'
 Loop is now enabled: 'Endurtekning er núna virk'
@@ -1037,8 +1000,6 @@ Yes: 'Já'
 No: 'Nei'
 Unknown YouTube url type, cannot be opened in app: Óþekkt gerð YouTube-slóðar, er ekki hægt að opna í forritinu
 Open New Window: Opna í nýjum glugga
-Default Invidious instance has been cleared: Sjálfgefið Invidious-tilvik hefur verið hreinsað út
-Default Invidious instance has been set to {instance}: Sjálfgefið Invidious-tilvik hefur verið stillt sem {instance}
 Search Bar:
   Clear Input: Hreinsa reit
   Remove: Fjarlægja

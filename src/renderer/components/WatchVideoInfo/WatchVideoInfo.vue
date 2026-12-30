@@ -543,9 +543,7 @@ function handleExternalPlayer() {
     }
   }
 
-  if (process.env.IS_ELECTRON) {
-    window.ftElectron.openInExternalPlayer(payload)
-  }
+  window.ftElectron.openInExternalPlayer(payload)
 
   if (rememberHistory.value) {
     // Marking as watched
@@ -573,17 +571,15 @@ function handleExternalPlayer() {
 }
 
 onMounted(() => {
-  if (process.env.IS_ELECTRON || 'mediaSession' in navigator) {
-    navigator.mediaSession.metadata = new MediaMetadata({
-      title: props.title,
-      artist: props.channelName,
-      artwork: [{
-        src: props.videoThumbnail,
-        sizes: '128x128',
-        type: 'img/png'
-      }]
-    })
-  }
+  navigator.mediaSession.metadata = new MediaMetadata({
+    title: props.title,
+    artist: props.channelName,
+    artwork: [{
+      src: props.videoThumbnail,
+      sizes: '128x128',
+      type: 'img/png'
+    }]
+  })
 })
 
 const showPlaylists = computed(() => !store.getters.getHidePlaylists)

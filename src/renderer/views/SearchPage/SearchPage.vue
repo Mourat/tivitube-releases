@@ -82,7 +82,6 @@ import {
   getLocalSearchContinuation,
   getLocalSearchResults
 } from '../../helpers/api/local'
-import { getInvidiousSearchResults } from '../../helpers/api/invidious'
 import { SEARCH_CHAR_LIMIT } from '../../../constants'
 
 const { t } = useI18n()
@@ -91,15 +90,11 @@ const router = useRouter()
 
 const isLoading = ref(false)
 const isNextPageLoading = ref(false)
-const apiUsed = ref('local')
 const searchSettings = ref({})
-const searchPage = ref(1)
 /** @type {import('vue').ShallowRef<import('youtubei.js').YT.Search | string | null>} */
 const nextPageRef = shallowRef(null)
 const shownResults = shallowRef([])
 const lastSearchHasSomeValidResults = ref(true)
-// Only used for Invidious
-const lastSearchHasSomeRawResults = ref(true)
 
 const types = computed(() => [
   { value: 'all', label: t('App.All') },
@@ -120,12 +115,6 @@ const processedQuery = computed(() => query.value.trim())
 /** @type {import('vue').ComputedRef<any[]>} */
 const sessionSearchHistory = computed(() => store.getters.getSessionSearchHistory)
 
-/** @type {import('vue').ComputedRef<'local' | 'invidious'>} */
-const backendPreference = computed(() => store.getters.getBackendPreference)
-
-/** @type {import('vue').ComputedRef<boolean>} */
-const backendFallback = computed(() => store.getters.getBackendFallback)
-
 /** @type {import('vue').ComputedRef<boolean>} */
 const showFamilyFriendlyOnly = computed(() => store.getters.getShowFamilyFriendlyOnly)
 
@@ -133,11 +122,7 @@ const showFamilyFriendlyOnly = computed(() => store.getters.getShowFamilyFriendl
 const rememberSearchHistory = computed(() => store.getters.getRememberSearchHistory)
 
 /** @type {import('vue').ComputedRef<boolean>} */
-const nextPagePossible = computed(() => {
-  if (apiUsed.value === 'local') { return nextPageRef.value != null }
-
-  return lastSearchHasSomeRawResults.value
-})
+const nextPagePossible = computed(() => nextPageRef.value != null)
 
 watch(route, () => {
   const query_ = route.params.query.trim()
@@ -221,14 +206,7 @@ function checkSearchCache(payload) {
     isLoading.value = true
     searchSettings.value = payload.searchSettings
 
-    switch (backendPreference.value) {
-      case 'local':
-        performSearchLocal(payload)
-        break
-      case 'invidious':
-        performSearchInvidious(payload, { resetSearchPage: true })
-        break
-    }
+    performSearchLocal(payload)
   }
 
   if (rememberSearchHistory.value) {
@@ -246,8 +224,6 @@ async function performSearchLocal(payload) {
       showFamilyFriendlyOnly.value
     )
 
-    apiUsed.value = 'local'
-
     shownResults.value = results
     nextPageRef.value = continuationData
     lastSearchHasSomeValidResults.value = validResultsCount > 0
@@ -262,7 +238,6 @@ async function performSearchLocal(payload) {
       data: shownResults.value,
       searchSettings: searchSettings.value,
       nextPageRef: nextPageRef.value ? extractLocalCacheableSearchContinuation(nextPageRef.value) : null,
-      apiUsed: apiUsed.value,
       lastSearchHasSomeValidResults: lastSearchHasSomeValidResults.value,
     }
 
@@ -277,20 +252,13 @@ async function performSearchLocal(payload) {
       copyToClipboard(err)
     })
 
-    if (backendPreference.value === 'local' && backendFallback.value) {
-      showToast(t('Falling back to Invidious API'))
-      await performSearchInvidious(payload)
-    } else {
-      isLoading.value = false
-    }
+    isLoading.value = false
   }
 }
 
 async function getNextpageLocal(payload) {
   try {
     const { results, continuationData, validResultsCount } = await getLocalSearchContinuation(payload.options.nextPageRef)
-
-    apiUsed.value = 'local'
 
     shownResults.value = shownResults.value.concat(results)
     nextPageRef.value = continuationData
@@ -301,7 +269,6 @@ async function getNextpageLocal(payload) {
       data: shownResults.value,
       searchSettings: searchSettings.value,
       nextPageRef: nextPageRef.value ? extractLocalCacheableSearchContinuation(nextPageRef.value) : null,
-      apiUsed: apiUsed.value,
       lastSearchHasSomeValidResults: lastSearchHasSomeValidResults.value,
     }
 
@@ -320,79 +287,7 @@ async function getNextpageLocal(payload) {
       copyToClipboard(err)
     })
 
-    if (backendPreference.value === 'local' && backendFallback.value) {
-      showToast(t('Falling back to Invidious API'))
-      await performSearchInvidious(payload)
-    } else {
-      isLoading.value = false
-    }
-  }
-}
-
-async function performSearchInvidious(payload, options = { resetSearchPage: false }) {
-  if (options.resetSearchPage) {
-    searchPage.value = 1
-  }
-
-  if (searchPage.value === 1) {
-    isLoading.value = true
-  }
-
-  try {
-    const {
-      results,
-      validResultsCount,
-      rawResultsCount,
-    } = await getInvidiousSearchResults(payload.query, searchPage.value, payload.searchSettings)
-    if (!results) {
-      return
-    }
-
-    apiUsed.value = 'invidious'
-
-    if (searchPage.value !== 1) {
-      shownResults.value = shownResults.value.concat(results)
-    } else {
-      shownResults.value = results
-    }
-    lastSearchHasSomeValidResults.value = validResultsCount > 0
-    lastSearchHasSomeRawResults.value = rawResultsCount > 0
-
     isLoading.value = false
-
-    searchPage.value++
-
-    const historyPayload = {
-      query: payload.query,
-      data: shownResults.value,
-      searchSettings: searchSettings.value,
-      searchPage: searchPage.value,
-      apiUsed: apiUsed.value,
-      lastSearchHasSomeValidResults: lastSearchHasSomeValidResults.value,
-    }
-
-    store.commit('addToSessionSearchHistory', historyPayload)
-
-    updateSubscriptionDetails(results)
-
-    if (rawResultsCount === 0 && shownResults.value.length > 0) {
-      showToast(t('Search Filters.There are no more results for this search'))
-    }
-  } catch (err) {
-    console.error(err)
-
-    const errorMessage = t('Invidious API Error (Click to copy)')
-    showToast(`${errorMessage}: ${err}`, 10000, () => {
-      copyToClipboard(err)
-    })
-
-    if (process.env.SUPPORTS_LOCAL_API && backendPreference.value === 'invidious' && backendFallback.value) {
-      showToast(t('Falling back to Local API'))
-      await performSearchLocal(payload)
-    } else {
-      isLoading.value = false
-      // TODO: Show toast with error message
-    }
   }
 }
 
@@ -410,11 +305,7 @@ async function nextPage() {
   }
 
   showToast(t('Search Filters["Fetching results. Please wait"]'))
-  if (apiUsed.value === 'local') {
-    await getNextpageLocal(payload)
-  } else {
-    await performSearchInvidious(payload)
-  }
+  await getNextpageLocal(payload)
 
   isNextPageLoading.value = false
 }
@@ -423,15 +314,10 @@ function replaceShownResults(history) {
   query.value = history.query
   shownResults.value = history.data
   searchSettings.value = history.searchSettings
-  apiUsed.value = history.apiUsed
   lastSearchHasSomeValidResults.value = history.lastSearchHasSomeValidResults
 
   if (history.nextPageRef != null) {
     nextPageRef.value = history.nextPageRef
-  }
-
-  if (typeof (history.searchPage) !== 'undefined') {
-    searchPage.value = history.searchPage
   }
 
   // This is kept in case there is some race condition
@@ -448,23 +334,15 @@ function updateSubscriptionDetails(results) {
   const channels = []
 
   for (const result of results) {
-    if (result.type !== 'channel' || !subscribedChannelIds.has(result.id ?? result.authorId)) {
+    if (result.type !== 'channel' || !subscribedChannelIds.has(result.id)) {
       continue
     }
 
-    if (result.dataSource === 'local') {
-      channels.push({
-        channelId: result.id,
-        channelName: result.name,
-        channelThumbnailUrl: result.thumbnail.replace(/^\/\//, 'https://')
-      })
-    } else {
-      channels.push({
-        channelId: result.authorId,
-        channelName: result.author,
-        channelThumbnailUrl: result.authorThumbnails[0].url.replace(/^\/\//, 'https://')
-      })
-    }
+    channels.push({
+      channelId: result.id,
+      channelName: result.name,
+      channelThumbnailUrl: result.thumbnail.replace(/^\/\//, 'https://')
+    })
   }
 
   if (channels.length === 1) {

@@ -24,14 +24,6 @@ const folder = mkdtempSync(join(tmpdir(), 'desktube-offline-'))
 const [key, cert] = [join(folder, 'key.pem'), join(folder, 'cert.pem')]
 execFileSync('openssl', ['req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-days', '2', '-subj', '/CN=offline', '-keyout', key, '-out', cert], { stdio: 'ignore' })
 
-const settings = {
-  backendPreference: 'invidious',
-  backendFallback: false,
-  defaultInvidiousInstance: 'https://offline.test',
-  checkForBlogPosts: false
-}
-writeFileSync(join(folder, 'settings.db'), Object.entries(settings).map(([_id, value]) => JSON.stringify({ _id, value }) + '\n').join(''))
-
 if (process.env.OFFLINE_ACCOUNT) {
   // This store has no encryption, so the app reads the file as plain text
   appArguments.push('--password-store=basic')

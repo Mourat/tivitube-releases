@@ -35,14 +35,8 @@ let count = 0
  */
 export function offerVideo(id, source) { offered = { id, source } }
 
-/** @param {string} id @returns {Source | null} */
+/** Also for a download, so that it needs no request of its own @param {string} id @returns {Source | null} */
 export const getOffered = (id) => offered?.id === id ? offered.source : null
-
-/** For a download, so that it needs no request of its own. Invidious tells the page less than a download needs @param {string} id */
-export function takeOffered(id) {
-  const source = getOffered(id)
-  return source && hasSabr(source.info) ? source : null
-}
 
 /**
  * @param {string} id
@@ -155,7 +149,7 @@ export function getRequest({ info, poToken, clientInfo }, ids) {
     const session = createSabrSession(getSabrData(info, poToken, clientInfo))
     return async (uri) => (await requestForTv(session, uri, ids)).data
   }
-  // The formats of Invidious have addresses of their own
+  // Else the formats have addresses of their own
   const addresses = new Map(info.streaming_data.adaptive_formats.map(format => [String(format.itag), format.url]))
   return async (uri, start, end) => {
     const address = addresses.get(new URL(uri).searchParams.get('formatId').split('-', 1)[0])

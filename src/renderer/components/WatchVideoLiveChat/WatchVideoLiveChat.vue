@@ -20,12 +20,6 @@
         :icon="['fas', 'exclamation-circle']"
         class="errorIcon"
       />
-      <FtButton
-        v-if="showEnableChat"
-        :label="t('Video.Enable Live Chat')"
-        class="enableLiveChat"
-        @click="enableLiveChat"
-      />
     </div>
     <div
       v-else-if="comments.length === 0"
@@ -251,14 +245,13 @@ import { YTNodes } from 'youtubei.js'
 
 import FtLoader from '../FtLoader/FtLoader.vue'
 import FtCard from '../ft-card/ft-card.vue'
-import FtButton from '../FtButton/FtButton.vue'
 import { vSaferHtml } from '../../directives/vSaferHtml.js'
 
 import store from '../../store/index'
 
 import { formatNumber } from '../../helpers/utils'
 import { getRandomColorClass } from '../../helpers/colors'
-import { getLocalVideoInfo, parseLocalTextRuns } from '../../helpers/api/local'
+import { parseLocalTextRuns } from '../../helpers/api/local'
 
 const props = defineProps({
   /** @type {import('vue').PropType<import('youtubei.js').YT.LiveChat | null>} */
@@ -285,7 +278,6 @@ let stayAtBottom = false
 
 const isLoading = ref(true)
 const hasError = ref(false)
-const showEnableChat = ref(false)
 const errorMessage = ref('')
 const showSuperChat = ref(false)
 const showScrollToBottom = ref(false)
@@ -303,11 +295,6 @@ const superChat = ref({
     colorClass: ''
   }
 })
-
-/** @type {import('vue').ComputedRef<'local' | 'invidious'>} */
-const backendPreference = computed(() => store.getters.getBackendPreference)
-/** @type {import('vue').ComputedRef<boolean>} */
-const backendFallback = computed(() => store.getters.getBackendFallback)
 
 const chatHeight = computed(() => superChatComments.length > 0 ? '390px' : '445px')
 
@@ -329,57 +316,17 @@ onBeforeUnmount(() => {
   handleEnd()
 })
 
-if (!process.env.SUPPORTS_LOCAL_API) {
-  hasError.value = true
-  errorMessage.value = t('Video["Live Chat is currently not supported in this build."]')
-  isLoading.value = false
+if (props.liveChat) {
+  liveChatInstance = props.liveChat
+  startLiveChatLocal()
 } else {
-  switch (backendPreference.value) {
-    case 'local':
-      if (props.liveChat) {
-        liveChatInstance = props.liveChat
-        startLiveChatLocal()
-      } else {
-        showLiveChatUnavailable()
-      }
-      break
-    case 'invidious':
-      if (backendFallback.value) {
-        getLiveChatLocal()
-      } else {
-        hasError.value = true
-        errorMessage.value = t('Video["Live Chat is currently not supported with the Invidious API. A direct connection to YouTube is required."]')
-        showEnableChat.value = true
-        isLoading.value = false
-      }
-      break
-  }
-}
-
-function enableLiveChat() {
-  hasError.value = false
-  showEnableChat.value = false
-  isLoading.value = true
-  getLiveChatLocal()
-}
-
-async function getLiveChatLocal() {
-  const videoInfo = await getLocalVideoInfo(props.videoId)
-
-  if (videoInfo.livechat) {
-    liveChatInstance = videoInfo.getLiveChat()
-
-    startLiveChatLocal()
-  } else {
-    showLiveChatUnavailable()
-  }
+  showLiveChatUnavailable()
 }
 
 function showLiveChatUnavailable() {
   hasError.value = true
   errorMessage.value = t('Video["Live Chat is unavailable for this stream. It may have been disabled by the uploader."]')
   isLoading.value = false
-  showEnableChat.value = false
 }
 
 function startLiveChatLocal() {

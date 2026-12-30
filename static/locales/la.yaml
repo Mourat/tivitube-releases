@@ -95,7 +95,6 @@ Trending:
   Trending: 'Inclinant'
   Gaming: Ludi computatrales
   Sports: Disportus
-Most Popular: 'Maxime Popular'
 Playlists: 'Album ludere'
 User Playlists:
   Your Playlists: 'Album Ludere Vestra'
@@ -110,14 +109,9 @@ Settings:
   General Settings:
     General Settings: 'Generalis Occasus'
     Check for Updates: 'Reprehendo pro Updates'
-    Fallback to Non-Preferred Backend on Failure: 'Revertere ad secundarium ratio cum defectum'
     Enable Search Suggestions: 'Permitte Quaerere Conmendatio'
     Default Landing Page: 'Usitatus Portum Pagina'
     Locale Preference: 'Locus Praedilectionis'
-    Preferred API Backend:
-      Preferred API Backend: 'Praedilectionis API Ratio'
-      Local API: 'Locus API'
-      Invidious API: 'Invidious API'
     Video View Type:
       Video View Type: 'Video Modus Visio'
       Grid: 'Reticulum'

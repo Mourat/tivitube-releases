@@ -130,7 +130,6 @@ Trending:
   Gaming: 'Gemau'
   Trending Tabs: 'Tabiau Trendio'
   Sports: Chwaraeon
-Most Popular: 'Poblogaidd'
 Playlists: 'Rhestrau'
 User Playlists:
   Your Playlists: 'Eich Rhestrau Chwarae'
@@ -234,15 +233,10 @@ Settings:
   General Settings:
     General Settings: 'Cyffredinol'
     Check for Updates: 'Chwilio am Ddiweddariadau'
-    Fallback to Non-Preferred Backend on Failure: 'Nôl i''r Cefn Diddewis ar Fethiant'
     Enable Search Suggestions: 'Galluogi Awgrymiadau Chwilio'
     Default Landing Page: 'Tudalen Glanio Ragosodedig'
     Locale Preference: 'Dewis Iaith'
     System Default: 'Rhagosodiad y System'
-    Preferred API Backend:
-      Preferred API Backend: 'Cefn API Dewisol'
-      Local API: 'API Lleol'
-      Invidious API: 'API Invidious'
     Video View Type:
       Video View Type: 'Math Fideo i''w Wylio'
       Grid: 'Grid'
@@ -255,13 +249,6 @@ Settings:
       End: 'Diwedd'
       Hidden: 'Cuddiedig'
       Blur: 'Pŵl'
-    Current Invidious Instance: 'Enghraifft Invidious Cyfredol'
-    The currently set default instance is {instance}: 'Yr enghraifft rhagosodedig a osodwyd ar hyn o bryd yw {instance}'
-    No default instance has been set: 'Nid oes enghraifft rhagosodedig wedi''i gosod'
-    Current instance will be randomized on startup: 'Bydd yr enghraifft gyfredol ar gael ar hap wrth gychwyn'
-    Set Current Instance as Default: 'Gosod yr Enghraifft Gyfredol fel Rhagosodiad'
-    Clear Default Instance: 'Clirio''r Enghraifft Rhagosodedig'
-    View all Invidious instance information: 'Gweld holl fanylion enghraifft Invidious'
     Region for Trending: 'Rhanbarth Trendio'
     #! List countries
     External Link Handling:
@@ -398,7 +385,6 @@ Settings:
     Play Next Video: 'Awtochwarae Fidoes wedi''u Hargymell'
     Turn on Subtitles by Default: 'Galluogi Isdeitlau Drwy Rhagosodiad'
     Autoplay Videos: 'Cychwyn Fideos yn Awtomatig'
-    Proxy Videos Through Invidious: 'Fideos Dirprwy Trwy Invidious'
     Autoplay Playlists: 'Awtochwarae Fideos Rhestrau Chwarae'
     Enable Theatre Mode by Default: 'Galluogi Modd Theatr fel rhagosodiad'
     Scroll Volume Over Video Player: 'Sgrolio Sain Dros Chwaraewr Fideo'
@@ -511,7 +497,6 @@ Settings:
     Hide Comment Likes: 'Cuddio Sylwadau Hoffi'
     Hide Recommended Videos: 'Cuddio Fideos Da'
     Hide Trending Videos: 'Cuddio Fideos Trendio'
-    Hide Popular Videos: 'Cuddio Fideos Poblogaidd'
     Hide Playlists: 'Cuddio Rhestrau Chwarae'
     Hide Live Chat: 'Cuddio Sgwrsio Byw'
     Hide Active Subscriptions: 'Cuddio Tanysgrifiadau Gweithredol'
@@ -681,8 +666,6 @@ About:
   Please read the {roomRulesLink}: Darllenwch y {roomRulesLink}
 Profile:
   Profile Settings: 'Proffil'
-  Toggle Profile List: 'Toglo Rhestr Proffil'
-  Profile Select: 'Dewis Proffil'
   Profile Filter: 'Hidlydd Proffil'
   All Channels: 'Pob Sianel'
   Profile Manager: 'Rheoli Proffiliau'
@@ -706,7 +689,6 @@ Profile:
   Your default profile has been set to {profile}: 'Mae eich proffil rhagosodedig wedi''i osod i {profile}'
   Removed {profile} from your profiles: 'Wedi tynnu {profile} o''ch proffiliau'
   Your default profile has been changed to your primary profile: 'Mae eich proffil rhagosodedig wedi''i newid i''ch prif broffil'
-  '{profile} is now the active profile': '{profile} yw''r proffil gweithredol bellach'
   Subscription List: 'Rhestr Tanysgrifiadau'
   Other Channels: 'Sianeli Eraill'
   '{number} selected': 'Mae {number} wedi''i ddewis'
@@ -774,7 +756,6 @@ Channel:
     Hide Answers: 'Cuddio Atebion'
     Video hidden by FreeTube: Fideo wedi'i guddio gan FreeTube
     View Full Post: Gweld Post Llawn
-    Viewing Posts Only Supported By Invidious: Dim ond Invidious sy'n cefnogi Gweld Postiadau. Ewch i dab cymunedol sianel i weld cynnwys yno heb Invidious.
   Home:
     Home: Cartref
     View Playlist: Gweld Rhestr Chwarae
@@ -794,12 +775,8 @@ Video:
   Copy YouTube Link: 'Copïo Dolen YouTube'
   Open YouTube Embedded Player: 'Agor Chwaraewr Mewnblannu YouTube'
   Copy YouTube Embedded Player Link: 'Copïo Dolen Chwaraewr Mewnblanwyd YouTube'
-  Open in Invidious: 'Agor yn Invidious'
-  Copy Invidious Link: 'Copïo Dolen Invidious'
   Open Channel in YouTube: 'Agor Sianel yn YouTube'
   Copy YouTube Channel Link: 'Copïo Dolen Sianel YouTube'
-  Open Channel in Invidious: 'Agor Sianel yn Invidious'
-  Copy Invidious Channel Link: 'Copïo Dolen Sianel Invidious'
   Hide Channel: 'Cuddio Sianel'
   Unhide Channel: 'Dangos Sianel'
   Views: 'Golygon'
@@ -817,10 +794,7 @@ Video:
   Live: 'Byw'
   Live Now: 'Yn Fyw'
   Live Chat: 'Sgwrsio Byw'
-  Enable Live Chat: 'Galluogi Sgwrsio Byw'
-  Live Chat is currently not supported in this build.: 'Nid yw Sgwrsio Byw yn cael ei gefnogi yn yr fersiwn hwn ar hyn o bryd.'
   Live chat is enabled. Chat messages will appear here once sent.: 'Mae sgwrsio byw wedi''i galluogi.  Bydd negeseuon sgwrsio yn ymddangos yma ar ôl eu hanfon.'
-  'Live Chat is currently not supported with the Invidious API. A direct connection to YouTube is required.': 'Nid yw Sgwrsio Byw yn cael ei gefnogi gan yr API Invidious ar hyn o bryd.  Mae angen cysylltiad uniongyrchol â YouTube.'
   'Live Chat is unavailable for this stream. It may have been disabled by the uploader.': 'Nid yw Sgwrsio Byw ar gael ar gyfer y ffrwd hon. Mae''n bosib ei fod wedi''i analluogi gan y llwythwr.'
   Show Super Chat Comment: 'Dangos Sylw Sgwrsio Uwch'
   Scroll to Bottom: 'Sgroliwch i''r Gwaelod'
@@ -938,9 +912,6 @@ Share:
   Copy Embed: 'Copi Mewnblaniad'
   Open Embed: 'Agor Mewnblaniad'
   # On Click
-  Invidious URL copied to clipboard: 'URL Invidious wedi''i gopïo i''r clipfwrdd'
-  Invidious Embed URL copied to clipboard: 'URL Mewnblaniad Invidious wedi''i gopïo i''r clipfwrdd'
-  Invidious Channel URL copied to clipboard: 'URL Sianel Invidious wedi''i gopïo i''r clipfwrdd'
   YouTube URL copied to clipboard: 'URL YouTube wedi''i gopïo i''r clipfwrdd'
   YouTube Embed URL copied to clipboard: 'URL Mewnblaniad YouTube wedi''i gopïo i''r clipfwrdd'
   YouTube Channel URL copied to clipboard: 'URL Sianel YouTube wedi''i gopïo i''r clipfwrdd'
@@ -979,17 +950,13 @@ Up Next: 'Nesaf'
 #Tooltips
 Tooltips:
   General Settings:
-    Preferred API Backend: 'Dewiswch y peirianwaith cefn y mae FreeTube yn ei ddefnyddio i gael data. Mae''r API lleol yn echdynnwr mewnol. Mae''r API Invidious angen gweinydd Invidious i gysylltu ag ef.'
-    Fallback to Non-Preferred Backend on Failure: 'Pan fydd gan eich API dewisol broblem, bydd FreeTube yn ceisio defnyddio''ch API nad yw''n well gennych yn awtomatig fel dull wrth gefn pan fydd wedi''i alluogi.'
     Thumbnail Preference: 'Bydd holl luniau bach FreeTube yn cael eu newid i ffrâm o''r fideo, pŵl neu gudd yn lle''r llun bach rhagosodedig.'
-    Invidious Instance: 'Yr enghraifft Invidious y bydd FreeTube yn cysylltu ag ef ar gyfer galwadau API.'
     Region for Trending: 'Mae''r rhanbarth o dueddiadau yn caniatáu ichi ddewis fideos tueddiadol o''r wlad rydych chi am eu gweld.'
     External Link Handling: |
       Dewiswch yr ymddygiad rhagosodedig pan fydd dolen, nad oes modd ei hagor yn FreeTube, yn cael ei chlicio.
       Fel rhagosodiad bydd FreeTube yn agor y ddolen a gliciwyd yn eich porwr rhagosodedig.
     Open Deep Links In New Window: Mae URLau wedi'u trosglwyddo i FreeTube, megis trwy ailgyfeirio estyniadau porwr neu ymresymiadau llinell orchymyn, yn cael eu hagor mewn ffenestr newydd.
   Player Settings:
-    Proxy Videos Through Invidious: 'Bydd yn cysylltu ag Invidious i weini fideos yn lle gwneud cysylltiad uniongyrchol â YouTube.'
     Default Media Format: 'Gosodwch y fformatau i''w defnyddio pan fydd fideo yn chwarae. Gall fformatau DASH chwarae ansoddau uwch. Mae hen fformatau wedi''u cyfyngu i uchafswm o 360p ond yn defnyddio llai o led band. Mae fformatau sain yn ffrydiau sain yn unig.'
     Scroll Playback Rate Over Video Player: 'Tra bod y cyrchwr dros y fideo, pwyswch a daliwch y fysell Control (Command Key ar Mac) a sgroliwch olwyn y llygoden ymlaen neu yn ôl i reoli''r gyfradd chwarae. Pwyswch a dal y fysell Rheoli (Command Key ar Mac) a chliciwch i''r chwith ar y llygoden i ddychwelyd yn gyflym i''r gyfradd chwarae rhagosodedig (1x oni bai ei fod wedi''i newid yn y gosodiadau).'
     Skip by Scrolling Over Video Player: 'Defnyddiwch yr olwyn sgrolio i symud yn gyflym trwy''r fideo, arddull MPV.'
@@ -1016,9 +983,6 @@ Tooltips:
 # Toast Messages
     UseDeArrowThumbnails: Amnewid lluniau bach fideo gyda lluniau bach o DeArrow.
 Local API Error (Click to copy): 'Gwall API Lleol (Cliciwch i''w gopïo)'
-Invidious API Error (Click to copy): 'Gwall API Invidious (Cliciwch i''w gopïo)'
-Falling back to Invidious API: 'Dychwelyd i Invidious API'
-Falling back to Local API: 'Dychwelyd i Local API'
 This video is unavailable because of missing formats. This can happen due to country unavailability.: 'Nid yw''r fideo hwn ar gael oherwydd fformatau coll. Gall hyn ddigwydd oherwydd nad yw gwlad ar gael.'
 Unknown YouTube url type, cannot be opened in app: 'Math url YouTube anhysbys, nid oes modd ei agor yn ap'
 Loop is now disabled: 'Cylchu nawr wedi''i hanalluogi'
@@ -1031,8 +995,6 @@ Playing Previous Video: 'Yn Chwarae''r Fideo Blaenorol'
 Playing Next Video Interval: 'Chwarae''r fideo nesaf mewn dim o dro. Cliciwch i ddiddymu. | Yn chwarae''r fideo nesaf ymhen {nextVideoInterval} eiliad. Cliciwch i ddiddymu. | Yn chwarae''r fideo nesaf ymhen {nextVideoInterval} eiliad. Cliciwch i ddiddymu.'
 Canceled next video autoplay: 'Wedi diddymu awtochwarae fideo nesaf'
 
-Default Invidious instance has been set to {instance}: 'Mae''r enghraifft ragosodedig Invidious wedi''i osod i {instance}'
-Default Invidious instance has been cleared: 'Mae''r enghraifft rhagosodedig o Invidious wedi''i chlirio'
 'The playlist has ended. Enable loop to continue playing': 'Mae''r rhestr chwarae wedi dod i ben.  Galluogwch gylchu i barhau i chwarae'
 External link opening has been disabled in the general settings: 'Mae agor dolen allanol wedi''i analluogi yn y gosodiadau cyffredinol'
 Screenshot Success: 'Llun sgrin wedi''i gadw'

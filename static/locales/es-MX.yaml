@@ -99,7 +99,6 @@ Trending:
   Trending: 'Tendencias'
   Gaming: Juegos
   Trending Tabs: Tendencias
-Most Popular: 'Más Popular'
 Playlists: 'Listas de Reproducción'
 User Playlists:
   Your Playlists: 'Tus Listas de Reproducción'
@@ -186,14 +185,9 @@ Settings:
   Settings: 'Ajustes'
   General Settings:
     General Settings: 'Ajustes generales'
-    Fallback to Non-Preferred Backend on Failure: 'Recurrir a otro motor en caso de fallo'
     Enable Search Suggestions: 'Activar sugerencias de búsqueda'
     Default Landing Page: 'Página de destino predeterminada'
     Locale Preference: 'Ajustes de ubicación'
-    Preferred API Backend:
-      Preferred API Backend: 'API principal'
-      Local API: 'API Local'
-      Invidious API: 'API Invidious'
     Video View Type:
       Video View Type: 'Tipo de vista de video'
       Grid: 'Cuadrícula'
@@ -209,14 +203,7 @@ Settings:
     Region for Trending: 'Tendencia por región'
         #! List countries
     Check for Updates: Buscar actualizaciones
-    Current instance will be randomized on startup: La dirección actual será aleatorizada al iniciar la app
     System Default: Por defecto
-    Current Invidious Instance: 'Dirección de Invidious actual:'
-    The currently set default instance is {instance}: La dirección por defecto actualmente establecida es {instance}
-    No default instance has been set: No se ha establecido ninguna dirección por defecto
-    Set Current Instance as Default: Establecer la dirección actual por defecto
-    Clear Default Instance: Borrar dirección por defecto
-    View all Invidious instance information: Ver la información de todas las direcciones de Invidious
     External Link Handling:
       No Action: No proceder
       Ask Before Opening Link: Preguntar antes de abrir
@@ -280,7 +267,6 @@ Settings:
     Play Next Video: 'Reproducir automáticamente videos recomendados'
     Turn on Subtitles by Default: 'Habilitar subtítulos por defecto'
     Autoplay Videos: 'Iniciar videos automáticamente'
-    Proxy Videos Through Invidious: 'Enmascarar videos a través de invidious'
     Autoplay Playlists: 'Reproducir automáticamente los videos de la lista de reproducción'
     Enable Theatre Mode by Default: 'Activar modo teatro por defecto'
     Default Volume: 'Volumen predeterminado'
@@ -388,7 +374,6 @@ Settings:
     Ip: Ip
   Distraction Free Settings:
     Hide Video Likes And Dislikes: Ocultar los "Me gusta" y "No me gusta" del video
-    Hide Popular Videos: Ocultar los videos populares
     Hide Playlists: Ocultar las listas de reproducción
     Distraction Free Settings: Configuración de distractores
     Hide Video Views: Ocultar vistas del video
@@ -484,18 +469,13 @@ Video:
   Copy YouTube Link: 'Copiar enlace de YouTube'
   Open YouTube Embedded Player: 'Abrir el reproductor incrustado de YouTube'
   Copy YouTube Embedded Player Link: 'Copiar enlace del reproductor incrustado de YouTube'
-  Open in Invidious: 'Abrir en Invidious'
-  Copy Invidious Link: 'Copiar enlace de Invidious'
   Views: 'Vistas'
   Watched: 'Visto'
   # As in a Live Video
   Live: 'En vivo'
   Live Now: 'En vivo'
   Live Chat: 'Chat en vivo'
-  Enable Live Chat: 'Activar chat en vivo'
-  Live Chat is currently not supported in this build.: 'El chat en vivo no esta soportado actualmente en esta compilación.'
   Live chat is enabled. Chat messages will appear here once sent.: 'El chat en vivo esta activado. Los mensajes del chat aparecerán aquí cuando sean enviados.'
-  'Live Chat is currently not supported with the Invidious API. A direct connection to YouTube is required.': 'El chat en vivo no esta soportado actualmente con la API de Invidious. Es necesaria una conexión directa a YouTube.'
   Published on: 'Publicado en'
 #& Videos
   Autoplay: Reproducción Automática
@@ -532,8 +512,6 @@ Video:
   Streamed on: Transmitido en
   Open Channel in YouTube: Abrir canal en YouTube
   Started streaming on: Empezó a transmitir
-  Open Channel in Invidious: Abrir canal en Invidious
-  Copy Invidious Channel Link: Copiar link del canal en Invidious
   Copy YouTube Channel Link: Copiar link del canal en YouTube
 #& Playlists
 Playlist:
@@ -560,13 +538,10 @@ Share:
   Copy Embed: 'Copiar incrustado'
   Open Embed: 'Abrir incrustado'
   # On Click
-  Invidious URL copied to clipboard: 'La URL de Invidious ha sido copiado al portapapeles'
-  Invidious Embed URL copied to clipboard: 'URL incrustada de Invidious copiada al portapapeles'
   YouTube URL copied to clipboard: 'La URL de Youtube ha sido copiado al portapapeles'
   YouTube Embed URL copied to clipboard: 'URL incrustada de YouTube copiada al portapapeles'
   Include Timestamp: Incluir marca del tiempo
   YouTube Channel URL copied to clipboard: Link del canal en YouTube copiado al portapapeles
-  Invidious Channel URL copied to clipboard: Link del canal en Invidious copiado al portapapeles
 Mini Player: 'Mini reproductor'
 Comments:
   Comments: 'Comentarios'
@@ -585,9 +560,6 @@ Up Next: 'A continuación'
 
 # Toast Messages
 Local API Error (Click to copy): 'Error de la API local (Presione para copiar)'
-Invidious API Error (Click to copy): 'Error de la API de Invidious (Presione para copiar)'
-Falling back to Invidious API: 'Recurriendo a la API de Invidious'
-Falling back to Local API: 'Recurriendo a la API local'
 Loop is now disabled: 'El bucle esta desactivado'
 Loop is now enabled: 'El bucle esta activado'
 Shuffle is now disabled: 'La reproducción aleatoria se ha desactivada'
@@ -601,7 +573,6 @@ Yes: 'Sí'
 No: 'No'
 Locale Name: español (MX)
 Profile:
-  '{profile} is now the active profile': '{profile} ahora es el perfil activo'
   Your default profile has been changed to your primary profile: Su perfil predeterminado se ha cambiado a su perfil principal
   Removed {profile} from your profiles: Se eliminó {profile} de sus perfiles
   Your default profile has been set to {profile}: Su perfil predeterminado ha sido establecido a {profile}
@@ -621,7 +592,6 @@ Profile:
   Create New Profile: Crear Perfil Nuevo
   Profile Manager: Gestor de Perfiles
   All Channels: Todos Los Canales
-  Profile Select: Selección de perfil
   Select None: No Seleccionar Ninguno
   ? This is your primary profile.  Are you sure you want to delete the selected channels?  The same channels will be deleted in any profile they are found in.
   : Este es su perfil principal. ¿Estás seguro de que quieres borrar los canales seleccionados? Los mismos canales serán borrados de cualquier perfil en el que se encuentren.
@@ -646,12 +616,9 @@ Search Bar:
   Remove: Eliminar
 Tooltips:
   General Settings:
-    Preferred API Backend: Elija el método que usará FreeTube para obtener datos. La API local es un recolector integrado. La API de Invidious requerirá un servidor al cual conectarse.
-    Invidious Instance: La dirección de Invidious a la que FreeTube se conectará para solicitudes de la API.
     Region for Trending: La región de tendencias le permitirá elegir las tendencias del país que deseé ver mostradas.
     Thumbnail Preference: Todas las miniaturas a través de FreeTube serán reemplazadas con un fotograma del video en vez de su miniatura por defecto.
     External Link Handling: "Elija el comportamiento previsto para cuando un link, que no pueda ser abierto en FreeTube, sea cliqueado.\nPor defecto FreeTube abrirá el link cliqueado en su navegador predeterminado.\n"
-    Fallback to Non-Preferred Backend on Failure: Si la API que eligió sufre algún problema, FreeTube intentará usar automáticamente otra API como método de respaldo al activar esta opción.
   External Player Settings:
     Custom External Player Arguments: Cualquier argumento, que deseé anticipar al reproductor externo.
     DefaultCustomArgumentsTemplate: "(Por defecto: '{defaultCustomArguments}')"
@@ -659,17 +626,14 @@ Tooltips:
     Custom External Player Executable: Por defecto, FreeTube asumirá que el reproductor externo elegido estará en la ruta variable del entorno (PATH environment variable). De ser necesario, coloque aquí una ruta personalizada.
     Ignore Warnings: Ignorar advertencias en caso de que el reproductor externo sea incompatible con la acción solicitada (p. ej. revertir listas de reproducción, etc.).
   Player Settings:
-    Proxy Videos Through Invidious: Se conectará a Invidious para obtener videos en lugar de conectarse directamente a YouTube.
     Default Media Format: Establezca los formatos a usar cuando reproduce un video. Los formatos DASH pueden alcanzar mejores calidades. Los formatos heredados están limitados a un máximo de 720 píxeles de ancho, pero usan menos ancho de banda. Los formatos de audio permiten escuchar solamente el audio.
     Scroll Playback Rate Over Video Player: Mientras el cursor esté sobre el video, mantenga presionada la tecla Ctrl (tecla Comando en Mac) y use la rueda del ratón hacia adelante o atrás para controlar la velocidad de reproducción. Mantenga presionada la tecla Ctrl (tecla Comando en Mac) y haga clic izquierdo para reestablecer la velocidad de reproducción predeterminada (que es de 1x, a menos que la haya cambiado en configuración).
   Subscription Settings:
     Fetch Feeds from RSS: Si se habilita, FreeTube usará RSS en lugar del método predeterminado para recibir videos de sus suscripciones. RSS es más rápido y previene que bloqueen su IP, pero no es capaz de proveer ciertos datos del video, como su duración, o si está en directo
   Distraction Free Settings:
     Hide Subscriptions Live: Esta configuración se reemplaza por la configuración «{appWideSetting}» de toda la aplicación, en la sección «{subsection}» de «{settingsSection}»
-Default Invidious instance has been cleared: La dirección de Invidious predeterminada se ha borrado
 External link opening has been disabled in the general settings: La apertura de links externos está deshabilitada en la configuración general
 This video is unavailable because of missing formats. This can happen due to country unavailability.: Este video no está disponible debido a que no se encontraron formatos. Esto puede suceder a causa de indisponibilidad en su región.
-Default Invidious instance has been set to {instance}: La dirección de Invidious predeterminada se ha establecido en {instance}
 Unknown YouTube url type, cannot be opened in app: Tipo de URL de YouTube desconocida, imposible de abrir en la app
 Playing Next Video Interval: El próximo video se abrirá inmediatamente. Haga clic aquí para cancelar. | Se abrirá el siguiente video en {nextVideoInterval} segundo. Haga clic aquí para cancelar. | Se abrirá el siguiente video en {nextVideoInterval} segundos. Haga clic aquí para cancelar.
 New Window: Nueva ventana

@@ -108,7 +108,6 @@ Trending:
   Trending Tabs: לשוניות מובילים
   Gaming: משחקים
   Sports: ספורט
-Most Popular: 'הכי פופולרי'
 Playlists: 'רשימות נגינה'
 User Playlists:
   Your Playlists: 'רשימות הנגינה שלך'
@@ -209,14 +208,9 @@ Settings:
   General Settings:
     General Settings: 'כללי'
     Check for Updates: 'לבדוק אם קיימים עדכונים'
-    Fallback to Non-Preferred Backend on Failure: 'נסיגה למנגנון שאינו מועדף בעת כשל'
     Enable Search Suggestions: 'לאפשר הצעות לחיפוש'
     Default Landing Page: 'דף נחיתה כברירת מחדל'
     Locale Preference: 'שפה מועדפת'
-    Preferred API Backend:
-      Preferred API Backend: 'מנגנון API מועדף'
-      Local API: 'API מקומי'
-      Invidious API: 'API של Invidious'
     Video View Type:
       Video View Type: 'סוג תצוגת הסרטונים'
       Grid: 'טבלה'
@@ -231,19 +225,12 @@ Settings:
       Blur: טשטוש
     Region for Trending: 'אזור לסרטונים חמים'
         #! List countries
-    View all Invidious instance information: הצגת כל פרטי העותק של Invidious
-    Current Invidious Instance: עותק נוכחי של Invidious
     System Default: ברירת המחדל של המערכת
-    The currently set default instance is {instance}: עותק ברירת המחדל שהוגדר הוא {instance}
-    Set Current Instance as Default: הגדרת העותק הנוכחי כברירת מחדל
     External Link Handling:
       Open Link: פתיחת הקישור
       Ask Before Opening Link: לשאול לפני פתיחת קישור
       No Action: שום פעולה
       External Link Handling: טיפול בקישורים חיצוניים
-    Clear Default Instance: ניקוי עותק ברירת המחדל
-    No default instance has been set: לא הוגדר עותק ברירת מחדל
-    Current instance will be randomized on startup: העותק הנוכחי יעבור ערבוב אקראי עם ההפעלה
     Auto Load Next Page:
       Label: טעינת העמוד הבא אוטומטית
       Tooltip: טען דפים ותגובות נוספים באופן אוטומטי.
@@ -373,7 +360,6 @@ Settings:
     Play Next Video: 'הפעלה אוטומטית של סרטונים מומלצים'
     Turn on Subtitles by Default: 'הפעלת כתוביות כברירת מחדל'
     Autoplay Videos: 'הפעלת סרטונים אוטומטית'
-    Proxy Videos Through Invidious: 'שימוש במתווך (פרוקסי) לניגון סרטונים דרך Invidious'
     Autoplay Playlists: 'הפעלה אוטומטית של סרטוני פלייליסט'
     Enable Theatre Mode by Default: 'הפעלת מצב קולנוע כברירת מחדל'
     Default Volume: 'ברירת המחדל לעוצמת השמע'
@@ -499,7 +485,6 @@ Settings:
     All search history has been successfully exported: כל היסטוריית החיפוש ייוצאה בהצלחה
   Distraction Free Settings:
     Hide Live Chat: הסתרת צ׳אט חי
-    Hide Popular Videos: הסתרת סרטונים נפוצים
     Hide Trending Videos: הסתרת הסרטונים החמים
     Hide Recommended Videos: הסתרת הסרטונים המומלצים
     Hide Comment Likes: הסתרת לייקים על תגובות
@@ -636,7 +621,6 @@ About:
   Please read the {roomRulesLink}: נא לקרוא את {roomRulesLink}
   FreeTube is made possible by {creditsPageLink}: FreeTube קיים בזכות {creditsPageLink}
 Profile:
-  Profile Select: 'בחירת פרופיל'
   All Channels: 'כל הערוצים'
   Profile Manager: 'מנהל הפרופילים'
   Create New Profile: 'יצירת פרופיל חדש'
@@ -656,7 +640,6 @@ Profile:
   Your default profile has been set to {profile}: 'פרופיל ברירת המחדל שלך הוגדר לפרופיל {profile}'
   Removed {profile} from your profiles: '{profile} נמחק מהפרופילים שלך'
   Your default profile has been changed to your primary profile: 'פרופיל ברירת המחדל שלך השתנה לפרופיל הראשי שלך'
-  '{profile} is now the active profile': '{profile} הוא הפרופיל הפעיל מעתה'
   Subscription List: 'רשימת מינויים'
   Other Channels: 'ערוצים אחרים'
   '{number} selected': '{number} נבחר'
@@ -671,7 +654,6 @@ Profile:
 #On Channel Page
   Profile Filter: מסנן פרופילים
   Profile Settings: הפרופיל
-  Toggle Profile List: החלפת תצוגת רשימת פרופילים
   Edit Profile Name: ערוך שם הפרופיל
   Close Profile Dropdown: סגור תפריט הפרופיל
   Create Profile Name: צור שם פרופיל
@@ -718,7 +700,6 @@ Channel:
     Reveal Answers: חשיפת התשובות
     Hide Answers: הסתרת התשובות
     View Full Post: צפה בפוסט המלא
-    Viewing Posts Only Supported By Invidious: צפייה בפוסטים מתאפשרת רק באמצעות Invidious. עבור ללשונית הקהילה של הערוץ כדי לצפות בתוכן שם ללא Invidious.
     Video hidden by FreeTube: סרטון מוסתר על ידי FreeTube
   Live:
     Live: חי
@@ -746,8 +727,6 @@ Video:
   Copy YouTube Link: 'העתקת קישור ל־YouTube'
   Open YouTube Embedded Player: 'פתיחה בנגן המוטמע של YouTube'
   Copy YouTube Embedded Player Link: 'העתקת קישור לנגן המוטמע של YouTube'
-  Open in Invidious: 'פתיחה ב־Invidious'
-  Copy Invidious Link: 'העתקת קישור ל־Invidious'
   Views: 'צפיות'
   Loop Playlist: 'ניגון רשימת נגינה במחזוריות'
   Shuffle Playlist: 'ערבוב רשימת הנגינה'
@@ -762,16 +741,11 @@ Video:
   Live: 'שידור חי'
   Live Now: 'בשידור חי'
   Live Chat: 'צ׳אט'
-  Enable Live Chat: 'הפעלת צ׳אט'
-  Live Chat is currently not supported in this build.: 'הצ׳אט כרגע לא נתמך בגרסה זו.'
   Live chat is enabled. Chat messages will appear here once sent.: 'הצ׳אט מופעל. ההודעות תופענה פה כאשר תישלחנה.'
-  'Live Chat is currently not supported with the Invidious API. A direct connection to YouTube is required.': 'מנגנון הצ׳אט כרגע לא נתמך ע״י ה־API של Invidious. דרוש חיבור ישיר ל־YouTube.'
   Published:
     In less than a minute: עוד פחות מדקה
   Published on: 'פורסם'
 #& Videos
-  Copy Invidious Channel Link: העתקת קישור ערוץ ה־Invidious
-  Open Channel in Invidious: פתיחת הערוץ ב־Invidious
   Copy YouTube Channel Link: העתקת קישור ערוץ ה־YouTube
   Open Channel in YouTube: פתיחת הערוץ ב־YouTube
   Started streaming on: ההזרמה החלה ב־
@@ -892,12 +866,9 @@ Share:
   Copy Embed: 'העתקת הטמעה'
   Open Embed: 'פתיחת הטמעה'
   # On Click
-  Invidious URL copied to clipboard: 'קישור ל־Invidious הועתק'
-  Invidious Embed URL copied to clipboard: 'קישור הטמעה של Invidious הועתק'
   YouTube URL copied to clipboard: 'קישור ל־YouTube הועתק'
   YouTube Embed URL copied to clipboard: 'קישור הטמעה של YouTube הועתק'
   YouTube Channel URL copied to clipboard: כתובת ערוץ ה־YouTube הועתקה ללוח הגזירים
-  Invidious Channel URL copied to clipboard: כתובת ערוץ ה־Invidious הועתק ללוח הגזירים
   Share Channel: שיתוף ערוץ
   Share Post: שיתוף רשומה
 Mini Player: 'נגן מזערי'
@@ -925,9 +896,6 @@ Up Next: 'הסרטון הבא'
 
 # Toast Messages
 Local API Error (Click to copy): 'בעיה ב־API המקומי (יש ללחוץ להעתקה)'
-Invidious API Error (Click to copy): 'בעיה ב־API של Invidious (יש ללחוץ להעתקה)'
-Falling back to Invidious API: 'מתבצעת נסיגה ל־API של Invidious'
-Falling back to Local API: 'מתבצעת נסיגה ל־API המקומי'
 This video is unavailable because of missing formats. This can happen due to country unavailability.: 'חסרות תצורות לסרטון הזה. הדבר יכול להיגרם בגלל חוסר זמינות למדינה.'
 Loop is now disabled: 'ניגון בלולאה מושבת'
 Loop is now enabled: 'ניגון בלולאה הופעל'
@@ -943,15 +911,11 @@ Yes: 'כן'
 No: 'לא'
 Tooltips:
   General Settings:
-    Fallback to Non-Preferred Backend on Failure: כאשר ל־API המועדף עליך יש בעיה, FreeTube ינסה להשתמש ב־API בעדיפות הנמוכה יותר באופן אוטומטי כשיטת נסיגה כאשר האפשרות פעילה.
-    Preferred API Backend: נא לבחור את המנגנון לשימוש FreeTube כדי לקבל נתונים. ה־API המקומי הוא מחלץ מובנה. ה־API של Invidious דורש התחברות לשרת Invidious.
-    Invidious Instance: העותק של Invidious שאליו FreeTube יתחבר לקבלת פניות API.
     Thumbnail Preference: כל התמונות הממוזערות ברחבי FreeTube יוחלפו בתמונית מתוך הסרטון, בצורה מטושטשת או מוסתרת במקום התמונה הממוזערת כברירת המחדל.
     External Link Handling: "נא לבחור את התנהגות ברירת המחדל כשנלחץ קישור שלא ניתן לפתוח ב־FreeTube.\nכברירת מחדל FreeTube יפתח את הקישור שנלחץ בדפדפן ברירת המחדל שלך.\n"
     Region for Trending: מגמות אזוריות מאפשרות לך לבחור סרטונים חמים של איזו מדינה שמעניין אותך לראות.
     Open Deep Links In New Window: כתובות שמועברות ל־FreeTube, כגון העברת הרחבות דפדפן או ארגומנטים בשורת הפקודה, תיפתחנה בחלון חדש.
   Player Settings:
-    Proxy Videos Through Invidious: יתבצע חיבור ל־Invidious כדי להגיש סרטונים במקום להתחבר ישירות ל־YouTube.
     Default Media Format: קביעת התסדירים בעת ניגון סרטונים. תסדירי DASH יכולים להתנגן באיכויות גבוהות יותר. התסדירים המיושנים מוגבלים ל־360 פיקסלים לכל היותר אך משתמשים בפחות רוחב פס. תסדירי שמע הם הזרמות של שמע בלבד.
     Scroll Playback Rate Over Video Player: כאשר הסמן מעל הסרטון, יש ללחוץ ולהחזיק את מקש ה־Control (או Command ב־Mac) ולגלול עם גלגלת העכבר קדימה או אחורה כדי לשלוט בקצב הנגינה. לחיצה והחזקה של מקש Control (או Command ב־Mac) ולחיצה על הכפתור השמאלי בעכבר מחזירה במהירות לקצב הנגינה כברירת מחדל (1x אלמלא בוצע שינוי בהגדרות).
     Skip by Scrolling Over Video Player: ניתן להשתמש בגלגלת כדי לדלג בתוך הסרטון, כמו ב־MPV.
@@ -982,8 +946,6 @@ Search Bar:
   Remove: הסרה
 Are you sure you want to open this link?: לפתוח את הקישור הזה?
 Unknown YouTube url type, cannot be opened in app: סוג כתובת לא ידוע ל־YouTube, לא ניתן לפתיחה ביישום
-Default Invidious instance has been set to {instance}: עותק Invidious שהוגדר כברירת מחדל הוא {instance}
-Default Invidious instance has been cleared: נוקתה העדפת עותק ברירת המחדל של Invidious
 External link opening has been disabled in the general settings: פתיחת הקישורים החיצוניים מושבתת בהגדרות הכלליות
 Playing Next Video Interval: הסרטון הבא יתחיל מייד. לחיצה לביטול. | הסרטון הבא יתנגן בעוד שנייה. לחיצה לביטול. | הסרטון הבא יתנגן בעוד {nextVideoInterval} שניות. לחיצה לביטול.
 Screenshot Success: צילום המסך נשמר

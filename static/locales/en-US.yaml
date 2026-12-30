@@ -149,7 +149,6 @@ Trending:
   Gaming: Gaming
   Sports: Sports
   Trending Tabs: Trending Tabs
-Most Popular: Most Popular
 Feed:
   Feed Last Updated: '{feedName} feed last updated: {date}'
   Refresh Feed: Refresh {subscriptionName}
@@ -282,8 +281,6 @@ Settings:
   General Settings:
     General Settings: General
     Check for Updates: Check for Updates
-    Fallback to Non-Preferred Backend on Failure: Fallback to Non-Preferred Backend
-      on Failure
     Enable Search Suggestions: Enable Search Suggestions
     Open Deep Links In New Window: Open URLs Passed to FreeTube in a New Window
     Minimize to system tray: Minimize to system tray
@@ -293,10 +290,6 @@ Settings:
     Default Landing Page: Default Landing Page
     Locale Preference: Locale Preference
     System Default: System Default
-    Preferred API Backend:
-      Preferred API Backend: Preferred API Backend
-      Local API: Local API
-      Invidious API: Invidious API
     Video View Type:
       Video View Type: Video View Type
       Grid: Grid
@@ -309,13 +302,6 @@ Settings:
       End: End
       Hidden: Hidden
       Blur: Blur
-    Current Invidious Instance: Current Invidious Instance
-    The currently set default instance is {instance}: The currently set default instance is {instance}
-    No default instance has been set: No default instance has been set
-    Current instance will be randomized on startup: Current instance will be randomized on startup
-    Set Current Instance as Default: Set Current Instance as Default
-    Clear Default Instance: Clear Default Instance
-    View all Invidious instance information: View all Invidious instance information
     Region for Trending: Region for Trending
     #! List countries
     External Link Handling:
@@ -449,7 +435,6 @@ Settings:
     Autoplay Playlists: Autoplay Playlist Videos
     Autoplay Videos: Start Videos Automatically
     Turn on Subtitles by Default: Enable Subtitles by Default
-    Proxy Videos Through Invidious: Proxy Videos Through Invidious
     Default Viewing Mode:
       Theater: Theater
       Default Viewing Mode: Default Viewing Mode
@@ -565,7 +550,6 @@ Settings:
     Hide Comment Likes: Hide Comment Likes
     Hide Recommended Videos: Hide Recommended Videos
     Hide Trending Videos: Hide Trending Videos
-    Hide Popular Videos: Hide Popular Videos
     Hide Playlists: Hide Playlists
     Hide Live Chat: Hide Live Chat
     Hide Active Subscriptions: Hide Active Subscriptions
@@ -748,8 +732,6 @@ About:
 
 Profile:
   Profile Settings: Profile
-  Toggle Profile List: Toggle Profile List
-  Profile Select: Profile Select
   Profile Filter: Profile Filter
   All Channels: All Channels
   Profile Manager: Profile Manager
@@ -775,7 +757,6 @@ Profile:
   Removed {profile} from your profiles: Removed {profile} from your profiles
   Your default profile has been changed to your primary profile: Your default profile
     has been changed to your primary profile
-  '{profile} is now the active profile': '{profile} is now the active profile'
   Subscription List: Subscription List
   Other Channels: Other Channels
   '{number} selected': '{number} selected'
@@ -793,7 +774,6 @@ Profile:
     from any other profile.
   Close Profile Dropdown: Close Profile Dropdown
   Open Profile Dropdown: Open Profile Dropdown
-  Go To Profile Manager: Go to Profile Manager
 #On Channel Page
 Channel:
   Subscribe: Subscribe
@@ -884,12 +864,8 @@ Video:
   Copy YouTube Link: Copy YouTube Link
   Open YouTube Embedded Player: Open YouTube Embedded Player
   Copy YouTube Embedded Player Link: Copy YouTube Embedded Player Link
-  Open in Invidious: Open in Invidious
-  Copy Invidious Link: Copy Invidious Link
   Open Channel in YouTube: Open Channel in YouTube
   Copy YouTube Channel Link: Copy YouTube Channel Link
-  Open Channel in Invidious: Open Channel in Invidious
-  Copy Invidious Channel Link: Copy Invidious Channel Link
   Hide Channel: Hide Channel
   Unhide Channel: Show Channel
   Enable SponsorBlock on Channel: Enable SponsorBlock on Channel
@@ -918,15 +894,9 @@ Video:
   Live: Live
   Live Now: Live Now
   Live Chat: Live Chat
-  Enable Live Chat: Enable Live Chat
   Popout Live Chat: Popout Chat
-  Live Chat is currently not supported in this build.: Live Chat is currently not
-    supported in this build.
   Live chat is enabled. Chat messages will appear here once sent.: Live chat is enabled.  Chat
     messages will appear here once sent.
-  'Live Chat is currently not supported with the Invidious API. A direct connection to YouTube is required.': Live
-    Chat is currently not supported with the Invidious API.  A direct connection to
-    YouTube is required.
   'Live Chat is unavailable for this stream. It may have been disabled by the uploader.': 'Live Chat is unavailable for this stream. It may have been disabled by the uploader.'
   Show Super Chat Comment: Show Super Chat Comment
   Scroll to Bottom: Scroll to Bottom
@@ -1042,9 +1012,6 @@ Share:
   Copy Embed: Copy Embed
   Open Embed: Open Embed
   # On Click
-  Invidious URL copied to clipboard: Invidious URL copied to clipboard
-  Invidious Embed URL copied to clipboard: Invidious Embed URL copied to clipboard
-  Invidious Channel URL copied to clipboard: Invidious Channel URL copied to clipboard
   YouTube URL copied to clipboard: YouTube URL copied to clipboard
   YouTube Embed URL copied to clipboard: YouTube Embed URL copied to clipboard
   YouTube Channel URL copied to clipboard: YouTube Channel URL copied to clipboard
@@ -1089,16 +1056,8 @@ Description:
 #Tooltips
 Tooltips:
   General Settings:
-    Preferred API Backend: Choose the backend that FreeTube uses to obtain data. The
-      local API is a built-in extractor. The Invidious API requires an Invidious server
-      to connect to.
-    Fallback to Non-Preferred Backend on Failure: When your preferred API has a problem,
-      FreeTube will automatically attempt to use your non-preferred API as a fallback
-      method when enabled.
     Thumbnail Preference: All thumbnails throughout FreeTube will be replaced with
       a frame of the video, blurred or hidden instead of the default thumbnail.
-    Invidious Instance: The Invidious instance that FreeTube will connect to for API
-      calls. Changes to this setting apply only to the current window unless you set this instance as the default.
     Region for Trending: The region of trends allows you to pick which country's trending
       videos you want to have displayed.
     External Link Handling: |
@@ -1107,8 +1066,6 @@ Tooltips:
     Open Deep Links In New Window: URLs passed to FreeTube, such as by redirect
       browser extensions or command line arguments, are opened in a new window.
   Player Settings:
-    Proxy Videos Through Invidious: Will connect to Invidious to serve videos instead
-      of making a direct connection to YouTube.
     Default Media Format: Set the formats used when a video plays. DASH formats can
       play higher qualities. Legacy formats are limited to a max of 360p but use less
       bandwidth. Audio formats are audio only streams.
@@ -1119,7 +1076,7 @@ Tooltips:
     Skip by Scrolling Over Video Player: Use the scroll wheel to skip through the video, MPV style.
   External Player Settings:
     External Player: Choosing an external player will display an icon, for opening the
-      video (playlist if supported) in the external player, on the thumbnail. Warning, Invidious settings do not affect external players.
+      video (playlist if supported) in the external player, on the thumbnail.
     Custom External Player Executable: By default, FreeTube will assume that the chosen external
       player can be found via the PATH environment variable. If needed, a custom path can
       be set here.
@@ -1131,7 +1088,7 @@ Tooltips:
     Custom External Player Arguments: Any custom command line arguments you want to be passed on to the external player.
     DefaultCustomArgumentsTemplate: "(Default: '{defaultCustomArguments}')"
   Distraction Free Settings:
-    Hide Channels: Enter a channel ID to hide all videos, playlists and the channel itself from appearing in search, trending, most popular and recommended.
+    Hide Channels: Enter a channel ID to hide all videos, playlists and the channel itself from appearing in search, trending and recommended.
        The channel ID entered must be a complete match and is case sensitive.
     Hide Subscriptions Live: 'This setting is overridden by the app-wide "{appWideSetting}" setting, in the "{subsection}" section of the "{settingsSection}"'
     Hide Videos, Playlists and Channels Containing Text: Enter a word, word fragment, or phrase (case insensitive) to hide all videos, playlists and channels whose original titles contain it throughout all of FreeTube, excluding only History, Your Playlists, and videos inside of playlists.
@@ -1151,9 +1108,6 @@ Tooltips:
 
 # Toast Messages
 Local API Error (Click to copy): Local API Error (Click to copy)
-Invidious API Error (Click to copy): Invidious API Error (Click to copy)
-Falling back to Invidious API: Falling back to Invidious API
-Falling back to Local API: Falling back to Local API
 This video is unavailable because of missing formats. This can happen due to country unavailability.: This
   video is unavailable because of missing formats. This can happen due to country
   unavailability.
@@ -1169,8 +1123,6 @@ Playing Next Video Interval: Playing next video in no time. Click to cancel. | P
 Canceled next video autoplay: Canceled next video autoplay
 Autoplay Interruption Timer: Autoplay canceled due to {autoplayInterruptionIntervalHours} hours of inactivity
 
-Default Invidious instance has been set to {instance}: Default Invidious instance has been set to {instance}
-Default Invidious instance has been cleared: Default Invidious instance has been cleared
 'The playlist has ended. Enable loop to continue playing': 'The playlist has ended.  Enable
   loop to continue playing'
 Age Restricted:

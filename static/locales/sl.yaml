@@ -92,7 +92,6 @@ Trending:
   Trending: 'Priljubljeno'
   Gaming: Igričarstvo
   Sports: Šport
-Most Popular: 'Najbolj popularno'
 Playlists: 'Seznami predvajanja'
 User Playlists:
   Your Playlists: 'Vaši seznami predvajanja'
@@ -111,14 +110,9 @@ Settings:
   General Settings:
     General Settings: 'Splošne nastavitve'
     Check for Updates: 'Preveri posodobitve'
-    Fallback to Non-Preferred Backend on Failure: 'Ob napaki začasno uporabi sekundarni zaledni sistem'
     Enable Search Suggestions: 'Vklopi iskalne predloge'
     Default Landing Page: 'Prevzeta vstopna stran'
     Locale Preference: 'Izbira lokacije'
-    Preferred API Backend:
-      Preferred API Backend: 'Primarni zaledni sistem aplikacijskega programskega vmesnika (APV)'
-      Local API: 'Lokalni APV'
-      Invidious API: 'Invidious APV'
     Video View Type:
       Video View Type: 'Tip razvrščanja videoposnetkov'
       Grid: 'Mreža'
@@ -131,19 +125,12 @@ Settings:
       End: 'Konec'
     Region for Trending: 'Regija za priljubljene videoposnetke'
         #! List countries
-    View all Invidious instance information: Prikaži vse podatke o Invidious domeni
     System Default: Sistemsko privzeto
     External Link Handling:
       External Link Handling: Ravnanje z zunanjimi povezavami
       Open Link: Odpri povezavo
       Ask Before Opening Link: Vprašaj pred odpiranjem povezave
       No Action: Brez dejanja
-    Current Invidious Instance: Trenutna Invidious instanca
-    No default instance has been set: Nastavljena ni nobena privzeta instanca
-    Clear Default Instance: Izbriši privzeto instanco
-    Current instance will be randomized on startup: Trenutna instanca bo ob zagonu naključno izbrana
-    Set Current Instance as Default: Nastavi trenutno instanco kot privzeto
-    The currently set default instance is {instance}: Trenutno nastavljena privzeta instanca je {instance}
   Theme Settings:
     Theme Settings: 'Nastavitve tem'
     Match Top Bar with Main Color: 'Uskladi zgornji trak z glavno barvo'
@@ -205,7 +192,6 @@ Settings:
     Play Next Video: 'Predvajaj naslednji videoposnetek'
     Turn on Subtitles by Default: 'Samodejno vklopi podnapise'
     Autoplay Videos: 'Samodejno predvajaj naslednji videoposnetek'
-    Proxy Videos Through Invidious: 'Uporabi Invidious kot namestnik'
     Autoplay Playlists: 'Samodejno predvajaj sezname predvajanja'
     Enable Theatre Mode by Default: 'Samodejno vklopi gledališki način'
     Default Volume: 'Prevzeta glasnost'
@@ -285,7 +271,6 @@ Settings:
 
   Distraction Free Settings:
     Hide Live Chat: Skrij klepet v živo
-    Hide Popular Videos: Skrij popularne videoposnetke
     Hide Trending Videos: Skrij trendne videoposnetke
     Hide Recommended Videos: Skrij priporočene videoposnetke
     Hide Comment Likes: Skrij všečke komentarjev
@@ -348,7 +333,6 @@ About:
   Source code: Izvirna koda
   Beta: Beta
 Profile:
-  Profile Select: 'Izberi profil'
   All Channels: 'Vsi kanali'
   Profile Manager: 'Upravitelj profilov'
   Create New Profile: 'Ustvari nov profil'
@@ -368,7 +352,6 @@ Profile:
   Your default profile has been set to {profile}: 'Vaš prevzeti profil je bil nastavljen na {profile}'
   Removed {profile} from your profiles: 'Profil {profile} je bil izbrisan'
   Your default profile has been changed to your primary profile: 'Vaš prevzeti profil je bil nastavljen na vaš primarni profil'
-  '{profile} is now the active profile': 'Aktivni profil je zdaj {profile}'
   Subscription List: 'Seznam naročnin'
   Other Channels: 'Drugi kanali'
   '{number} selected': '{number} je označen'
@@ -419,8 +402,6 @@ Video:
   Copy YouTube Link: 'Kopiraj YouTube povezavo'
   Open YouTube Embedded Player: 'Odpri vgrajeni YouTube predvajalnik'
   Copy YouTube Embedded Player Link: 'Kopiraj povezavo vgrajenega YouTube predvajalnika'
-  Open in Invidious: 'Odpri v Invidious'
-  Copy Invidious Link: 'Kopiraj Invidious povezavo'
   Views: 'Ogledi'
   Loop Playlist: 'Ponovno predvajaj seznam predvajanja'
   Shuffle Playlist: 'Mešaj seznam predvajanja'
@@ -434,18 +415,13 @@ Video:
   Live: 'V živo'
   Live Now: 'Trenutno v živo'
   Live Chat: 'Klepet v živo'
-  Enable Live Chat: 'Vklopi klepet v živo'
-  Live Chat is currently not supported in this build.: 'Klepet v živo v tej različici trenutno ni podprt.'
   Live chat is enabled. Chat messages will appear here once sent.: 'Pogovor v živo je vklopljen.'
-  'Live Chat is currently not supported with the Invidious API. A direct connection to YouTube is required.': 'Klepet v živo trenutno ni podprt v Invidious APV.  Potrebna je neposredna povezava z YouTubom.'
   Published:
     In less than a minute: Manj kot minuti
   Published on: 'Objavljeno dne'
 #& Videos
   Started streaming on: Pretok začet dne
   Streamed on: Pretočeno dne
-  Copy Invidious Channel Link: Kopiraj povezavo Invidious kanala
-  Open Channel in Invidious: Odpri ta kanal v Invidiousu
   Copy YouTube Channel Link: Kopiraj povezavo YouTube kanala
   Open Channel in YouTube: Odpri ta kanal v YouTubu
   Video has been removed from your saved list: Videoposnetek je bil odstranjen iz seznama
@@ -477,12 +453,9 @@ Share:
   Copy Embed: 'Kopiraj vložek'
   Open Embed: 'Odpri vložek'
   # On Click
-  Invidious URL copied to clipboard: 'Invidious URL kopiran'
-  Invidious Embed URL copied to clipboard: 'Invidious vložek URL kopiran'
   YouTube URL copied to clipboard: 'YouTube URL kopiran'
   YouTube Embed URL copied to clipboard: 'YouTube vložek URL kopiran'
   YouTube Channel URL copied to clipboard: URL YouTube kanala je bil kopiran
-  Invidious Channel URL copied to clipboard: URL Invidious kanala je bil kopiran
   Share Channel: Deli kanal
 Mini Player: 'Mini predvajalnik'
 Comments:
@@ -502,9 +475,6 @@ Up Next: 'Naslednje na sporedu'
 
 # Toast Messages
 Local API Error (Click to copy): 'Napaka lokalnega APV (kliknite za kopiranje)'
-Invidious API Error (Click to copy): 'Napaka Invidious APV (kliknite za kopiranje)'
-Falling back to Invidious API: 'Začasno bo uporabljen Invidious APV'
-Falling back to Local API: 'Začasno bo uporabljen lokalni APV'
 This video is unavailable because of missing formats. This can happen due to country unavailability.: 'Videoposnetek zaradi mankajočih oblik ni dostopen. To se lahko zgodi, ko v vaši državi ni na razpolago.'
 Loop is now disabled: 'Ponovno predvajanje je izklopljeno'
 Loop is now enabled: 'Ponovno predvajanje je vklopljeno'
@@ -520,8 +490,6 @@ Yes: 'Da'
 No: 'Ne'
 More: Več
 Tooltips:
-  General Settings:
-    Preferred API Backend: Izberite zaledje, ki ga FreeTube uporablja za pridobivanje podatkov. Lokalni APV je vgrajeni . Invidious APV za delovanje potrebuje Invidious strežnik.
   Subscription Settings:
     Fetch Feeds from RSS: Ko je omogočeno, bo FreeTube namesto privzete metode uporabljal RSS za pridobivanje vašega vira naročnin. RSS je hitrejši in preprečuje blokiranje IP-ja, vendar ne zagotavlja določenih informacij, kot je trajanje videa ali status stanja v živo
   Player Settings:

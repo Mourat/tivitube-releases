@@ -103,7 +103,6 @@ Trending:
   Gaming: 'Oyun'
   Trending Tabs: 'Trend Səhifələr'
   Sports: İdman
-Most Popular: 'Ən Tanınmış'
 Playlists: 'Pleylistlər'
 User Playlists:
   Your Playlists: 'Pleylistləriniz'
@@ -208,15 +207,10 @@ Settings:
   General Settings:
     General Settings: 'Ümumi'
     Check for Updates: 'Yeniləmələri Yoxlayın'
-    Fallback to Non-Preferred Backend on Failure: 'Uğursuzluqda Üstünlük Verilməyən Arxa Uca Qayıdış'
     Enable Search Suggestions: 'Axtarış Təkliflərini Aktivləşdirin'
     Default Landing Page: 'İlkin Açılış Səhifəsi'
     Locale Preference: 'Bölgə Üstünlüyü'
     System Default: 'Sistem Standartı'
-    Preferred API Backend:
-      Preferred API Backend: 'Üstünlük Verilən API Arxa Ucu'
-      Local API: 'Yerli API'
-      Invidious API: 'Invidious API'
     Video View Type:
       Video View Type: 'Video Görünüş Növü'
       Grid: 'Şəbəkə'
@@ -229,13 +223,6 @@ Settings:
       End: 'Son'
       Hidden: Gizli
       Blur: Bulanıqlıq
-    Current Invidious Instance: 'Cari Invidious Serveri'
-    The currently set default instance is {instance}: 'Hazırda təyin edilmiş ilkin server: {instance}'
-    No default instance has been set: 'İlkin server təyin edilməyib'
-    Current instance will be randomized on startup: 'Cari server başlanğıcda təsadüfi olacaq'
-    Set Current Instance as Default: 'Cari Serveri İlkin Olaraq Təyin Et'
-    Clear Default Instance: 'İlkin Serveri Sil'
-    View all Invidious instance information: 'Bütün Invidious instansiya məlumatına bax'
     Region for Trending: 'Trendlər Üçün Bölgə'
     #! List countries
     External Link Handling:
@@ -389,7 +376,6 @@ Settings:
     Autoplay Playlists: Pleylist Videolarını Avtomatik Oynat
     Autoplay Videos: Videoları Avtomatik Başlat
     Turn on Subtitles by Default: Titrləri Standart Olaraq Aktivləşdir
-    Proxy Videos Through Invidious: Videoları Invidious Vasitəsilə Proksilə
     Default Viewing Mode:
       Theater: Teatr
       Default Viewing Mode: İlkin Baxış Rejimi
@@ -503,7 +489,6 @@ Settings:
     Hide Comment Likes: Şərh Bəyənmələrini Gizlət
     Hide Recommended Videos: Tövsiyə Olunan Videoları Gizlət
     Hide Trending Videos: Trend Videoları Gizlət
-    Hide Popular Videos: Məşhur Videoları Gizlət
     Hide Playlists: Pleylistləri Gizlət
     Hide Live Chat: Canlı Söhbəti Gizlət
     Hide Active Subscriptions: Aktiv Abunəlikləri Gizlət
@@ -727,12 +712,8 @@ Video:
   Copy YouTube Link: YouTube Linkini Köçür
   Open YouTube Embedded Player: YouTube Daxili Oynadıcını Aç
   Copy YouTube Embedded Player Link: YouTube Daxili Oynadıcı Linkini Köçür
-  Open in Invidious: Invidious-da Aç
-  Copy Invidious Link: Invidious Linkini Köçür
   Open Channel in YouTube: YouTube-da Kanalı Aç
   Copy YouTube Channel Link: YouTube Kanal Linkini Köçür
-  Open Channel in Invidious: Invidious-da Kanalı Aç
-  Copy Invidious Channel Link: Invidious Kanal Linkini Köçür
   Hide Channel: Kanalı Gizlət
   Unhide Channel: Kanalı Göstər
   Views: Baxış
@@ -753,11 +734,8 @@ Video:
   Live: Canlı
   Live Now: İndi Canlı
   Live Chat: Canlı Söhbət
-  Enable Live Chat: Canlı Söhbəti Aktivləşdir
   Popout Live Chat: Açılan Söhbət
-  Live Chat is currently not supported in this build.: Canlı Söhbət hazırda bu quruluşda dəstəklənmir.
   Live chat is enabled. Chat messages will appear here once sent.: Canlı söhbət aktivdir.  Söhbət mesajları göndərildikdən sonra burada görünəcək.
-  'Live Chat is currently not supported with the Invidious API. A direct connection to YouTube is required.': Canlı Söhbət hazırda Invidious API ilə dəstəklənmir.  YouTube-a birbaşa bağlantı tələb olunur.
   'Live Chat is unavailable for this stream. It may have been disabled by the uploader.': Canlı Söhbət bu yayım üçün əlçatmazdır. Yükləyən tərəfindən qapadılmış ola bilər.
   Show Super Chat Comment: Super Söhbət Şərhini Göstər
   Scroll to Bottom: Aşağıya Sürüşdür
@@ -821,17 +799,13 @@ Video:
   Reload Page: Səhifəni Yenidən Yüklə
 Tooltips:
   General Settings:
-    Preferred API Backend: FreeTube-un məlumatları əldə etmək üçün istifadə edəcəyi arxa uc sistemini seçin. Yerli API daxili çıxarıcıdır. Invidious API isə Invidious serverinə qoşulmağı tələb edir.
-    Fallback to Non-Preferred Backend on Failure: Üstünlük verdiyiniz API-də problem yarandıqda, aktiv edilibsə FreeTube avtomatik olaraq ehtiyat üsul kimi digər API-ni istifadə etməyə cəhd edəcək.
     Thumbnail Preference: FreeTube üzrə bütün miniatürlər standart miniatür əvəzinə videodan bir kadrla əvəz olunacaq, bulanıqlaşdırılacaq və ya gizlədiləcək.
-    Invidious Instance: FreeTube-un API sorğuları üçün qoşulacağı Invidious serveri. Bu serveri standart olaraq təyin etməsəniz, bu seçim üçün dəyişikliklər yalnız cari pəncərəyə tətbiq olunacaq.
     Region for Trending: Trendlər bölgəsi baxmaq istədiyiniz trend videoların hansı ölkəyə aid olacağını seçməyə sizə imkan verir.
     External Link Handling: |
       FreeTube-da açıla bilməyən linkə kliklədikdə standart davranışı seçin.
       İlkin olaraq, FreeTube kliklədiyiniz linki standart brauzerinizdə açacaq.
     Open Deep Links In New Window: Brauzer yönləndirmə əlavələri və ya əmr xətti arqumentləri ilə FreeTube-a ötürülən URL-lər yeni pəncərədə açılır.
   Player Settings:
-    Proxy Videos Through Invidious: Videoları YouTube-a birbaşa qoşulmaq əvəzinə təqdim etmək üçün Invidious-a qoşulacaq.
     Default Media Format: Video oynadılarkən istifadə olunan formatları təyin et. DASH formatları daha yüksək keyfiyyətdə oynadıla bilir. Köhnə formatlar maksimum 360p ilə məhdudlaşır, lakin daha az şəbəkə trafiki istifadə edir. Səs formatları isə yalnız səsdən ibarət yayımlardır.
     Scroll Playback Rate Over Video Player: Kursor videonun üzərindəykən, oynatma sürətini tənzimləmək üçün Control düyməsini (Mac-də Command düyməsini) basıb saxlayın və siçan çarxını irəli və ya geriyə sürüşdürün. İlkin oynatma sürətinə (tənzimləmələrdə dəyişdirilməyibsə, 1x) cəld qayıtmaq üçün Control düyməsini (Mac-də Command düyməsini) basıb saxlayın və siçanın sol düyməsini klikləyin.
     Skip by Scrolling Over Video Player: MPV üslubundakı kimi, videoda ötürmək üçün siçan çarxın istifadə et.
@@ -958,8 +932,6 @@ KeyboardShortcutPrompt:
 Profile:
   Select All: Hamısını Seç
   Profile Settings: Profil
-  Toggle Profile List: Profil Siyahısını Dəyişdir
-  Profile Select: Profil Seçimi
   Profile Filter: Profil Filtri
   All Channels: Bütün Kanallar
   Profile Manager: Profil İdarəedici
@@ -983,7 +955,6 @@ Profile:
   Your default profile has been set to {profile}: İlkin profiliniz {profile} olaraq təyin edilib
   Removed {profile} from your profiles: Profillərinizdən {profile} silindi
   Your default profile has been changed to your primary profile: Standart profiliniz əsas profilinizə dəyişdirildi
-  '{profile} is now the active profile': '{profile} artıq aktiv profildir'
   Subscription List: Abunəlik Siyahısı
   Other Channels: Digər Kanallar
   '{number} selected': '{number} seçildi'
@@ -996,7 +967,6 @@ Profile:
   Are you sure you want to delete the selected channels?  This will not delete the channel from any other profile.: Seçilmiş kanalları silmək istədiyinizə əminsiniz?  Bu kanalı digər profildən silməyəcək.
   Close Profile Dropdown: Profil Açılan Menyusunu Bağla
   Open Profile Dropdown: Profil Açılan Menyusunu Aç
-  Go To Profile Manager: Profil İdarəediciyə Keç
 Compact side navigation: Yığcam yan naviqasiya
 Expand side navigation: Yan paneli genişləndir
 About:
@@ -1069,9 +1039,6 @@ Share:
   Open Link: Linki Aç
   Copy Embed: Yerləşdirmə Kodunu Köçür
   Open Embed: Yerləşdirmə Pəncərəsini Aç
-  Invidious URL copied to clipboard: Invidious URL buferə köçürüldü
-  Invidious Embed URL copied to clipboard: Invidious Yerləşdirmə URL-si buferə köçürüldü
-  Invidious Channel URL copied to clipboard: Invidious Kanal URL-si buferə köçürüldü
   YouTube URL copied to clipboard: YouTube URL-si buferə köçürüldü
   YouTube Embed URL copied to clipboard: YouTube Yerləşdirmə URL-si buferə köçürüldü
   YouTube Channel URL copied to clipboard: YouTube Kanal URL-si buferə köçürüldü
@@ -1109,9 +1076,6 @@ Description:
   Expand Description: '...ətraflı'
   Collapse Description: Daha az göstər
 Local API Error (Click to copy): Yerli API Xətası (Köçürmək üçün kliklə)
-Invidious API Error (Click to copy): Invidious API Xətası (Köçürmək üçün kliklə)
-Falling back to Invidious API: Invidious API-ə keçid edilir
-Falling back to Local API: Yerli API-yə keçid edilir
 This video is unavailable because of missing formats. This can happen due to country unavailability.: Bu video formatların olmaması səbəbindən əlçatmazdır. Bu, ölkə əlçatmaz olduğu üçün baş verə bilər.
 Unknown YouTube url type, cannot be opened in app: Bilinməyən YouTube url növü, tətbiqdə açıla bilməz
 Loop is now disabled: Təkrarlanma artıq bağlıdır
@@ -1124,8 +1088,6 @@ Playing Previous Video: Əvvəlki Videonu Oynadır
 Playing Next Video Interval: Növbəti videonu dərhal oynadır. Ləğv etmək üçün klikləyin. | Növbəti videonu {nextVideoInterval} saniyədə oynadır. Ləğv etmək üçün klikləyin. | Növbəti videonu {nextVideoInterval} saniyədə oynadır. Ləğv etmək üçün klikləyin.
 Canceled next video autoplay: Növbəti videonun avtomatik oynadılması ləğv edildi
 Autoplay Interruption Timer: '{autoplayInterruptionIntervalHours} saat fəaliyyətsizlik səbəbi ilə avtomatik oynatma ləğv edildi'
-Default Invidious instance has been set to {instance}: İlkin Invidious serveri {instance} olaraq təyin edildi
-Default Invidious instance has been cleared: İlkin Invidious serveri silindi
 'The playlist has ended. Enable loop to continue playing': Pleylist bitdi.  Oynatmağa davam etmək üçün təkrarlanmanı aktivləşdir
 Age Restricted:
   This channel is age restricted: Bu kanal yaş məhdudiyyətlidir

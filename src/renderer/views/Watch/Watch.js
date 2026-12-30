@@ -20,7 +20,6 @@ import { calculateColorLuminance } from '../../helpers/colors'
 import {
   buildChaptersVttFile,
   buildVTTFileLocally,
-  copyToClipboard,
   formatDurationAsTimestamp,
   formatNumber,
   formatSubscriberCount,
@@ -36,19 +35,12 @@ import {
   parseLocalTextRuns,
   parseLocalWatchNextVideo
 } from '../../helpers/api/local'
+import { subscribersOf } from '../../helpers/api/owner'
 import { preloadShort, takePreloadedShort } from '../../helpers/api/shorts'
 import { getTvRecommendations } from '../../helpers/api/account'
 import { takePreparedVideo } from '../../helpers/prepare-video'
 import { loadShort } from '../../helpers/api/load-short'
 import { getSabrData, getSabrFormats, hasSabr, loadSabrStart } from '../../helpers/player/sabr-start'
-import {
-  convertInvidiousToLocalFormat,
-  generateInvidiousDashManifestLocally,
-  getProxyUrl,
-  invidiousGetVideoInformation,
-  mapInvidiousLegacyFormat,
-  youtubeImageUrlToInvidious
-} from '../../helpers/api/invidious'
 import { sortCaptions } from '../../helpers/player/utils'
 import { MANIFEST_TYPE_SABR } from '../../helpers/player/SabrManifestParser'
 import { useI18n } from 'vue-i18n'
@@ -228,18 +220,6 @@ export default defineComponent({
     saveVideoHistoryWithLastViewedPlaylist: function () {
       return this.$store.getters.getSaveVideoHistoryWithLastViewedPlaylist
     },
-    backendPreference: function () {
-      return this.$store.getters.getBackendPreference
-    },
-    backendFallback: function () {
-      return this.$store.getters.getBackendFallback
-    },
-    currentInvidiousInstanceUrl: function () {
-      return this.$store.getters.getCurrentInvidiousInstanceUrl
-    },
-    proxyVideos: function () {
-      return this.$store.getters.getProxyVideos
-    },
     defaultAutoplayInterruptionIntervalHours: function () {
       return this.$store.getters.getDefaultAutoplayInterruptionIntervalHours
     },
@@ -319,7 +299,7 @@ export default defineComponent({
     },
     /** Songs keep their own voice */
     canTranslate: function () {
-      return process.env.IS_ELECTRON && !this.isLive && !this.isUpcoming && !this.videoGenreIsMusic
+      return !this.isLive && !this.isUpcoming && !this.videoGenreIsMusic
     },
     isAndroid: () => process.env.IS_ANDROID,
     isShort: function () {
@@ -490,14 +470,7 @@ export default defineComponent({
         this.checkIfPlaylist()
         this.setViewingModeOnRouteChange()
 
-        switch (this.backendPreference) {
-          case 'local':
-            await this.getVideoInformationLocal()
-            break
-          case 'invidious':
-            this.getVideoInformationInvidious()
-            break
-        }
+        await this.getVideoInformationLocal()
       } finally {
         if (run === this.loadRun) { this.isReloadingView = false }
       }
@@ -568,11 +541,7 @@ export default defineComponent({
       // this has to be below checkIfPlaylist() as theatrePossible needs to know if there is a playlist or not
       this.setViewingModeOnFirstLoad()
 
-      if (!process.env.SUPPORTS_LOCAL_API || this.backendPreference === 'invidious') {
-        this.getVideoInformationInvidious()
-      } else {
-        this.getVideoInformationLocal()
-      }
+      this.getVideoInformationLocal()
 
       document.removeEventListener('keydown', this.resetAutoplayInterruptionTimeout)
       document.removeEventListener('click', this.resetAutoplayInterruptionTimeout)
@@ -693,7 +662,7 @@ export default defineComponent({
         if (playabilityStatus.status === 'LOGIN_REQUIRED' &&
             (playabilityStatus.error_screen?.reason?.text === 'Private video' || playabilityStatus.reason === 'Private video')) {
           // Private videos cannot be played in FreeTube, as they require to be logged as the owner of the video
-          // so there is no point continuing or trying any other backends as it will always fail
+          // so there is no point continuing, it will always fail
           this.errorMessage = this.t('Video.Private')
           this.thumbnailOnly = true
           this.thumbnail = this.getUnavailableVideoThumbnail()
@@ -809,8 +778,8 @@ export default defineComponent({
         this.isPostLiveDvr = !!result.basic_info.is_post_live_dvr
         this.isUnlisted = !!result.basic_info.is_unlisted
 
-        const subscriberCount = result.secondary_info?.owner?.subscriber_count
-        const subCount = (subscriberCount != null && !subscriberCount.isEmpty()) ? parseLocalSubscriberCount(subscriberCount.text) : NaN
+        const subscribers = subscribersOf(result.secondary_info?.owner)
+        const subCount = subscribers ? parseLocalSubscriberCount(subscribers) : NaN
 
         if (!isNaN(subCount)) {
           this.channelSubscriptionCountText = subCount >= 10000 ? formatNumber(subCount, { notation: 'compact' }) : formatSubscriberCount(subCount)
@@ -881,7 +850,7 @@ export default defineComponent({
         if (playabilityStatus.status === 'UNPLAYABLE' || playabilityStatus.status === 'LOGIN_REQUIRED' || isDrmProtected) {
           if (playabilityStatus.error_screen?.offer_id === 'sponsors_only_video') {
             // Members-only videos can only be watched while logged into a Google account that is a paid channel member
-            // so there is no point trying any other backends as it will always fail
+            // so there is no point trying again, it will always fail
             this.errorMessage = this.t('Video.MembersOnly')
             this.customErrorIcon = ['fas', 'money-check-dollar']
             this.isLoading = false
@@ -889,7 +858,7 @@ export default defineComponent({
             return
           } else if (playabilityStatus.reason === 'Sign in to confirm your age' || (result.has_trailer && result.getTrailerInfo() === null)) {
             // Age-restricted videos can only be watched while logged into a Google account that is age-verified
-            // so there is no point trying any other backends as it will always fail
+            // so there is no point trying again, it will always fail
             this.errorMessage = this.t('Video.AgeRestricted')
             this.isLoading = false
             this.updateTitle()
@@ -1133,232 +1102,14 @@ export default defineComponent({
         console.error(err)
         if (run !== this.loadRun) { return }
 
-        if (this.backendPreference === 'local' && this.backendFallback && !err.toString().includes('private') && !err.toString().includes('unavailable')) {
-          const errorMessage = this.t('Local API Error (Click to copy)')
-          showToast(`${errorMessage}: ${err}`, 10000, () => {
-            copyToClipboard(err)
-          })
-          showToast(this.t('Falling back to Invidious API'))
-          this.getVideoInformationInvidious()
-        } else {
-          this.isLoading = false
-          this.updateTitle()
+        this.isLoading = false
+        this.updateTitle()
 
-          if (!this.thumbnail) {
-            this.thumbnail = this.getUnavailableVideoThumbnail()
-          }
-          this.errorMessage = err.message || err.toString()
+        if (!this.thumbnail) {
+          this.thumbnail = this.getUnavailableVideoThumbnail()
         }
+        this.errorMessage = err.message || err.toString()
       }
-    },
-
-    getVideoInformationInvidious: function () {
-      if (this.showSavedVideo()) { return }
-
-      if (this.firstLoad) {
-        this.isLoading = true
-      }
-
-      const run = this.loadRun
-      invidiousGetVideoInformation(this.videoId)
-        .then(async result => {
-          if (run !== this.loadRun) { return }
-
-          if (result.error) {
-            throw new Error(result.error)
-          }
-
-          this.videoTitle = result.title
-          this.videoViewCount = result.viewCount
-
-          const subCount = parseLocalSubscriberCount(result.subCountText)
-          if (!isNaN(subCount)) {
-            this.channelSubscriptionCountText = subCount >= 10000 ? formatNumber(subCount, { notation: 'compact' }) : formatSubscriberCount(subCount)
-          } else {
-            this.channelSubscriptionCountText = ''
-          }
-
-          if (this.hideVideoLikesAndDislikes) {
-            this.videoLikeCount = null
-            this.videoDislikeCount = null
-          } else {
-            this.videoLikeCount = result.likeCount
-            this.videoDislikeCount = result.dislikeCount
-          }
-
-          this.videoGenreIsMusic = result.genre === 'Music'
-
-          this.channelId = result.authorId
-          this.channelName = result.author
-          const channelThumb = result.authorThumbnails[1]
-          this.channelThumbnail = channelThumb ? youtubeImageUrlToInvidious(channelThumb.url, this.currentInvidiousInstanceUrl) : ''
-          this.updateSubscriptionDetails({
-            channelThumbnailUrl: channelThumb?.url,
-            channelName: result.author,
-            channelId: result.authorId
-          })
-
-          this.videoPublished = result.published * 1000
-          this.videoDescriptionHtml = result.descriptionHtml
-          const recommendedVideos = result.recommendedVideos
-
-          // The recommended videos currently use yyyy-mm-ddThh:mm:ss for the published timestamp
-          // whereas the rest of the API uses unix timestamps, correct that here
-          recommendedVideos.forEach((video) => {
-            if (typeof video.published === 'string') {
-              video.published = Date.parse(video.published)
-            }
-          })
-
-          // place watched recommended videos last
-          this.recommendedVideos = recommendedVideos.sort(this.sortWatchedVideosLast)
-
-          this.isLive = result.liveNow
-          this.isFamilyFriendly = result.isFamilyFriendly
-          this.isPostLiveDvr = !!result.isPostLiveDvr
-          this.isUnlisted = !result.isListed
-          this.contentDisclosures = null
-
-          this.captions = sortCaptions(result.captions.map(caption => {
-            return {
-              url: this.currentInvidiousInstanceUrl + caption.url,
-              label: caption.label,
-              language: caption.language_code,
-              mimeType: 'text/vtt'
-            }
-          }))
-
-          if (!this.isLive && !this.isPostLiveDvr) {
-            this.videoStoryboardSrc = `${this.currentInvidiousInstanceUrl}/api/v1/storyboards/${this.videoId}?height=90`
-          }
-
-          switch (this.thumbnailPreference) {
-            case 'start':
-              this.thumbnail = `${this.currentInvidiousInstanceUrl}/vi/${this.videoId}/maxres1.jpg`
-              break
-            case 'middle':
-              this.thumbnail = `${this.currentInvidiousInstanceUrl}/vi/${this.videoId}/maxres2.jpg`
-              break
-            case 'end':
-              this.thumbnail = `${this.currentInvidiousInstanceUrl}/vi/${this.videoId}/maxres3.jpg`
-              break
-            default:
-              this.thumbnail = result.videoThumbnails[0].url
-              break
-          }
-
-          let chapters = []
-          if (!this.hideChapters) {
-            chapters = this.extractChaptersFromDescription(result.description)
-
-            if (chapters.length > 0) {
-              this.addChaptersEndSeconds(chapters, result.lengthSeconds)
-
-              // prevent vue from adding reactivity which isn't needed
-              // as the chapter objects are read-only after this anyway
-              // the chapters are checked for every timeupdate event that the player emits
-              // this should lessen the performance and memory impact of the chapters
-              chapters.forEach(Object.freeze)
-            }
-          }
-          this.videoChapters = chapters
-          this.videoChaptersKind = 'chapters'
-          this.hlsAudioMetadata = []
-
-          if (this.isLive || this.isPostLiveDvr) {
-            // The live DASH manifest is currently unusable as it returns 403s after 1 minute of playback
-            // so we have to use the HLS one for now.
-            // Leaving the code here commented out in case we can use it again in the future
-            // const url = `${this.currentInvidiousInstanceUrl}/api/manifest/dash/id/${this.videoId}`
-
-            // // Proxying doesn't work for live or post live DVR DASH, so use HLS instead
-            // // https://github.com/iv-org/invidious/pull/4589
-            // if (this.proxyVideos) {
-
-            this.streamingDataExpiryDate = this.extractExpiryDateFromStreamingUrl(result.adaptiveFormats[0].url)
-
-            let hlsManifestUrl = result.hlsUrl
-
-            if (this.proxyVideos) {
-              const url = new URL(hlsManifestUrl)
-              url.searchParams.set('local', 'true')
-              hlsManifestUrl = url.toString()
-            }
-
-            this.manifestSrc = hlsManifestUrl
-            this.manifestMimeType = MANIFEST_TYPE_HLS
-
-            // The HLS manifests only contain combined audio+video streams, so we can't do audio only
-            if (this.activeFormat === 'audio') {
-              this.activeFormat = 'dash'
-            }
-            // } else {
-            //   this.manifestSrc = url
-            //   this.manifestMimeType = MANIFEST_TYPE_DASH
-            // }
-
-            this.legacyFormats = []
-
-            if (this.activeFormat === 'legacy') {
-              this.activeFormat = 'dash'
-            }
-          } else {
-            this.videoLengthSeconds = result.lengthSeconds
-
-            this.streamingDataExpiryDate = this.extractExpiryDateFromStreamingUrl(result.adaptiveFormats[0].url)
-
-            this.legacyFormats = result.formatStreams.map(mapInvidiousLegacyFormat)
-
-            if (!process.env.SUPPORTS_LOCAL_API || this.proxyVideos) {
-              this.legacyFormats.forEach(format => {
-                format.url = getProxyUrl(format.url)
-              })
-            }
-
-            this.vrProjection = result.adaptiveFormats
-              .find(stream => {
-                return typeof stream.projectionType === 'string' &&
-                  stream.projectionType !== 'RECTANGULAR'
-              })
-              ?.projectionType ?? null
-
-            const manifest = await this.createInvidiousDashManifest(result)
-            if (run !== this.loadRun) { return }
-
-            this.manifestSrc = manifest
-            this.manifestMimeType = MANIFEST_TYPE_DASH
-          }
-
-          this.updateTitle()
-
-          this.isLoading = false
-        })
-        .catch(err => {
-          console.error(err)
-          if (run !== this.loadRun) { return }
-
-          if (process.env.SUPPORTS_LOCAL_API && this.backendPreference === 'invidious' && this.backendFallback) {
-            const errorMessage = this.t('Invidious API Error (Click to copy)')
-            showToast(`${errorMessage}: ${err}`, 10000, () => {
-              copyToClipboard(err)
-            })
-            showToast(this.t('Falling back to Local API'))
-            this.getVideoInformationLocal()
-          } else {
-            this.isLoading = false
-
-            if (!this.thumbnail) {
-              this.thumbnail = this.getUnavailableVideoThumbnail()
-            }
-            this.errorMessage = err.message || err.toString()
-          }
-        })
-    },
-
-    extractExpiryDateFromStreamingUrl: function (url) {
-      const expireString = new URL(url).searchParams.get('expire')
-
-      return new Date(parseInt(expireString) * 1000)
     },
 
     getUnavailableVideoThumbnail: function () {
@@ -1690,7 +1441,7 @@ export default defineComponent({
 
     /** @param {string} id */
     preloadShort: function (id) {
-      if (process.env.SUPPORTS_LOCAL_API && this.backendPreference === 'local') { preloadShort(id, loadShort) }
+      preloadShort(id, loadShort)
     },
 
     /** One more request to YouTube, so only for a short that the user really watches */
@@ -1969,122 +1720,6 @@ export default defineComponent({
       }
 
       return `data:${MANIFEST_TYPE_SABR},${encodeURIComponent(JSON.stringify(sabrManifest))}`
-    },
-
-    createInvidiousDashManifest: async function (result) {
-      let url = `${this.currentInvidiousInstanceUrl}/api/manifest/dash/id/${this.videoId}`
-
-      // If we are in Electron,
-      // we can use YouTube.js' DASH manifest generator to generate the manifest.
-      // Using YouTube.js' gives us support for multiple audio tracks (currently not supported by Invidious)
-      if (process.env.SUPPORTS_LOCAL_API) {
-        const adaptiveFormats = await this.getAdaptiveFormatsInvidious(result)
-
-        /** @type {import('youtubei.js').Misc.Format[]} */
-        const formats = []
-
-        /** @type {import('youtubei.js').Misc.Format[]} */
-        const audioFormats = []
-
-        let hasMultipleAudioTracks = false
-
-        for (const format of adaptiveFormats) {
-          const localFormat = convertInvidiousToLocalFormat(format)
-
-          if (localFormat.has_audio) {
-            audioFormats.push(localFormat)
-
-            if (localFormat.is_dubbed || localFormat.is_descriptive || localFormat.is_secondary || localFormat.is_auto_dubbed) {
-              hasMultipleAudioTracks = true
-            }
-          }
-
-          formats.push(localFormat)
-        }
-
-        if (hasMultipleAudioTracks) {
-          // match YouTube's local API response with English
-          const languageNames = new Intl.DisplayNames('en-US', { type: 'language', languageDisplay: 'standard' })
-          for (const format of audioFormats) {
-            this.generateAudioTrackFieldInvidious(format, languageNames)
-          }
-        }
-
-        if (process.env.IS_ANDROID) {
-          const { title, author } = result
-          require('../../../android/relay').offerVideo(this.videoId, { info: { basic_info: { title, author }, streaming_data: { adaptive_formats: formats } } })
-        }
-
-        const manifest = await generateInvidiousDashManifestLocally(formats)
-
-        url = `data:application/dash+xml;charset=UTF-8,${encodeURIComponent(manifest)}`
-      } else if (this.proxyVideos) {
-        url += '?local=true'
-      }
-
-      return url
-    },
-
-    /**
-     * @param {import('youtubei.js').Misc.Format} format
-     * @param {Intl.DisplayNames} languageNames
-     */
-    generateAudioTrackFieldInvidious: function (format, languageNames) {
-      let type
-
-      // use the same id numbers as YouTube (except -1, when we aren't sure what it is)
-      let idNumber
-
-      if (format.is_descriptive) {
-        type = ' descriptive'
-        idNumber = 2
-      } else if (format.is_dubbed) {
-        type = ''
-        idNumber = 3
-      } else if (format.is_original) {
-        type = ' original'
-        idNumber = 4
-      } else if (format.is_secondary) {
-        type = ' secondary'
-        idNumber = 6
-      } else if (format.is_auto_dubbed) {
-        type = ''
-        idNumber = 10
-      } else {
-        type = ' alternative'
-        idNumber = -1
-      }
-
-      const languageName = languageNames.of(format.language)
-
-      format.audio_track = {
-        audio_is_default: !!format.is_original,
-        id: `${format.language}.${idNumber}`,
-        display_name: `${languageName}${type}`
-      }
-    },
-
-    getAdaptiveFormatsInvidious: async function (existingInfoResult = null) {
-      let result
-      if (existingInfoResult) {
-        result = existingInfoResult
-      } else {
-        result = await invidiousGetVideoInformation(this.videoId)
-      }
-
-      result.adaptiveFormats.forEach((format) => {
-        format.bitrate = parseInt(format.bitrate)
-
-        // audio streams don't have a size property
-        if (typeof format.size === 'string') {
-          const [stringWidth, stringHeight] = format.size.split('x')
-
-          format.width = parseInt(stringWidth)
-          format.height = parseInt(stringHeight)
-        }
-      })
-
-      return result.adaptiveFormats
     },
 
     /**

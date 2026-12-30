@@ -140,7 +140,6 @@ Trending:
   Gaming: 'Lojëra'
   Trending Tabs: 'Skeda në trend'
   Sports: Sporte
-Most Popular: 'Më populloret'
 Feed:
   Feed Last Updated: 'Feed-i {feedName} u rifreskua për here të fundit në: {date}'
   Refresh Feed: 'Rifresko {subscriptionName}'
@@ -263,7 +262,6 @@ Settings:
   General Settings:
     General Settings: ''
     Check for Updates: ''
-    Fallback to Non-Preferred Backend on Failure: ''
     Enable Search Suggestions: ''
     Open Deep Links In New Window: ''
     Auto Load Next Page:
@@ -272,10 +270,6 @@ Settings:
     Default Landing Page: ''
     Locale Preference: ''
     System Default: ''
-    Preferred API Backend:
-      Preferred API Backend: ''
-      Local API: ''
-      Invidious API: ''
     Video View Type:
       Video View Type: ''
       Grid: ''
@@ -288,13 +282,6 @@ Settings:
       End: ''
       Hidden: ''
       Blur: ''
-    Current Invidious Instance: ''
-    The currently set default instance is {instance}: ''
-    No default instance has been set: ''
-    Current instance will be randomized on startup: ''
-    Set Current Instance as Default: ''
-    Clear Default Instance: ''
-    View all Invidious instance information: ''
     Region for Trending: ''
     #! List countries
     External Link Handling:
@@ -424,7 +411,6 @@ Settings:
     Autoplay Playlists: ''
     Autoplay Videos: ''
     Turn on Subtitles by Default: ''
-    Proxy Videos Through Invidious: ''
     Default Viewing Mode:
       Theater: ''
       Default Viewing Mode: ''
@@ -528,7 +514,6 @@ Settings:
     Hide Comment Likes: ''
     Hide Recommended Videos: ''
     Hide Trending Videos: ''
-    Hide Popular Videos: ''
     Hide Playlists: ''
     Hide Live Chat: ''
     Hide Active Subscriptions: ''
@@ -669,8 +654,6 @@ About:
 
 Profile:
   Profile Settings: ''
-  Toggle Profile List: ''
-  Profile Select: ''
   Profile Filter: ''
   All Channels: ''
   Profile Manager: ''
@@ -694,7 +677,6 @@ Profile:
   Your default profile has been set to {profile}: ''
   Removed {profile} from your profiles: ''
   Your default profile has been changed to your primary profile: ''
-  '{profile} is now the active profile': ''
   Subscription List: ''
   Other Channels: ''
   '{number} selected': ''
@@ -768,7 +750,6 @@ Channel:
     Reveal Answers: ''
     Hide Answers: ''
     Video hidden by FreeTube: ''
-    Viewing Posts Only Supported By Invidious: ''
 Video:
   IP block: ''
   MembersOnly: ''
@@ -788,12 +769,8 @@ Video:
   Copy YouTube Link: ''
   Open YouTube Embedded Player: ''
   Copy YouTube Embedded Player Link: ''
-  Open in Invidious: ''
-  Copy Invidious Link: ''
   Open Channel in YouTube: ''
   Copy YouTube Channel Link: ''
-  Open Channel in Invidious: ''
-  Copy Invidious Channel Link: ''
   Hide Channel: ''
   Unhide Channel: ''
   Views: ''
@@ -812,10 +789,7 @@ Video:
   Live: ''
   Live Now: ''
   Live Chat: ''
-  Enable Live Chat: ''
-  Live Chat is currently not supported in this build.: ''
   Live chat is enabled. Chat messages will appear here once sent.: ''
-  'Live Chat is currently not supported with the Invidious API. A direct connection to YouTube is required.': ''
   'Live Chat is unavailable for this stream. It may have been disabled by the uploader.': ''
   Show Super Chat Comment: ''
   Scroll to Bottom: ''
@@ -919,9 +893,6 @@ Share:
   Copy Embed: ''
   Open Embed: ''
   # On Click
-  Invidious URL copied to clipboard: ''
-  Invidious Embed URL copied to clipboard: ''
-  Invidious Channel URL copied to clipboard: ''
   YouTube URL copied to clipboard: ''
   YouTube Embed URL copied to clipboard: ''
   YouTube Channel URL copied to clipboard: ''
@@ -960,15 +931,11 @@ Description:
 #Tooltips
 Tooltips:
   General Settings:
-    Preferred API Backend: ''
-    Fallback to Non-Preferred Backend on Failure: ''
     Thumbnail Preference: ''
-    Invidious Instance: ''
     Region for Trending: ''
     External Link Handling: |
     Open Deep Links In New Window: ''
   Player Settings:
-    Proxy Videos Through Invidious: ''
     Default Media Format: ''
     Scroll Playback Rate Over Video Player: ''
     Skip by Scrolling Over Video Player: ''
@@ -994,9 +961,6 @@ Tooltips:
 
 # Toast Messages
 Local API Error (Click to copy): ''
-Invidious API Error (Click to copy): ''
-Falling back to Invidious API: ''
-Falling back to Local API: ''
 This video is unavailable because of missing formats. This can happen due to country unavailability.: ''
 Unknown YouTube url type, cannot be opened in app: ''
 Loop is now disabled: ''
@@ -1010,8 +974,6 @@ Playing Next Video Interval: ''
 Canceled next video autoplay: ''
 Autoplay Interruption Timer: ''
 
-Default Invidious instance has been set to {instance}: ''
-Default Invidious instance has been cleared: ''
 'The playlist has ended. Enable loop to continue playing': ''
 Age Restricted:
   This channel is age restricted: ''

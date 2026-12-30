@@ -123,7 +123,6 @@ Trending:
   Gaming: 'Гульні'
   Trending Tabs: 'Укладкі Трэндаў'
   Sports: Спорт
-Most Popular: 'Папулярныя'
 Playlists: 'Плэй-лісты'
 User Playlists:
   Your Playlists: 'Вашы плэй-лісты'
@@ -222,15 +221,10 @@ Settings:
   General Settings:
     General Settings: 'Агульныя'
     Check for Updates: 'Правяраць наяўнасць абнаўленняў'
-    Fallback to Non-Preferred Backend on Failure: 'Вяртанне да непераважнага бэкэнда ў выпадку няўдачы'
     Enable Search Suggestions: 'Уключыць прапановы пошуку'
     Default Landing Page: 'Хатняя старонка'
     Locale Preference: 'Рэгіянальныя налады'
     System Default: 'З налад сістэмы'
-    Preferred API Backend:
-      Preferred API Backend: 'Пераважны бэкэнд API'
-      Local API: 'Лакальны API'
-      Invidious API: 'Invidious API'
     Video View Type:
       Video View Type: 'Тып прагляду відэа'
       Grid: 'Сетка'
@@ -243,13 +237,6 @@ Settings:
       End: 'Канец'
       Hidden: 'Схавана'
       Blur: Размыты
-    Current Invidious Instance: 'Бягучы экзэмпляр Invidious'
-    The currently set default instance is {instance}: 'Бягучы экзэмпляр па змаўчанні: {instance}'
-    No default instance has been set: 'Экзэмпляр па змаўчанні не зададзены'
-    Current instance will be randomized on startup: 'Бягучы экзэмпляр будзе рандомізаваны пры запуску'
-    Set Current Instance as Default: 'Усталяваць бягучы экзэмпляр па змаўчанні'
-    Clear Default Instance: 'Ачысціць экзэмпляр па змаўчанні'
-    View all Invidious instance information: 'Праглядзіце ўсю інфармацыю пра экзэмпляр Invidious'
     Region for Trending: 'Рэгіён для Трэндаў'
     #! List countries
     External Link Handling:
@@ -384,7 +371,6 @@ Settings:
     Play Next Video: 'Аўтапрайграванне рэкамендаваных відэа'
     Turn on Subtitles by Default: 'Уключыць субцітры па змаўчанні'
     Autoplay Videos: 'Запускаць відэа аўтаматычна'
-    Proxy Videos Through Invidious: 'Прагляд відэа праз проксі Invidious'
     Autoplay Playlists: 'Аўтапрайграванне відэа з плэй-лістоў'
     Enable Theatre Mode by Default: 'Уключыць рэжым тэатра па змаўчанні'
     Scroll Volume Over Video Player: 'Над відэапрайгравальнікам змяняць гучнасць колам мышы'
@@ -491,7 +477,6 @@ Settings:
     Hide Comment Likes: 'Хаваць лайкі да каментарыяў'
     Hide Recommended Videos: 'Хаваць рэкамендаваныя відэа'
     Hide Trending Videos: 'Хаваць відэа ў трэндзе'
-    Hide Popular Videos: 'Хаваць папулярныя відэа'
     Hide Playlists: 'Хаваць плэй-лісты'
     Hide Live Chat: 'Хаваць жывы чат'
     Hide Active Subscriptions: 'Хаваць актыўныя падпіскі'
@@ -634,8 +619,6 @@ About:
   AGPLv3: AGPLv3
 Profile:
   Profile Settings: 'Профіль'
-  Toggle Profile List: 'Пераключыць спіс профіляў'
-  Profile Select: 'Выбар профілю'
   Profile Filter: 'Фільтр профілю'
   All Channels: 'Усе каналы'
   Profile Manager: 'Кіраванне профілямі'
@@ -656,7 +639,6 @@ Profile:
   Your default profile has been set to {profile}: 'Профілем па змаўчанні зададзены {profile}'
   Removed {profile} from your profiles: '{profile} выдалены з вашых профіляў'
   Your default profile has been changed to your primary profile: 'Ваш профіль па змаўчанні быў зменены на асноўны'
-  '{profile} is now the active profile': '{profile} цяпер актыўны профіль'
   Subscription List: 'Спіс падпісак'
   Other Channels: 'Іншыя каналы'
   '{number} selected': '{number} выбрана'
@@ -727,7 +709,6 @@ Channel:
     Hide Answers: 'Схаваць адказы'
     Video hidden by FreeTube: Відэа схавана FreeTube'ам
     View Full Post: Глядзець поўны пост
-    Viewing Posts Only Supported By Invidious: Прагляд паведамленняў падтрымліваецца толькі ў Invidious. Перайдзіце на ўкладку супольнасці канала, каб праглядзець там змесціва без Invidious.
   Home:
     Home: Галоўная старонка
     View Playlist: Праглядзець плэй-ліст
@@ -746,12 +727,8 @@ Video:
   Copy YouTube Link: 'Скапіяваць спасылку YouTube'
   Open YouTube Embedded Player: 'Адкрыць убудаваны прайгравальнік YouTube'
   Copy YouTube Embedded Player Link: 'Скапіяваць спасылку на ўбудаваны прайгравальнік YouTube'
-  Open in Invidious: 'Адкрыць у Invidious'
-  Copy Invidious Link: 'Скапіяваць спасылку Invidious'
   Open Channel in YouTube: 'Адкрыць канал у YouTube'
   Copy YouTube Channel Link: 'Скапіяваць спасылку на канал YouTube'
-  Open Channel in Invidious: 'Адкрыць канал у Invidious'
-  Copy Invidious Channel Link: 'Скапіяваць спасылку на канал Invidious'
   Views: 'Прагляды'
   Loop Playlist: 'Зацыкліць плэй-ліст'
   Shuffle Playlist: 'Перамяшаць плэй-ліст'
@@ -767,10 +744,7 @@ Video:
   Live: 'Ужывую'
   Live Now: 'Зараз у эфіры'
   Live Chat: 'Жывы чат'
-  Enable Live Chat: 'Уключыць жывы чат'
-  Live Chat is currently not supported in this build.: 'Жывы чат зараз не падтрымліваецца ў гэтай зборцы.'
   Live chat is enabled. Chat messages will appear here once sent.: 'Жывы чат уключаны.  Паведамленні чата з''явяцца тут пасля адпраўкі.'
-  'Live Chat is currently not supported with the Invidious API. A direct connection to YouTube is required.': 'Жывы чат зараз не падтрымліваецца Invidious API.  Патрабуецца прамое падключэнне да YouTube.'
   'Live Chat is unavailable for this stream. It may have been disabled by the uploader.': 'Жывы чат недаступны для гэтай трансляцыі. Магчыма, ён быў адключаны запампавальнікам.'
   Show Super Chat Comment: 'Паказаць каментарый Суперчата'
   Scroll to Bottom: 'Пракруціць уніз'
@@ -887,9 +861,6 @@ Share:
   Copy Embed: 'Капіяваць для ўбудавання'
   Open Embed: 'Адкрыць убудаванае'
   # On Click
-  Invidious URL copied to clipboard: 'URL-адрас Invidious скапіяваны ў буфер абмену'
-  Invidious Embed URL copied to clipboard: 'Invidious URL-адрас для ўбудавання скапіяваны ў буфер абмену'
-  Invidious Channel URL copied to clipboard: 'URL-адрас канала Invidious скапіяваны ў буфер абмену'
   YouTube URL copied to clipboard: 'URL-адрас YouTube скапіяваны ў буфер абмену'
   YouTube Embed URL copied to clipboard: 'URL-адрас YouTube для ўбудавання скапіяваны ў буфер абмену'
   YouTube Channel URL copied to clipboard: 'URL-адрас канала YouTube скапіяваны ў буфер абмену'
@@ -924,17 +895,13 @@ Up Next: 'Далей'
 #Tooltips
 Tooltips:
   General Settings:
-    Preferred API Backend: 'Выберыце бэкэнд, які FreeTube выкарыстоўвае для атрымання даных. Лакальны API - гэта ўбудаваны экстрактар. Для падключэння Invidious API патрабуецца сервер Invidious.'
-    Fallback to Non-Preferred Backend on Failure: 'Калі ў вашым абраным API ўзнікае праблема, FreeTube аўтаматычна паспрабуе выкарыстаць непрыярытэтны API у якасці рэзервовага метаду, калі ён уключаны.'
     Thumbnail Preference: 'Усе мініяцюры FreeTube будуць заменены кадрам відэа, размыты або схаваны замест мініяцюр па змаўчанні.'
-    Invidious Instance: 'Экзэмпляр Invidious, да якога FreeTube будзе падключацца для выклікаў API.'
     Region for Trending: 'Рэгіён трэндаў дазваляе вам выбраць папулярныя відэа краіны, якія вы жадаеце паказваць.'
     External Link Handling: |
       Выберыце паводзіны па змаўчанні, калі націскаецца спасылка, якую нельга адкрыць у FreeTube..
       Па змаўчанні FreeTube адкрые націснутую спасылку ў браўзеры па змаўчанні.
     Open Deep Links In New Window: URL-адрасы, якія перадаюцца FreeTube, напрыклад, шляхам перанакіравання пашырэнняў браўзера або аргументаў каманднага радка, адкрываюцца ў новым акне.
   Player Settings:
-    Proxy Videos Through Invidious: 'Будзе падключацца да Invidious для прагляду відэа замест прамога падключэння да YouTube.'
     Default Media Format: 'Задайце фарматы, якія выкарыстоўваюцца пры прайграванні відэа. Фарматы DASH могуць прайграваць больш высокія якасці. Састарэлыя фарматы абмежаваныя максімумам 360p, але выкарыстоўваюць меншую паласу прапускання. Аўдыяфарматы - гэта толькі аўдыяпатокі.'
     Scroll Playback Rate Over Video Player: 'Калі курсор знаходзіцца над відэа, націсніце і ўтрымлівайце клавішу Control (клавіша Command на Mac) і круціце кола мышы ўверх або ўніз, каб кіраваць хуткасцю прайгравання. Націсніце і ўтрымлівайце клавішу Control (клавіша Command на Mac) і націсніце левай кнопкай мышы, каб хутка вярнуцца да хуткасці прайгравання па змаўчанні (1x, калі яна не была зменена ў наладах).'
     Skip by Scrolling Over Video Player: 'Выкарыстоўваць кола мышы, каб прапускаць відэа як у MPV.'
@@ -960,9 +927,6 @@ Tooltips:
 # Toast Messages
     UseDeArrowThumbnails: Заменіце мініяцюры відэа на мініяцюры ад DeArrow.
 Local API Error (Click to copy): 'Памылка лакальнага API (націсніце, каб скапіяваць)'
-Invidious API Error (Click to copy): 'Памылка API Invidious (Націсніце, каб скапіяваць)'
-Falling back to Invidious API: 'Вяртанне да Invidious API'
-Falling back to Local API: 'Вяртанне да лакальнага API'
 This video is unavailable because of missing formats. This can happen due to country unavailability.: 'Гэта відэа недаступнае з-за адсутнасці фарматаў. Гэта можа адбыцца з-за недаступнасці краіны.'
 Unknown YouTube url type, cannot be opened in app: 'Невядомы тып URL-адраса YouTube, немагчыма адкрыць у праграме'
 Loop is now disabled: 'Цыкл адключаны'
@@ -975,8 +939,6 @@ Playing Previous Video: 'Прайграванне папярэдняга від�
 Playing Next Video Interval: 'Прайграванне наступнага відэа ў самыя кароткія тэрміны. Націсніце, каб адмяніць. | Прайграванне наступнага відэа праз {nextVideoInterval} секунды. Націсніце, каб адмяніць. | Прайграванне наступнага відэа праз {nextVideoInterval} секунд. Націсніце, каб адмяніць.'
 Canceled next video autoplay: 'Аўтапрайграванне наступнага відэа адменена'
 
-Default Invidious instance has been set to {instance}: 'Экзэмпляр Invidious па змаўчанні быў усталяваны ў {instance}'
-Default Invidious instance has been cleared: 'Экзэмпляр Invidious па змаўчанні быў выдалены'
 'The playlist has ended. Enable loop to continue playing': 'Плэй-ліст скончыўся.  Каб працягнуць прайграванне, уключыце цыкл'
 External link opening has been disabled in the general settings: 'Адкрыццё знешніх спасылак было адключана ў агульных наладах'
 Screenshot Success: 'Здымак захаваны'

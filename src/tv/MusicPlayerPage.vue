@@ -80,7 +80,7 @@
       >
         <button
           v-for="{ label, icon, act, isOn, mark, isPlay, isSpace } in buttons"
-          :key="label"
+          :key="isPlay ? 'play' : icon ?? label"
           :class="isSpace ? 'space' : ['round', { play: isPlay }]"
           type="button"
           :disabled="isSpace"

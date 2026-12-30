@@ -54,10 +54,8 @@ function yandex(pathname, body) {
  */
 export function answer(url, body, range) {
   const { hostname, pathname, searchParams } = url
-  const [, , , resource, id] = pathname.split('/')
 
-  // With Invidious the app asks its server for the pictures too
-  if (/^(?:i\d?\.ytimg|yt3\.ggpht)\.com$/.test(hostname) || /^\/(?:vi|ggpht)\//.test(pathname)) { return picture(pathname) }
+  if (/^(?:i\d?\.ytimg|yt3\.ggpht)\.com$/.test(hostname)) { return picture(pathname) }
   // A video with a 7 at the end is refused, as from an address that Yandex does not like
   if (hostname === 'api.browser.yandex.ru' && /youtu\.be\/[\w-]{10}7/.test(body)) { return { status: 402 } }
   if (hostname === 'api.browser.yandex.ru') { return { body: yandex(pathname, body) } }
@@ -119,7 +117,26 @@ export function answer(url, body, range) {
       }
       return json(tvPage(request))
     }
-    if (pathname.endsWith('/next')) { return json(tvPage({})) }
+    if (pathname === '/' || pathname === '/watch') { return { headers: { 'Content-Type': 'text/html' }, body: watchPage(searchParams.get('v')) } }
+    if (pathname === '/vm.js') { return { body: KEY_MAKER } }
+    if (pathname.endsWith('/base.js')) { return { body: '(function(g){var a=1;g.a=a})({});' } }
+    if (pathname.endsWith('/GenerateIT')) { return json(['b2ZmbGluZQ']) }
+    if (pathname.endsWith('/player')) { return json(playerAnswer(JSON.parse(body).videoId)) }
+    // The next videos of a session, in one request
+    if (pathname.endsWith('/get_watch')) {
+      const { playerRequest: { videoId } } = JSON.parse(body)
+      return json([
+        { responseType: 'STREAMING_WATCH_RESPONSE_TYPE_PLAYER_RESPONSE', playerResponse: playerAnswer(videoId) },
+        { responseType: 'STREAMING_WATCH_RESPONSE_TYPE_WATCH_NEXT_RESPONSE', watchNextResponse: nextAnswer(videoId) }
+      ])
+    }
+    if (pathname === '/api/timedtext') { return { headers: { 'Content-Type': 'text/vtt' }, body: captions(searchParams.get('lang')) } }
+    if (pathname.endsWith('/search')) { return json(searchAnswer(JSON.parse(body).continuation)) }
+    if (pathname.endsWith('/next')) {
+      const { context, continuation, videoId } = JSON.parse(body)
+      if (context.client.clientName !== 'WEB') { return json(tvPage({})) }
+      return json(continuation ? comments(continuation) : nextAnswer(videoId))
+    }
     if (pathname.includes('/comment/')) { return json(writtenComment(pathname, JSON.parse(body))) }
   }
 
@@ -133,13 +150,6 @@ export function answer(url, body, range) {
 
   if (hostname === 'api.github.com') { return json(release()) }
   if (hostname === 'github.com' && updateFile) { return { body: readFileSync(updateFile) } }
-
-  if (hostname === 'offline.test') {
-    if (resource === 'videos') { return json(process.env.OFFLINE_REFUSED ? { error: 'YouTube refused' } : videoPage(id)) }
-    if (resource === 'captions') { return { headers: { 'Content-Type': 'text/vtt' }, body: captions(searchParams.get('lang')) } }
-    if (resource === 'comments') { return json(comments(searchParams.get('continuation'))) }
-    if (resource === 'search' && id !== 'suggestions') { return json(numbers(Number(searchParams.get('page')) || 1).map(video)) }
-  }
 
   return { status: 404 }
 }
@@ -322,25 +332,86 @@ function shortMenu(id) {
   return { overlay: { items: [{ compactLinkRenderer: { icon: { iconType: 'NOT_INTERESTED' }, serviceEndpoint: { commandExecutorCommand: { commands: [{ feedbackEndpoint }] } } } }] } }
 }
 
-// --- Invidious: the video, its comments and the search
+// --- YouTube's site: the video, its comments and the search
 
-function video(number) {
-  const id = videoId(number)
+const text = value => ({ simpleText: value })
+const views = number => `${(number * 1234).toLocaleString('en')} views`
+const channelLink = number => ({ browseEndpoint: { browseId: channelId(number), canonicalBaseUrl: `/channel/${channelId(number)}` } })
+const photo = id => ({ thumbnails: [48, 88].map(width => ({ url: `https://yt3.ggpht.com/${id}`, width, height: width })) })
+const isUpright = id => id.startsWith(shortId('').slice(0, 7))
+
+/** The real page starts a program that proves a browser, this one gives any key at once */
+const KEY_MAKER = `window.keyMaker = { a: (program, ready) => {
+  ready((done, [, , makers]) => { makers.push(() => id => id); done('offline') })
+  return []
+} }`
+
+function watchPage(id) {
+  const config = {
+    INNERTUBE_API_KEY: 'offline',
+    INNERTUBE_API_VERSION: 'v1',
+    INNERTUBE_CONTEXT: { client: { hl: 'en', gl: 'US', clientName: 'WEB', clientVersion: '2.20261215.01.00', visitorData: VISITOR_DATA, osName: 'Windows', osVersion: '10.0' } },
+    PLAYER_JS_URL: '/s/player/0ff11ne0/player_es6.vflset/en_US/base.js'
+  }
+  const challenge = { R: { bgChallenge: {
+    interpreterUrl: { privateDoNotAccessOrElseTrustedResourceUrlWrappedValue: 'https://www.youtube.com/vm.js' }, program: 'offline', globalName: 'keyMaker'
+  } } }
+
+  return `<script>ytcfg.set(${JSON.stringify(config)});</script><script>window.ytAtN(${JSON.stringify(challenge)})</script>` +
+    (id ? `<script>var ytInitialData = ${JSON.stringify(nextAnswer(id))};</script>` : '')
+}
+
+function playerAnswer(id) {
+  if (process.env.OFFLINE_REFUSED) { return { playabilityStatus: { status: 'LOGIN_REQUIRED', reason: 'Sign in to confirm you’re not a bot' } } }
+
+  const number = Number(id.slice(7))
+  const paragraphs = Array.from({ length: 12 }, (_, index) => `Line ${index + 1} of the description.`)
+  const file = isUpright(id) ? 'upright.mp4' : 'wide.mp4'
+  const range = places => { const [start, end] = places.split('-'); return { start, end } }
+  const format = (itag, name, rest) => {
+    const { url, init, index } = source(name)
+    return {
+      itag, url: `${url}&itag=${itag}`, initRange: range(init), indexRange: range(index), lastModified: '1700000000000000',
+      contentLength: String(files[name].length), approxDurationMs: '60000', projectionType: 'RECTANGULAR', ...rest
+    }
+  }
+  const rate = bitrate => bitrate * (number % 2 ? 10 : 1)
+  const size = (short, long) => isUpright(id) ? { width: short, height: long } : { width: long, height: short }
+
   return {
-    type: 'video',
-    videoId: id,
-    title: `${number}. ${pick(TITLES, number)}`,
-    author: pick(AUTHORS, number),
-    authorId: channelId(number),
-    authorUrl: `/channel/${channelId(number)}`,
-    videoThumbnails: [{ quality: 'maxres', url: `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`, width: 1280, height: 720 }],
-    description: 'A description',
-    descriptionHtml: 'A description',
-    viewCount: number * 1234,
-    lengthSeconds: 60,
-    published: Math.floor(Date.now() / 1000) - number * 86400,
-    liveNow: false,
-    isUpcoming: false
+    responseContext: { visitorData: VISITOR_DATA },
+    playabilityStatus: { status: 'OK', playableInEmbed: true },
+    videoDetails: {
+      videoId: id, title: `${number}. ${pick(TITLES, number)}`, lengthSeconds: '60', channelId: channelId(number), author: pick(AUTHORS, number),
+      shortDescription: ['0:00 Beginning', '0:20 Middle', '0:40 End', ...paragraphs].join('\n'), viewCount: String(number * 1234),
+      thumbnail: { thumbnails: [{ url: `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`, width: 1280, height: 720 }] },
+      isCrawlable: true, allowRatings: true, isPrivate: false, isLiveContent: false
+    },
+    microformat: { playerMicroformatRenderer: {
+      title: text(`${number}. ${pick(TITLES, number)}`), isFamilySafe: true, isUnlisted: false, category: 'Education', viewCount: String(number * 1234),
+      publishDate: published(number), uploadDate: published(number), thumbnail: { thumbnails: [] }
+    } },
+    // Those that end with a 4 have none
+    ...!id.endsWith('4') && { captions: { playerCaptionsTracklistRenderer: {
+      captionTracks: [['English (auto-generated)', 'en'], ['Русский', 'ru']].map(([name, languageCode]) => ({
+        baseUrl: `https://www.youtube.com/api/timedtext?v=${id}&lang=${languageCode}`, name: text(name), vssId: `.${languageCode}`, languageCode, isTranslatable: false
+      })),
+      audioTracks: [{ captionTrackIndices: [0, 1] }], translationLanguages: [], defaultAudioTrackIndex: 0
+    } } },
+    streamingData: {
+      expiresInSeconds: '21600',
+      // Without sound, unlike the real one
+      formats: [format(18, file, { mimeType: 'video/mp4; codecs="avc1.42001E, mp4a.40.2"', bitrate: 60_000, fps: 12, qualityLabel: '360p', ...size(360, 640), audioQuality: 'AUDIO_QUALITY_LOW', audioChannels: 2, audioSampleRate: '44100' })],
+      adaptiveFormats: [
+        // The same file each time: the address shows which quality the player asks for.
+        // An even number has the rate of a picture that stands still, see clip-rules.js
+        ...[[135, 480, 854, 40_000], [136, 720, 1280, 60_000], [137, 1080, 1920, 90_000], [264, 1440, 2560, 120_000]].map(([itag, short, long, bitrate]) => {
+          return format(itag, file, { mimeType: 'video/mp4; codecs="avc1.64001f"', bitrate: rate(bitrate), averageBitrate: rate(bitrate), fps: 12, qualityLabel: `${short}p`, ...size(short, long) })
+        }),
+        ...isUpright(id) ? [] : [format(313, 'four-k.webm', { mimeType: 'video/webm; codecs="vp9"', bitrate: 900_000, averageBitrate: 900_000, fps: 4, qualityLabel: '2160p', width: 3840, height: 2160 })],
+        format(140, 'sound.m4a', { mimeType: 'audio/mp4; codecs="mp4a.40.2"', bitrate: 32_000, averageBitrate: 32_000, audioQuality: 'AUDIO_QUALITY_MEDIUM', audioSampleRate: '44100', audioChannels: 2 })
+      ]
+    }
   }
 }
 
@@ -351,38 +422,124 @@ function captions(language) {
   return ['WEBVTT', ...Array.from({ length: 14 }, (_, i) => `${time(i * 4 + 1)} --> ${time(i * 4 + 4)} align:start\n${word} <c>${i + 1}</c> &amp; more`)].join('\n\n')
 }
 
-function videoPage(id) {
-  const isShort = id.startsWith(shortId('').slice(0, 7))
-  const paragraphs = Array.from({ length: 12 }, (_, index) => `Line ${index + 1} of the description.`)
+const published = number => new Date(Date.now() - number * 86_400_000).toISOString()
+
+/** A video with a 3 at the end belongs to two channels: it has a stack of pictures and no number of subscribers */
+function owner(id) {
+  const number = Number(id.slice(7))
+  if (number % 10 !== 3) {
+    return { title: { runs: [{ text: pick(AUTHORS, number), navigationEndpoint: channelLink(number) }] }, thumbnail: photo(id), subscriberCountText: text('1.2M subscribers'), navigationEndpoint: channelLink(number) }
+  }
+
+  const avatar = name => ({ avatarViewModel: { image: { sources: photo(name).thumbnails } } })
+  const channel = (number, subscribers) => ({ listItemViewModel: {
+    title: { content: pick(AUTHORS, number) },
+    subtitle: { content: `\u200e\u2068@channel${number}\u2069 • \u2068${subscribers} subscribers\u2069` },
+    rendererContext: { commandContext: { onTap: { innertubeCommand: channelLink(number) } } }
+  } })
+  const listItems = [channel(number, '5.26K'), channel(number + 1, '187')]
+  const showDialogCommand = { panelLoadingStrategy: { inlineContent: { dialogViewModel: {
+    header: { dialogHeaderViewModel: { headline: { content: 'Collaborators' } } }, customContent: { listViewModel: { listItems } }
+  } } } }
+  return {
+    attributedTitle: { content: `${pick(AUTHORS, number)} and ${pick(AUTHORS, number + 1)}` },
+    avatarStack: { avatarStackViewModel: { avatars: [avatar(id), avatar(`${id}-2`)], rendererContext: {} } },
+    navigationEndpoint: { showDialogCommand }
+  }
+}
+
+function nextAnswer(id) {
+  const number = Number(id.slice(7))
+  const lockup = number => ({ lockupViewModel: {
+    contentId: videoId(number), contentType: 'LOCKUP_CONTENT_TYPE_VIDEO',
+    contentImage: { thumbnailViewModel: {
+      image: { sources: [{ url: `https://i.ytimg.com/vi/${videoId(number)}/hqdefault.jpg`, width: 336, height: 188 }] },
+      overlays: [{ thumbnailBottomOverlayViewModel: { badges: [{ thumbnailBadgeViewModel: { text: '1:00', badgeStyle: 'THUMBNAIL_OVERLAY_BADGE_STYLE_DEFAULT' } }] } }]
+    } },
+    metadata: { lockupMetadataViewModel: {
+      title: { content: `${number}. ${pick(TITLES, number)}` },
+      image: { decoratedAvatarViewModel: {
+        avatar: { avatarViewModel: { image: { sources: photo(videoId(number)).thumbnails } } }, a11yLabel: `Go to channel ${pick(AUTHORS, number)}`,
+        rendererContext: { commandContext: { onTap: { innertubeCommand: channelLink(number) } } }
+      } },
+      metadata: { contentMetadataViewModel: { delimiter: ' • ', metadataRows: [
+        { metadataParts: [{ text: { content: pick(AUTHORS, number) } }] },
+        { metadataParts: [{ text: { content: views(number) } }, { text: { content: `${number} days ago` } }] }
+      ] } }
+    } }
+  } })
 
   return {
-    ...video(Number(id.slice(7))),
-    videoId: id,
-    description: ['0:00 Beginning', '0:20 Middle', '0:40 End', ...paragraphs].join('\n'),
-    descriptionHtml: paragraphs.join('<br>'),
-    likeCount: 78_000,
-    dislikeCount: 0,
-    genre: 'Education',
-    subCountText: '1.2M',
-    authorThumbnails: [32, 48].map(width => ({ url: `https://yt3.ggpht.com/${id}`, width, height: width })),
-    // Only here the time is a text
-    recommendedVideos: numbers(2).map(video).map(item => ({ ...item, published: new Date(item.published * 1000).toISOString() })),
-    isFamilyFriendly: true,
-    isListed: true,
-    // Those that end with a 4 have none
-    captions: id.endsWith('4') ? [] : [['English (auto-generated)', 'en'], ['Русский', 'ru']].map(([label, language]) => ({ label, language_code: language, url: `/api/v1/captions/${id}?lang=${language}` })),
-    // Without sound, unlike the real one
-    formatStreams: [{ itag: '18', type: 'video/mp4; codecs="avc1.42001E, mp4a.40.2"', size: '640x360', qualityLabel: '360p', bitrate: '60000', fps: 12, url: source(isShort ? 'upright.mp4' : 'wide.mp4').url }],
-    adaptiveFormats: [
-      // An even number has the rate of a picture that stands still, see clip-rules.js
-      // The same file each time: the address shows which quality the player asks for
-      ...[[135, 480, 854, 40_000], [136, 720, 1280, 60_000], [137, 1080, 1920, 90_000], [264, 1440, 2560, 120_000]].map(([itag, short, long, bitrate]) => {
-        const { url, ...places } = source(isShort ? 'upright.mp4' : 'wide.mp4')
-        return { itag, type: 'video/mp4; codecs="avc1.64001f"', bitrate: String(bitrate * (Number(id.slice(7)) % 2 ? 10 : 1)), size: isShort ? `${short}x${long}` : `${long}x${short}`, fps: 12, qualityLabel: `${short}p`, url: `${url}&itag=${itag}`, ...places }
-      }),
-      ...isShort ? [] : [{ itag: 313, type: 'video/webm; codecs="vp9"', bitrate: '900000', size: '3840x2160', fps: 4, qualityLabel: '2160p', ...source('four-k.webm') }],
-      { itag: 140, type: 'audio/mp4; codecs="mp4a.40.2"', bitrate: '32000', audioQuality: 'AUDIO_QUALITY_MEDIUM', audioSampleRate: 44100, audioChannels: 2, ...source('sound.m4a') }
-    ]
+    responseContext: { visitorData: VISITOR_DATA },
+    contents: { twoColumnWatchNextResults: {
+      results: { results: { contents: [
+        { videoPrimaryInfoRenderer: { title: { runs: [{ text: `${number}. ${pick(TITLES, number)}` }] }, viewCount: { videoViewCountRenderer: { viewCount: text(views(number)), originalViewCount: String(number * 1234) } }, dateText: text('Jan 1, 2026'), relativeDateText: text(`${number} days ago`) } },
+        { videoSecondaryInfoRenderer: { owner: { videoOwnerRenderer: owner(id) }, attributedDescription: { content: 'A description' } } }
+      ] } },
+      secondaryResults: { secondaryResults: { results: numbers(2).map(lockup) } }
+    } },
+    engagementPanels: [{ engagementPanelSectionListRenderer: {
+      panelIdentifier: 'engagement-panel-comments-section', header: { engagementPanelTitleHeaderRenderer: { title: text('Comments'), contextualInfo: text('506') } }
+    } }]
+  }
+}
+
+function searchAnswer(continuation = '1') {
+  const page = Number(continuation)
+  const found = number => ({ videoRenderer: {
+    videoId: videoId(number), title: { runs: [{ text: `${number}. ${pick(TITLES, number)}` }] },
+    thumbnail: { thumbnails: [{ url: `https://i.ytimg.com/vi/${videoId(number)}/hqdefault.jpg`, width: 360, height: 202 }] },
+    ownerText: { runs: [{ text: pick(AUTHORS, number), navigationEndpoint: channelLink(number) }] },
+    channelThumbnailSupportedRenderers: { channelThumbnailWithLinkRenderer: { thumbnail: photo(videoId(number)) } },
+    // Without the mark on the picture YouTube.js takes a video for a live one
+    thumbnailOverlays: [{ thumbnailOverlayTimeStatusRenderer: { text: text('1:00'), style: 'DEFAULT' } }],
+    lengthText: text('1:00'), viewCountText: text(views(number)), publishedTimeText: text(`${number} days ago`),
+    navigationEndpoint: { watchEndpoint: { videoId: videoId(number) } }
+  } })
+  const contents = [{ itemSectionRenderer: { contents: numbers(page).map(found) } }, more(String(page + 1), 'SEARCH')]
+
+  return page === 1
+    ? { estimatedResults: '1000', contents: { twoColumnSearchResultsRenderer: { primaryContents: { sectionListRenderer: { contents } } } } }
+    : { header: { searchHeaderRenderer: {} }, onResponseReceivedCommands: [{ appendContinuationItemsAction: { continuationItems: contents, targetId: 'search-feed' } }] }
+}
+
+const more = (token, kind) => ({ continuationItemRenderer: {
+  trigger: 'CONTINUATION_TRIGGER_ON_ITEM_SHOWN', continuationEndpoint: { continuationCommand: { token, request: `CONTINUATION_REQUEST_TYPE_${kind}` } }
+} })
+
+function comments(continuation) {
+  const isReply = continuation.startsWith('reply')
+  // The first question of the app is a token of its own
+  const page = Number(continuation) || 1
+  const shown = numbers(page).slice(0, isReply ? 3 : 20)
+  const key = number => `${isReply ? continuation : page}-${number}`
+
+  const threads = shown.map(number => ({ commentThreadRenderer: {
+    commentViewModel: { commentViewModel: { commentId: key(number), commentKey: key(number), toolbarStateKey: `state${key(number)}`, ...number === 1 && !isReply && { pinnedText: 'Pinned' } } },
+    ...!isReply && number % 2 && { replies: { commentRepliesRenderer: {
+      subThreads: [more(`reply${number}`, 'WATCH_NEXT')], viewReplies: { buttonRenderer: { text: { runs: [{ text: '3 replies' }] } } }
+    } } }
+  } }))
+  const mutations = shown.flatMap(number => [
+    { payload: { commentEntityPayload: {
+      key: key(number),
+      properties: { commentId: key(number), content: { content: pick(TEXTS, number).replaceAll('<br>', '\n') }, publishedTime: `${number} days ago`, replyLevel: isReply ? 1 : 0 },
+      author: { channelId: `UCuser${number}`, displayName: `@user-${number}`, avatarThumbnailUrl: `https://yt3.ggpht.com/user${number}`, isCreator: number === 3 },
+      toolbar: { likeCountNotliked: String(number * 7), replyCount: number % 2 ? '3' : '' }
+    } } },
+    { payload: { engagementToolbarStateEntityPayload: { key: `state${key(number)}`, heartState: number === 2 ? 'TOOLBAR_HEART_STATE_HEARTED' : 'TOOLBAR_HEART_STATE_UNHEARTED' } } }
+  ])
+  const continuationItems = isReply ? threads : [...threads, more(String(page + 1), 'WATCH_NEXT')]
+  const isFirst = !isReply && !Number(continuation)
+
+  return {
+    onResponseReceivedEndpoints: isFirst
+      ? [
+          { reloadContinuationItemsCommand: { targetId: 'comments-section', slot: 'RELOAD_CONTINUATION_SLOT_HEADER', continuationItems: [{ commentsHeaderRenderer: { countText: { runs: [{ text: '506' }, { text: ' Comments' }] } } }] } },
+          { reloadContinuationItemsCommand: { targetId: 'comments-section', slot: 'RELOAD_CONTINUATION_SLOT_BODY', continuationItems } }
+        ]
+      : [{ appendContinuationItemsAction: { targetId: 'comments-section', continuationItems } }],
+    frameworkUpdates: { entityBatchUpdate: { mutations } }
   }
 }
 
@@ -408,30 +565,6 @@ export function source(name) {
 }
 
 const address = (name) => `https://media.test/${name}?dur=60&expire=${Math.floor(Date.now() / 1000) + 21600}`
-
-function comments(continuation) {
-  const isReply = continuation?.startsWith('reply')
-  const page = Number(continuation) || 1
-
-  return {
-    commentCount: 506,
-    continuation: isReply ? undefined : String(page + 1),
-    comments: numbers(page).slice(0, isReply ? 3 : 20).map(number => ({
-      commentId: `${continuation}-${number}`,
-      author: `@user-${number}`,
-      authorId: `UCuser${number}`,
-      authorThumbnail: `https://yt3.ggpht.com/user${number}`,
-      authorIsChannelOwner: number === 3,
-      isPinned: number === 1,
-      isSponsor: false,
-      creatorHeart: number === 2 ? {} : undefined,
-      likeCount: number * 7,
-      contentHtml: pick(TEXTS, number),
-      published: Math.floor(Date.now() / 1000) - number * 86400,
-      replies: !isReply && number % 2 ? { replyCount: 3, continuation: `reply${number}` } : undefined
-    }))
-  }
-}
 
 let written = 0
 

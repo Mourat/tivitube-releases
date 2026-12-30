@@ -830,6 +830,4 @@ function createVodMediaSegmentIndex(url, response, format, stream, duration) {
   return new shaka.media.SegmentIndex(references)
 }
 
-if (process.env.SUPPORTS_LOCAL_API) {
-  shaka.media.ManifestParser.registerParserByMime(MANIFEST_TYPE_SABR, () => new SabrManifestParser())
-}
+shaka.media.ManifestParser.registerParserByMime(MANIFEST_TYPE_SABR, () => new SabrManifestParser())

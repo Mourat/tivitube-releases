@@ -168,10 +168,8 @@ const config = {
     processLocalesPlugin,
     new webpack.DefinePlugin({
       'process.platform': `'${process.platform}'`,
-      'process.env.IS_ELECTRON': true,
       'process.env.IS_ELECTRON_MAIN': false,
       'process.env.IS_ANDROID': false,
-      'process.env.SUPPORTS_LOCAL_API': true,
       __VUE_OPTIONS_API__: 'true',
       __VUE_PROD_DEVTOOLS__: 'false',
       __VUE_PROD_HYDRATION_MISMATCH_DETAILS__: 'false',
@@ -196,18 +194,13 @@ const config = {
   ],
   resolve: {
     alias: {
-      DB_HANDLERS_ELECTRON_RENDERER_OR_WEB$: path.resolve(__dirname, '../src/datastores/handlers/electron.js'),
-
       'youtubei.js$': 'youtubei.js/web',
 
       // change to "shaka-player.ui-es2021.debug.js" to get debug logs (update jsconfig to get updated types)
       'shaka-player$': 'shaka-player/dist/shaka-player.ui-es2021.js',
 
       // Make @fortawesome/vue-fontawesome use the trimmed down API instead of the original @fortawesome/fontawesome-svg-core
-      '@fortawesome/fontawesome-svg-core$': path.resolve(__dirname, '../src/renderer/fontawesome-minimal.js'),
-
-      // Fix dompurify not being tree-shaking friendly
-      dompurify$: path.resolve(__dirname, '_undefinedDefaultExport.mjs')
+      '@fortawesome/fontawesome-svg-core$': path.resolve(__dirname, '../src/renderer/fontawesome-minimal.js')
     },
     extensions: ['.js', '.vue']
   },

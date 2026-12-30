@@ -117,16 +117,6 @@ import { KeyboardShortcuts } from '../../../constants'
 
 const { t } = useI18n()
 
-/** @type {import('vue').ComputedRef<'local' | 'invidious'>} */
-const backendPreference = computed(() => {
-  return store.getters.getBackendPreference
-})
-
-/** @type {import('vue').ComputedRef<boolean>} */
-const backendFallback = computed(() => {
-  return store.getters.getBackendFallback
-})
-
 const lastTrendingRefreshTimestamp = computed(() => {
   return getRelativeTimeFromDate(store.getters.getLastTrendingRefreshTimestamp[currentTab.value], true)
 })
@@ -162,9 +152,7 @@ function getTrendingInfo(refresh = false) {
     store.commit('clearTrendingCache', currentTab.value)
   }
 
-  if (process.env.SUPPORTS_LOCAL_API && (backendFallback.value || backendPreference.value === 'local')) {
-    getTrendingInfoLocal()
-  }
+  getTrendingInfoLocal()
 
   store.commit('setLastTrendingRefreshTimestamp', { page: currentTab.value, timestamp: new Date() })
 }

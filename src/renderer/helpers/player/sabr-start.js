@@ -17,6 +17,9 @@ const started = new WeakMap()
 export const hasSabr = (videoInfo) => !!(videoInfo.streaming_data?.server_abr_streaming_url &&
   videoInfo.player_config.media_common_config.media_ustreamer_request_config)
 
+/** The other way: each format is a file with an address of its own. The offline checks answer so @param {import('youtubei.js').IParsedResponse} videoInfo */
+export const hasAddresses = (videoInfo) => !hasSabr(videoInfo) && !!videoInfo.streaming_data?.adaptive_formats[0]?.url
+
 /**
  * @param {import('youtubei.js').IParsedResponse} videoInfo
  * @param {string} poToken

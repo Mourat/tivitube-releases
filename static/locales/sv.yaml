@@ -111,7 +111,6 @@ Trending:
   Gaming: Spel
   Trending Tabs: Flikar för populärt just nu
   Sports: Sport
-Most Popular: 'Mest populärt'
 Playlists: 'Spellistor'
 User Playlists:
   Your Playlists: 'Dina spellistor'
@@ -215,14 +214,9 @@ Settings:
   General Settings:
     General Settings: 'Allmänt'
     Check for Updates: 'Sök efter uppdateringar'
-    Fallback to Non-Preferred Backend on Failure: 'Använd en alternativ API-källa vid fel'
     Enable Search Suggestions: 'Aktivera sökförslag'
     Default Landing Page: 'Förvald startsida'
     Locale Preference: 'Språk'
-    Preferred API Backend:
-      Preferred API Backend: 'Föredragen API-källa'
-      Local API: 'Lokalt API'
-      Invidious API: 'Invidious-API'
     Video View Type:
       Video View Type: 'Visningsläge för videor'
       Grid: 'Rutnät'
@@ -237,14 +231,7 @@ Settings:
       Blur: Oskärpa
     Region for Trending: 'Region för populärt just nu'
         #! List countries
-    View all Invidious instance information: Visa information om alla Invidious-instanser
     System Default: Systemstandard
-    Clear Default Instance: Sluta använda instansen som förval
-    Set Current Instance as Default: Ange den aktuella instansen som förvald
-    Current instance will be randomized on startup: En slumpmässig instans väljs vid start
-    No default instance has been set: Ingen förvald instans har angetts
-    The currently set default instance is {instance}: Den förvalda instansen är {instance}
-    Current Invidious Instance: Aktuell Invidious-instans
     External Link Handling:
       No Action: Ingen åtgärd
       Ask Before Opening Link: Fråga innan länken öppnas
@@ -380,7 +367,6 @@ Settings:
     Play Next Video: 'Spela upp rekommenderade videor automatiskt'
     Turn on Subtitles by Default: 'Aktivera undertexter som standard'
     Autoplay Videos: 'Spela upp videor automatiskt'
-    Proxy Videos Through Invidious: 'Hämta videor via Invidious'
     Autoplay Playlists: 'Spela upp videor i spellistor automatiskt'
     Enable Theatre Mode by Default: 'Aktivera Bioläge som standard'
     Default Volume: 'Förvald volym'
@@ -523,7 +509,6 @@ Settings:
     Playlists have been successfully imported: 1/{total} spellista har importerats framgångsrikt | {count}/{total} spellistor har importerats framgångsrikt
   Distraction Free Settings:
     Hide Live Chat: Dölj livechatt
-    Hide Popular Videos: Dölj populära videor
     Hide Trending Videos: Dölj videor som är populära just nu
     Hide Recommended Videos: Dölj rekommenderade videor
     Hide Comment Likes: Dölj gillamarkeringar på kommentarer
@@ -673,7 +658,6 @@ About:
   Please read the {roomRulesLink}: Läs {roomRulesLink}
   FreeTube is made possible by {creditsPageLink}: FreeTube möjliggörs av {creditsPageLink}
 Profile:
-  Profile Select: 'Välj profil'
   All Channels: 'Alla kanaler'
   Profile Manager: 'Profilhanterare'
   Create New Profile: 'Skapa ny profil'
@@ -693,7 +677,6 @@ Profile:
   Your default profile has been set to {profile}: '{profile} har angetts som förvald profil'
   Removed {profile} from your profiles: '{profile} har tagits bort från dina profiler'
   Your default profile has been changed to your primary profile: 'Din primära profil har angetts som förvald profil'
-  '{profile} is now the active profile': '{profile} är nu den aktiva profilen'
   Subscription List: 'Prenumerationslista'
   Other Channels: 'Andra kanaler'
   '{number} selected': 'Antal markerade: {number}'
@@ -708,13 +691,11 @@ Profile:
 #On Channel Page
   Profile Filter: Profilfilter
   Profile Settings: Profil
-  Toggle Profile List: Visa/dölj profillistan
   Open Profile Dropdown: Öppna profilmenyn
   Close Profile Dropdown: Stäng profilmenyn
   Profile Name: Profilnamn
   Edit Profile Name: Redigera profilnamn
   Create Profile Name: Ange profilnamn
-  Go To Profile Manager: Gå till profilhanteraren
 Channel:
   Subscribe: 'Prenumerera'
   Unsubscribe: 'Avsluta prenumeration'
@@ -759,7 +740,6 @@ Channel:
     Hide Answers: Dölj svar
     View Full Post: Visa hela inlägget
     Video hidden by FreeTube: Videon har dolts av FreeTube
-    Viewing Posts Only Supported By Invidious: Visa Inlägg stöds endast av Invidious. Gå till en kanals community-flik för att se innehåll där utan Invidious.
   Shorts:
     This channel does not currently have any shorts: Den här kanalen har för närvarande inga Shorts-videor
   Live:
@@ -790,8 +770,6 @@ Video:
   Copy YouTube Link: 'Kopiera YouTube-länk'
   Open YouTube Embedded Player: 'Öppna YouTubes inbäddade spelare'
   Copy YouTube Embedded Player Link: 'Kopiera länken till den inbäddade YouTube-spelaren'
-  Open in Invidious: 'Öppna på Invidious'
-  Copy Invidious Link: 'Kopiera Invidious-länk'
   Views: 'Visningar'
   Loop Playlist: 'Upprepa spellista'
   Shuffle Playlist: 'Blanda spellista'
@@ -805,16 +783,11 @@ Video:
   Live: 'Direktsändning'
   Live Now: 'Live nu'
   Live Chat: 'Livechatt'
-  Enable Live Chat: 'Aktivera livechatt'
-  Live Chat is currently not supported in this build.: 'Livechatt stöds för närvarande inte i den här versionen.'
   Live chat is enabled. Chat messages will appear here once sent.: 'Livechatten är aktiverad. Chattmeddelanden visas här när de skickas.'
-  'Live Chat is currently not supported with the Invidious API. A direct connection to YouTube is required.': 'Livechatt stöds för närvarande inte via Invidious-API:et. En direktanslutning till YouTube krävs.'
   Published:
     In less than a minute: Om mindre än en minut
   Published on: 'Publicerad den'
 #& Videos
-  Copy Invidious Channel Link: Kopiera länken till kanalen på Invidious
-  Open Channel in Invidious: Öppna kanalen på Invidious
   Copy YouTube Channel Link: Kopiera länken till kanalen på YouTube
   Open Channel in YouTube: Öppna kanalen på YouTube
   Started streaming on: Började sändas den
@@ -949,12 +922,9 @@ Share:
   Copy Embed: 'Kopiera inbäddningslänk'
   Open Embed: 'Öppna inbäddad spelare'
   # On Click
-  Invidious URL copied to clipboard: 'Invidious-länken har kopierats till urklipp'
-  Invidious Embed URL copied to clipboard: 'Länken till Invidious inbäddade spelare har kopierats till urklipp'
   YouTube URL copied to clipboard: 'YouTube-länken har kopierats till urklipp'
   YouTube Embed URL copied to clipboard: 'Länken till YouTubes inbäddade spelare har kopierats till urklipp'
   YouTube Channel URL copied to clipboard: Länken till YouTube-kanalen har kopierats till urklipp
-  Invidious Channel URL copied to clipboard: Länken till Invidious-kanalen har kopierats till urklipp
   Share Channel: Dela kanal
   Share Post: Dela inlägg
 Mini Player: 'Minispelare'
@@ -985,9 +955,6 @@ Up Next: 'Kommer härnäst'
 
 # Toast Messages
 Local API Error (Click to copy): 'Fel i det lokala API:et (klicka för att kopiera)'
-Invidious API Error (Click to copy): 'Fel i Invidious-API:et (klicka för att kopiera)'
-Falling back to Invidious API: 'Växlar till Invidious-API:et'
-Falling back to Local API: 'Växlar till det lokala API:et'
 This video is unavailable because of missing formats. This can happen due to country unavailability.: 'Den här videon är inte tillgänglig eftersom det saknas format som kan spelas upp. Det kan bero på att videon inte är tillgänglig i ditt land.'
 Loop is now disabled: 'Upprepning har inaktiverats'
 Loop is now enabled: 'Upprepning har aktiverats'
@@ -1007,15 +974,11 @@ Tooltips:
     Fetch Automatically: När det här alternativet är aktiverat hämtar FreeTube automatiskt ditt prenumerationsflöde när appen startar och när du öppnar ett nytt fönster.
   Player Settings:
     Default Media Format: Välj vilka format som ska användas vid videouppspelning. Med DASH-format kan videor spelas upp i högre kvalitet. Äldre format är begränsade till högst 360p men använder mindre bandbredd. Ljudformat innehåller endast ljudströmmar.
-    Proxy Videos Through Invidious: Hämta videor via Invidious i stället för att ansluta direkt till YouTube.
     Skip by Scrolling Over Video Player: Spola i videon genom att rulla mushjulet över spelaren, på samma sätt som i mpv.
     Scroll Playback Rate Over Video Player: När markören är över videon håller du ned Ctrl-tangenten (kommandotangenten på Mac) och rullar mushjulet framåt eller bakåt för att ändra uppspelningshastigheten. Håll ned Ctrl-tangenten (kommandotangenten på Mac) och vänsterklicka för att snabbt återgå till standardhastigheten (1× om den inte har ändrats i inställningarna).
   General Settings:
     Region for Trending: Välj vilket lands videor som ska visas under ”Populärt just nu”.
-    Invidious Instance: Välj vilken Invidious-instans FreeTube ska använda för API-anrop. Valet gäller bara det aktuella fönstret om du inte anger instansen som förvald.
     Thumbnail Preference: I hela FreeTube kan du ersätta videornas miniatyrbilder med en bildruta från respektive video. Du kan också göra miniatyrbilderna suddiga eller dölja dem.
-    Fallback to Non-Preferred Backend on Failure: Om du aktiverar det här alternativet försöker FreeTube automatiskt använda den andra API-källan när den föredragna inte fungerar.
-    Preferred API Backend: Välj vilken datakälla FreeTube ska använda. Det lokala API:et använder FreeTubes inbyggda extraktor. Invidious-API:et kräver anslutning till en Invidious-instans.
     External Link Handling: "Välj vad som ska hända när du klickar på en länk som inte kan öppnas i FreeTube.\nSom standard öppnas länken i den förvalda webbläsaren.\n"
     Open Deep Links In New Window: Webbadresser som skickas till FreeTube öppnas i ett nytt fönster. Det gäller till exempel adresser som skickas av ett webbläsartillägg för omdirigering eller anges på kommandoraden.
   External Player Settings:
@@ -1040,8 +1003,6 @@ More: Mer
 Open New Window: Öppna ett nytt fönster
 Playing Next Video Interval: Nästa video spelas upp strax. Klicka för att avbryta. | Nästa video spelas upp om {nextVideoInterval} sekund. Klicka för att avbryta. | Nästa video spelas upp om {nextVideoInterval} sekunder. Klicka för att avbryta.
 Unknown YouTube url type, cannot be opened in app: Okänd typ av YouTube-webbadress. Den kan inte öppnas i appen.
-Default Invidious instance has been cleared: Valet av förvald Invidious-instans har tagits bort
-Default Invidious instance has been set to {instance}: Den förvalda Invidious-instansen har angetts till {instance}
 External link opening has been disabled in the general settings: Öppning av externa länkar har inaktiverats i de allmänna inställningarna
 Search Bar:
   Clear Input: Rensa inmatning
