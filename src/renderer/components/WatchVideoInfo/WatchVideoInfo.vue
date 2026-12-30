@@ -210,7 +210,7 @@
 
 <script setup>
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
-import { computed, onMounted, ref, useTemplateRef, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, useTemplateRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import FtCard from '../ft-card/ft-card.vue'
@@ -224,6 +224,7 @@ import VoiceOver from '../VoiceOver/VoiceOver.vue'
 import store from '../../store'
 
 import { blockChannel, canBlockChannel, getLikeStatus, markNotInterested, setLikeStatus } from '../../helpers/api/account'
+import { getWatchedShare } from '../../helpers/player/watched-share'
 import { formatNumber, showToast } from '../../helpers/utils'
 
 const props = defineProps({
@@ -608,14 +609,33 @@ const hideChannelSubscriptions = computed(() => store.getters.getHideChannelSubs
 /** @type {import('vue').Ref<'LIKE' | 'DISLIKE' | 'INDIFFERENT'>} */
 const likeStatus = ref('INDIFFERENT')
 
+/** The user has not rated this video, neither before nor now */
+let canLikeItself = false
+/** The player of the last video stays for a moment after the address has changed */
+let lastVideo
+
+watch(() => props.id, () => { lastVideo = props.getVideo() }, { flush: 'sync' })
+
+const likeTimer = setInterval(() => {
+  const video = props.getVideo()
+  if (!canLikeItself || !store.getters.getAutoLike || props.isLive || !video || video === lastVideo) { return }
+  if (getWatchedShare(props.id, video) * 100 >= store.getters.getAutoLikePercent) { rate('LIKE') }
+}, 1000)
+
+onBeforeUnmount(() => clearInterval(likeTimer))
+
 watch([signedIn, () => props.id], async ([isSignedIn, id]) => {
   likeStatus.value = 'INDIFFERENT'
+  canLikeItself = false
   if (!isSignedIn) { return }
 
   store.dispatch('loadAccountPlaylists')
   try {
     const status = await getLikeStatus(id)
-    if (id === props.id) { likeStatus.value = status }
+    if (id === props.id) {
+      likeStatus.value = status
+      canLikeItself = status === 'INDIFFERENT'
+    }
   } catch (error) {
     console.error(error)
   }
@@ -628,6 +648,7 @@ async function rate(status) {
     return
   }
 
+  canLikeItself = false
   const from = likeStatus.value
   const to = from === status ? 'INDIFFERENT' : status
   likeStatus.value = to

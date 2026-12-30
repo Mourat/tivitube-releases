@@ -54,6 +54,20 @@
           @change="updateAutoplayVideos"
         />
         <FtToggleSwitch
+          :label="t('App.Autoplay shorts')"
+          :compact="true"
+          :default-value="autoplayShorts"
+          :tooltip="t('App.Autoplay shorts hint')"
+          @change="updateAutoplayShorts"
+        />
+        <FtToggleSwitch
+          :label="t('App.Auto like')"
+          :compact="true"
+          :default-value="autoLike"
+          :tooltip="t('App.Auto like hint')"
+          @change="updateAutoLike"
+        />
+        <FtToggleSwitch
           :label="isAndroid ? t('App.Video previews in the lists') : t('App.Video previews')"
           :compact="true"
           :default-value="videoPreviews"
@@ -152,6 +166,16 @@
         :step="1"
         value-extension="h"
         @change="updateDefaultAutoplayInterruptionIntervalHours"
+      />
+      <FtSlider
+        :label="t('App.Auto like percent')"
+        :default-value="autoLikePercent"
+        :min-value="5"
+        :max-value="95"
+        :step="5"
+        value-extension="%"
+        :disabled="!autoLike"
+        @change="updateAutoLikePercent"
       />
       <FtSlider
         :label="isAndroid ? t('App.Double tap to seek') : t('Settings.Player Settings.Fast-Forward / Rewind Interval')"
@@ -355,6 +379,27 @@ function updateAutoplayPlaylists(value) {
 }
 
 /** @type {import('vue').ComputedRef<boolean>} */
+const autoLike = computed(() => store.getters.getAutoLike)
+
+/** @param {boolean} value */
+function updateAutoLike(value) {
+  store.dispatch('updateAutoLike', value)
+}
+
+const autoLikePercent = computed(() => store.getters.getAutoLikePercent)
+
+/** @param {number} value */
+function updateAutoLikePercent(value) {
+  store.dispatch('updateAutoLikePercent', value)
+}
+
+const autoplayShorts = computed(() => store.getters.getAutoplayShorts)
+
+/** @param {boolean} value */
+function updateAutoplayShorts(value) {
+  store.dispatch('updateAutoplayShorts', value)
+}
+
 const autoplayVideos = computed(() => store.getters.getAutoplayVideos)
 
 /**

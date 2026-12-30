@@ -1223,6 +1223,8 @@ KeyboardShortcutPrompt:
 
 # Texts of our own
 App:
+  No connection: "No connection. The video goes on by itself when it is back"
+  Slow connection: "Slow connection: {quality}p for now. The quality comes back with the speed"
   Full quality failed: "The full quality did not load (error {code}), so the video plays in 360p"
   YouTube gives 360p: "YouTube gives this video only in 360p now"
   Downloads: "Downloads"
@@ -1322,6 +1324,11 @@ App:
   Play: "Play"
   Pause: "Pause"
   Video previews in the lists: "Video previews in the lists"
+  Auto like: "Like videos automatically"
+  Auto like hint: "When you have watched the chosen part of a video, it gets a like in your YouTube account. Skipped parts do not count. A video that you have rated yourself is not changed. Works after you sign in to YouTube."
+  Auto like percent: "Like a video after this part of it"
+  Autoplay shorts: "Play the next short automatically"
+  Autoplay shorts hint: "When a short ends, the next one starts. When this is off, the short repeats. Each short is a separate request to YouTube."
   Video previews: "Video previews under the mouse"
   Video previews hint: "Each preview is a separate request to YouTube. After many requests YouTube can block your IP address from watching for some time."
   Turn on the sound: "Turn on the sound"

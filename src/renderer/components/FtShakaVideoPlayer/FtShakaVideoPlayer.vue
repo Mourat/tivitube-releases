@@ -25,7 +25,7 @@
       @play="handlePlay"
       @pause="handlePause"
       @ended="handleEnded"
-      @seeking="hasEnded = false"
+      @seeking="handleSeeking"
       @canplay="handleCanPlay"
       @resize="updateShownQuality"
       @volumechange="updateVolume"
@@ -180,7 +180,8 @@ import { TheatreModeButton } from './player-components/TheatreModeButton.js'
 import { AutoplayToggle } from './player-components/AutoplayToggle.js'
 import { SkipButton } from './player-components/SkipButton.js'
 
-import { secondsToRetry } from '../../helpers/player/connection-loss'
+import { adaptQuality, LITTLE, speedMeter } from '../../helpers/player/adapt-quality.js'
+import { isConnectionLost, isNetworkThere, PATIENCE, secondsToRetry } from '../../helpers/player/connection-loss'
 import { loudnessGain, releaseSound, setGain } from '../../helpers/player/sound.js'
 import { KeyboardShortcuts } from '../../../constants.js'
 import {
@@ -208,7 +209,7 @@ import {
 import { MANIFEST_TYPE_SABR } from '../../helpers/player/SabrManifestParser.js'
 import { rememberFormats } from '../../helpers/player/sabr-start'
 import { setupSabrScheme } from '../../helpers/player/SabrSchemePlugin.js'
-import { differentQuality } from '../../helpers/player/shown-quality.js'
+import { differentQuality, qualityOf } from '../../helpers/player/shown-quality.js'
 import { followBarSwipe } from '../../../android/bar-swipe'
 import { followDoubleTap } from '../../../android/double-tap'
 
@@ -1679,6 +1680,73 @@ function updateShownQuality() {
   shownQuality.value = differentQuality(video.value, chosen)
 }
 
+/** What the user has chosen and what the connection carries instead, while that is less */
+let lowered = null
+let qualityChangedAt = 0
+let qualityRaisedAt = 0
+let failedRaises = 0
+
+function handleSeeking() {
+  hasEnded.value = false
+  qualityChangedAt = Date.now()
+}
+
+/** Lowers the quality on a slow connection instead of stopping, and brings it back later */
+function followConnection() {
+  if (!player || !hasLoaded.value || props.format !== 'dash' || isLive.value) { return }
+
+  const { buffered, currentTime, duration, paused, readyState } = video.value
+  const tracks = player.getVariantTracks()
+  const active = tracks.find(track => track.active)
+  if (!active) { return }
+
+  /** @type {Map<number, shaka.extern.Track>} */
+  const byQuality = new Map()
+  for (const track of tracks.filter(({ audioId, hdr }) => audioId === active.audioId && hdr === active.hdr).sort((a, b) => a.bandwidth - b.bandwidth)) {
+    byQuality.set(qualityOf(track.width, track.height), track)
+  }
+
+  const current = qualityOf(active.width, active.height)
+  // Another quality than the one set here is a choice in the menu
+  if (lowered?.to !== current) { lowered = null }
+
+  let ahead = 0
+  for (let i = 0; i < buffered.length; i++) {
+    if (buffered.start(i) <= currentTime + 0.1 && buffered.end(i) > currentTime) { ahead = buffered.end(i) - currentTime }
+  }
+  // Before the first picture the video counts as paused too
+  if (paused && ahead < LITTLE && readyState > HTMLMediaElement.HAVE_CURRENT_DATA) { return }
+
+  const wanted = lowered?.from ?? current
+  const now = Date.now()
+  const quality = adaptQuality({
+    levels: [...byQuality].map(([quality, { bandwidth }]) => ({ quality, bandwidth })).sort((a, b) => a.quality - b.quality),
+    current,
+    wanted,
+    speed: speedMeter.speed(),
+    ahead,
+    left: duration - currentTime,
+    since: (now - qualityChangedAt) / 1000,
+    failed: failedRaises
+  })
+  if (quality === null) { return }
+
+  const isRaised = quality > current
+  if (isRaised) {
+    qualityRaisedAt = now
+  } else {
+    failedRaises = now - qualityRaisedAt < 60_000 ? failedRaises + 1 : 0
+    if (!lowered) { showToast(t('App.Slow connection', { quality }), 5000) }
+  }
+
+  lowered = quality < wanted ? { from: wanted, to: quality } : null
+  qualityChangedAt = now
+  // Without the clearing up to 3 minutes would still come in the old quality
+  player.selectVariantTrack(byQuality.get(quality), true, isRaised ? 15 : LITTLE)
+}
+
+const followTimer = setInterval(followConnection, 1000)
+
 // #endregion set quality
 
 // #region stats
@@ -2800,7 +2868,19 @@ function waitForConnection(error) {
   // The patience ends only a while after the loaded part has run out
   if (failedTries === 0 || !player.isBuffering()) { failingSince = Date.now() }
 
-  const seconds = secondsToRetry(error, failedTries, Date.now() - failingSince)
+  const failingFor = Date.now() - failingSince
+  if (failingFor > PATIENCE && isConnectionLost(error)) {
+    // With no network at all a new session cannot help. Else the server of the video is the one that is gone
+    isNetworkThere().then((isThere) => {
+      if (!player) { return }
+      if (isThere) { handleError(error, 'the server of the video is gone'); return }
+      failingSince = Date.now()
+      player.retryStreaming()
+    })
+    return true
+  }
+
+  const seconds = secondsToRetry(error, failedTries, failingFor)
   if (seconds === null || !player.retryStreaming(seconds)) { return false }
 
   failedTries++
@@ -3189,6 +3269,7 @@ async function performFirstLoad() {
  */
 async function handleLoaded() {
   hasLoaded.value = true
+  qualityChangedAt = Date.now()
   // The limits of the start would hold back the "auto" quality later
   player.configure({ abr: { restrictToElementSize: true, restrictions: { maxHeight: Infinity, maxWidth: Infinity } } })
   emit('loaded')
@@ -3481,6 +3562,7 @@ watch(
 
 onBeforeUnmount(() => {
   hasLoaded.value = false
+  clearInterval(followTimer)
   releaseSound(video.value)
   document.body.classList.remove('playerFullWindow')
 

@@ -17,6 +17,7 @@ import shaka from 'shaka-player'
 
 import { forgetSession } from '../api/kept-session'
 import { deepCopy } from '../utils'
+import { speedMeter } from './adapt-quality'
 
 const AbortableOperation = shaka.util.AbortableOperation
 const ShakaError = shaka.util.Error
@@ -336,6 +337,7 @@ async function doRequest(
   /** @type {Uint8Array[]} */
   const responseDataChunks = []
   let segmentComplete = false
+  let isMeasured = false
   let shouldRetry = false
   let shouldRetryDueToNextRequestPolicy = false
 
@@ -541,6 +543,8 @@ async function doRequest(
 
     const sabrURL = new URL(currentState.sabrStreamState.sabrUrl)
     sabrURL.searchParams.set('rn', String(currentState.sabrStreamState.requestNumber++))
+    speedMeter.start()
+    isMeasured = true
     response = await fetch(sabrURL.toString(), currentState.requestInit)
 
     operationInputs.headersReceived({})
@@ -549,6 +553,7 @@ async function doRequest(
     let readObj = await reader.read()
 
     while (!readObj.done && !currentState.abortStatus.finished) {
+      speedMeter.received(readObj.value.length)
       await umpReader.feed(readObj.value)
 
       if (!currentState.abortStatus.finished) {
@@ -563,6 +568,8 @@ async function doRequest(
     } else if (!currentState.abortStatus.finished) {
       throw createRecoverableNetworkError(ShakaError.Code.HTTP_ERROR, operationInputs.uri, error, operationInputs.requestType)
     }
+  } finally {
+    if (isMeasured) { speedMeter.stop() }
   }
 
   if (currentState.abortStatus.cancelled) {
@@ -695,7 +702,7 @@ export function createSabrSession(sabrData) {
 
     /**
      * Pieces that were asked for before the player exists, by their address
-     * @type {Map<string, Promise<shaka.extern.Response>>}
+     * @type {Map<string, shaka.extern.IAbortableOperation<shaka.extern.Response>>}
      */
     early: new Map(),
 
@@ -728,7 +735,7 @@ export function createSabrSession(sabrData) {
  *   drcEnabled: boolean,
  *   enableVoiceBoost: boolean
  * }} choice
- * @param {Promise<shaka.extern.Response>} [early]
+ * @param {shaka.extern.IAbortableOperation<shaka.extern.Response>} [early]
  */
 function startRequest(session, uri, request, requestType, headersReceived, choice, early) {
   const { sabrStreamState, initDataCache, eventEmitter, poToken, clientInfo, videoPlaybackUstreamerConfig } = session
@@ -861,12 +868,13 @@ function startRequest(session, uri, request, requestType, headersReceived, choic
 
   const send = () => doRequest(opInputs, currentState)
   const pendingRequest = early
-    ? early.then(({ data }) => ({ uri, originalUri: uri, data, status: 200, headers: {}, fromCache: true, originalRequest: request }), send)
+    ? early.promise.then(({ data }) => ({ uri, originalUri: uri, data, status: 200, headers: {}, fromCache: true, originalRequest: request }), send)
     : send()
 
   const op = new AbortableOperation(pendingRequest, () => {
     abortStatus.cancelled = true
     abortController.abort()
+    early?.abort()
     return Promise.resolve()
   })
 
@@ -888,9 +896,9 @@ const EARLY_TIMEOUT = 30_000
  * @returns {Promise<shaka.extern.Response>}
  */
 export function requestEarly(session, uri, formatIds) {
-  const { promise } = startAlone(session, uri, formatIds, [])
-  session.early.set(uri, promise)
-  return promise
+  const operation = startAlone(session, uri, formatIds, [])
+  session.early.set(uri, operation)
+  return operation.promise
 }
 
 /**
@@ -1030,6 +1038,7 @@ export function setupSabrScheme(sabrData, getPlayer, getManifest, playerWidth, p
   const cleanup = () => {
     shaka.net.NetworkingEngine.unregisterScheme('sabr')
     initDataCache.clear()
+    session.early.forEach(operation => operation.abort())
     session.early.clear()
   }
 

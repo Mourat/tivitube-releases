@@ -17,7 +17,7 @@ const AUTHORS = ['Test Channel', 'A channel with quite a long name', 'Тесто
 const channelId = number => `UCtesttesttesttesttest${String(number % 12).padStart(2, '0')}`
 const TEXTS = ['Nice!', 'A comment that is long enough to take a second line in the panel of a short.', 'First line<br>Second line<br><br>After an empty line', 'Комментарий на русском']
 
-const files = Object.fromEntries(['wide.mp4', 'upright.mp4', 'sound.m4a', 'four-k.webm'].map(name => {
+export const files = Object.fromEntries(['wide.mp4', 'upright.mp4', 'sound.m4a', 'four-k.webm'].map(name => {
   return [name, readFileSync(new URL(`media/${name}`, import.meta.url))]
 }))
 
@@ -361,6 +361,12 @@ function watchPage(id) {
     (id ? `<script>var ytInitialData = ${JSON.stringify(nextAnswer(id))};</script>` : '')
 }
 
+/** itag, the sides, and the bits per second: of the file here, and of a real video for OFFLINE_SPEED */
+export const QUALITIES = [
+  [160, 144, 256, 0, 110_000], [133, 240, 426, 0, 250_000], [134, 360, 640, 0, 600_000], [135, 480, 854, 40_000, 1_100_000],
+  [136, 720, 1280, 60_000, 2_200_000], [137, 1080, 1920, 90_000, 4_400_000], [264, 1440, 2560, 120_000, 10_000_000]
+]
+
 function playerAnswer(id) {
   if (process.env.OFFLINE_REFUSED) { return { playabilityStatus: { status: 'LOGIN_REQUIRED', reason: 'Sign in to confirm you’re not a bot' } } }
 
@@ -398,17 +404,20 @@ function playerAnswer(id) {
       })),
       audioTracks: [{ captionTrackIndices: [0, 1] }], translationLanguages: [], defaultAudioTrackIndex: 0
     } } },
+    ...process.env.OFFLINE_SPEED && { playerConfig: { mediaCommonConfig: { mediaUstreamerRequestConfig: { videoPlaybackUstreamerConfig: 'AAAA' } } } },
     streamingData: {
       expiresInSeconds: '21600',
+      ...process.env.OFFLINE_SPEED && { serverAbrStreamingUrl: `https://offline.googlevideo.com/videoplayback?file=${file}` },
       // Without sound, unlike the real one
       formats: [format(18, file, { mimeType: 'video/mp4; codecs="avc1.42001E, mp4a.40.2"', bitrate: 60_000, fps: 12, qualityLabel: '360p', ...size(360, 640), audioQuality: 'AUDIO_QUALITY_LOW', audioChannels: 2, audioSampleRate: '44100' })],
       adaptiveFormats: [
         // The same file each time: the address shows which quality the player asks for.
         // An even number has the rate of a picture that stands still, see clip-rules.js
-        ...[[135, 480, 854, 40_000], [136, 720, 1280, 60_000], [137, 1080, 1920, 90_000], [264, 1440, 2560, 120_000]].map(([itag, short, long, bitrate]) => {
-          return format(itag, file, { mimeType: 'video/mp4; codecs="avc1.64001f"', bitrate: rate(bitrate), averageBitrate: rate(bitrate), fps: 12, qualityLabel: `${short}p`, ...size(short, long) })
+        ...(process.env.OFFLINE_SPEED ? QUALITIES : QUALITIES.slice(3)).map(([itag, short, long, light, heavy]) => {
+          const bitrate = process.env.OFFLINE_SPEED ? heavy : rate(light)
+          return format(itag, file, { mimeType: 'video/mp4; codecs="avc1.64001f"', bitrate, averageBitrate: bitrate, fps: 12, qualityLabel: `${short}p`, ...size(short, long) })
         }),
-        ...isUpright(id) ? [] : [format(313, 'four-k.webm', { mimeType: 'video/webm; codecs="vp9"', bitrate: 900_000, averageBitrate: 900_000, fps: 4, qualityLabel: '2160p', width: 3840, height: 2160 })],
+        ...isUpright(id) || process.env.OFFLINE_SPEED ? [] : [format(313, 'four-k.webm', { mimeType: 'video/webm; codecs="vp9"', bitrate: 900_000, averageBitrate: 900_000, fps: 4, qualityLabel: '2160p', width: 3840, height: 2160 })],
         format(140, 'sound.m4a', { mimeType: 'audio/mp4; codecs="mp4a.40.2"', bitrate: 32_000, averageBitrate: 32_000, audioQuality: 'AUDIO_QUALITY_MEDIUM', audioSampleRate: '44100', audioChannels: 2 })
       ]
     }

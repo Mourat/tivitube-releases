@@ -6,6 +6,7 @@
  *
  * OFFLINE_ACCOUNT=1 signs in to a made-up account (Linux only: the others encrypt the file).
  * OFFLINE_UPDATE=<package file, named as on the download page> offers it as version 99.0.0.
+ * OFFLINE_SPEED=<file with a number> sends the video as YouTube does, at so many kbit/s, see sabr.mjs.
  * OFFLINE_SLOW=<part of an address> answers there only after 15 s. OFFLINE_REFUSED=1 refuses every video.
  *
  * Needs `openssl`. The profile is new each time and is deleted at the end.

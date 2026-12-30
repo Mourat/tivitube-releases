@@ -2,9 +2,30 @@
 const NETWORK = 1
 const BAD_HTTP_STATUS = 1001
 const HTTP_ERROR = 1002
+const TIMEOUT = 1003
 
 /** So long the player waits for the connection with nothing left to play */
-const PATIENCE = 60_000
+export const PATIENCE = 60_000
+
+const reasonOf = ({ data }) => String(data[1]?.message ?? data[1])
+
+/** Nothing came back, unlike an answer that is of no use */
+export const isConnectionLost = (error) => error.category === NETWORK && error.code === HTTP_ERROR &&
+  !/^(Invalid PO token|SABR Error|Empty response|Incomplete segment)/.test(reasonOf(error))
+
+/** Whether YouTube answers at all. The answer is empty */
+export const isNetworkThere = () => fetch('https://www.youtube.com/generate_204', { mode: 'no-cors', cache: 'no-store' }).then(() => true, () => false)
+
+/**
+ * @param {number} seconds before the first question, the next ones come each 5 seconds
+ * @param {() => boolean} isOver nobody waits any more
+ */
+export async function networkIsBack(seconds, isOver) {
+  do {
+    await new Promise(resolve => setTimeout(resolve, seconds * 1000))
+    seconds = 5
+  } while (!isOver() && !await isNetworkThere())
+}
 
 /**
  * shaka gives up a video, unlike a live stream, at the first piece that fails twice within about
@@ -17,12 +38,12 @@ const PATIENCE = 60_000
 export function secondsToRetry(error, tries, failingFor) {
   if (error.category !== NETWORK || failingFor > PATIENCE) { return null }
 
-  const reason = String(error.data[1]?.message ?? error.data[1])
+  const reason = reasonOf(error)
   if (error.code === HTTP_ERROR) {
     // The session itself is refused, only a new one helps
     if (/^(Invalid PO token|SABR Error)/.test(reason)) { return null }
     if (/^(Empty response|Incomplete segment)/.test(reason) && tries >= 3) { return null }
-  } else if (error.code !== BAD_HTTP_STATUS || error.data[1] < 500 || tries >= 3) {
+  } else if (tries >= 3 || !(error.code === TIMEOUT || (error.code === BAD_HTTP_STATUS && error.data[1] >= 500))) {
     return null
   }
 

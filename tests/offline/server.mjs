@@ -12,6 +12,10 @@ export function offlineServer(certificate) {
   return createServer(certificate, async (request, response) => {
     const url = new URL(request.url, `https://${request.headers.host}`)
     const chunks = await Array.fromAsync(request)
+    if (url.host === 'offline.googlevideo.com' && request.method === 'POST') {
+      response.writeHead(200, { 'Access-Control-Allow-Origin': request.headers.origin ?? '*', 'Content-Type': 'application/vnd.yt-ump' })
+      return (await import('./sabr.mjs')).stream(url, Buffer.concat(chunks), response)
+    }
     if (lounge(url, Buffer.concat(chunks).toString(), response)) { return }
     const { status = 200, headers, body } = request.method === 'OPTIONS'
       ? { status: 204 }

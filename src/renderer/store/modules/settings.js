@@ -159,6 +159,9 @@ const defaultSideEffectsTriggerId = settingId =>
 
 const state = {
   autoplayPlaylists: true,
+  autoLike: false,
+  autoLikePercent: 70,
+  autoplayShorts: false,
   autoplayVideos: true,
   // Off: each one is a full request, and many of them make YouTube block the address
   videoPreviews: false,

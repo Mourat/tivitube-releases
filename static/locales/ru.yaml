@@ -1138,6 +1138,8 @@ SponsorBlock Enabled on Channel: SponsorBlock включён для канала
 
 # Texts of our own
 App:
+  No connection: "Нет связи. Видео продолжится само, когда она появится"
+  Slow connection: "Медленная связь: пока {quality}p. Качество вернётся, когда связь станет лучше"
   Full quality failed: "Полное качество не загрузилось (ошибка {code}), поэтому видео идёт в 360p"
   YouTube gives 360p: "YouTube сейчас отдаёт это видео только в 360p"
   Downloads: "Скачанное"
@@ -1237,6 +1239,11 @@ App:
   Play: "Воспроизвести"
   Pause: "Пауза"
   Video previews in the lists: "Превью видео прямо в ленте"
+  Auto like: "Автоматически ставить лайк"
+  Auto like hint: "Когда вы посмотрели выбранную часть видео, оно получает лайк в вашем аккаунте YouTube. Перемотанные части не считаются. Видео, которое вы оценили сами, не меняется. Работает после входа в YouTube."
+  Auto like percent: "Ставить лайк, когда просмотрено"
+  Autoplay shorts: "Автоматически включать следующий Shorts"
+  Autoplay shorts hint: "Когда Shorts заканчивается, включается следующий. Если выключено, Shorts повторяется. Каждый Shorts — отдельный запрос к YouTube."
   Video previews: "Превью видео под мышкой"
   Video previews hint: "Каждое превью — отдельный запрос к YouTube. Если запросов много, YouTube может на время запретить просмотр с вашего IP-адреса."
   Turn on the sound: "Включить звук"

@@ -161,16 +161,17 @@ let isMoving = false
 /**
  * @param {1 | -1} step
  * @param {number} [from] how far a finger has moved the page
+ * @returns {Promise<boolean>} false: there is no other short
  */
 async function move(step, from) {
-  if (isMoving) { return }
+  if (isMoving) { return true }
   isMoving = true
 
   try {
     const id = await findShort(props.id, step)
     if (!id) {
       await slideBack(from)
-      return
+      return false
     }
 
     connectToShort(id).catch(console.error)
@@ -188,9 +189,11 @@ async function move(step, from) {
       .forEach(animation => animation.cancel())
 
     await router.replace(`/shorts/${id}`)
+    return true
   } catch (error) {
     console.error(error)
     showToast(t('App.Shorts error'))
+    return false
   } finally {
     // One turn of a wheel or a touchpad gives many events
     setTimeout(() => {
