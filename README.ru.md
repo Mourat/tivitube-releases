@@ -77,7 +77,7 @@
 
 ## Сборка из исходного кода
 
-Нужны Node.js, pnpm и Android SDK. Экраны для телевизора лежат в `src/tv/`, приложение для Android в `android/`, остальное общее с FonTube.
+Нужны Node.js, pnpm и Android SDK. Экраны для телевизора лежат в `src/tv/`, приложение для Android в `android/`, код для работы с YouTube взят из FonTube.
 
 ```bash
 pnpm install

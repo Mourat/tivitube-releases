@@ -23,9 +23,7 @@ export default defineConfig([
     ignores: [
       'build/',
       'dist/',
-      'eslint.config.mjs',
-      // The JSON files inside this directory are auto-generated, so they don't follow the code style rules
-      'static/geolocations/'
+      'eslint.config.mjs'
     ]
   },
   {
@@ -336,14 +334,6 @@ export default defineConfig([
     },
   },
 
-  {
-    files: ['src/main/index.js'],
-    languageOptions: {
-      globals: {
-        __FREETUBE_ALLOWED_PATHS__: 'readable'
-      }
-    }
-  },
   {
     files: ['**/*.json'],
     ignores: [

@@ -1,4 +1,4 @@
-/** The Back button. Takes the place of src/android/navigation.js */
+/** The Back button */
 
 import { computed, ref, shallowReactive } from 'vue'
 

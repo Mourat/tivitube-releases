@@ -6,7 +6,11 @@
  *   node tests/offline/android.mjs <serial of the emulator>
  *
  * The proxy is for the whole emulator, and is taken away at the end.
- * Needs `openssl` and `adb`. OFFLINE_SLOW and OFFLINE_UPDATE as in start.mjs.
+ * Needs `openssl` and `adb`.
+ *
+ * OFFLINE_SPEED=<file with a number> sends the video as YouTube does, at so many kbit/s, see sabr.mjs.
+ * OFFLINE_SLOW=<part of an address> answers there only after 15 s. OFFLINE_REFUSED=1 refuses every video.
+ * OFFLINE_UPDATE=<package file, named as on the download page> offers it as version 99.0.0.
  */
 import { execFileSync } from 'node:child_process'
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'

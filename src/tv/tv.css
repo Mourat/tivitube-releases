@@ -6,6 +6,7 @@ html {
 body {
   background: #0f0f0f;
   color: #f1f1f1;
+  color-scheme: dark;
   font-family: Roboto, sans-serif;
   margin: 0;
   overflow: hidden;
@@ -65,10 +66,6 @@ body {
 }
 
 .tv .listButton[aria-current='page'],
-.tv .listButton[aria-checked='true'].onlyMark {
-  background: #272727;
-}
-
 .tv .pill {
   background: rgb(255 255 255 / 10%);
   block-size: 7.2rem;

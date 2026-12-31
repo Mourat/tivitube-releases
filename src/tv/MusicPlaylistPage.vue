@@ -26,7 +26,7 @@ import { useI18n } from 'vue-i18n'
 
 import MusicList from './MusicList.vue'
 
-import { offline } from '../android/offline/offline'
+import { kept } from '../android/music/kept'
 import { playSongs } from '../android/music/player'
 import { loadPlaylist, songsOf } from '../android/music/playlists'
 import { openPlayer } from './music'
@@ -40,7 +40,7 @@ const props = defineProps({
 })
 
 const { t } = useI18n()
-const playlist = computed(() => offline.playlists[props.id])
+const playlist = computed(() => kept.playlists[props.id])
 const songs = computed(() => playlist.value ? songsOf(playlist.value) : [])
 const isLoading = ref(true)
 const error = ref('')

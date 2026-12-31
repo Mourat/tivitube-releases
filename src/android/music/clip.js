@@ -1,17 +1,14 @@
 /**
- * A short part of the video of a song, over and over behind the player (owner's wish, after Yandex Music).
- * The lists of YouTube Music name the official videos (`clipId`), for other songs what the sound has loaded anyway tells it. The clip itself is loaded only when the user wants it.
+ * Whether a song has a video, and whether the user wants it instead of the cover.
+ * The lists of YouTube Music name the official videos (`clipId`), for other songs what the sound has loaded anyway tells it. The video itself is loaded only when the user wants it, see src/tv/song-video.js
  */
 
 import { computed, ref, shallowReactive, watch } from 'vue'
 
-import { buildFormatId } from '../../renderer/helpers/player/SabrManifestParser'
-import { getSabrFormats, hasSabr } from '../../renderer/helpers/player/sabr-start'
+import { hasSabr } from '../../renderer/helpers/player/sabr-start'
 import store from '../../renderer/store/index'
 import { ask, listen } from '../bridge'
-import { getSource } from '../offline/load'
-import { getRequest, readTrack } from '../relay'
-import { chooseClipFormat, choosePieces, hasRateOfMovement, isMoving } from './clip-rules'
+import { hasRateOfMovement, isMoving } from './clip-rules'
 import { music, song } from './player'
 import { getSource as getKnown } from './sound'
 
@@ -96,51 +93,3 @@ async function check(id) {
     return canvas.getImageData(0, 0, width, height).data
   }))
 }
-
-/** The last one, for a player that is closed and opened again @type {{ id: string, parts: ReturnType<typeof load> } | null} */
-let loaded = null
-
-/** @param {string} id of the song @param {string} [clipId] of its video, often the same */
-async function load(id, clipId = id) {
-  const source = (clipId === id && await getKnown(id)) || await getSource(clipId)
-  const { duration, formats } = getSabrFormats(source.info)
-  const format = chooseClipFormat(formats)
-  const sound = formats.find(({ mimeType }) => mimeType.startsWith('audio'))
-  const ids = [sound, format].map(buildFormatId)
-  // With a session of its own: a refusal must not stop the music
-  const request = getRequest(source, ids)
-  const { init, pieces } = await readTrack(format, ids[1], 'video', duration, request)
-  const chosen = choosePieces(pieces, Math.random())
-  const parts = [init]
-  for (const piece of chosen) { parts.push(await request(piece.getUris()[0], piece.startByte, piece.endByte)) }
-  return { mimeType: format.mimeType, start: chosen[0].startTime, parts }
-}
-
-/** @param {HTMLVideoElement} video @param {import('./parse').Song} song @returns {Promise<void>} when the first picture is there */
-export async function openClip(video, { videoId: id, clipId }) {
-  if (loaded?.id !== id) {
-    const current = loaded = { id, parts: load(id, clipId) }
-    current.parts.catch(() => { if (loaded === current) { loaded = null } })
-  }
-  const { mimeType, start, parts } = await loaded.parts
-
-  const media = new MediaSource()
-  const address = URL.createObjectURL(media)
-  video.src = address
-  await once(media, 'sourceopen')
-  URL.revokeObjectURL(address)
-  const buffer = media.addSourceBuffer(mimeType)
-  buffer.timestampOffset = -start
-  for (const part of parts) {
-    buffer.appendBuffer(part)
-    await once(buffer, 'updateend')
-  }
-  media.endOfStream()
-  if (video.readyState < HTMLMediaElement.HAVE_CURRENT_DATA) { await once(video, 'loadeddata') }
-}
-
-/** @param {EventTarget} target @param {string} name */
-const once = (target, name) => new Promise((resolve, reject) => {
-  target.addEventListener(name, resolve, { once: true })
-  target.addEventListener('error', () => reject(new Error(`No ${name}`)), { once: true })
-})

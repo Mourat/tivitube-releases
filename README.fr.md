@@ -77,7 +77,7 @@ Les trois programmes ont la même base et se ressemblent : on s’y retrouve tou
 
 ## Compiler le code source
 
-Il faut Node.js, pnpm et le SDK Android. Les écrans du téléviseur sont dans `src/tv/`, l’application Android dans `android/`, le reste est commun avec FonTube.
+Il faut Node.js, pnpm et le SDK Android. Les écrans du téléviseur sont dans `src/tv/`, l’application Android dans `android/`, ce qui parle à YouTube vient de FonTube.
 
 ```bash
 pnpm install

@@ -18,17 +18,13 @@ const VIDEO_EVENTS = ['play', 'playing', 'pause', 'waiting', 'seeking', 'ratecha
 const orders = new Map()
 const orderKey = ({ videoId, isLive, from, to }) => [videoId, isLive, from, to].join(' ')
 
-/** The page of a video loads anew when it comes back from a TV, and the voice stays */
-export const fromTv = { videoId: '', mode: 'off', from: '', to: '' }
-
 /**
  * Yandex voice-over: a second player plays the translated voice along with the video, over its quieter own sound.
  * @param {() => HTMLVideoElement | undefined} getVideo the element changes when the player starts again
  * @param {() => string} getTitle
  * @param {() => import('../../views/Watch/Watch').SabrData | null} getSabrData the way to the sound that Yandex needs for a new translation
- * @param {() => {expectTvVoice: () => void, setTvVoice: (videoId: string, url: string | null) => Promise<void>} | null} getTv while a TV plays the video, it gets the voice
  */
-export function useVoiceOver(getVideo, getTitle, getSabrData, getTv = () => null) {
+export function useVoiceOver(getVideo, getTitle, getSabrData) {
   /**
    * `silent`: Yandex did not answer or refused the address of the person, `refusal` has the step and its answer
    * @type {{status: 'off' | 'loading' | 'waiting' | 'playing' | 'same' | 'unavailable' | 'failed' | 'silent', isLive: boolean, needsAccount: boolean, isAccountRefused: boolean, awaitsLive: boolean, refusal: string}}
@@ -52,17 +48,13 @@ export function useVoiceOver(getVideo, getTitle, getSabrData, getTv = () => null
   function start(video, mode) {
     stop()
 
-    if (mode === 'off') {
-      getTv()?.setTvVoice(video.videoId, null)
-      return
-    }
+    if (mode === 'off') { return }
     if (!(video.duration > 0 && video.duration <= MAX_DURATION)) {
       state.status = 'unavailable'
       return
     }
 
     state.status = 'loading'
-    getTv()?.expectTvVoice()
     request(run, { ...video, isLive: mode === 'live' })
   }
 
@@ -137,7 +129,7 @@ export function useVoiceOver(getVideo, getTitle, getSabrData, getTv = () => null
       return
     }
     if (translation.url) {
-      play(translation.url, video.videoId)
+      play(translation.url)
       state.isLive = translation.isLive
     }
 
@@ -156,36 +148,16 @@ export function useVoiceOver(getVideo, getTitle, getSabrData, getTv = () => null
     }
   }
 
-  /**
-   * @param {string} url
-   * @param {string} videoId
-   */
-  function play(url, videoId) {
+  /** @param {string} url */
+  function play(url) {
     // The rest is a signature, new in every answer
     const file = url.split('?')[0]
     if (file === voiceFile) { return }
 
     voiceFile = file
-    const tv = getTv()
-    if (tv) {
-      giveToTv(run, tv.setTvVoice(videoId, url))
-      return
-    }
     voice ??= createVoice()
     voice.src = url
     sync()
-  }
-
-  async function giveToTv(currentRun, isGiven) {
-    try {
-      await isGiven
-      if (currentRun === run) { state.status = 'playing' }
-    } catch (error) {
-      console.error('The TV got no voice-over', error)
-      if (currentRun !== run) { return }
-      stop()
-      state.status = 'silent'
-    }
   }
 
   function createVoice() {

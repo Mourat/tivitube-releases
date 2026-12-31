@@ -81,16 +81,6 @@ export function createOrders(translate, events, sleep = (time) => new Promise(re
       return entry.result
     },
 
-    /**
-     * The voice that the person ordered for this video and did not hear yet
-     * @param {string} videoId
-     * @returns {{mode: 'yandex' | 'live', from?: string, to: string} | null}
-     */
-    getChoice(videoId) {
-      const order = orders.get(videoId)?.order
-      return order ? { mode: order.isLive ? 'live' : 'yandex', from: order.from, to: order.to } : null
-    },
-
     /** The person hears it now */
     remove(videoId) {
       if (orders.get(videoId)?.isDone) { orders.delete(videoId) }

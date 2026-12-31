@@ -5,7 +5,7 @@ import { computed, shallowReactive, watch } from 'vue'
 import i18n from '../../renderer/i18n/index'
 import { showToast } from '../../renderer/helpers/utils'
 import { setMusic } from '../media'
-import { hasVideo, isMusicPage, pageRoute } from '../navigation'
+import { hasVideo, isMusicPage, pageRoute } from '../../tv/navigation'
 import { getMix, getMoreSongs, getSongMix } from './api'
 import { nextIndex, shuffleAfter, unshuffle, withoutKnown } from './queue'
 import {
@@ -271,12 +271,6 @@ export function toggleRepeat() {
   music.repeat = { off: 'all', all: 'one', one: 'off' }[music.repeat]
 }
 
-export function closeMusic() {
-  list++
-  closeSound()
-  Object.assign(music, { songs: [], index: 0, isOpen: false, isPlaying: false, isLoading: false })
-}
-
 listenToSound({
   onError: handleError,
   play: () => { music.isPlaying = true },
@@ -310,10 +304,8 @@ watch([hasVideo, () => pageRoute.path.startsWith('/shorts')], ([isVideo, isShort
   }
 }, { flush: 'sync' })
 
-/** While a video is open, Android shows that one. In the music it is hidden, see WatchLayer.vue */
-export const isMusicShown = computed(() => !!song.value && (!hasVideo.value || isMusicPage.value) && !pageRoute.path.startsWith('/shorts'))
-/** The music goes on in the other parts of the app, and Android has its buttons */
-export const isBarShown = computed(() => isMusicShown.value && isMusicPage.value)
+/** While a video is open, Android shows that one. A page of the music leaves no video open */
+const isMusicShown = computed(() => !!song.value && (!hasVideo.value || isMusicPage.value) && !pageRoute.path.startsWith('/shorts'))
 
 const actions = {
   play: () => { if (!music.isPlaying) { togglePlay() } },

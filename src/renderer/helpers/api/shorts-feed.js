@@ -14,7 +14,7 @@ function askAccount(continuation) {
 }
 
 /** Not from the store: right after a start it does not know the account yet */
-export async function getAccountFeed() {
+async function getAccountFeed() {
   return (await window.ftElectron.getAccount()).signedIn ? askAccount : null
 }
 
@@ -24,5 +24,5 @@ export async function getAccountFeed() {
  */
 export async function findShort(current, step) {
   const feed = await getAccountFeed()
-  return await getNearShort(current, step, store.getters.getHistoryCacheById, store.getters.getChannelsHiddenIdSet, feed)
+  return await getNearShort(current, step, store.getters.getHistoryCacheById, feed)
 }

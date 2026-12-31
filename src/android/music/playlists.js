@@ -3,11 +3,9 @@
 import i18n from '../../renderer/i18n/index'
 import { showToast } from '../../renderer/helpers/utils'
 import { createPlaylist, getAccountPlaylist, getMusicPlaylists, getTvPage, setInPlaylist } from '../../renderer/helpers/api/account'
-import { addressOf, getSaved, keepList, offline, updateSongs } from '../offline/offline'
-import { withMark, withoutMark } from '../offline/rules'
+import { keepList, kept, updateSongs } from './kept'
+import { withMark, withoutMark } from './mark'
 
-/** For a list with "Listen offline" */
-const CHECK_AFTER = 12 * 3600_000
 /** 15 songs each */
 const MOST_PAGES = 100
 
@@ -20,12 +18,10 @@ const ANY_VIDEO = 'jNQXAC9IVRw'
 export async function loadPlaylists(videoId = ANY_VIDEO) {
   const known = await getMusicPlaylists(videoId)
   for (const { playlistId: id, title } of known) {
-    const playlist = offline.playlists[id] ??= newPlaylist(id)
+    const playlist = kept.playlists[id] ??= newPlaylist(id)
     playlist.title = withoutMark(title)
   }
-  // The files of a list stay until the user gives them up, whatever YouTube answers
-  Object.values(offline.playlists).filter(({ id, isOffline }) => !isOffline && !known.some(({ playlistId }) => playlistId === id))
-    .forEach(({ id }) => { delete offline.playlists[id] })
+  Object.keys(kept.playlists).filter(id => !known.some(({ playlistId }) => playlistId === id)).forEach(id => { delete kept.playlists[id] })
   keepList()
   return new Set(known.filter(({ added }) => added).map(({ playlistId }) => playlistId))
 }
@@ -43,11 +39,11 @@ export async function loadPlaylistsOnce() {
   }
 }
 
-const newPlaylist = (id) => ({ id, title: '', songs: [], isOffline: false, checked: 0 })
+const newPlaylist = (id) => ({ id, title: '', songs: [] })
 
 function songOf(video) {
   const artist = video.author.replace(/ - Topic$/, '')
-  return offline.songs[video.videoId] ?? {
+  return kept.songs[video.videoId] ?? {
     type: 'song',
     videoId: video.videoId,
     title: video.title,
@@ -74,29 +70,18 @@ export async function loadPlaylist(id) {
     if (page.videos.length === 0) { break }
     videos.push(...page.videos)
   }
-  const playlist = offline.playlists[id] ??= newPlaylist(id)
-  Object.assign(playlist, { songs: videos.map(songOf), checked: Date.now() })
+  const playlist = kept.playlists[id] ??= newPlaylist(id)
+  playlist.songs = videos.map(songOf)
   playlist.title ||= withoutMark(page.title ?? '')
   updateSongs()
 }
 
-/** Songs that were added elsewhere. One list after another */
-export async function checkPlaylists() {
-  for (const { id, isOffline, checked } of Object.values(offline.playlists)) {
-    if (!isOffline || !offline.network.online || Date.now() - checked < CHECK_AFTER) { continue }
-    try { await loadPlaylist(id) } catch (error) { console.warn('The playlist was not checked', id, error) }
-  }
-}
-
-/** The songs with the pictures that are on the phone @param {import('../offline/offline').Playlist} playlist */
-export const songsOf = (playlist) => playlist.songs.map((song) => {
-  const saved = getSaved('song', song.videoId)
-  return { ...song, playlistId: playlist.id, picture: (saved && addressOf(saved, 'picture')) || song.picture }
-})
+/** @param {import('./kept').Playlist} playlist */
+export const songsOf = (playlist) => playlist.songs.map(song => ({ ...song, playlistId: playlist.id }))
 
 /** @param {string} id @param {import('./parse').Song} song @param {boolean} added */
 export async function changePlaylist(id, song, added) {
-  const playlist = offline.playlists[id]
+  const playlist = kept.playlists[id]
   try {
     await setInPlaylist(id, song.videoId, added)
   } catch (error) {
@@ -106,7 +91,7 @@ export async function changePlaylist(id, song, added) {
   }
   if (added) {
     keepSong(song)
-    playlist.songs.push(offline.songs[song.videoId])
+    playlist.songs.push(kept.songs[song.videoId])
   } else {
     playlist.songs = playlist.songs.filter(({ videoId }) => videoId !== song.videoId)
   }
@@ -116,9 +101,7 @@ export async function changePlaylist(id, song, added) {
 }
 
 function keepSong({ type, videoId, title, artist, duration, picture, artistId, albumId }) {
-  // A picture of the phone goes away together with the file
-  if (picture.startsWith(location.origin)) { return }
-  offline.songs[videoId] = { type, videoId, title, artist, subtitle: artist, duration, picture, artistId, albumId, number: '' }
+  kept.songs[videoId] = { type, videoId, title, artist, subtitle: artist, duration, picture, artistId, albumId, number: '' }
 }
 
 /** @param {string} name @param {import('./parse').Song} [song] the first one */
@@ -126,7 +109,7 @@ export async function newMusicPlaylist(name, song) {
   try {
     const id = await createPlaylist(withMark(name), song ? [song.videoId] : [])
     if (song) { keepSong(song) }
-    offline.playlists[id] = { ...newPlaylist(id), title: name.trim(), songs: song ? [offline.songs[song.videoId]] : [], checked: Date.now() }
+    kept.playlists[id] = { ...newPlaylist(id), title: name.trim(), songs: song ? [kept.songs[song.videoId]] : [] }
     keepList()
     showToast(t('App.Playlist created'))
     return id
@@ -136,10 +119,4 @@ export async function newMusicPlaylist(name, song) {
     showToast([t('App.Account error'), error.message.match(/answered (\d+)/)?.[1]].filter(Boolean).join(': '))
     return null
   }
-}
-
-/** @param {string} id @param {boolean} isOffline */
-export function setOffline(id, isOffline) {
-  offline.playlists[id].isOffline = isOffline
-  updateSongs()
 }

@@ -41,19 +41,6 @@ export function nextIndex(index, length, repeat, hasEnded = false) {
   return repeat === 'all' && length > 0 ? 0 : -1
 }
 
-/**
- * What the user wants with a swipe over the cover. A short quick one counts as much as a long slow one
- * @param {number} distance in pixels, below 0 to the left
- * @param {number} time in milliseconds
- * @param {number} width of the screen
- * @returns {-1 | 0 | 1} the song before, the same one, the next one
- */
-export function swipeStep(distance, time, width) {
-  const way = Math.abs(distance)
-  const isMeant = way > width / 3 || (way > 24 && way / time > 0.4)
-  return isMeant ? (distance < 0 ? 1 : -1) : 0
-}
-
 /** @param {{ videoId: string }[]} known @param {{ videoId: string }[]} songs */
 export function withoutKnown(known, songs) {
   const ids = new Set(known.map(({ videoId }) => videoId))

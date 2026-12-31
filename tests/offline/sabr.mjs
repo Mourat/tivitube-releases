@@ -1,5 +1,5 @@
 /*
- * The stream that YouTube really uses (SABR), for checks on a slow network: OFFLINE_SPEED=<file> node tests/offline/start.mjs …
+ * The stream that YouTube really uses (SABR), for checks on a slow network: OFFLINE_SPEED=<file> node tests/offline/android.mjs …
  * The file holds the speed in kbit/s and can change while the video plays. "0": the answers stop.
  * Each quality is as heavy as a real one, though the picture is always the same file.
  */

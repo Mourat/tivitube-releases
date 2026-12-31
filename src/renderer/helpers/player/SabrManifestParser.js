@@ -46,27 +46,6 @@ import { chooseHdr } from './hdr'
  *     mimeType: string,
  *     language: string,
  *     url: string
- *   }[],
- *   storyboards: {
- *     templateUrl: string,
- *     mimeType: string,
- *     columns: number,
- *     rows: number,
- *     thumbnailCount: number,
- *     thumbnailWidth: number,
- *     thumbnailHeight: number,
- *     storyboardCount: number,
- *     interval: number
- *   }[],
- *   chapters: {
- *     title: string,
- *     startSeconds: number,
- *     endSeconds: number,
- *     thumbnail?: {
- *       url: string,
- *       width: number,
- *       height: number
- *     }
  *   }[]
  * }} SabrManifest
  */
@@ -134,8 +113,7 @@ class SabrManifestParser {
 
     /** @type {SabrManifest} */
     const manifestData = JSON.parse(decodeURIComponent(uri.slice(uriPrefixLength)))
-    // On Linux HDR stays black on NVIDIA, so it is left out on any screen
-    const canShowHdr = process.platform !== 'linux' && window.matchMedia('(dynamic-range: high)').matches
+    const canShowHdr = window.matchMedia('(dynamic-range: high)').matches
     manifestData.formats = chooseHdr(manifestData.formats, canShowHdr)
 
     const presentationTimeline = new shaka.media.PresentationTimeline(0, 0, true)
@@ -247,21 +225,14 @@ class SabrManifestParser {
     }
 
     const textStreams = /** @__NOINLINE__ */ createTextStreams(manifestData.captions, presentationTimeline, currentId)
-    currentId += textStreams.length
-
-    const imageStreams = /** @__NOINLINE__ */ createImageStreams(manifestData.storyboards, presentationTimeline, currentId)
-    currentId += imageStreams.length
-
-    const chapterStreams = /** @__NOINLINE__ */ createChapterStreams(manifestData.chapters, currentId)
-
     /** @type {shaka.extern.Manifest} */
     const manifest = {
       type: 'SABR',
       startTime: 0,
       variants,
       textStreams,
-      imageStreams,
-      chapterStreams,
+      imageStreams: [],
+      chapterStreams: [],
       presentationTimeline,
 
       gapCount: 0,
@@ -534,176 +505,6 @@ function createTextStreams(captions, presentationTimeline, currentId) {
 
     return stream
   })
-}
-
-/**
- * @param {SabrManifest['storyboards']} storyboards
- * @param {shaka.media.PresentationTimeline} presentationTimeline
- * @param {number} currentId
- */
-function createImageStreams(storyboards, presentationTimeline, currentId) {
-  return storyboards.map((storyboard) => {
-    const tilesLayout = `${storyboard.columns}x${storyboard.rows}`
-
-    /** @type {shaka.extern.Stream} */
-    const stream = {
-      type: 'image',
-      id: currentId++,
-      mimeType: storyboard.mimeType,
-      fullMimeTypes: new Set([storyboard.mimeType]),
-      tilesLayout,
-      width: storyboard.thumbnailWidth * storyboard.columns,
-      height: storyboard.thumbnailHeight * storyboard.rows,
-      segmentIndex: null,
-      createSegmentIndex: () => {
-        const duration = presentationTimeline.getDuration()
-
-        const interval = storyboard.interval > 0 ? storyboard.interval : duration / storyboard.thumbnailCount
-        const segmentDuration = interval * storyboard.columns * storyboard.rows
-
-        const references = []
-
-        for (let i = 0; i < storyboard.storyboardCount; i++) {
-          const startTime = i * segmentDuration
-          const endTime = Math.min(startTime + segmentDuration, duration)
-
-          const urls = [storyboard.templateUrl.replace('$M', i)]
-
-          const segmentReference = new shaka.media.SegmentReference(
-            startTime,
-            endTime,
-            () => urls,
-            0,
-            null,
-            null,
-            0,
-            0,
-            Infinity,
-            undefined,
-            tilesLayout,
-            interval
-          )
-
-          segmentReference.mimeType = storyboard.mimeType
-
-          references.push(segmentReference)
-        }
-
-        stream.segmentIndex = new shaka.media.SegmentIndex(references)
-
-        return Promise.resolve()
-      },
-      closeSegmentIndex: () => {
-        if (stream.segmentIndex) {
-          stream.segmentIndex.release()
-          stream.segmentIndex = null
-        }
-      },
-
-      accessibilityPurpose: null,
-      audioSamplingRate: null,
-      channelsCount: null,
-      closedCaptions: null,
-      codecs: '',
-      drmInfos: [],
-      emsgSchemeIdUris: null,
-      encrypted: false,
-      external: false,
-      fastSwitching: false,
-      forced: false,
-      groupId: null,
-      isAudioMuxedInVideo: false,
-      keyIds: new Set(),
-      label: null,
-      language: 'und',
-      originalId: null,
-      originalLanguage: null,
-      primary: false,
-      roles: [],
-      spatialAudio: false,
-      trickModeVideo: null
-    }
-
-    return stream
-  })
-}
-
-/**
- * @param {SabrManifest['chapters']} chapters
- * @param {number} currentId
- */
-function createChapterStreams(chapters, currentId) {
-  if (chapters.length === 0) {
-    return []
-  }
-
-  /** @type {shaka.media.SegmentReference[]} */
-  const references = []
-
-  for (const chapter of chapters) {
-    const reference = new shaka.media.SegmentReference(
-      chapter.startSeconds,
-      chapter.endSeconds,
-      () => [],
-      /* startByte= */ 0,
-      /* endByte= */ null,
-      /* initSegmentReference= */ null,
-      /* timestampOffset= */ 0,
-      /* appendWindowStart= */ 0,
-      /* appendWindowEnd= */ Infinity
-    )
-
-    reference.setMetadata({
-      title: chapter.title,
-      images: chapter.thumbnail
-        ? [{
-            url: chapter.thumbnail.url,
-            width: chapter.thumbnail.width,
-            height: chapter.thumbnail.height,
-          }]
-        : []
-    })
-
-    references.push(reference)
-  }
-
-  /** @type {shaka.extern.Stream} */
-  const stream = {
-    id: currentId,
-    originalId: null,
-    groupId: null,
-    createSegmentIndex: () => Promise.resolve(),
-    segmentIndex: new shaka.media.SegmentIndex(references),
-    mimeType: 'text/plain',
-    codecs: '',
-    supplementalCodecs: '',
-    kind: '',
-    encrypted: false,
-    drmInfos: [],
-    keyIds: new Set(),
-    language: 'und',
-    originalLanguage: 'und',
-    label: null,
-    type: 'chapter',
-    primary: false,
-    trickModeVideo: null,
-    dependencyStream: null,
-    emsgSchemeIdUris: null,
-    roles: [],
-    forced: false,
-    channelsCount: null,
-    audioSamplingRate: null,
-    spatialAudio: false,
-    closedCaptions: null,
-    accessibilityPurpose: null,
-    external: true,
-    fastSwitching: false,
-    fullMimeTypes: new Set(['text/plain']),
-    isAudioMuxedInVideo: false,
-    baseOriginalId: null
-  }
-
-  return [stream]
 }
 
 /**

@@ -1,7 +1,6 @@
 import i18n from '../../i18n/index'
-import { calculatePublishedDate, escapeHTML } from '../utils'
-import { isMusicTitle } from '../../../android/offline/rules'
-import { checkDeleted, commentRequest, deleteRequest, parseCreated, replyRequest } from './comment-writing'
+import { calculatePublishedDate } from '../utils'
+import { isMusicTitle } from '../../../android/music/mark'
 import { findAll, parseAddToPlaylist, parseFeedbackTokens, parseChannelHeader, parseLikeStatus, parseNotInterested, parsePlaylistInfo, parseTvPage, parseTvRows } from './tv-parser'
 
 /** The pages of YouTube's TV app. Those above the line need an account. */
@@ -85,7 +84,7 @@ function convert(data) {
   page.videos.forEach(addDate)
   page.playlists.forEach(playlist => { playlist.dataSource = 'local' })
   // They have their place in the music
-  if (process.env.IS_ANDROID) { page.playlists = page.playlists.filter(({ title }) => !isMusicTitle(title)) }
+  page.playlists = page.playlists.filter(({ title }) => !isMusicTitle(title))
 
   return page
 }
@@ -167,7 +166,7 @@ export async function setInPlaylist(playlistId, videoId, added) {
  */
 export async function getPlaylistsForVideo(videoId) {
   const playlists = await askPlaylists(videoId)
-  return process.env.IS_ANDROID ? playlists.filter(({ title }) => !isMusicTitle(title)) : playlists
+  return playlists.filter(({ title }) => !isMusicTitle(title))
 }
 
 const askPlaylists = async (videoId) => parseAddToPlaylist(await window.ftElectron.accountRequest('playlist/get_add_to_playlist', { videoIds: [videoId] }))
@@ -185,35 +184,4 @@ export async function createPlaylist(title, videoIds) {
   const [id] = findAll(await window.ftElectron.accountRequest('playlist/create', { title, privacyStatus: 'PRIVATE', ...videoIds.length > 0 && { videoIds } }), 'playlistId')
   if (!id) { throw new Error('YouTube did not name the new playlist') }
   return id
-}
-
-/**
- * @param {string} videoId
- * @param {string} text
- * @param {string} [replyTo] id of a comment or of a reply
- * @returns {Promise<import('./local').LocalComment | null>} null when YouTube took it without a description
- */
-export async function createComment(videoId, text, replyTo) {
-  const created = parseCreated(replyTo
-    // The id of a reply is "comment.reply", and only a comment can have replies
-    ? await window.ftElectron.accountRequest('comment/create_comment_reply', replyRequest(videoId, replyTo.split('.')[0], text))
-    : await window.ftElectron.accountRequest('comment/create_comment', commentRequest(videoId, text)))
-
-  return created && {
-    ...created,
-    dataType: 'local',
-    isOwn: true,
-    text: escapeHTML(text),
-    time: i18n.global.t('App.Just now'),
-    likes: 0,
-    numReplies: 0
-  }
-}
-
-/**
- * @param {string} videoId
- * @param {string} commentId
- */
-export async function deleteComment(videoId, commentId) {
-  checkDeleted(await window.ftElectron.accountRequest('comment/perform_comment_action', deleteRequest(videoId, commentId)))
 }

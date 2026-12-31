@@ -77,7 +77,7 @@ The three programs share the same core and look alike, so you know your way arou
 
 ## Build from source
 
-You need Node.js, pnpm and the Android SDK. The TV screens are in `src/tv/`, the Android app is in `android/`, the rest is shared with FonTube.
+You need Node.js, pnpm and the Android SDK. The TV screens are in `src/tv/`, the Android app is in `android/`, the code that talks to YouTube comes from FonTube.
 
 ```bash
 pnpm install

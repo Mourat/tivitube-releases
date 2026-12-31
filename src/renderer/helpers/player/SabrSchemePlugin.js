@@ -83,8 +83,7 @@ const ShakaError = shaka.util.Error
 
 /** @typedef {'SABR_ERROR' | 'SABR_REDIRECT' | 'RELOAD_PLAYER_RESPONSE' | 'STREAM_PROTECTION_STATUS' | 'RELOAD_DUE_TO_BACKOFF' | 'RELOAD_DUE_TO_BACKOFF' | 'BACKOFF_DETECTED'} SabrDebugMsgType */
 
-// A WebView asks for permission with a request of its own before each one that has this header, and YouTube does not need it
-const CONTENT_TYPE = process.env.IS_ANDROID ? {} : { 'content-type': 'application/x-protobuf' }
+// The requests have no content-type: for one with it a WebView asks permission with a request of its own first, and YouTube does not need it
 
 /**
  * @param {SabrDebugMsgType} messageType
@@ -619,7 +618,6 @@ async function doRequest(
       body,
       method: 'POST',
       headers: {
-        ...CONTENT_TYPE,
         'accept-encoding': 'identity',
         accept: 'application/vnd.yt-ump',
       },
@@ -822,7 +820,6 @@ function startRequest(session, uri, request, requestType, headersReceived, choic
     body,
     method: 'POST',
     headers: {
-      ...CONTENT_TYPE,
       'accept-encoding': 'identity',
       accept: 'application/vnd.yt-ump',
     },
@@ -902,13 +899,13 @@ export function requestEarly(session, uri, formatIds) {
 }
 
 /**
- * A piece for a TV that takes the video from the phone. No player says what it has, so only the other track is left out of the answer
+ * A piece without a player. Nothing says what is there already, so only the other track is left out of the answer
  * @param {SabrSession} session
  * @param {string} uri
  * @param {[string, string]} formatIds of the sound and of the picture
  * @returns {Promise<shaka.extern.Response>}
  */
-export function requestForTv(session, uri, formatIds) {
+export function requestPiece(session, uri, formatIds) {
   const url = new URL(uri)
   const other = formatIds[url.pathname === 'audio' ? 1 : 0]
   return startAlone(session, uri, formatIds, url.searchParams.has('init') ? [] : [createFullBufferRange(formatIdFromString(other))]).promise

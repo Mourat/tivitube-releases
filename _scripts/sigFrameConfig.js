@@ -10,7 +10,7 @@ const script = require('terser').minify_sync({ [path]: rawScript }).code
 const page = `<!doctype html><script>${script}</script>`
 
 module.exports.sigFrameTemplateParameters = {
-  sigFrameSrc: `data:text/html,${encodeURIComponent(page)}`,
+  // WebView does not run the scripts of a data: address in a frame
   sigFrameSrcdoc: page.replaceAll('&', '&amp;').replaceAll('"', '&quot;'),
   sigFrameCspHash: `sha512-${hash('sha512', script, 'base64')}`
 }

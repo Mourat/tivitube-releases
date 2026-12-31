@@ -1,5 +1,5 @@
 /**
- * The whole music video of a song (owner's wish: a TV shows all of it, a phone only 20 seconds).
+ * The whole music video of a song (owner's wish).
  * The sound plays on its own as for every song, see src/android/music/sound.js. Here only the picture is loaded, and it follows the sound.
  */
 
@@ -9,8 +9,7 @@ import { searchMusic, getSongMix } from '../android/music/api'
 import { chooseClipFormat } from '../android/music/clip-rules'
 import { isSameSong } from '../android/music/search-order'
 import { getPosition, getSource as getKnown } from '../android/music/sound'
-import { getSource } from '../android/offline/load'
-import { getRequest, readTrack } from '../android/relay'
+import { getRequest, getSource, readTrack } from '../android/tracks'
 import { nextPiece, oldPieces, speedFor } from './song-video-rules'
 
 /** shortcut: H.264 ends at 1080 lines, take VP9 when a clip in 4K is wanted */
@@ -43,7 +42,7 @@ export async function findVideo(song) {
   return found.get(song.videoId)
 }
 
-/** @param {import('../android/relay').Source} source */
+/** @param {import('../android/tracks').Source} source */
 async function openTrack(source) {
   const { duration, formats } = getSabrFormats(source.info)
   const format = chooseClipFormat(formats, LINES)

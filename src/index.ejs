@@ -5,10 +5,8 @@
     <meta charset="utf-8" />
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0" />
-    <% if (process.env.IS_ANDROID) { %>
     <!-- YouTube gets the address of its site without the path of this page -->
     <meta name="referrer" content="origin" />
-    <% } %>
     <title></title>
   </head>
 
@@ -16,8 +14,7 @@
     <div id="app"></div>
     <iframe
       id="sigFrame"
-      <% if (process.env.IS_ANDROID) { %>srcdoc="<%= sigFrameSrcdoc %>"<% /* WebView does not run the scripts of a data: address in a frame */ %>
-      <% } else { %>src="<%= sigFrameSrc %>"<% } %>
+      srcdoc="<%= sigFrameSrcdoc %>"
       csp="default-src 'none'; script-src '<%= sigFrameCspHash %>' 'unsafe-eval'"
       sandbox="allow-scripts"
       height="1"

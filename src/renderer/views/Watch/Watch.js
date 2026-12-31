@@ -1,43 +1,17 @@
-import { defineComponent, shallowRef } from 'vue'
+import { defineComponent } from 'vue'
 import { isNavigationFailure, NavigationFailureType, useRoute } from 'vue-router'
-import { mapActions, mapMutations } from 'vuex'
+import { mapActions } from 'vuex'
 import shaka from 'shaka-player'
-import { Utils, YTNodes } from 'youtubei.js'
-import FtLoader from '../../components/FtLoader/FtLoader.vue'
 import FtShakaVideoPlayer from '../../components/FtShakaVideoPlayer/FtShakaVideoPlayer.vue'
-import WatchVideoInfo from '../../components/WatchVideoInfo/WatchVideoInfo.vue'
-import WatchVideoChapters from '../../components/WatchVideoChapters/WatchVideoChapters.vue'
-import WatchVideoDescription from '../../components/WatchVideoDescription/WatchVideoDescription.vue'
-import CommentSection from '../../components/CommentSection/CommentSection.vue'
-import WatchVideoLiveChat from '../../components/WatchVideoLiveChat/WatchVideoLiveChat.vue'
 import WatchVideoPlaylist from '../../components/WatchVideoPlaylist/WatchVideoPlaylist.vue'
-import WatchVideoRecommendations from '../../components/WatchVideoRecommendations/WatchVideoRecommendations.vue'
-import ShortsPanel from '../../components/ShortsPanel/ShortsPanel.vue'
-import { slidePanel } from '../../components/ShortsPanel/slide'
-import ShortsNavigation from '../../components/ShortsNavigation/ShortsNavigation.vue'
-import FtAgeRestricted from '../../components/FtAgeRestricted/FtAgeRestricted.vue'
-import { calculateColorLuminance } from '../../helpers/colors'
+import { formatNumber, getLocalesWithFallback, showToast } from '../../helpers/utils'
 import {
-  buildChaptersVttFile,
-  buildVTTFileLocally,
-  formatDurationAsTimestamp,
-  formatNumber,
-  formatSubscriberCount,
-  throttle,
-  getLocalesWithFallback,
-  showToast
-} from '../../helpers/utils'
-import {
-  getLocalCommentCount,
   getLocalVideoInfo,
   mapLocalLegacyFormat,
-  parseLocalSubscriberCount,
   parseLocalTextRuns,
   parseLocalWatchNextVideo
 } from '../../helpers/api/local'
-import { subscribersOf } from '../../helpers/api/owner'
 import { preloadShort, takePreloadedShort } from '../../helpers/api/shorts'
-import { getTvRecommendations } from '../../helpers/api/account'
 import { takePreparedVideo } from '../../helpers/prepare-video'
 import { loadShort } from '../../helpers/api/load-short'
 import { getSabrData, getSabrFormats, hasSabr, loadSabrStart } from '../../helpers/player/sabr-start'
@@ -64,30 +38,16 @@ import { useI18n } from 'vue-i18n'
 
 const MANIFEST_TYPE_DASH = 'application/dash+xml'
 const MANIFEST_TYPE_HLS = 'application/x-mpegurl'
-const UNAVAILABLE_VIDEO_THUMBNAILS = {
-  light: 'https://www.youtube.com/img/desktop/unavailable/unavailable_video.png',
-  dark: 'https://www.youtube.com/img/desktop/unavailable/unavailable_video_dark_theme.png'
-}
-
-const tv = process.env.IS_ANDROID ? require('../../../android/cast') : null
-const saved = process.env.IS_ANDROID ? require('../../../android/offline/offline') : null
+/** Nobody may be there any more when so much time has passed since the last key */
+const AUTOPLAY_HOURS = 3
+/** In seconds */
+const NEXT_VIDEO_WAIT = 5
 
 export default defineComponent({
   name: 'Watch',
   components: {
-    ...process.env.IS_ANDROID ? { CastPlayer: require('../../../android/CastPlayer.vue').default } : {},
-    'ft-loader': FtLoader,
     'ft-shaka-video-player': FtShakaVideoPlayer,
-    'watch-video-info': WatchVideoInfo,
-    'watch-video-chapters': WatchVideoChapters,
-    'watch-video-description': WatchVideoDescription,
-    CommentSection,
-    'watch-video-live-chat': WatchVideoLiveChat,
-    'watch-video-playlist': WatchVideoPlaylist,
-    'watch-video-recommendations': WatchVideoRecommendations,
-    ShortsNavigation,
-    ShortsPanel,
-    'ft-age-restricted': FtAgeRestricted
+    'watch-video-playlist': WatchVideoPlaylist
   },
   beforeRouteLeave: async function (to, from, next) {
     await this.leave()
@@ -96,35 +56,22 @@ export default defineComponent({
   setup: function () {
     const { t, locale } = useI18n()
 
-    const liveChat = shallowRef(null)
-
-    // On Android the video keeps its route when it shrinks into the corner of another page
-    return { t, currentLocale: locale, liveChat, pageRoute: useRoute(), cast: tv?.cast }
+    // The page can be left before it is unmounted
+    return { t, currentLocale: locale, pageRoute: useRoute() }
   },
   data: function () {
     return {
-      startNextVideoInFullscreen: false,
-      startNextVideoInFullwindow: false,
-      startNextVideoInPip: false,
       /**
        * When this video was opened once more after a failure
        * @type {{ id: string, at: number }[]}
        */
       reopenings: [],
-      /** A TV plays this video, see src/android/cast.js */
-      isCasting: false,
-      resumeAt: null,
       isLoading: true,
       firstLoad: true,
-      useTheatreMode: false,
       videoPlayerLoaded: false,
-      isFamilyFriendly: false,
       isLive: false,
-      isLiveContent: false,
       isUpcoming: false,
       isPostLiveDvr: false,
-      isUnlisted: false,
-      upcomingTimestamp: null,
       upcomingTimeLeft: null,
       /** @type {'dash' | 'audio' | 'legacy'} */
       activeFormat: 'legacy',
@@ -132,27 +79,13 @@ export default defineComponent({
       videoId: '',
       videoTitle: '',
       videoDescription: '',
-      videoDescriptionHtml: '',
-      license: '',
       videoViewCount: 0,
       videoLikeCount: 0,
-      /** @type {number | 'off' | null} */
-      commentCount: null,
-      /** @type {'comments' | 'description' | null} */
-      shortsPanel: null,
-      videoDislikeCount: 0,
       videoLengthSeconds: 0,
-      videoChapters: [],
-      videoCurrentChapterIndex: 0,
-      /** @type {'chapters' | 'keyMoments'} */
-      videoChaptersKind: 'chapters',
       channelName: '',
       channelThumbnail: '',
       channelId: '',
-      channelSubscriptionCountText: '',
       videoPublished: 0,
-      premiereDate: undefined,
-      videoStoryboardSrc: '',
       /** @type {string|null} */
       manifestSrc: null,
       /** @type {(MANIFEST_TYPE_DASH|MANIFEST_TYPE_HLS|MANIFEST_TYPE_SABR)} */
@@ -166,39 +99,28 @@ export default defineComponent({
       hlsAudioMetadata: [],
       /** @type {'EQUIRECTANGULAR' | 'EQUIRECTANGULAR_THREED_TOP_BOTTOM' | 'MESH'| null} */
       vrProjection: null,
-      autoplayNextRecommendedVideo: false,
-      autoplayNextPlaylistVideo: false,
       recommendedVideos: [],
       watchingPlaylist: false,
       playlistId: '',
       playlistType: '',
-      playlistItemId: null,
       /** @type {number|null} */
       timestamp: null,
       // This should never be saved into history
       /** @type {number|null} */
       oneTimeTimestamp: null,
       playNextTimeout: null,
-      playNextCountDownIntervalId: null,
       blockVideoAutoplay: false,
       autoplayInterruptionTimeout: null,
       playabilityStatus: '',
-      totalAdTimeSeconds: 0,
       adEndTimeUnixMs: 0,
-
-      onMountedRun: false,
 
       // error handling/messages
       /** @type {string|null} */
       errorMessage: null,
-      /** @type {string[]|null} */
-      customErrorIcon: null,
-      thumbnailOnly: false,
       videoGenreIsMusic: false,
-      contentDisclosures: null,
       /** @type {Date|null} */
       streamingDataExpiryDate: null,
-      currentPlaybackRate: null,
+      currentPlaybackRate: 1,
 
       isReloadingView: false,
       /** Grows with every load, so that the answer about a video that the user has left is dropped */
@@ -209,65 +131,8 @@ export default defineComponent({
     historyEntry: function () {
       return this.$store.getters.getHistoryCacheById[this.videoId]
     },
-    historyEntryExists: function () {
-      return typeof this.historyEntry !== 'undefined'
-    },
-    rememberHistory: function () {
-      return this.$store.getters.getRememberHistory
-    },
-    watchedProgressSavingEnabled: function () {
-      return this.$store.getters.getWatchedProgressSavingMode !== 'never'
-    },
-    autosaveWatchedProgress: function () {
-      return this.$store.getters.getWatchedProgressSavingMode === 'auto'
-    },
-    saveVideoHistoryWithLastViewedPlaylist: function () {
-      return this.$store.getters.getSaveVideoHistoryWithLastViewedPlaylist
-    },
-    defaultAutoplayInterruptionIntervalHours: function () {
-      return this.$store.getters.getDefaultAutoplayInterruptionIntervalHours
-    },
-    defaultInterval: function () {
-      return this.$store.getters.getDefaultInterval
-    },
-    defaultViewingMode: function () {
-      return this.$store.getters.getDefaultViewingMode
-    },
-    defaultVideoFormat: function () {
-      return this.$store.getters.getDefaultVideoFormat
-    },
     autoplayEnabled: function () {
-      return this.watchingPlaylist ? this.autoplayNextPlaylistVideo : this.autoplayNextRecommendedVideo
-    },
-    thumbnailPreference: function () {
-      return this.$store.getters.getThumbnailPreference
-    },
-    autoplayNextRecommendedVideoByDefault: function () {
-      return this.$store.getters.getPlayNextVideo
-    },
-    autoplayNextPlaylistVideoByDefault: function () {
-      return this.$store.getters.getAutoplayPlaylists
-    },
-    hideRecommendedVideos: function () {
-      return this.$store.getters.getHideRecommendedVideos
-    },
-    hideLiveChat: function () {
-      return this.$store.getters.getHideLiveChat
-    },
-    hideComments: function () {
-      return this.$store.getters.getHideComments
-    },
-    hideVideoDescription: function () {
-      return this.$store.getters.getHideVideoDescription
-    },
-    showFamilyFriendlyOnly: function () {
-      return this.$store.getters.getShowFamilyFriendlyOnly
-    },
-    hideChannelSubscriptions: function () {
-      return this.$store.getters.getHideChannelSubscriptions
-    },
-    hideVideoLikesAndDislikes: function () {
-      return this.$store.getters.getHideVideoLikesAndDislikes
+      return this.watchingPlaylist || this.$store.getters.getPlayNextVideo
     },
     /** The line above the description, for example "1.2M views  Dec 25, 2026" */
     videoMetrics: function () {
@@ -275,7 +140,7 @@ export default defineComponent({
       const date = new Intl.DateTimeFormat(locales, { dateStyle: 'medium' }).format(this.videoPublished)
 
       return [
-        this.hideVideoViews || this.videoViewCount == null
+        this.videoViewCount == null
           ? null
           : this.isLive
             ? this.t('Global.Counts.Watching Count', { count: formatNumber(this.videoViewCount) }, this.videoViewCount)
@@ -283,70 +148,12 @@ export default defineComponent({
         this.isLive ? `${this.t('Video.Started streaming on')} ${date}` : date
       ].filter(Boolean).join('  ')
     },
-    commentCountText: function () {
-      return !Number.isFinite(this.commentCount) ? '' : formatNumber(this.commentCount, { notation: 'compact' })
-    },
-    /** The numbers above the description of a short */
-    shortFacts: function () {
-      const locales = getLocalesWithFallback(this.currentLocale)
-      const date = options => new Intl.DateTimeFormat(locales, options).format(this.videoPublished)
-      const number = value => formatNumber(value, { notation: 'compact' })
-
-      return [
-        !this.hideVideoLikesAndDislikes && this.videoLikeCount !== null && { value: number(this.videoLikeCount), label: this.t('App.Likes') },
-        !this.hideVideoViews && this.videoViewCount !== null && { value: number(this.videoViewCount), label: this.t('App.Views') },
-        { value: date({ day: 'numeric', month: 'short' }), label: date({ year: 'numeric' }) }
-      ].filter(Boolean)
-    },
-    hideVideoViews: function () {
-      return this.$store.getters.getHideVideoViews
-    },
     /** Songs keep their own voice */
     canTranslate: function () {
       return !this.isLive && !this.isUpcoming && !this.videoGenreIsMusic
     },
-    isAndroid: () => process.env.IS_ANDROID,
     isShort: function () {
       return this.pageRoute.path.startsWith('/shorts/')
-    },
-    theatrePossible: function () {
-      return !this.isShort && (!this.hideRecommendedVideos || (!this.hideLiveChat && this.isLive) || this.watchingPlaylist)
-    },
-    autoplayPossible: function () {
-      return (!this.isShort && !this.watchingPlaylist && !this.hideRecommendedVideos && !!this.nextRecommendedVideo) ||
-      (this.watchingPlaylist && !this.$refs.watchVideoPlaylist?.shouldStopDueToPlaylistEnd)
-    },
-    hideChapters: function () {
-      return this.$store.getters.getHideChapters
-    },
-    channelsHiddenIdSet() {
-      return this.$store.getters.getChannelsHiddenIdSet
-    },
-    forbiddenTitles() {
-      return JSON.parse(this.$store.getters.getForbiddenTitles.toLowerCase())
-    },
-    isUserPlaylistRequested: function () {
-      return this.pageRoute.query.playlistType === 'user'
-    },
-    userPlaylistsReady: function () {
-      return this.$store.getters.getPlaylistsReady
-    },
-    selectedUserPlaylist: function () {
-      if (this.playlistId == null || this.playlistId === '') { return null }
-      if (!this.isUserPlaylistRequested) { return null }
-
-      return this.$store.getters.getPlaylist(this.playlistId)
-    },
-    nextRecommendedVideo: function () {
-      return this.recommendedVideos.find((video) =>
-        !this.isHiddenVideo(this.forbiddenTitles, this.channelsHiddenIdSet, video)
-      )
-    },
-    endScreenVideos: function () {
-      if (this.hideRecommendedVideos) { return [] }
-
-      return this.recommendedVideos.filter(video => video.videoId && !video.isUpcoming && !video.premiere &&
-        !this.isHiddenVideo(this.forbiddenTitles, this.channelsHiddenIdSet, video)).slice(0, 12)
     },
     startTimeSeconds: function () {
       if (this.isLoading || this.isLive) {
@@ -357,9 +164,7 @@ export default defineComponent({
         return this.oneTimeTimestamp
       } else if (this.timestamp !== null && this.timestamp < this.videoLengthSeconds) {
         return this.timestamp
-      } else if (this.watchedProgressSavingEnabled && this.historyEntryExists) {
-        // For UX consistency, no progress reading if writing disabled
-
+      } else if (this.historyEntry) {
         /** @type {number} */
         const watchProgress = this.historyEntry.watchProgress
 
@@ -377,41 +182,20 @@ export default defineComponent({
       // `this.$refs.player?.hasLoaded` cannot be used in computed property
       return !this.isLoading
     },
-
-    chaptersSrc() {
-      if (this.videoChapters.length > 0) {
-        const vttText = buildChaptersVttFile(this.videoChapters)
-
-        return `data:text/vtt,${encodeURIComponent(vttText)}`
-      } else {
-        return ''
-      }
-    }
   },
   watch: {
     async 'pageRoute.fullPath'() {
       await this.reloadView()
     },
-    'cast.tv'(name) {
-      this.changeScreen(name !== null)
-    },
-    userPlaylistsReady() {
-      this.onMountedDependOnLocalStateLoading()
-    },
   },
   created: function () {
     this.videoId = this.pageRoute.params.id
-    this.activeFormat = this.defaultVideoFormat
-    this.isCasting = process.env.IS_ANDROID && this.cast.tv !== null
-    // So that the value for this session remains unchanged even if setting changed
-    this.autoplayNextRecommendedVideo = this.autoplayNextRecommendedVideoByDefault
-    this.autoplayNextPlaylistVideo = this.autoplayNextPlaylistVideoByDefault
+    this.activeFormat = 'dash'
 
     this.checkIfTimestamp()
-    this.currentPlaybackRate = this.$store.getters.getDefaultPlayback
   },
   mounted: function () {
-    this.onMountedDependOnLocalStateLoading()
+    this.start()
   },
   unmounted: function () {
     // Nothing that still waits may open a video now
@@ -421,34 +205,13 @@ export default defineComponent({
     async leave() {
       clearInterval(this.progressTimer)
       this.handleRouteChange()
-      window.removeEventListener('beforeunload', this.handleWatchProgressAutoSave)
+      window.removeEventListener('beforeunload', this.saveWatchProgress)
       document.removeEventListener('keydown', this.resetAutoplayInterruptionTimeout)
       document.removeEventListener('click', this.resetAutoplayInterruptionTimeout)
 
       if (this.$refs.player) {
         await this.destroyPlayer()
       }
-    },
-
-    /**
-     * The video goes on where it was, on the TV or on the phone
-     * @param {boolean} isCasting
-     */
-    async changeScreen(isCasting) {
-      const position = this.getWatchedProgress()
-      if (isCasting) {
-        if (this.$refs.player) { await this.destroyPlayer() }
-        if (position > 0) { this.oneTimeTimestamp = position }
-        this.isCasting = true
-        return
-      }
-
-      this.isLoading = true
-      this.isCasting = false
-      // The addresses of the video may be too old by now
-      window.ftElectron.startPausedOnce()
-      this.resumeAt = position > 0 ? position : null
-      await this.reloadView()
     },
 
     async reloadView() {
@@ -472,11 +235,10 @@ export default defineComponent({
 
         this.firstLoad = true
         this.videoPlayerLoaded = false
-        this.activeFormat = this.defaultVideoFormat
+        this.activeFormat = 'dash'
 
         this.checkIfTimestamp()
         this.checkIfPlaylist()
-        this.setViewingModeOnRouteChange()
 
         await this.getVideoInformationLocal()
       } finally {
@@ -486,38 +248,20 @@ export default defineComponent({
 
     resetVideoState: function () {
       this.isLoading = true
-      this.isFamilyFriendly = false
       this.isLive = false
-      this.liveChat = null
-      this.isLiveContent = false
       this.isUpcoming = false
       this.isPostLiveDvr = false
-      this.isUnlisted = false
-      this.upcomingTimestamp = null
       this.upcomingTimeLeft = null
       this.thumbnail = ''
       this.videoTitle = ''
       this.videoDescription = ''
-      this.videoDescriptionHtml = ''
-      this.license = ''
-      this.contentDisclosures = null
       this.videoViewCount = 0
       this.videoLikeCount = 0
-      this.commentCount = null
-      // Open comments stay open for the next short
-      if (!this.isShort || this.shortsPanel !== 'comments') { this.shortsPanel = null }
-      this.videoDislikeCount = 0
       this.videoLengthSeconds = 0
-      this.videoChapters = []
-      this.videoCurrentChapterIndex = 0
-      this.videoChaptersKind = 'chapters'
       this.channelName = ''
       this.channelThumbnail = ''
       this.channelId = ''
-      this.channelSubscriptionCountText = ''
       this.videoPublished = 0
-      this.premiereDate = undefined
-      this.videoStoryboardSrc = ''
       this.manifestSrc = null
       this.manifestMimeType = MANIFEST_TYPE_DASH
       this.sabrData = null
@@ -529,25 +273,12 @@ export default defineComponent({
       this.playabilityStatus = ''
       this.adEndTimeUnixMs = 0
       this.errorMessage = null
-      this.thumbnailOnly = false
-      this.customErrorIcon = null
       this.videoGenreIsMusic = false
       this.streamingDataExpiryDate = null
-      this.updateTitle()
     },
 
-    onMountedDependOnLocalStateLoading() {
-      // Prevent running twice
-      if (this.onMountedRun) { return }
-      // Stuff that require user playlists to be ready
-      if (this.isUserPlaylistRequested && !this.userPlaylistsReady) { return }
-
-      this.onMountedRun = true
-
+    start() {
       this.checkIfPlaylist()
-
-      // this has to be below checkIfPlaylist() as theatrePossible needs to know if there is a playlist or not
-      this.setViewingModeOnFirstLoad()
 
       this.getVideoInformationLocal()
 
@@ -556,102 +287,20 @@ export default defineComponent({
       document.addEventListener('keydown', this.resetAutoplayInterruptionTimeout)
       document.addEventListener('click', this.resetAutoplayInterruptionTimeout)
 
-      window.addEventListener('beforeunload', this.handleWatchProgressAutoSave)
+      window.addEventListener('beforeunload', this.saveWatchProgress)
       clearInterval(this.progressTimer)
       this.progressTimer = setInterval(() => {
-        // A closed window does not wait for beforeunload, so its tabs would come back at an old position
+        // A TV that is switched off tells nothing
         const progress = this.getWatchedProgress()
         if (progress > 0 && progress !== this.lastTimedProgress) {
           this.lastTimedProgress = progress
-          this.handleWatchProgressAutoSave()
+          this.saveWatchProgress()
         }
       }, 5000)
       this.resetAutoplayInterruptionTimeout()
     },
 
-    setViewingModeOnFirstLoad: function () {
-      switch (this.defaultViewingMode) {
-        case 'theatre':
-          this.useTheatreMode = this.theatrePossible
-          break
-        case 'fullscreen':
-        case 'fullscreen_always_on':
-          this.startNextVideoInFullscreen = true
-          break
-        case 'fullwindow':
-        case 'fullwindow_always_on':
-          this.startNextVideoInFullwindow = true
-          break
-        case 'pip':
-          this.startNextVideoInPip = true
-      }
-    },
-
-    setViewingModeOnRouteChange: function () {
-      switch (this.defaultViewingMode) {
-        case 'fullscreen_always_on':
-          this.startNextVideoInFullscreen = true
-          break
-        case 'fullwindow_always_on':
-          this.startNextVideoInFullwindow = true
-          break
-      }
-    },
-
-    changeTimestamp: function (timestamp) {
-      const player = this.$refs.player
-
-      if (!this.isLoading && player?.hasLoaded) {
-        player.setCurrentTime(timestamp)
-      }
-    },
-
-    /** A video that is kept on the phone, see src/android/offline. @returns {boolean} false: this one is not */
-    showSavedVideo() {
-      const video = saved?.getSaved('video', this.videoId)
-      // A TV cannot reach the files of the phone
-      if (!video || this.isCasting) { return false }
-
-      this.playabilityStatus = 'OK'
-      this.videoTitle = video.title
-      this.channelId = video.authorId
-      this.channelName = video.author
-      this.channelThumbnail = saved.addressOf(video, 'author')
-      this.thumbnail = saved.addressOf(video, 'picture')
-      this.videoPublished = video.published
-      this.videoDescription = video.description
-      this.videoLengthSeconds = video.duration
-      this.loudness = video.loudness
-      this.isFamilyFriendly = true
-      this.isLive = false
-      this.legacyFormats = []
-
-      const chapters = this.hideChapters ? [] : this.extractChaptersFromDescription(video.description)
-      if (chapters.length > 0) { this.addChaptersEndSeconds(chapters, video.duration) }
-      this.videoChapters = chapters
-      this.videoChaptersKind = 'chapters'
-
-      this.manifestSrc = saved.manifestOf(video)
-      this.manifestMimeType = MANIFEST_TYPE_DASH
-      this.updateTitle()
-      // The player takes them only at its start
-      saved.captionsOf(video).then((captions) => {
-        if (video.id !== this.videoId) { return }
-        this.captions = captions
-        this.isLoading = false
-      })
-
-      if (saved.offline.network.online && !this.hideRecommendedVideos) {
-        getTvRecommendations(this.videoId)
-          .then(videos => { if (video.id === this.videoId) { this.recommendedVideos = videos } })
-          .catch(error => console.warn('No recommendations', error))
-      }
-      return true
-    },
-
     getVideoInformationLocal: async function () {
-      if (this.showSavedVideo()) { return }
-
       if (this.firstLoad) {
         this.isLoading = true
       }
@@ -661,7 +310,7 @@ export default defineComponent({
         const videoInfo = await (takePreparedVideo(this.videoId) ?? takePreloadedShort(this.videoId) ?? getLocalVideoInfo(this.videoId))
         if (run !== this.loadRun) { return }
 
-        const { info: result, poToken, clientInfo, adEndTimeUnixMs, contentDisclosures } = videoInfo
+        const { info: result, poToken, clientInfo, adEndTimeUnixMs } = videoInfo
         this.signatureTimestamp = videoInfo.signatureTimestamp
 
         const playabilityStatus = result.playability_status
@@ -672,10 +321,7 @@ export default defineComponent({
           // Private videos cannot be played in FreeTube, as they require to be logged as the owner of the video
           // so there is no point continuing, it will always fail
           this.errorMessage = this.t('Video.Private')
-          this.thumbnailOnly = true
-          this.thumbnail = this.getUnavailableVideoThumbnail()
           this.isLoading = false
-          this.updateTitle()
           return
         }
 
@@ -687,13 +333,7 @@ export default defineComponent({
           throw new Error(this.t('Video.IP block'))
         }
 
-        this.contentDisclosures = contentDisclosures || null
-        this.commentCount = getLocalCommentCount(result)
-        if ((this.isShort || process.env.IS_ANDROID) && !this.commentCount) { this.loadCommentCount(videoInfo) }
-
         this.adEndTimeUnixMs = adEndTimeUnixMs
-
-        this.isFamilyFriendly = result.basic_info.is_family_safe
 
         this.recommendedVideos = result.watch_next_feed
           ?.filter((item) => {
@@ -704,12 +344,6 @@ export default defineComponent({
           // place watched recommended videos last
           .sort(this.sortWatchedVideosLast) ?? []
 
-        if (this.showFamilyFriendlyOnly && !this.isFamilyFriendly) {
-          this.isLoading = false
-          this.handleVideoEnded()
-          return
-        }
-
         // YouTube is asked in English, so the other title can be a translation of the author's own
         const localisedTitle = result.primary_info?.title.text?.trim()
         this.videoTitle = result.basic_info.title?.trim() || localisedTitle
@@ -719,7 +353,6 @@ export default defineComponent({
         this.videoViewCount = result.basic_info.is_live
           ? (shownViewCount > 1 ? shownViewCount : null)
           : result.basic_info.view_count ?? shownViewCount ?? null
-        this.license = result.secondary_info?.metadata?.rows?.find(element => element.title?.text === 'License')?.contents[0]?.text
 
         this.channelId = result.basic_info.channel_id ?? result.secondary_info?.owner?.author.id
         this.channelName = result.basic_info.author ?? result.secondary_info?.owner?.author.name
@@ -729,12 +362,6 @@ export default defineComponent({
         this.channelThumbnail = (owner?.author.best_thumbnail ?? owner?.avatar_stack?.avatars[0]?.image[0])?.url ?? ''
 
         this.videoGenreIsMusic = result.basic_info.category === 'Music'
-
-        this.updateSubscriptionDetails({
-          channelThumbnailUrl: this.channelThumbnail.length === 0 ? null : this.channelThumbnail,
-          channelName: this.channelName,
-          channelId: this.channelId
-        })
 
         if (result.page[0].microformat?.publish_date) {
           // `result.page[0].microformat.publish_date` example value: `2023-08-12T08:59:59-07:00`
@@ -755,100 +382,13 @@ export default defineComponent({
           this.videoDescription = result.basic_info.short_description
         }
 
-        switch (this.thumbnailPreference) {
-          case 'start':
-            this.thumbnail = `https://i.ytimg.com/vi/${this.videoId}/maxres1.jpg`
-            break
-          case 'middle':
-            this.thumbnail = `https://i.ytimg.com/vi/${this.videoId}/maxres2.jpg`
-            break
-          case 'end':
-            this.thumbnail = `https://i.ytimg.com/vi/${this.videoId}/maxres3.jpg`
-            break
-          default:
-            this.thumbnail = result.basic_info.thumbnail?.[0].url ?? `https://i.ytimg.com/vi/${this.videoId}/maxresdefault.jpg`
-            break
-        }
-
-        if (this.hideVideoLikesAndDislikes) {
-          this.videoLikeCount = null
-          this.videoDislikeCount = null
-        } else {
-          this.videoLikeCount = isNaN(result.basic_info.like_count) ? 0 : result.basic_info.like_count
-
-          // YouTube doesn't return dislikes anymore
-          this.videoDislikeCount = 0
-        }
+        this.thumbnail = result.basic_info.thumbnail?.[0].url ?? `https://i.ytimg.com/vi/${this.videoId}/maxresdefault.jpg`
+        this.videoLikeCount = isNaN(result.basic_info.like_count) ? 0 : result.basic_info.like_count
 
         this.isLive = !!result.basic_info.is_live
         this.isUpcoming = !!result.basic_info.is_upcoming
-        this.isLiveContent = !!result.basic_info.is_live_content
         this.isPostLiveDvr = !!result.basic_info.is_post_live_dvr
-        this.isUnlisted = !!result.basic_info.is_unlisted
 
-        const subscribers = subscribersOf(result.secondary_info?.owner)
-        const subCount = subscribers ? parseLocalSubscriberCount(subscribers) : NaN
-
-        if (!isNaN(subCount)) {
-          this.channelSubscriptionCountText = subCount >= 10000 ? formatNumber(subCount, { notation: 'compact' }) : formatSubscriberCount(subCount)
-        } else {
-          this.channelSubscriptionCountText = ''
-        }
-
-        let chapters = []
-        let chaptersKind = 'chapters'
-        if (!this.hideChapters) {
-          const rawChapters = result.player_overlays?.decorated_player_bar?.player_bar?.markers_map
-            ?.find(marker => marker.marker_key === 'DESCRIPTION_CHAPTERS')?.value.chapters
-
-          if (rawChapters) {
-            for (const chapter of rawChapters) {
-              const start = chapter.time_range_start_millis / 1000
-
-              chapters.push({
-                title: chapter.title.text,
-                timestamp: formatDurationAsTimestamp(start),
-                startSeconds: start,
-                endSeconds: 0,
-                thumbnail: chapter.thumbnail[0]
-              })
-            }
-          } else {
-            /** @type {import('youtubei.js').YTNodes.MacroMarkersList | null | undefined} */
-            const macroMarkersList = result.page[1]?.engagement_panels
-              ?.find(pannel => pannel.panel_identifier === 'engagement-panel-macro-markers-auto-chapters')?.content
-
-            if (macroMarkersList) {
-              for (const item of macroMarkersList.contents) {
-                if (item instanceof YTNodes.MacroMarkersListItem) {
-                  chapters.push({
-                    title: item.title.text,
-                    timestamp: item.time_description.text,
-                    startSeconds: Utils.timeToSeconds(item.time_description.text),
-                    endSeconds: 0,
-                    thumbnail: item.thumbnail[0]
-                  })
-                }
-              }
-              chaptersKind = 'keyMoments'
-            } else {
-              chapters = this.extractChaptersFromDescription(result.basic_info.short_description ?? result.secondary_info?.description?.text)
-            }
-          }
-
-          if (chapters.length > 0) {
-            this.addChaptersEndSeconds(chapters, result.basic_info.duration)
-
-            // prevent vue from adding reactivity which isn't needed
-            // as the chapter objects are read-only after this anyway
-            // the chapters are checked for every timeupdate event that the player emits
-            // this should lessen the performance and memory impact of the chapters
-            chapters.forEach(Object.freeze)
-          }
-        }
-
-        this.videoChapters = chapters
-        this.videoChaptersKind = chaptersKind
         this.hlsAudioMetadata = []
         this.loudness = result.player_config?.audio_config?.loudness_db ??
           result.streaming_data?.adaptive_formats.find(format => format.has_audio && !format.is_drc && !format.is_vb)?.loudness_db
@@ -860,23 +400,19 @@ export default defineComponent({
             // Members-only videos can only be watched while logged into a Google account that is a paid channel member
             // so there is no point trying again, it will always fail
             this.errorMessage = this.t('Video.MembersOnly')
-            this.customErrorIcon = ['fas', 'money-check-dollar']
             this.isLoading = false
-            this.updateTitle()
             return
           } else if (playabilityStatus.reason === 'Sign in to confirm your age' || (result.has_trailer && result.getTrailerInfo() === null)) {
             // Age-restricted videos can only be watched while logged into a Google account that is age-verified
             // so there is no point trying again, it will always fail
             this.errorMessage = this.t('Video.AgeRestricted')
             this.isLoading = false
-            this.updateTitle()
             return
           } else if (isDrmProtected) {
             // DRM protected videos (e.g. movies) cannot be played in FreeTube,
             // as they require the proprietary and closed source Wideview CDM which is understandably not included in standard Electron builds
             this.errorMessage = this.t('Video.DRMProtected')
             this.isLoading = false
-            this.updateTitle()
             return
           }
 
@@ -894,12 +430,6 @@ export default defineComponent({
           }
 
           throw new Error(errorText)
-        }
-
-        if (!this.hideLiveChat && (this.isLive || this.isUpcoming) && result.livechat) {
-          this.liveChat = result.getLiveChat()
-        } else {
-          this.liveChat = null
         }
 
         if ((this.isLive || this.isPostLiveDvr) && !this.isUpcoming) {
@@ -923,21 +453,7 @@ export default defineComponent({
           const upcomingTimestamp = result.basic_info.start_timestamp
 
           if (upcomingTimestamp) {
-            const timestampOptions = {
-              month: 'long',
-              day: 'numeric',
-              hour: 'numeric',
-              minute: '2-digit'
-            }
             const now = new Date()
-            if (now.getFullYear() < upcomingTimestamp.getFullYear()) {
-              Object.defineProperty(timestampOptions, 'year', {
-                value: 'numeric'
-              })
-            }
-            const locales = getLocalesWithFallback(this.currentLocale)
-            this.upcomingTimestamp = Intl.DateTimeFormat(locales, timestampOptions).format(upcomingTimestamp)
-
             let upcomingTimeLeft = upcomingTimestamp - now
 
             // Convert from ms to second to minute
@@ -968,12 +484,8 @@ export default defineComponent({
               // TODO a I18n entry for time format might be needed here
               this.upcomingTimeLeft = new Intl.RelativeTimeFormat(locales).format(upcomingTimeLeft, timeUnit)
             }
-
-            this.premiereDate = upcomingTimestamp
           } else {
-            this.upcomingTimestamp = null
             this.upcomingTimeLeft = null
-            this.premiereDate = undefined
           }
         }
 
@@ -1039,19 +551,6 @@ export default defineComponent({
             return
           }
 
-          let storyboard
-
-          if (result.storyboards?.type === 'PlayerStoryboardSpec') {
-            /** @type {import('youtubei.js/dist/src/parser/classes/PlayerStoryboardSpec').StoryboardData[]} */
-            let source = result.storyboards.boards
-            if (window.innerWidth < 500) {
-              source = source.filter((board) => board.thumbnail_height <= 90)
-            }
-
-            storyboard = source.at(-1)
-            this.videoStoryboardSrc = this.createLocalStoryboardUrls(storyboard)
-          }
-
           if (result.streaming_data?.adaptive_formats.length > 0) {
             this.vrProjection = result.streaming_data.adaptive_formats
               .find(format => {
@@ -1062,21 +561,7 @@ export default defineComponent({
               ?.projection_type ?? null
 
             if (hasSabr(result)) {
-              const storyboards = storyboard
-                ? [{
-                    templateUrl: storyboard.template_url,
-                    mimeType: 'image/webp',
-                    columns: storyboard.columns,
-                    rows: storyboard.rows,
-                    thumbnailCount: storyboard.thumbnail_count,
-                    thumbnailWidth: storyboard.thumbnail_width,
-                    thumbnailHeight: storyboard.thumbnail_height,
-                    storyboardCount: storyboard.storyboard_count,
-                    interval: storyboard.interval > 0 ? storyboard.interval / 1000 : 0
-                  }]
-                : []
-
-              this.manifestSrc = this.createLocalSabrManifest(result, poToken, clientInfo, storyboards)
+              this.manifestSrc = this.createLocalSabrManifest(result, poToken, clientInfo)
               this.manifestMimeType = MANIFEST_TYPE_SABR
             } else if (
               result.streaming_data.adaptive_formats[0]?.url ||
@@ -1107,98 +592,13 @@ export default defineComponent({
         }
 
         this.isLoading = false
-        this.updateTitle()
       } catch (err) {
         console.error(err)
         if (run !== this.loadRun) { return }
 
         this.isLoading = false
-        this.updateTitle()
 
-        if (!this.thumbnail) {
-          this.thumbnail = this.getUnavailableVideoThumbnail()
-        }
         this.errorMessage = err.message || err.toString()
-      }
-    },
-
-    getUnavailableVideoThumbnail: function () {
-      const backgroundColor = window.getComputedStyle(document.body).backgroundColor
-      const isLightTheme = calculateColorLuminance(backgroundColor) === '#000000'
-
-      return isLightTheme
-        ? UNAVAILABLE_VIDEO_THUMBNAILS.light
-        : UNAVAILABLE_VIDEO_THUMBNAILS.dark
-    },
-
-    /**
-     * @param {string?} description
-     */
-    extractChaptersFromDescription: function (description) {
-      if (description == null) { return [] }
-
-      /** @type {{title: string, timestamp: string, startSeconds: number, endSeconds: number}[]} */
-      const chapters = []
-
-      // HH:MM:SS Text
-      // MM:SS Text
-      // HH:MM:SS - Text // separator is one of '-', '–', '•', '—'
-      // MM:SS - Text
-      // HH:MM:SS - HH:MM:SS - Text // end timestamp is ignored, separator is one of '-', '–', '—'
-      // HH:MM - HH:MM - Text // end timestamp is ignored
-      const chapterMatches = description.matchAll(/^(?<timestamp>((?<hours>\d+):)?(?<minutes>\d+):(?<seconds>\d+))(\s*[–—-]\s*(?:\d+:){1,2}\d+)?\s+([–—•-]\s*)?(?<title>.+)$/gm)
-
-      for (const { groups } of chapterMatches) {
-        let start = 60 * Number(groups.minutes) + Number(groups.seconds)
-
-        if (groups.hours) {
-          start += 3600 * Number(groups.hours)
-        }
-
-        // replace previous chapter with current one if they have an identical start time
-        if (chapters.length > 0 && chapters[chapters.length - 1].startSeconds === start) {
-          chapters.pop()
-        }
-
-        chapters.push({
-          title: groups.title.trim(),
-          timestamp: groups.timestamp,
-          startSeconds: start,
-          endSeconds: 0
-        })
-      }
-
-      return chapters
-    },
-
-    addChaptersEndSeconds: function (chapters, videoLengthSeconds) {
-      for (let i = 0; i < chapters.length - 1; i++) {
-        chapters[i].endSeconds = chapters[i + 1].startSeconds
-      }
-      chapters.at(-1).endSeconds = videoLengthSeconds
-    },
-
-    /**
-     * @param {number} currentSeconds
-     */
-    updateCurrentChapter: function (currentSeconds) {
-      const chapters = this.videoChapters
-
-      if (this.hideChapters || chapters.length === 0) {
-        return
-      }
-
-      const currentChapterStart = chapters[this.videoCurrentChapterIndex].startSeconds
-
-      if (currentSeconds !== currentChapterStart) {
-        let i = currentSeconds < currentChapterStart ? 0 : this.videoCurrentChapterIndex
-
-        for (; i < chapters.length; i++) {
-          if (currentSeconds < chapters[i].endSeconds) {
-            this.videoCurrentChapterIndex = i
-            break
-          }
-        }
       }
     },
 
@@ -1221,20 +621,7 @@ export default defineComponent({
       this.updateHistory(videoData)
     },
 
-    handleWatchProgressManualSave() {
-      // Should be called by manual action, settings should be checked in UI
-      this._saveWatchProgress()
-      showToast(this.t('Video.Watched Progress Saved'))
-    },
-    handleWatchProgressAutoSave() {
-      if (!this.rememberHistory || !this.autosaveWatchedProgress) { return }
-      this._saveWatchProgress()
-    },
-    handleWatchProgressAutoSaveWhenProgressEnabled() {
-      if (!this.rememberHistory || !this.watchedProgressSavingEnabled) { return }
-      this._saveWatchProgress()
-    },
-    _saveWatchProgress() {
+    saveWatchProgress() {
       if (!this.canSaveWatchProgress) { return }
       if (!this.$refs.player?.hasLoaded) { return }
 
@@ -1264,20 +651,6 @@ export default defineComponent({
       window.ftElectron.reportWatched(
         this.videoId, last === null || wasSeekedBack ? 0 : last, currentTime, this.videoLengthSeconds, this.signatureTimestamp
       )
-    },
-
-    handlePlaylistPersisting: function () {
-      // Only save playlist ID if enabled, and it's not special video types
-      if (!(this.rememberHistory && this.saveVideoHistoryWithLastViewedPlaylist)) { return }
-      if (this.isUpcoming || this.isLive) { return }
-
-      this.updateLastViewedPlaylist({
-        videoId: this.videoId,
-        // Whether there is a playlist ID or not, save it
-        lastViewedPlaylistId: this.playlistId,
-        lastViewedPlaylistType: this.playlistType,
-        lastViewedPlaylistItemId: this.playlistItemId,
-      })
     },
 
     /**
@@ -1310,21 +683,7 @@ export default defineComponent({
       if (!this.videoPlayerLoaded && !this.isUpcoming) {
         this.videoPlayerLoaded = true
 
-        if (this.rememberHistory) {
-          if (this.timestamp) {
-            this.addToHistory(this.timestamp)
-          } else if (this.historyEntryExists) {
-            this.addToHistory(this.historyEntry.watchProgress)
-          } else {
-            this.addToHistory(0)
-          }
-
-          // Must be called AFTER history entry inserted
-          // Otherwise the value is not saved for first time watched videos
-          this.handlePlaylistPersisting()
-        }
-
-        this.updateLocalPlaylistLastPlayedAtSometimes()
+        this.addToHistory(this.timestamp || (this.historyEntry?.watchProgress ?? 0))
       }
     },
 
@@ -1335,75 +694,23 @@ export default defineComponent({
       }
 
       this.playlistId = this.pageRoute.query.playlistId
-      this.playlistItemId = this.pageRoute.query.playlistItemId
 
       if (this.playlistId == null || this.playlistId.length === 0) {
         this.playlistType = ''
-        this.playlistItemId = null
         this.watchingPlaylist = false
         return
       }
 
-      // `playlistId` present
-      if (this.selectedUserPlaylist != null) {
-        // If the page is accessed through navigation via router history, 'playlistId' is still specified
-        // but the video could have been removed from the playlist in the meantime
-        if (!this.selectedUserPlaylist.videos.some((video) => video.videoId === this.videoId)) {
-          this.playlistId = ''
-          this.playlistType = ''
-          this.playlistItemId = null
-          this.watchingPlaylist = false
-          return
-        }
-
-        // If playlist ID matches a user playlist, it must be user playlist
-        this.playlistType = 'user'
-        this.watchingPlaylist = true
-        return
-      }
-
-      // Still possible to be a user playlist from history
-      // (but user playlist could be already removed)
       this.playlistType = this.pageRoute.query.playlistType
-      if (this.playlistType !== 'user') {
-        // Remote playlist
-        this.playlistItemId = null
-        this.watchingPlaylist = true
-        return
-      }
-
-      // At this point `playlistType === 'user'`
-      // But the playlist might be already removed
-      if (this.selectedUserPlaylist == null) {
-        // Clear playlist data so that watch history will be properly updated
-        this.playlistId = ''
-        this.playlistType = ''
-        this.playlistItemId = null
-      }
-      this.watchingPlaylist = this.selectedUserPlaylist != null
+      this.watchingPlaylist = true
     },
 
     checkIfTimestamp: function () {
       const oneTimeTimestamp = parseInt(this.pageRoute.query.oneTimeTimestamp)
-      this.oneTimeTimestamp = this.resumeAt ?? (isNaN(oneTimeTimestamp) || oneTimeTimestamp < 0 ? null : oneTimeTimestamp)
-      this.resumeAt = null
+      this.oneTimeTimestamp = isNaN(oneTimeTimestamp) || oneTimeTimestamp < 0 ? null : oneTimeTimestamp
 
       const timestamp = parseInt(this.pageRoute.query.timestamp)
       this.timestamp = isNaN(timestamp) || timestamp < 0 ? null : timestamp
-    },
-
-    handleFormatChange: function (format) {
-      switch (format) {
-        case 'dash':
-          this.enableDashFormat()
-          break
-        case 'legacy':
-          this.enableLegacyFormat()
-          break
-        case 'audio':
-          this.enableAudioFormat()
-          break
-      }
     },
 
     enableDashFormat: function () {
@@ -1454,81 +761,24 @@ export default defineComponent({
       preloadShort(id, loadShort)
     },
 
-    /** One more request to YouTube, so only for a short that the user really watches */
-    loadCommentCount: function ({ loadCommentCount }) {
-      const id = this.videoId
-      this.commentCount = null
-      clearTimeout(this.commentCountTimeout)
-      if (!loadCommentCount || this.hideComments) { return }
-
-      this.commentCountTimeout = setTimeout(async () => {
-        try {
-          const count = this.videoId === id ? await loadCommentCount() : null
-          // Opened comments can bring the number earlier
-          if (this.videoId === id) { this.commentCount ??= count }
-        } catch (error) {
-          console.error('No number of comments', error)
-        }
-      // A request of its own, so not for a short that is only passed by
-      }, this.isShort ? 5000 : 1500)
-    },
-
-    /** @param {1 | -1} step */
-    changeCommentCount: function (step) {
-      if (Number.isFinite(this.commentCount)) { this.commentCount += step }
-    },
-
-    /** @param {'comments' | 'description'} panel */
-    toggleShortsPanel: function (panel) {
-      const change = () => { this.shortsPanel = this.shortsPanel === panel ? null : panel }
-      if (process.env.IS_ANDROID) { change() } else { slidePanel(this.$refs.layout, change) }
-    },
-
-    /** @param {MouseEvent} event */
-    openDescription: function (event) {
-      if (!process.env.IS_ANDROID) { return }
-      event.stopPropagation()
-      event.preventDefault()
-      this.toggleShortsPanel('description')
-    },
-
     handlePlayerEnded: function () {
       this.handleVideoEnded()
-
-      // Fullscreen stays when another video is about to start
-      if (!this.isShort && !this.playNextTimeout) { this.$refs.player?.exitFullscreen() }
-    },
-
-    handleShortEnded: async function () {
-      const id = this.videoId
-      // Who reads the comments stays with the short. After hours without a click it repeats too, as it asks YouTube for nothing then
-      const goesOn = this.$store.getters.getAutoplayShorts && !this.shortsPanel && !this.blockVideoAutoplay
-      if (goesOn && await this.$refs.shortsNavigation.showNext()) { return }
-      if (id !== this.videoId || !this.$refs.player) { return }
-
-      this.$refs.player.setCurrentTime(0)
-      this.$refs.player.play()
     },
 
     handleVideoEnded: function () {
       if (this.isShort) {
-        this.handleShortEnded()
+        this.$refs.player.setCurrentTime(0)
+        this.$refs.player.play()
         return
       }
 
-      this.handleWatchProgressAutoSaveWhenProgressEnabled()
+      this.saveWatchProgress()
       if (!this.autoplayEnabled) {
         return
       }
 
       if (this.blockVideoAutoplay) {
-        showToast(this.t('Autoplay Interruption Timer',
-          this.defaultAutoplayInterruptionIntervalHours,
-          {
-            autoplayInterruptionIntervalHours: this.defaultAutoplayInterruptionIntervalHours
-          }),
-        3_600_000
-        )
+        showToast(this.t('Autoplay Interruption Timer', AUTOPLAY_HOURS, { autoplayInterruptionIntervalHours: AUTOPLAY_HOURS }), 3_600_000)
         this.resetAutoplayInterruptionTimeout()
         return
       }
@@ -1541,13 +791,12 @@ export default defineComponent({
 
       let nextVideoId = null
       if (!this.watchingPlaylist) {
-        nextVideoId = this.nextRecommendedVideo?.videoId
+        nextVideoId = this.recommendedVideos[0]?.videoId
         if (!nextVideoId) {
           return
         }
       }
 
-      const nextVideoInterval = this.defaultInterval
       this.playNextTimeout = setTimeout(() => {
         const player = this.$refs.player
 
@@ -1562,9 +811,9 @@ export default defineComponent({
           }
         }
         this.playNextTimeout = null
-      }, nextVideoInterval * 1000)
+      }, NEXT_VIDEO_WAIT * 1000)
 
-      if (nextVideoInterval > 0) {
+      if (NEXT_VIDEO_WAIT > 0) {
         // No countdown for 0s interval
         showToast(
           ({ remainingMs }) => {
@@ -1572,7 +821,7 @@ export default defineComponent({
             return this.t('Playing Next Video Interval', { nextVideoInterval: countDownTimeLeftInSecond }, countDownTimeLeftInSecond)
           },
           // So that we don't see last countdown text like 0/N
-          nextVideoInterval * 1000,
+          NEXT_VIDEO_WAIT * 1000,
           this.abortAutoplayCountdown,
         )
       }
@@ -1583,9 +832,9 @@ export default defineComponent({
     handleSkipToNext: function () {
       if (this.watchingPlaylist) {
         this.$refs.watchVideoPlaylist?.playNextVideo()
-      } else if (!this.hideRecommendedVideos && this.nextRecommendedVideo) {
+      } else if (this.recommendedVideos.length > 0) {
         this.$router.push({
-          path: `/watch/${this.nextRecommendedVideo.videoId}`
+          path: `/watch/${this.recommendedVideos[0].videoId}`
         })
         showToast(this.t('Playing Next Video'))
       }
@@ -1598,7 +847,6 @@ export default defineComponent({
 
     abortAutoplayCountdown: function (hideToast = false) {
       clearTimeout(this.playNextTimeout)
-      clearInterval(this.playNextCountDownIntervalId)
       this.playNextTimeout = null
 
       if (!hideToast) {
@@ -1607,9 +855,8 @@ export default defineComponent({
     },
 
     handleRouteChange: function () {
-      clearTimeout(this.commentCountTimeout)
       this.abortAutoplayCountdown(true)
-      this.handleWatchProgressAutoSave()
+      this.saveWatchProgress()
     },
 
     /**
@@ -1629,18 +876,17 @@ export default defineComponent({
       } else if (error.code === Code.BAD_HTTP_STATUS) {
         switch (error.data[1]) {
           case 429:
-            this.handleWatchProgressAutoSaveWhenProgressEnabled()
+            this.saveWatchProgress()
 
             this.errorMessage = '[BAD_HTTP_STATUS: 429] Ratelimited'
             return
           case 403:
             // The addresses of a video belong to one IP address, and another VPN server has another
             if (this.activeFormat === 'dash' && this.sabrData && this.reopenAfterFailure(error)) { return }
-            this.handleWatchProgressAutoSaveWhenProgressEnabled()
+            this.saveWatchProgress()
 
             if (new Date() > this.streamingDataExpiryDate) {
               this.errorMessage = '[BAD_HTTP_STATUS: 403] YouTube watch session expired. Please reopen this video.'
-              this.customErrorIcon = ['fas', 'clock']
               return
             }
 
@@ -1654,10 +900,9 @@ export default defineComponent({
       } else if (error.code === Code.VIDEO_ERROR) {
         if (this.activeFormat === 'legacy') {
           if (new Date() > this.streamingDataExpiryDate) {
-            this.handleWatchProgressAutoSaveWhenProgressEnabled()
+            this.saveWatchProgress()
 
             this.errorMessage = '[VIDEO_ERROR] YouTube watch session expired. Please reopen this video.'
-            this.customErrorIcon = ['fas', 'clock']
             return
           }
         }
@@ -1758,38 +1003,24 @@ export default defineComponent({
      * @param {import('youtubei.js').IParsedResponse} videoInfo
      * @param {string} poToken
      * @param {SabrData['clientInfo']} clientInfo
-     * @param {import('../../helpers/player/SabrManifestParser').SabrManifest['storyboards']} storyboards
      */
-    createLocalSabrManifest: function (videoInfo, poToken, clientInfo, storyboards) {
+    createLocalSabrManifest: function (videoInfo, poToken, clientInfo) {
       const startsAtZero = this.oneTimeTimestamp === null && this.timestamp === null &&
-        !(this.watchedProgressSavingEnabled && this.historyEntry?.watchProgress > 0)
-      if (process.env.IS_ANDROID && this.activeFormat === 'dash' && startsAtZero && !this.isCasting) {
+        !(this.historyEntry?.watchProgress > 0)
+      if (this.activeFormat === 'dash' && startsAtZero) {
         // The page and the player take a while to appear
         loadSabrStart({ info: videoInfo, poToken, clientInfo })
           .catch(error => console.warn('The start of the video did not load', error))
       }
       this.sabrData = getSabrData(videoInfo, poToken, clientInfo)
-      if (process.env.IS_ANDROID) { require('../../../android/relay').offerVideo(this.videoId, { info: videoInfo, poToken, clientInfo }) }
 
       /** @type {import('../../helpers/player/SabrManifestParser').SabrManifest} */
       const sabrManifest = {
         ...getSabrFormats(videoInfo),
-        captions: this.captions,
-        chapters: this.videoChapters,
-        storyboards
+        captions: this.captions
       }
 
       return `data:${MANIFEST_TYPE_SABR},${encodeURIComponent(JSON.stringify(sabrManifest))}`
-    },
-
-    /**
-     * @param {import('youtubei.js/dist/src/parser/classes/PlayerStoryboardSpec').StoryboardData} storyboardInfo
-     * @returns {string}
-     */
-    createLocalStoryboardUrls: function (storyboardInfo) {
-      const results = buildVTTFileLocally(storyboardInfo, this.videoLengthSeconds)
-
-      return `data:text/vtt;charset=utf-8,${encodeURIComponent(results)}`
     },
 
     /**
@@ -1845,14 +1076,6 @@ export default defineComponent({
       }
     },
 
-    pausePlayer: function () {
-      const player = this.$refs.player
-
-      if (player && !player.isPaused()) {
-        player.pause()
-      }
-    },
-
     getWatchedProgress: function () {
       const player = this.$refs.player
 
@@ -1867,45 +1090,9 @@ export default defineComponent({
       return Math.floor(this.getWatchedProgress())
     },
 
-    getPlaylistState: function () {
-      return this.$refs.watchVideoPlaylist?.getState() ??
-        { index: -1, reverse: false, shuffle: false, loop: false }
-    },
-
-    updateTitle: function () {
-      this.setAppTitle(this.videoTitle)
-    },
-
-    isHiddenVideo: function (forbiddenTitles, channelsHiddenIdSet, video) {
-      return channelsHiddenIdSet.has(video.authorId) ||
-      (video.collaborators?.length > 0 && channelsHiddenIdSet.has(video.collaborators[0].id)) ||
-        channelsHiddenIdSet.has(video.author) ||
-        forbiddenTitles.some((text) => video.title?.toLowerCase().includes(text)) ||
-        forbiddenTitles.some((text) => video.author?.toLowerCase().includes(text))
-    },
-
-    toggleAutoplay: function() {
-      if (this.autoplayEnabled && this.playNextTimeout) {
-        this.abortAutoplayCountdown()
-      }
-
-      if (this.watchingPlaylist) {
-        this.autoplayNextPlaylistVideo = !this.autoplayEnabled
-      } else {
-        this.autoplayNextRecommendedVideo = !this.autoplayEnabled
-      }
-    },
-
-    updateLocalPlaylistLastPlayedAtSometimes() {
-      if (this.selectedUserPlaylist == null) { return }
-
-      const playlist = this.selectedUserPlaylist
-      this.updatePlaylistLastPlayedAt({ _id: playlist._id })
-    },
-
     resetAutoplayInterruptionTimeout() {
       clearTimeout(this.autoplayInterruptionTimeout)
-      this.autoplayInterruptionTimeout = setTimeout(() => { this.blockVideoAutoplay = true }, this.defaultAutoplayInterruptionIntervalHours * 3_600_000)
+      this.autoplayInterruptionTimeout = setTimeout(() => { this.blockVideoAutoplay = true }, AUTOPLAY_HOURS * 3_600_000)
       this.blockVideoAutoplay = false
     },
 
@@ -1914,10 +1101,7 @@ export default defineComponent({
     },
 
     destroyPlayer: async function() {
-      const uiState = await this.$refs.player.destroyPlayer()
-      this.startNextVideoInFullscreen = uiState.startNextVideoInFullscreen
-      this.startNextVideoInFullwindow = uiState.startNextVideoInFullwindow
-      this.startNextVideoInPip = uiState.startNextVideoInPip
+      await this.$refs.player.destroyPlayer()
     },
 
     async saveWatchProgressForReload() {
@@ -1939,11 +1123,6 @@ export default defineComponent({
       }
     },
 
-    onManualReloadRequested: throttle(async function () {
-      await this.saveWatchProgressForReload()
-      await this.reloadView()
-    }, 1000),
-
     async onSabrReloadRequested() {
       showToast(this.t('Video.Watch.Opening the video again'))
       await this.reopen()
@@ -1957,13 +1136,6 @@ export default defineComponent({
     ...mapActions([
       'updateHistory',
       'updateWatchProgress',
-      'updateLastViewedPlaylist',
-      'updatePlaylistLastPlayedAt',
-      'updateSubscriptionDetails',
-    ]),
-
-    ...mapMutations([
-      'setAppTitle'
     ])
   }
 })

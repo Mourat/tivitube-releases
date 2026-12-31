@@ -44,17 +44,9 @@ export function ask(name, parameters) {
 }
 
 /**
- * @param {'insets' | 'menu' | 'theme' | 'address' | 'pip' | 'media' | 'shown' | 'tvs' | 'castTvs' | 'cast' | 'piece' | 'network' | 'film'} event
+ * @param {'menu' | 'shown' | 'address' | 'media' | 'words'} event
  * @param {(data: any) => void} listener
  */
 export function listen(event, listener) {
   (listeners[event] ??= []).push(listener)
 }
-
-/** Messages are only text @param {(ArrayBuffer | Uint8Array)[]} parts @returns {Promise<string>} */
-export const toBase64 = (parts) => new Promise((resolve, reject) => {
-  const reader = new FileReader()
-  reader.onload = () => resolve(reader.result.slice(reader.result.indexOf(',') + 1))
-  reader.onerror = () => reject(reader.error)
-  reader.readAsDataURL(new Blob(parts))
-})

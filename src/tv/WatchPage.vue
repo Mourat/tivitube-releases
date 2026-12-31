@@ -23,26 +23,15 @@
         :start-time="startTimeSeconds"
         :captions="captions"
         :hls-audio-metadata="hlsAudioMetadata"
-        :storyboard-src="videoStoryboardSrc"
         :format="activeFormat"
         :thumbnail="isShort ? '' : thumbnail"
         :video-id="videoId"
-        :channel-id="channelId"
-        :chapters="videoChapters"
-        :current-chapter-index="videoCurrentChapterIndex"
-        :chapters-src="chaptersSrc"
-        :title="videoTitle"
-        :autoplay-possible="autoplayPossible"
-        :autoplay-enabled="autoplayEnabled"
-        :watching-playlist="watchingPlaylist"
         :vr-projection="vrProjection"
         :is-short="isShort"
-        :can-translate="canTranslate"
         :current-playback-rate="currentPlaybackRate"
         :delay-load-until-unix="adEndTimeUnixMs"
         @error="handlePlayerError"
         @loaded="handleLoaded"
-        @timeupdate="updateCurrentChapter"
         @ended="handleEnd"
         @playback-rate-updated="updatePlaybackRate"
         @player-reload-requested="onSabrReloadRequested"
@@ -66,17 +55,13 @@
         {{ t('App.Retry') }}
       </button>
     </div>
-    <!-- Knows the order of the playlist, but its own look is for a page with a mouse -->
+    <!-- Only knows the order of the playlist -->
     <watch-video-playlist
       v-if="watchingPlaylist"
-      v-show="false"
       ref="watchVideoPlaylist"
-      :watch-view-loading="isLoading"
       :playlist-id="playlistId"
       :playlist-type="playlistType"
       :video-id="videoId"
-      :playlist-item-id="playlistItemId"
-      @pause-player="pausePlayer"
     />
 
     <ShortsControls
@@ -302,12 +287,12 @@ const SEEK_STEP = 10
 const SEEK_PAUSE = 400
 const SPEEDS = [0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2]
 
-/** The watch page of the phone with the controls of a TV */
+/** The video itself comes from Watch.js, the controls are here */
 export default {
   name: 'WatchPage',
   components: { Card, FontAwesomeIcon, Panel, ShortsControls, SubscribeButton },
   extends: Watch,
-  // The router does not look for it in the page of the phone
+  // The router does not look for it in Watch.js
   beforeRouteLeave: Watch.beforeRouteLeave,
   setup(props, context) {
     const { proxy } = getCurrentInstance()

@@ -1,13 +1,13 @@
-/** What the pages of the music have in common on a TV. The queue and the sound are those of the phone, see src/android/music */
+/** What the pages of the music have in common on a TV. The queue and the sound are in src/android/music */
 
 import { watch } from 'vue'
 
 import i18n from '../renderer/i18n/index'
-import router from '../renderer/router/index'
+import router from './router'
 import { showToast } from '../renderer/helpers/utils'
 import { listen, send } from '../android/bridge'
-import { offline } from '../android/offline/offline'
 import { pageAddress } from '../android/music/addresses'
+import { kept } from '../android/music/kept'
 import { addToQueue, isGoing, music, playMix, togglePlay } from '../android/music/player'
 import { changePlaylist, loadPlaylists, newMusicPlaylist } from '../android/music/playlists'
 
@@ -60,7 +60,7 @@ export async function loadSongLists(song, close) {
   }
   const name = song.artist || song.title
   return [
-    ...Object.values(offline.playlists).map(({ id, title }) => ({
+    ...Object.values(kept.playlists).map(({ id, title }) => ({
       label: title,
       isChosen: added.has(id),
       choose: () => {

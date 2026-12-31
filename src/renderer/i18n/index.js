@@ -33,42 +33,12 @@ export async function loadLocale(locale) {
     return
   }
 
-  let path
-
-  // locales are only compressed in our production builds of the desktop app
-  if (!process.env.IS_ANDROID && process.env.NODE_ENV !== 'development') {
-    path = `/static/locales/${locale}.json.br`
-  } else {
-    path = `/static/locales/${locale}.json`
-  }
-
-  const url = createWebURL(path)
+  const url = createWebURL(`/static/locales/${locale}.json`)
 
   const response = await fetch(url)
   // The texts of FreeTube name FreeTube
   const data = JSON.parse(await response.text(), (_, value) => typeof value === 'string' ? value.replaceAll('FreeTube', 'TiviTube') : value)
   i18n.global.setLocaleMessage(locale, data)
-}
-
-// Set by _scripts/ProcessLocalesPlugin.js
-if (process.env.HOT_RELOAD_LOCALES) {
-  const websocket = new WebSocket('ws://localhost:9080/ws')
-
-  websocket.onmessage = (event) => {
-    const message = JSON.parse(event.data)
-
-    if (message.type === 'freetube-locale-update') {
-      for (const [locale, data] of message.data) {
-        // Only update locale data if it was already loaded
-        if (i18n.global.availableLocales.includes(locale) &&
-          Object.keys(i18n.global.messages.value[locale]).length > 0) {
-          const localeData = JSON.parse(data)
-
-          i18n.global.setLocaleMessage(locale, localeData)
-        }
-      }
-    }
-  }
 }
 
 export default i18n

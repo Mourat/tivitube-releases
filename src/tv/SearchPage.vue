@@ -61,10 +61,10 @@ onMounted(() => { if (props.query) { load() } })
 async function load() {
   isLoading.value = true
   hasFailed.value = false
-  if (store.getters.getRememberSearchHistory) { store.dispatch('updateSearchHistoryEntry', { _id: props.query, lastUpdatedAt: Date.now() }) }
+  store.dispatch('updateSearchHistoryEntry', { _id: props.query, lastUpdatedAt: Date.now() })
 
   try {
-    const page = await getLocalSearchResults(props.query, store.getters.getSearchSettings, store.getters.getShowFamilyFriendlyOnly)
+    const page = await getLocalSearchResults(props.query)
     results.value = page.results
     next = page.continuationData
   } catch (error) {

@@ -138,7 +138,6 @@ test('another language is another order', async () => {
   const order = { videoId: 'a', duration: 10, to: 'ru', isLive: false, texts: {} }
   await Promise.all([orders.add(order), orders.add({ ...order, to: 'kk' })])
   assert.equal(questions, 2)
-  assert.equal(orders.getChoice('a').to, 'kk')
 })
 
 test('only the last piece of the sound has the number of pieces', () => {
@@ -169,9 +168,6 @@ test('waits for an ordered translation and tells about it once', async () => {
   assert.deepEqual(waiting, [1, 0])
   assert.deepEqual(ended, [['a', true]])
   assert.deepEqual(pauses, [15000, 15000, 15000])
-  assert.deepEqual(orders.getChoice('a'), { mode: 'live', from: undefined, to: 'ru' })
-  orders.remove('a')
-  assert.equal(orders.getChoice('a'), null)
 })
 
 test('an order ends when Yandex cannot translate or did not get the sound', async () => {
@@ -180,7 +176,6 @@ test('an order ends when Yandex cannot translate or did not get the sound', asyn
 
   const refused = createOrders(async () => ({ url: null, isLater: false }), events)
   assert.equal(await refused.add(order), false)
-  assert.equal(refused.getChoice('a'), null)
 
   assert.equal(await createOrders(async () => { throw new Error('No network') }, events).add(order), false)
 })

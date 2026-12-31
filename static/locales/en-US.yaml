@@ -1,1396 +1,113 @@
-# Put the name of your locale in the same language
 Locale Name: English (US)
-
-# Webkit Menu Bar
-File: File
-New Window: New Window
-Preferences: Preferences
-Quit: Quit
-Edit: Edit
-Undo: Undo
-Redo: Redo
-Cut: Cut
-Copy: Copy
-Paste: Paste
-Delete: Delete
-Select all: Select all
-Toggle Developer Tools: Toggle Developer Tools
-Actual size: Actual size
-Zoom in: Zoom in
-Zoom out: Zoom out
-Toggle fullscreen: Toggle fullscreen
-Window: Window
-Minimize: Minimize
-Close: Close
-Compact side navigation: Compact side navigation
-Expand side navigation: Expand side navigation
-Back: Back
-Forward: Forward
-Right-click or hold to see history: Right-click or hold to see history
-Open New Window: Open New Window
-Go to page: Go to {page}
-Close Banner: Close Banner
-
-Version {versionNumber} is now available!  Click for more details: Version {versionNumber} is now available!  Click
-  for more details
-Download From Site: Download From Site
-Are you sure you want to open this link?: Are you sure you want to open this link?
-
-# Global
-# Anything shared among components / views should be put here
 Global:
-  Videos: Videos
-  Shorts: Shorts
-  Live: Live
-  Posts: Posts
-  Sort By: Sort By
   Counts:
     Video Count: 1 video | {count} videos
-    Channel Count: 1 channel | {count} channels
     Subscriber Count: 1 subscriber | {count} subscribers
     View Count: 1 view | {count} views
-    Like Count: 1 like | {count} likes
-    Comment Count: 1 comment | {count} comments
     Watching Count: 1 watching | {count} watching
-
-# Search Bar
-Search / Go to URL: Search / Go to URL
-Search Bar:
-  Clear Input: Clear Input
-  Remove: Remove
-  Open Search Container: Open Search Container
-  Search: Search
-Search character limit: Search query is over the {searchCharacterLimit} character limit
-Search Listing:
-  Label:
-    4K: 4K
-    8K: 8K
-    VR180: VR180
-    360 Video: 360°
-    Subtitles: Subtitles
-    New: New
-    3D: 3D
-    # Aria labels
-    Closed Captions: Closed Captions
-  # In Filter Button
-Search Filters:
-  Search Filters: Search Filters
-  Prioritize:
-    Prioritize: Prioritize
-    Most Relevant: Most Relevant
-    Popularity: Popularity
-  Time:
-    Time: Time
-    Any Time: Any Time
-    Today: Today
-    This Week: This Week
-    This Month: This Month
-    This Year: This Year
-  Type:
-    Type: Type
-    All Types: All Types
-    Videos: Videos
-    Channels: Channels
-    Movies: Movies
-    #& Playlists
-  Duration:
-    Duration: Duration
-    All Durations: All Durations
-    '< 3 minutes': < 3 minutes
-    '3 - 20 minutes': 3 - 20 minutes
-    '> 20 minutes': '> 20 minutes'
-  Features:
-    Features: Features
-    HD: HD
-    Subtitles: Subtitles
-    Creative Commons: Creative Commons
-    3D: 3D
-    Live: Live
-    4K: 4K
-    360 Video: 360 Video
-    Location: Location
-    HDR: HDR
-    VR180: VR180
-  # On Search Page
-  Search Results: Search Results
-  Fetching results. Please wait: Fetching results. Please wait
-  Fetch more results: Fetch more results
-  No results found: No results found. Try different keywords or adjust search filters
-  There are no more results for this search: There are no more results for this search
-  Clear Filters: Clear Filters
-# Sidebar
-Subscriptions:
-    # On Subscriptions Page
-  Subscriptions: Subscriptions
-  # channels that were likely deleted
-  Error Channels: Channels with Errors
-  This profile has a large number of subscriptions. Forcing RSS to avoid rate limiting: This
-    profile has a large number of subscriptions.  Forcing RSS to avoid rate limiting
-  'Your Subscription list is currently empty. Start adding subscriptions to see them here.': Your Subscription list is currently empty. If you want to import your subscriptions you can go to Data Settings and select Import Subscriptions or you can search for a channel and subscribe to them.
-  Disabled Automatic Fetching: You have disabled automatic subscription fetching. Refresh subscriptions to see them here.
-  Empty Channels: Your subscribed channels currently do not have any videos.
-  Empty Posts: Your subscribed channels currently do not have any posts.
-  Load More Videos: Load More Videos
-  Load More Posts: Load More Posts
-  Subscriptions Tabs: Subscriptions Tabs
-  All Subscription Tabs Hidden: 'All subscription tabs are hidden. To see content here, please unhide some tabs in the "{subsection}" section in "{settingsSection}".'
-  Posts:
-    RSS Message: YouTube does not provide RSS feeds for posts. Disable the "{rssSetting}" setting to view posts or enable the "{hideSetting}" setting to hide this tab.
-More: More
-Channels:
-  Channels: Channels
-  Title: Channel List
-  Search bar placeholder: Search Channels
-  Count: '{number} channel(s) found.'
-  Empty: Your channel list is currently empty.
-  Unsubscribe Prompt: Are you sure you want to unsubscribe from "{channelName}"?
-Trending:
-  Trending: Trending
-  Gaming: Gaming
-  Sports: Sports
-  Trending Tabs: Trending Tabs
-Feed:
-  Feed Last Updated: '{feedName} feed last updated: {date}'
-  Refresh Feed: Refresh {subscriptionName}
 Playlists: Playlists
-User Playlists:
-  Your Playlists: Your Playlists
-  You have no playlists. Click on the create new playlist button to create a new one.: You have no playlists. Click on the create new playlist button to create a new one.
-  Empty Search Message: There are no videos in this playlist that match your search
-  Search bar placeholder: Search for Playlists
-  Playlists with Matching Videos: Playlists with Matching Videos
-
-  This playlist is private or does not exist.: This playlist is private or does not exist.
-  This playlist currently has no videos.: This playlist currently has no videos.
-
-  Create New Playlist: Create New Playlist
-
-  Add to Playlist: Add to Playlist
-  Add to Favorites: Add to {playlistName}
-  Remove from Favorites: Remove from {playlistName}
-
-  Move Video to the Top: Move Video to the Top
-  Move Video to the Bottom: Move Video to the Bottom
-  Move Video Up: Move Video Up
-  Move Video Down: Move Video Down
-  Remove from Playlist: Remove from Playlist
-
-  Playlist Name: Playlist Name
-  Playlist Description: Playlist Description
-
-  Save Changes: Save Changes
-  Cancel: Cancel
-  Edit Playlist Info: Edit Playlist Info
-  Copy Playlist: Copy Playlist
-  Remove Duplicate Videos: Remove Duplicate Videos
-  Remove Watched Videos: Remove Watched Videos
-  Enable Quick Bookmark With This Playlist: Enable Quick Bookmark With This Playlist
-  Quick Bookmark Enabled: Quick Bookmark Enabled
-  Export Playlist: Export This Playlist
-  Export list of URLs: Export list of URLs
-  The playlist has been successfully exported: The playlist has been successfully exported
-  Are you sure you want to remove {playlistItemCount} duplicate videos from this playlist? This cannot be undone: Are you sure you want to remove 1 duplicate video from this playlist? This cannot be undone. | Are you sure you want to remove {playlistItemCount} duplicate videos from this playlist? This cannot be undone.
-  Are you sure you want to remove {playlistItemCount} watched videos from this playlist? This cannot be undone: Are you sure you want to remove 1 watched video from this playlist? This cannot be undone. | Are you sure you want to remove {playlistItemCount} watched videos from this playlist? This cannot be undone.
-  Delete Playlist: Delete Playlist
-  Cannot delete the quick bookmark target playlist.: Cannot delete the quick bookmark target playlist.
-  Are you sure you want to delete this playlist? This cannot be undone: Are you sure you want to delete this playlist? This cannot be undone.
-
-  TotalTimePlaylist: "Total time: {duration}"
-
-  Sort By:
-    NameAscending: 'A-Z'
-    NameDescending: 'Z-A'
-
-    LatestCreatedFirst: 'Date Created (Newest)'
-    EarliestCreatedFirst: 'Date Created (Oldest)'
-
-    LatestUpdatedFirst: 'Date Updated (Newest)'
-    EarliestUpdatedFirst: 'Date Updated (Oldest)'
-
-    LatestPlayedFirst: 'Date Played (Newest)'
-    EarliestPlayedFirst: 'Date Played (Oldest)'
-  SinglePlaylistView:
-    Search for Videos: Search for Videos
-
-    Toast:
-      This video cannot be moved up.: This video cannot be moved up.
-      This video cannot be moved down.: This video cannot be moved down.
-      Video has been removed: Video has been removed
-      Video has been removed. Click here to undo.: Video has been removed. Click here to undo.
-      There was a problem with removing this video: There was a problem with removing this video
-
-      This playlist is already being used for quick bookmark.: This playlist is already being used for quick bookmark.
-      This playlist is now used for quick bookmark: This playlist is now used for quick bookmark
-      This playlist is now used for quick bookmark instead of {oldPlaylistName}. Click here to undo: This playlist is now used for quick bookmark instead of {oldPlaylistName}. Click here to undo
-      Reverted to use {oldPlaylistName} for quick bookmark: Reverted to use {oldPlaylistName} for quick bookmark
-
-      Some videos in the playlist are not loaded yet. Click here to copy anyway.: Some videos in the playlist are not loaded yet. Click here to copy anyway.
-      Playlist name cannot be empty. Please input a name.: Playlist name cannot be empty. Please input a name.
-      Playlist has been updated.: Playlist has been updated.
-      There was an issue with updating this playlist.: There was an issue with updating this playlist.
-      "{videoCount} video(s) have been removed": "1 video has been removed | {videoCount} videos have been removed"
-      There were no videos to remove.: There were no videos to remove.
-      This playlist is protected and cannot be removed.: This playlist is protected and cannot be removed.
-      Playlist {playlistName} has been deleted.: Playlist {playlistName} has been deleted.
-
-      This playlist does not exist: This playlist does not exist
-
-      This playlist has a video with a duration error: This playlist contains at least one video that doesn't have a duration, it will be sorted as if their duration is zero.
-  AddVideoPrompt:
-    Select a playlist to add your N videos to: 'Select a playlist to add your video to | Select a playlist to add your {videoCount} videos to'
-    N playlists selected: '{playlistCount} Selected'
-    Search in Playlists: Search in Playlists
-    Allow Adding Duplicate Video(s): Allow Adding Duplicate Video(s)
-    Save: Save
-
-    Added {count} Times: 'Already Added | Added {count} Times'
-    "{videoCount}/{totalVideoCount} Videos Will Be Added": '{videoCount}/{totalVideoCount} Videos Will Be Added'
-    "{videoCount}/{totalVideoCount} Videos Already Added": '{videoCount}/{totalVideoCount} Videos Already Added'
-
-    Toast:
-      You haven't selected any playlist yet.: You haven't selected any playlist yet.
-      "Video(s) added to {playlistCount} playlists": "Video(s) added to 1 playlist | Video(s) added to {playlistCount} playlists"
-  CreatePlaylistPrompt:
-    New Playlist Name: New Playlist Name
-    Create: Create
-
-    Toast:
-      There is already a playlist with this name. Please pick a different name.: There is already a playlist with this name. Please pick a different name.
-      Playlist {playlistName} has been successfully created.: Playlist {playlistName} has been successfully created.
-      There was an issue with creating the playlist.: There was an issue with creating the playlist.
-History:
-  # On History Page
-  History: History
-  Watch History: Watch History
-  Your history list is currently empty.: Your history list is currently empty.
-  Empty Search Message: There are no videos in your history that match your search
-  Search bar placeholder: "Search in History"
-  Case Sensitive Search: Case Sensitive Search
-  DateOldestHistory: Date Watched (Oldest)
-  DateNewestHistory: Date Watched (Newest)
-Settings:
-  # On Settings Page
-  Settings: Settings
-  Search Settings: Search Settings
-  Settings found: '1 setting found | {count} settings found'
-  No Matching Settings: No settings match your search.
-  Sort Settings Sections (A-Z): Sort Settings Sections (A-Z)
-  Return to Settings Menu: Return to Settings Menu
-  The app needs to restart for changes to take effect. Restart and apply change?: The
-    app needs to restart for changes to take effect. Restart and apply change?
-  General Settings:
-    General Settings: General
-    Check for Updates: Check for Updates
-    Enable Search Suggestions: Enable Search Suggestions
-    Open Deep Links In New Window: Open URLs Passed to FreeTube in a New Window
-    Minimize to system tray: Minimize to system tray
-    Auto Load Next Page:
-      Label: Auto Load Next Page
-      Tooltip: Load additional pages and comments automatically.
-    Default Landing Page: Default Landing Page
-    Locale Preference: Locale Preference
-    System Default: System Default
-    Video View Type:
-      Video View Type: Video View Type
-      Grid: Grid
-      List: List
-    Thumbnail Preference:
-      Thumbnail Preference: Thumbnail Preference
-      Default: Default
-      Beginning: Beginning
-      Middle: Middle
-      End: End
-      Hidden: Hidden
-      Blur: Blur
-    Region for Trending: Region for Trending
-    #! List countries
-    External Link Handling:
-      External Link Handling: External Link Handling
-      Open Link: Open Link
-      Ask Before Opening Link: Ask Before Opening Link
-      No Action: No Action
-  Theme Settings:
-    Theme Settings: Theme
-    Match Top Bar with Main Color: Match Top Bar with Main Color
-    Disable Smooth Scrolling: Disable Smooth Scrolling
-    UI Scale: UI Scale
-    Hide Side Bar Labels: Hide Side Bar Labels
-    Hide FreeTube Header Logo: Hide FreeTube Header Logo
-    Base Theme:
-      Base Theme: Base Theme
-      Black: Black
-      Dark: Dark
-      System Default: System Default
-      Light: Light
-      Dracula: Dracula
-      Catppuccin Frappe: Catppuccin Frappe
-      Catppuccin Latte: Catppuccin Latte
-      Catppuccin Mocha: Catppuccin Mocha
-      Pastel Pink: Pastel Pink
-      Hot Pink: Hot Pink
-      Nordic: Nordic
-      Gruvbox Dark: Gruvbox Dark
-      Gruvbox Light: Gruvbox Light
-      Solarized Dark: Solarized Dark
-      Solarized Light: Solarized Light
-      Everforest Dark Hard: Everforest Dark Hard
-      Everforest Dark Medium: Everforest Dark Medium
-      Everforest Dark Low: Everforest Dark Low
-      Everforest Light Hard: Everforest Light Hard
-      Everforest Light Medium: Everforest Light Medium
-      Everforest Light Low: Everforest Light Low
-      Valyrian: Valyrian
-    Main Color Theme:
-      Main Color Theme: Main Color Theme
-      Red: Red
-      Pink: Pink
-      Purple: Purple
-      Deep Purple: Deep Purple
-      Indigo: Indigo
-      Blue: Blue
-      Light Blue: Light Blue
-      Cyan: Cyan
-      Teal: Teal
-      Green: Green
-      Light Green: Light Green
-      Lime: Lime
-      Yellow: Yellow
-      Amber: Amber
-      Orange: Orange
-      Deep Orange: Deep Orange
-      Dracula Cyan: Dracula Cyan
-      Dracula Green: Dracula Green
-      Dracula Orange: Dracula Orange
-      Dracula Pink: Dracula Pink
-      Dracula Purple: Dracula Purple
-      Dracula Red: Dracula Red
-      Dracula Yellow: Dracula Yellow
-      Catppuccin Frappe Rosewater: Catppuccin Frappe Rosewater
-      Catppuccin Frappe Flamingo: Catppuccin Frappe Flamingo
-      Catppuccin Frappe Pink: Catppuccin Frappe Pink
-      Catppuccin Frappe Mauve: Catppuccin Frappe Mauve
-      Catppuccin Frappe Red: Catppuccin Frappe Red
-      Catppuccin Frappe Maroon: Catppuccin Frappe Maroon
-      Catppuccin Frappe Peach: Catppuccin Frappe Peach
-      Catppuccin Frappe Yellow: Catppuccin Frappe Yellow
-      Catppuccin Frappe Green: Catppuccin Frappe Green
-      Catppuccin Frappe Teal: Catppuccin Frappe Teal
-      Catppuccin Frappe Sky: Catppuccin Frappe Sky
-      Catppuccin Frappe Sapphire: Catppuccin Frappe Sapphire
-      Catppuccin Frappe Blue: Catppuccin Frappe Blue
-      Catppuccin Frappe Lavender: Catppuccin Frappe Lavender
-      Catppuccin Latte Mauve: Catppuccin Latte Mauve
-      Catppuccin Latte Red: Catppuccin Latte Red
-      Catppuccin Mocha Rosewater: Catppuccin Mocha Rosewater
-      Catppuccin Mocha Flamingo: Catppuccin Mocha Flamingo
-      Catppuccin Mocha Pink: Catppuccin Mocha Pink
-      Catppuccin Mocha Mauve: Catppuccin Mocha Mauve
-      Catppuccin Mocha Red: Catppuccin Mocha Red
-      Catppuccin Mocha Maroon: Catppuccin Mocha Maroon
-      Catppuccin Mocha Peach: Catppuccin Mocha Peach
-      Catppuccin Mocha Yellow: Catppuccin Mocha Yellow
-      Catppuccin Mocha Green: Catppuccin Mocha Green
-      Catppuccin Mocha Teal: Catppuccin Mocha Teal
-      Catppuccin Mocha Sky: Catppuccin Mocha Sky
-      Catppuccin Mocha Sapphire: Catppuccin Mocha Sapphire
-      Catppuccin Mocha Blue: Catppuccin Mocha Blue
-      Catppuccin Mocha Lavender: Catppuccin Mocha Lavender
-      Gruvbox Dark Green: Gruvbox Dark Green
-      Gruvbox Dark Yellow: Gruvbox Dark Yellow
-      Gruvbox Dark Blue: Gruvbox Dark Blue
-      Gruvbox Dark Purple: Gruvbox Dark Purple
-      Gruvbox Dark Aqua: Gruvbox Dark Aqua
-      Gruvbox Dark Orange: Gruvbox Dark Orange
-      Gruvbox Light Red: Gruvbox Light Red
-      Gruvbox Light Blue: Gruvbox Light Blue
-      Gruvbox Light Purple: Gruvbox Light Purple
-      Gruvbox Light Orange: Gruvbox Light Orange
-      Solarized Yellow: Solarized Yellow
-      Solarized Orange: Solarized Orange
-      Solarized Red: Solarized Red
-      Solarized Magenta: Solarized Magenta
-      Solarized Violet: Solarized Violet
-      Solarized Blue: Solarized Blue
-      Solarized Cyan: Solarized Cyan
-      Solarized Green: Solarized Green
-      Everforest Dark Red: Everforest Dark Red
-      Everforest Dark Orange: Everforest Dark Orange
-      Everforest Dark Yellow: Everforest Dark Yellow
-      Everforest Dark Green: Everforest Dark Green
-      Everforest Dark Aqua: Everforest Dark Aqua
-      Everforest Dark Blue: Everforest Dark Blue
-      Everforest Dark Purple: Everforest Dark Purple
-      Everforest Light Red: Everforest Light Red
-      Everforest Light Orange: Everforest Light Orange
-      Everforest Light Yellow: Everforest Light Yellow
-      Everforest Light Green: Everforest Light Green
-      Everforest Light Aqua: Everforest Light Aqua
-      Everforest Light Blue: Everforest Light Blue
-      Everforest Light Purple: Everforest Light Purple
-    Secondary Color Theme: Secondary Color Theme
-        #* Main Color Theme
-  Player Settings:
-    Player Settings: Player
-    Play Next Video: Autoplay Recommended Videos
-    Autoplay Playlists: Autoplay Playlist Videos
-    Autoplay Videos: Start Videos Automatically
-    Turn on Subtitles by Default: Enable Subtitles by Default
-    Default Viewing Mode:
-      Theater: Theater
-      Default Viewing Mode: Default Viewing Mode
-      Full Screen: Full Screen
-      Picture in Picture: Picture in Picture
-      External Player: External Player ({externalPlayerName})
-      Full Window (Always On): Full Window (Always On)
-      Full Screen (Always On): Full Screen (Always On)
-      Tooltip: Most default viewing modes are only applied at the start of each watch session. Changes made during the session persist until it ends. Always-on viewing modes are applied whenever you switch to a new video, regardless of any viewing mode changes made when viewing the previous video.
-    Scroll Volume Over Video Player: Scroll Volume Over Video Player
-    Scroll Playback Rate Over Video Player: Scroll Playback Rate Over Video Player
-    Skip by Scrolling Over Video Player: Skip by Scrolling Over Video Player
-    Display Play Button In Video Player: Display Play Button In Video Player
-    Enter Fullscreen on Display Rotate: Enter Fullscreen on Display Rotate
-    Next Video Interval: Autoplay Countdown Timer
-    Autoplay Interruption Timer: Autoplay Interruption Timer
-    Fast-Forward / Rewind Interval: Fast-Forward / Rewind Interval
-    Default Volume: Default Volume
-    Default Playback Rate: Default Playback Rate
-    Max Video Playback Rate: Max Video Playback Rate
-    Video Playback Rate Interval: Video Playback Rate Interval
-    Default Media Format:
-      Default Media Format: Default Media Format
-      Dash Formats: DASH Formats
-      Legacy Formats: Legacy Formats
-      Audio Formats: Audio Formats
-    Default Quality:
-      Default Quality: Default Quality
-      Auto: Auto
-      144p: 144p
-      240p: 240p
-      360p: 360p
-      480p: 480p
-      720p: 720p
-      1080p: 1080p
-      1440p: 1440p
-      4k: 4k
-      8k: 8k
-    Screenshot:
-      Enable: Enable Screenshot
-      Mode: Screenshot Mode
-      Modes:
-        Ask Path: Ask for Save Folder
-        Save To Folder: Save to Folder
-        Clipboard: Copy to Clipboard
-      Format Label: Screenshot Format
-      Quality Label: Screenshot Quality
-      Folder Label: Screenshot Folder
-      Folder Button: Select Folder
-      File Name Label: Filename Pattern
-      File Name Tooltip: You can use variables below. %Y Year 4 digits. %M Month 2 digits.
-        %D Day 2 digits. %H Hour 2 digits. %N Minute 2 digits. %S Second 2 digits. %T Millisecond 3 digits.
-        %s Video Second. %t Video Millisecond 3 digits. %i Video ID.
-      Error:
-        Forbidden Characters: Forbidden Characters
-        Empty File Name: Empty File Name
-  External Player Settings:
-    External Player Settings: External Player
-    External Player: External Player
-    Ignore Unsupported Action Warnings: Ignore Unsupported Action Warnings
-    Ignore Default Arguments: Ignore Default Arguments
-    Custom External Player Executable: Custom External Player Executable
-    Custom External Player Arguments: Custom External Player Arguments
-    Players:
-      None:
-        Name: None
-  Privacy Settings:
-    Privacy Settings: Privacy
-    Remember History: Remember Watch History
-    Remember Search History: Remember Search History
-    Save Watched Progress: Save Watched Progress
-    Watched Progress Saving Mode:
-      Modes:
-        Auto: Auto
-        Semi-auto: Semi-auto
-        Never: Never
-      Tooltip:
-        Auto = Save on every video page exit, when video ended and error encountered (e.g. ratelimited and watch session expired). Semi-auto = Like Auto except on video page exit and can save progress manually via a button called Save Watched Progress, located beneath the video player.
-    Save Watched Videos With Last Viewed Playlist: Save Watched Videos With Last Viewed Playlist
-    Clear Search History and Cache: Clear Search History and Cache
-    Are you sure you want to clear out your search history and cache?: Are you sure you want to
-      clear out your search history and cache?
-    Search history and cache have been cleared: Search history and cache have been cleared
-    Remove Watch History: Remove Watch History
-    Are you sure you want to remove your entire watch history?: Are you sure you want
-      to remove your entire watch history?
-    Watch history has been cleared: Watch history has been cleared
-    Remove All Subscriptions / Profiles: Remove All Subscriptions / Profiles
-    Are you sure you want to remove all subscriptions and profiles?  This cannot be undone.: Are
-      you sure you want to remove all subscriptions and profiles?  This cannot be
-      undone.
-    Remove All Playlists: Remove All Playlists
-    All playlists have been removed: All playlists have been removed
-    Are you sure you want to remove all your playlists?: Are you sure you want to remove all your playlists?
-  Subscription Settings:
-    Subscription Settings: Subscription
-    Fetch Feeds from RSS: Fetch Feeds from RSS
-    Fetch Automatically: Fetch Feed Automatically
-    'Limit the number of videos displayed for each channel': 'Limit the number of videos displayed for each channel'
-    To: To
-    Confirm Before Unsubscribing: Confirm Before Unsubscribing
-  Distraction Free Settings:
-    Distraction Free Settings: Distraction Free
-    Sections:
-      Side Bar: Side Bar
-      Subscriptions Page: Subscriptions Page
-      Channel Page: Channel Page
-      Watch Page: Watch Page
-      General: General
-    Hide Video Views: Hide Video Views
-    Hide Video Likes And Dislikes: Hide Video Likes And Dislikes
-    Hide Channel Subscribers: Hide Channel Subscribers
-    Hide Comment Likes: Hide Comment Likes
-    Hide Recommended Videos: Hide Recommended Videos
-    Hide Trending Videos: Hide Trending Videos
-    Hide Playlists: Hide Playlists
-    Hide Live Chat: Hide Live Chat
-    Hide Active Subscriptions: Hide Active Subscriptions
-    Hide Video Description: Hide Video Description
-    Hide Comments: Hide Comments
-    Hide Profile Pictures in Comments: Hide Profile Pictures in Comments
-    Display Titles Without Excessive Capitalisation: Display Titles Without Excessive Capitalisation And Punctuation
-    Hide Live Streams: Hide Live Streams
-    Hide Upcoming Premieres: Hide Upcoming Premieres
-    Hide Sharing Actions: Hide Sharing Actions
-    Hide Videos on Watch: Hide Videos on Watch
-    Hide Chapters: Hide Chapters
-    Hide Channels: Hide Videos From Channels
-    Hide Channels Disabled Message: Some channels were blocked using ID and weren't processed. Feature is blocked while those IDs are updating
-    Hide Channels Placeholder: Channel ID
-    Hide Channels Invalid: Channel ID provided was invalid
-    Hide Channels API Error: Error retrieving user with the ID provided. Please check again if the ID is correct.
-    Hide Channels Already Exists: Channel ID already exists
-    Hide Featured Channels: Hide Featured Channels
-    Hide Channel Playlists: Hide Channel "Playlists" Tab
-    Hide Channel Posts: Hide Channel "Posts" Tab
-    Hide Channel Home: Hide Channel "Home" Tab
-    Hide Channel Shorts: Hide Channel "Shorts" Tab
-    Hide Channel Podcasts: Hide Channel "Podcasts" Tab
-    Hide Channel Releases: Hide Channel "Releases" Tab
-    Hide Channel Courses: Hide Channel "Courses" Tab
-    Hide Channel Shows: Hide Channel "Shows" Tab
-    Hide Videos, Playlists and Channels Containing Text: Hide Videos, Playlists and Channels Containing Text
-    Hide Videos, Playlists and Channels Containing Text Placeholder: Word, Word Fragment, or Phrase
-    Hide Subscriptions Videos: Hide Subscriptions Videos
-    Hide Subscriptions Shorts: Hide Subscriptions Shorts
-    Hide Subscriptions Live: Hide Subscriptions Live
-    Hide Subscriptions Posts: Hide Subscriptions Posts
-    Show Added Items: Show Added Items
-    Add: Add
-    Remove: Remove
-    More Items Count: '+{count} more…'
-  Data Settings:
-    Data Settings: Data
-    Select Export Type: Select Export Type
-    Import Subscriptions: Import Subscriptions
-    Subscription File: Subscription File
-    History File: History File
-    Playlist File: Playlist File
-    Search history file: Search history file
-    Settings File: Settings File
-    Export Subscriptions: Export Subscriptions
-    Export FreeTube: Export FreeTube
-    Export YouTube: Export YouTube
-    Export NewPipe: Export NewPipe
-    Import History: Import History
-    Export History: Export History
-    Import Playlists: Import Playlists
-    Export Playlists: Export Playlists
-    Search history: Search history
-    Import search history: Import search history
-    Export search history: Export search history
-    Import Settings: Import Settings
-    Export Settings: Export Settings
-    Settings Tooltip: Settings that are OS/user-specific or experimental cannot be exported or imported (e.g., proxy, external player, screenshot folder...)
-    Profile object has insufficient data, skipping item: Profile object has insufficient
-      data, skipping item
-    All subscriptions and profiles have been successfully imported: All subscriptions
-      and profiles have been successfully imported
-    All subscriptions have been successfully imported: All subscriptions have been
-      successfully imported
-    Invalid subscriptions file: Invalid subscriptions file
-    Invalid history file: Invalid history file
-    Subscriptions have been successfully exported: Subscriptions have been successfully
-      exported
-    History object has insufficient data, skipping item: History object has insufficient
-      data, skipping item
-    All watched history has been successfully imported: All watched history has been
-      successfully imported
-    All watched history has been successfully exported: All watched history has been
-      successfully exported
-    Playlist insufficient data: Insufficient data for "{playlist}" playlist, skipping item
-    Playlists have been successfully imported: 1/{total} playlist has been successfully imported | {count}/{total} playlists have been successfully imported
-    All playlists has been successfully exported: All playlists has been
-      successfully exported
-    All search history has been successfully imported: All search history has been
-      successfully imported
-    All search history has been successfully exported: All search history has been
-      successfully exported
-    All settings have been successfully imported: All settings have been
-      successfully imported
-    All settings have been successfully exported: All settings have been
-      successfully exported
-    Unable to read file: Unable to read file
-    Unable to write file: Unable to write file
-    Unknown data key: Unknown data key
-    Setting object has insufficient data, skipping item: Setting object has insufficient data, skipping item
-    Unknown setting key: 'Unknown setting key: {key}'
-    Non-transferable setting key: 'Non-transferable setting key: {key}'
-    How do I import my subscriptions?: How do I import my subscriptions?
-    Manage Subscriptions: Manage Subscriptions
-  Proxy Settings:
-    Proxy Settings: Proxy
-    Proxy Warning: FreeTube doesn't have a built-in proxy but can connect to an external proxy, such as one running on your machine like Tor or an external proxy such-as a SOCKS5 proxy provided by some VPNs. If enabled, make sure your proxy/Tor is configured properly, or FreeTube won't be able to fetch any data.
-    Enable Tor / Proxy: Enable Tor / Proxy
-    Proxy Protocol: Proxy Protocol
-    Proxy Host: Proxy Host
-    Proxy Port Number: Proxy Port Number
-    Proxy Username: Proxy Username
-    Proxy Password: Proxy Password
-    Clicking on Test Proxy will send a request to: Clicking on Test Proxy will send a request to
-    Test Proxy: Test Proxy
-    Your Info: Your Info
-    Ip: Ip
-    Country: Country
-    Region: Region
-    City: City
-    Error getting network information. Is your proxy configured properly?: Error getting network information. Is your proxy configured properly?
-  SponsorBlock Settings:
-    SponsorBlock Settings: SponsorBlock
-    Enable SponsorBlock: Enable SponsorBlock
-    'SponsorBlock API Url (Default is https://sponsor.ajay.app)': SponsorBlock API Url (Default is https://sponsor.ajay.app)
-    Notify when sponsor segment is skipped: Notify when sponsor segment is skipped
-    UseDeArrowTitles: Use DeArrow Video Titles
-    UseDeArrowThumbnails: Use DeArrow for thumbnails
-    'DeArrow Thumbnail Generator API Url (Default is https://dearrow-thumb.ajay.app)': 'DeArrow Thumbnail Generator API Url (Default is https://dearrow-thumb.ajay.app)'
-    Skip Options:
-      Skip Option: Skip Option
-      Auto Skip: Auto Skip
-      Show In Seek Bar: Show In Seek Bar
-      Prompt To Skip: Prompt To Skip
-      Do Nothing: Do Nothing
-    Category Color: Category Color
-    Excluded Channels:
-      Disabled Message: Some channels were excluded using ID and weren't processed. Feature is blocked while those IDs are updating
-      Excluded Channels: Excluded Channels
-      Tooltip: Enter a channel ID to have SponsorBlock disabled. Sponsor segments in videos from this channel won't be skipped.
-        The channel ID entered must be a complete match and is case sensitive.
-  Parental Control Settings:
-    Parental Control Settings: Parental Control
-    Hide Unsubscribe Button: Hide Unsubscribe Button
-    Hide Uploader on Watch page: Hide Uploader on Watch page
-    Show Family Friendly Only: Show Family Friendly Only
-    Hide Search Bar: Hide Search Bar
-    Disable Channel Links: Disable Channel Links
-  Experimental Settings:
-    Experimental Settings: Experimental
-    Warning: These settings are experimental, they may cause crashes while enabled. Making backups is highly recommended. Use at your own risk!
-    Replace HTTP Cache: Replace HTTP Cache
-    Disable Hardware Acceleration: Disable Hardware Acceleration
-  Password Dialog:
-    Password: Password
-    Enter Password To Unlock: Enter password to unlock settings
-  Password Settings:
-    Password Settings: Password
-    Set Password To Prevent Access: Set a password to prevent access to settings
-    Set Password: Set Password
-    Remove Password: Remove Password
-About:
-  #On About page
-  About: About
-  Beta: Beta
-  Source code: Source code
-  Licensed under the {licenseLink}: Licensed under the {licenseLink}
-  AGPLv3: AGPLv3
-  Downloads / Changelog: Downloads / Changelog
-  GitHub releases: GitHub Releases
-  Help: Help
-  FreeTube Wiki: FreeTube Wiki
-  FAQ: FAQ
-  Discussions: Discussions
-  Report a problem: Report a problem
-  GitHub issues: GitHub issues
-  Please check for duplicates before posting: Please check for duplicates before posting
-  Website: Website
-  Mastodon: Mastodon
-  Chat on Matrix: Chat on Matrix
-  Please read the {roomRulesLink}: Please read the {roomRulesLink}
-  room rules: room rules
-  Translate: Translate
-  Credits: Credits
-  FreeTube is made possible by {creditsPageLink}: FreeTube is made possible by {creditsPageLink}
-  these people and projects: these people and projects
-  Donate: Donate
-
-Profile:
-  Profile Settings: Profile
-  Profile Filter: Profile Filter
-  All Channels: All Channels
-  Profile Manager: Profile Manager
-  Create New Profile: Create New Profile
-  Edit Profile: Edit Profile
-  Edit Profile Name: Edit Profile Name
-  Create Profile Name: Create Profile Name
-  Profile Name: Profile Name
-  Color Picker: Color Picker
-  Custom Color: Custom Color
-  Profile Preview: Profile Preview
-  Create Profile: Create Profile
-  Update Profile: Update Profile
-  Make Default Profile: Make Default Profile
-  Delete Profile: Delete Profile
-  Are you sure you want to delete this profile?: Are you sure you want to delete this
-    profile?
-  All subscriptions will also be deleted.: All subscriptions will also be deleted.
-  Your profile name cannot be empty: Your profile name cannot be empty
-  Profile has been created: Profile has been created
-  Profile has been updated: Profile has been updated
-  Your default profile has been set to {profile}: Your default profile has been set to {profile}
-  Removed {profile} from your profiles: Removed {profile} from your profiles
-  Your default profile has been changed to your primary profile: Your default profile
-    has been changed to your primary profile
-  Subscription List: Subscription List
-  Other Channels: Other Channels
-  '{number} selected': '{number} selected'
-  Select All: Select All
-  Select None: Select None
-  Delete Selected: Delete Selected
-  Add Selected To Profile: Add Selected To Profile
-  No channel(s) have been selected: No channel(s) have been selected
-  ? This is your primary profile.  Are you sure you want to delete the selected channels?  The
-    same channels will be deleted in any profile they are found in.
-  : This is your primary profile.  Are you sure you want to delete the selected channels?  The
-    same channels will be deleted in any profile they are found in.
-  Are you sure you want to delete the selected channels?  This will not delete the channel from any other profile.: Are
-    you sure you want to delete the selected channels?  This will not delete the channel
-    from any other profile.
-  Close Profile Dropdown: Close Profile Dropdown
-  Open Profile Dropdown: Open Profile Dropdown
-#On Channel Page
-Channel:
-  Subscribe: Subscribe
-  Unsubscribe: Unsubscribe
-  Channel has been removed from your subscriptions: Channel has been removed from
-    your subscriptions
-  Removed subscription from {count} other channel(s): Removed subscription from {count} other channel(s)
-  Added channel to your subscriptions: Added channel to your subscriptions
-  Search Channel: Search Channel
-  Your search results have returned 0 results: Your search results have returned 0
-    results
-  This channel does not exist: This channel does not exist
-  This channel does not allow searching: This channel does not allow searching
-  This channel is age-restricted and currently cannot be viewed in FreeTube.: This channel is age-restricted and currently cannot be viewed in FreeTube.
-  Channel Tabs: Channel Tabs
-  View All: View All
-  Videos:
-    Videos: Videos
-    This channel has videos but none could be displayed, try fetching more: This channel has videos but none could be displayed, try fetching more
-    Sort Types:
-      Newest: Newest
-      Oldest: Oldest
-      Most Popular: Most Popular
-  Shorts:
-    This channel does not currently have any shorts: This channel does not currently have any shorts
-  Live:
-    Live: Live
-    This channel does not currently have any live streams: This channel does not currently
-      have any live streams
-  Playlists:
-    Playlists: Playlists
-    This channel does not currently have any playlists: This channel does not currently
-      have any playlists
-    Sort Types:
-      Last Video Added: Last Video Added
-      Newest: Newest
-      Oldest: Oldest
-  Home:
-    Home: Home
-    View Playlist: View Playlist
-  Podcasts:
-    Podcasts: Podcasts
-    This channel does not currently have any podcasts: This channel does not currently have any podcasts
-  Releases:
-    Releases: Releases
-    This channel does not currently have any releases: This channel does not currently have any releases
-  Courses:
-    Courses: Courses
-    This channel does not currently have any courses: This channel does not currently have any courses
-  Shows:
-    Shows: Shows
-    This channel does not currently have any shows: This channel does not currently have any shows
-  About:
-    About: About
-    Channel Description: Channel Description
-    Tags:
-      Tags: Tags
-      Search for: Search for "{tag}"
-    Details: Details
-    Joined: Joined
-    Location: Location
-    Featured Channels: Featured Channels
-    Links: Links
-  Posts:
-    This channel currently does not have any posts: This channel currently does not have any posts
-    votes: '{votes} votes'
-    View Full Post: View Full Post
-    Reveal Answers: Reveal Answers
-    Hide Answers: Hide Answers
-    Video hidden by FreeTube: Video hidden by FreeTube
 Video:
-  IP block: 'YouTube has blocked your IP address from watching videos, or this video may contain content featuring minors that YouTube restricts access to for signed-out users. If this is an IP block, try switching to a different VPN or proxy.'
+  IP block: YouTube has blocked your IP address from watching videos, or this video may contain content featuring minors that YouTube restricts access to for signed-out users. If this is an IP block, try switching to a different VPN or proxy.
   MembersOnly: Members-only videos cannot be watched with FreeTube as they require Google login and paid membership to the uploader's channel.
   AgeRestricted: Age-restricted videos cannot be watched with FreeTube as they require Google login and using an age-verified YouTube account.
   DRMProtected: DRM protected videos cannot be played in FreeTube, as they require proprietary, closed source components. If you want to watch this video please watch it on the official YouTube website in a DRM enabled web browser.
   Private: Private videos cannot be watched in FreeTube as they require Google login and ownership of the video.
-  More Options: More Options
-  Mark As Watched: Mark As Watched
-  Remove From History: Remove From History
-  Video has been marked as watched: Video has been marked as watched
-  Video has been removed from your history: Video has been removed from your history
-  Save Watched Progress: Save Watched Progress
-  Watched Progress Saved: Watched Progress Saved
-  Save Video: Save Video
-  Video has been saved: Video has been saved
-  Video has been removed from your saved list: Video has been removed from your saved list
-  Open in YouTube: Open in YouTube
-  Copy YouTube Link: Copy YouTube Link
-  Open YouTube Embedded Player: Open YouTube Embedded Player
-  Copy YouTube Embedded Player Link: Copy YouTube Embedded Player Link
-  Open Channel in YouTube: Open Channel in YouTube
-  Copy YouTube Channel Link: Copy YouTube Channel Link
-  Hide Channel: Hide Channel
-  Unhide Channel: Show Channel
-  Enable SponsorBlock on Channel: Enable SponsorBlock on Channel
-  Disable SponsorBlock on Channel: Disable SponsorBlock on Channel
-  Views: Views
-  Loop Playlist: Loop Playlist
-  Shuffle Playlist: Shuffle Playlist
-  Reverse Playlist: Reverse Playlist
-  Collapse Playlist: Collapse Playlist
-  Expand Playlist: Expand Playlist
-  Previous: Previous
-  Next: Next
-  Watched: Watched
-  Autoplay: Autoplay
-  Starting soon, please refresh the page to check again: Starting soon, please refresh
-    the page to check again
-  # As in a Live Video
   Premieres: Premieres
   Upcoming: Upcoming
-  Unlisted: Unlisted
-  AI: AI
-  'AI: Content was made with AI': 'AI: Content was made with AI'
-  How this was made: How this was made
-  Station: Station
-  Premiere: Premiere
   Live: Live
-  Live Now: Live Now
-  Live Chat: Live Chat
-  Popout Live Chat: Popout Chat
-  Live chat is enabled. Chat messages will appear here once sent.: Live chat is enabled.  Chat
-    messages will appear here once sent.
-  'Live Chat is unavailable for this stream. It may have been disabled by the uploader.': 'Live Chat is unavailable for this stream. It may have been disabled by the uploader.'
-  Show Super Chat Comment: Show Super Chat Comment
-  Scroll to Bottom: Scroll to Bottom
   Published:
     In less than a minute: In less than a minute
-  Published on: Published on
-  Streamed on: Streamed on
   Started streaming on: Started streaming on
-  Reload Page: Reload Page
-  DeArrow:
-    Show Original Details: Show Original Details
-    Show Modified Details: Show Modified Details
   Sponsor Block category:
     sponsor: Sponsor
-    intro: Intro
-    outro: Outro
     self-promotion: Self-Promotion
-    interaction: Interaction
-    music offtopic: Music Offtopic
-    recap: Recap
-    filler: Filler
-  External Player:
-    OpenInTemplate: Open in {externalPlayer}
-    video: video
-    playlist: playlist
-    OpeningTemplate: Opening {videoOrPlaylist} in {externalPlayer}...
-    UnsupportedActionTemplate: '{externalPlayer} does not support: {action}'
-    Unsupported Actions:
-      starting video at offset: starting video at offset
-      setting a playback rate: setting a playback rate
-      opening playlists: opening playlists
-      opening specific video in a playlist (falling back to opening the video): opening specific video in a playlist (falling back to opening the video)
-      reversing playlists: reversing playlists
-      shuffling playlists: shuffling playlists
-      looping playlists: looping playlists
   Player:
     TranslatedCaptionTemplate: '{language} (translated from "{originalLanguage}")'
-    Audio Tracks: Audio Tracks
-    Autoplay is off: Autoplay is off
-    Autoplay is on: Autoplay is on
-    Theatre Mode: Theater Mode
-    Exit Theatre Mode: Exit Theater Mode
-    Full Window: Full Window
-    Exit Full Window: Exit Full Window
-    Take Screenshot: Take Screenshot
-    Show Stats: Show Stats
-    Hide Stats: Hide Stats
-    Stats:
-      Stats: Stats
-      Video ID: 'Video ID: {videoId}'
-      Media Formats: 'Media Formats: {formats}'
-      Resolution: 'Resolution: {width}x{height}{''@''}{frameRate}'
-      Player Dimensions: 'Player Dimensions: {width}x{height}'
-      Bitrate: 'Bitrate: {bitrate} kbps'
-      Volume: 'Volume: {volumePercentage}%'
-      Bandwidth: 'Bandwidth: {bandwidth} kbps'
-      Buffered: 'Buffered: {bufferedPercentage}%'
-      Dropped Frames / Total Frames: 'Dropped Frames: {droppedFrames} / Total Frames: {totalFrames}'
-      CodecAudio: 'Codec: {audioCodec} ({audioItag})'
-      CodecsVideoAudio: 'Codecs: {videoCodec} ({videoItag}) / {audioCodec} ({audioItag})'
-      CodecsVideoAudioNoItags: 'Codecs: {videoCodec} / {audioCodec}'
     You appear to be offline: You appear to be offline.
     Playback will resume automatically when your connection comes back: Playback will resume automatically when your connection comes back.
-    Skipped segment: 'Skipped {segmentCategory} segment'
+    Skipped segment: Skipped {segmentCategory} segment
   Watch:
     'Remaining preroll-ad time: {remindingTimeSeconds}s': 'Remaining preroll-ad time: {remindingTimeSeconds}s'
     'Remaining SABR backoff time: {remindingTimeSeconds}s': 'Remaining SABR backoff time: {remindingTimeSeconds}s'
-    Opening the video again: 'YouTube interrupted the video, opening it again'
-  Playlist:
-    Unavailable videos are hidden: 1 unavailable video is hidden | {count} unavailable videos are hidden
-#& Playlists
-Playlist:
-  #& About
-  Playlist: Playlist
-  View Full Playlist: View Full Playlist
-  Last Updated On: Last Updated On
-  Unavailable videos are hidden: Unavailable videos are hidden
-  Sort By:
-    DateAddedNewest: Date added (Newest)
-    DateAddedOldest: Date added (Oldest)
-    PublishedNewest: Date published (Newest)
-    PublishedOldest: Date published (Oldest)
-    AuthorAscending: Author (A-Z)
-    AuthorDescending: Author (Z-A)
-    VideoTitleAscending: Title (A-Z)
-    VideoTitleDescending: Title (Z-A)
-    VideoDurationAscending: Duration (Shortest)
-    VideoDurationDescending: Duration (Longest)
-    Custom: Custom
-
-# On Video Watch Page
-#* Published
-#& Views
+    Opening the video again: YouTube interrupted the video, opening it again
 Change Format:
-  Change Media Formats: Change Media Formats
-  Use Dash Formats: Use DASH Formats
-  Use Legacy Formats: Use Legacy Formats
-  Use Audio Formats: Use Audio Formats
-  Dash formats are not available for this video: DASH formats are not available for
-    this video
-  Audio formats are not available for this video: Audio formats are not available
-    for this video
-  Legacy formats are not available for this video: Legacy formats are not available
-    for this video
-Share:
-  Share Video: Share Video
-  Share Post: Share Post
-  Share Channel: Share Channel
-  Share Playlist: Share Playlist
-  Include Timestamp: Include Timestamp
-  Copy Link: Copy Link
-  Open Link: Open Link
-  Copy Embed: Copy Embed
-  Open Embed: Open Embed
-  # On Click
-  YouTube URL copied to clipboard: YouTube URL copied to clipboard
-  YouTube Embed URL copied to clipboard: YouTube Embed URL copied to clipboard
-  YouTube Channel URL copied to clipboard: YouTube Channel URL copied to clipboard
-Clipboard:
-  Copy failed: Copy to clipboard failed
-  Cannot access clipboard without a secure connection: Cannot access clipboard without a secure connection
-
-Chapters:
-  Chapters: Chapters
-  Key Moments: Key Moments
-
-Mini Player: Mini Player
-Comments:
-  Comments: Comments
-  Click to View Comments: Click to View Comments
-  There are no more comments for this video: There are no more comments for this video
-  Hide Comments: Hide Comments
-  Top comments: Top comments
-  Newest first: Newest First
-  View {replyCount} replies: View 1 reply | View {replyCount} replies
-  Hide Replies: Hide reply | Hide replies
-  Show Replies: Show replies
-  Loading replies: Loading replies...
-  View 1 reply from {channelName}: View 1 reply from {channelName}
-  View {replyCount} replies from {channelName} and others: View {replyCount} replies from {channelName} and others
-  Show More Replies: Show more replies
-  There are no comments available for this video: There are no comments available
-    for this video
-  There are no comments available for this post: There are no comments available for this post
-  Comments are turned off: Comments are turned off
-  Load More Comments: Load More Comments
-  Pinned by: Pinned by
-  Member: Member
-  Subscribed: Subscribed
-  Hearted: Hearted
-
-Up Next: Up Next
-Description:
-  Expand Description: ...more
-  Collapse Description: Show less
-
-#Tooltips
-Tooltips:
-  General Settings:
-    Thumbnail Preference: All thumbnails throughout FreeTube will be replaced with
-      a frame of the video, blurred or hidden instead of the default thumbnail.
-    Region for Trending: The region of trends allows you to pick which country's trending
-      videos you want to have displayed.
-    External Link Handling: |
-      Choose the default behavior when a link, which cannot be opened in FreeTube, is clicked.
-      By default FreeTube will open the clicked link in your default browser.
-    Open Deep Links In New Window: URLs passed to FreeTube, such as by redirect
-      browser extensions or command line arguments, are opened in a new window.
-  Player Settings:
-    Default Media Format: Set the formats used when a video plays. DASH formats can
-      play higher qualities. Legacy formats are limited to a max of 360p but use less
-      bandwidth. Audio formats are audio only streams.
-    Scroll Playback Rate Over Video Player: While the cursor is over the video, press and
-      hold the Control key (Command Key on Mac) and scroll the mouse wheel forwards or backwards to control
-      the playback rate. Press and hold the Control key (Command Key on Mac) and left click the mouse
-      to quickly return to the default playback rate (1x unless it has been changed in the settings).
-    Skip by Scrolling Over Video Player: Use the scroll wheel to skip through the video, MPV style.
-  External Player Settings:
-    External Player: Choosing an external player will display an icon, for opening the
-      video (playlist if supported) in the external player, on the thumbnail.
-    Custom External Player Executable: By default, FreeTube will assume that the chosen external
-      player can be found via the PATH environment variable. If needed, a custom path can
-      be set here.
-    Ignore Warnings: Suppress warnings for when the current external player does not support
-      the current action (e.g. reversing playlists, etc.).
-    Ignore Default Arguments: Do not send any default arguments to the external player
-      aside from the video URL (e.g. playback rate, playlist URL, etc.).
-      Custom arguments will still be passed on.
-    Custom External Player Arguments: Any custom command line arguments you want to be passed on to the external player.
-    DefaultCustomArgumentsTemplate: "(Default: '{defaultCustomArguments}')"
-  Distraction Free Settings:
-    Hide Channels: Enter a channel ID to hide all videos, playlists and the channel itself from appearing in search, trending and recommended.
-       The channel ID entered must be a complete match and is case sensitive.
-    Hide Subscriptions Live: 'This setting is overridden by the app-wide "{appWideSetting}" setting, in the "{subsection}" section of the "{settingsSection}"'
-    Hide Videos, Playlists and Channels Containing Text: Enter a word, word fragment, or phrase (case insensitive) to hide all videos, playlists and channels whose original titles contain it throughout all of FreeTube, excluding only History, Your Playlists, and videos inside of playlists.
-    Hide Videos on Watch: 'Hides watched videos from the Videos, Shorts, and Live tabs on the Subscription and Channel pages. This does not affect the Home tab on Channel pages'
-  Subscription Settings:
-    Fetch Feeds from RSS: When enabled, FreeTube will use RSS instead of its default
-      method for grabbing your subscription feed. RSS is faster and prevents IP blocking,
-      but doesn't provide certain information like video duration, live status or posts
-    Fetch Automatically: When enabled, FreeTube will automatically fetch
-      your subscription feed on startup and when a new window is opened.
-  Experimental Settings:
-    Replace HTTP Cache: Disables Electron's disk based HTTP cache and enables a custom in-memory image cache. Will lead to increased RAM usage.
-    Disable Hardware Acceleration: Disables GPU hardware acceleration. May fix graphical issues, but will probably perform worse.
-  SponsorBlock Settings:
-    UseDeArrowTitles: Replace video titles with user-submitted titles from DeArrow.
-    UseDeArrowThumbnails: Replace video thumbnails with thumbnails from DeArrow.
-
-# Toast Messages
-Local API Error (Click to copy): Local API Error (Click to copy)
-This video is unavailable because of missing formats. This can happen due to country unavailability.: This
-  video is unavailable because of missing formats. This can happen due to country
-  unavailability.
-Unknown YouTube url type, cannot be opened in app: Unknown YouTube url type, cannot be opened in app
-Loop is now disabled: Loop is now disabled
-Loop is now enabled: Loop is now enabled
-Shuffle is now disabled: Shuffle is now disabled
-Shuffle is now enabled: Shuffle is now enabled
-The playlist has been reversed: The playlist has been reversed
+  Dash formats are not available for this video: DASH formats are not available for this video
+  Audio formats are not available for this video: Audio formats are not available for this video
+  Legacy formats are not available for this video: Legacy formats are not available for this video
+This video is unavailable because of missing formats. This can happen due to country unavailability.: This video is unavailable because of missing formats. This can happen due to country unavailability.
 Playing Next Video: Playing Next Video
 Playing Previous Video: Playing Previous Video
 Playing Next Video Interval: Playing next video in no time. Click to cancel. | Playing next video in {nextVideoInterval} second. Click to cancel. | Playing next video in {nextVideoInterval} seconds. Click to cancel.
 Canceled next video autoplay: Canceled next video autoplay
 Autoplay Interruption Timer: Autoplay canceled due to {autoplayInterruptionIntervalHours} hours of inactivity
-
-'The playlist has ended. Enable loop to continue playing': 'The playlist has ended.  Enable
-  loop to continue playing'
-Age Restricted:
-  This channel is age restricted: This channel is age restricted
-  This video is age restricted: This video is age restricted
-External link opening has been disabled in the general settings: 'External link opening has been disabled in the general settings'
-Screenshot Success: Saved screenshot
-Screenshot Clipboard Success: Saved screenshot to clipboard
-Screenshot Error: Screenshot failed. {error}
-Screenshot Clipboard Error: Screenshot copy to clipboard failed
-Channel Hidden: '{channel} added to channel filter'
-Channel Unhidden: '{channel} removed from channel filter'
-SponsorBlock Disabled on Channel: 'SponsorBlock disabled on {channel}'
-SponsorBlock Enabled on Channel: 'SponsorBlock enabled on {channel}'
-Trimmed input must be at least N characters long: Trimmed input must be at least 1 character long | Trimmed input must be at least {length} characters long
-Tag already exists: '"{tagName}" tag already exists'
-
-Hashtag:
-  Hashtag: Hashtag
-  This hashtag does not currently have any videos: This hashtag does not currently
-      have any videos
+The playlist has ended. Enable loop to continue playing: The playlist has ended.  Enable loop to continue playing
 Moments Ago: moments ago
-Yes: Yes
-No: No
-Ok: Ok
-Yes, Delete: Yes, Delete
-Yes, Restart: Yes, Restart
-Yes, Open Link: Yes, Open Link
-Cancel: Cancel
-# symbol used to indicate that an item is correct
-checkmark: ✓
-# French is the only language that should change this (they have a space before the colon)
-Display Label: '{label}: {value}'
-KeyboardShortcutTemplate: '{label} ({shortcut})'
-shortcutJoinOperator: +
-shortcutLabelSeparator: '｜'
-Keys:
-  alt: Alt
-  ctrl: Ctrl
-  shift: Shift
-  enter: Enter
-  plus: Plus
-  arrowdown: Down Arrow
-  arrowleft: Left Arrow
-  arrowright: Right Arrow
-  arrowup: Up Arrow
-KeyboardShortcutPrompt:
-  Keyboard Shortcuts: Keyboard Shortcuts
-  Sections:
-    Video:
-      Playback: Video: Playback
-      General: Video: General
-    App:
-      Situational: 'App: Situational'
-      General: App: General
-  Show Keyboard Shortcuts: Show keyboard shortcuts
-  History Backward: Go back one page
-  History Forward: Go forward one page
-  New Window: Create a new window
-  Navigate to Settings: Navigate to the Settings page
-  Navigate to History: Navigate to the History page
-  Refresh: Refresh feed with latest content
-  Focus Secondary Search: Focus on the secondary search bar (if one is present)
-  Captions: Toggle captions ON/OFF
-  Stats: Show video statistics
-  Fullscreen: Toggle fullscreen
-  Picture in Picture: Toggle Picture-in-Picture mode
-  Large Rewind: 'Rewind 10 seconds / Rewind video based on current Video Playback Rate'
-  Play: Toggle play/pause
-  Large Fast Forward: 'Forward 10 seconds / Fast-Forward video based on current Video Playback Rate'
-  Mute: Toggle mute
-  Decrease Video Speed: 'Decrease video speed based on Video Playback Rate Interval'
-  Increase Video Speed: 'Increase video speed based on Video Playback Rate Interval'
-  Full Window: Toggle full window
-  Theatre Mode: Toggle theater mode
-  Take Screenshot: Take screenshot
-  Minimize Window: Miminize window
-  Close Window: Close window
-  Toggle Developer Tools: Toggle developer tools
-  Reset Zoom: Reset zoom level / UI scale
-  Zoom In: Zoom in
-  Zoom Out: Zoom out
-  Focus Search: Focus on the search bar
-  Search in New Window: Search in a new window
-  Last Frame: Previous frame (while paused)
-  Next Frame: Next frame (while paused)
-  Volume Up: Increase volume
-  Volume Down: Decrease volume
-  Small Rewind: 'Rewind X seconds based on the Rewind Interval and current Video Playback Rate'
-  Small Fast Forward: 'Fast-Forward X seconds based on the Fast-Forward Interval and current Video Playback Rate'
-  Last Chapter: Last Chapter
-  Next Chapter: Next Chapter
-  Skip by Tenths: Skip through video by percentage (3 skips to 30% of duration)
-  Home: Seek to the beginning of the video
-  End: Seek to the end of the video
-  Skip to Next Video: Skip to the next video in a playlist or next recommended video
-  Skip to Previous Video: Skip to the previous video in a playlist
-
-# Texts of our own
 App:
-  No connection: "No connection. The video goes on by itself when it is back"
-  Slow connection: "Slow connection: {quality}p for now. The quality comes back with the speed"
-  Full quality failed: "The full quality did not load (error {code}), so the video plays in 360p"
-  YouTube gives 360p: "YouTube gives this video only in 360p now"
-  Downloads: "Downloads"
-  Videos: "Videos"
-  In downloads: "Saved"
-  Download waiting: "Waiting for its turn"
-  Download started: "The download has started. See \"Downloads\" on the \"You\" tab"
-  Download refused: "YouTube gives nothing to your internet address now. The download goes on later by itself."
-  Waits for wifi: "Waiting for Wi-Fi"
-  No internet: "No internet. What you have downloaded plays without it."
-  Waits for internet: "No internet. The downloads go on when it is back."
-  No downloads: "Nothing here yet. Press \"Download\" below a video, and it will play without the internet."
-  No file manager: "This phone has no app that can open the folder"
-  No player: "This phone has no app that can open the video"
-  Making voice track: "Making the track of the voice-over"
-  Remove from downloads: "Remove from the phone"
-  Cancel download: "Cancel the download"
-  Saved with voice: "The voice-over by Yandex is kept with the video. If there is no translation yet, the app orders one."
-  With voice: "With voice-over: {language}"
-  Download voice: "Download the voice-over: {language}"
-  Has voice: "with voice-over"
-  Voice waiting: "voice-over on its way"
-  Voice failed: "no voice-over came"
-  No voice: "no voice-over"
-  Voice not needed: "already in the language of the voice-over"
-  Download captions: "Download the subtitles"
-  Has captions: "with subtitles"
-  Captions waiting: "subtitles on their way"
-  Captions failed: "no subtitles came"
-  Captions partial: "subtitles not in all languages"
-  Captions none: "the video has no subtitles"
-  No captions: "no subtitles"
-  File for players: "File for other players: {state}"
-  File ready: "✓ ready"
-  File preparing: "being prepared"
-  File failed: "did not work"
-  File track progress: "voice-over track {percent}"
-  File without track: "without the voice-over track"
-  Download over mobile: "Download over the mobile internet"
-  Download over mobile hint: "When off, videos and music are downloaded only over Wi-Fi."
-  My playlists: "My playlists"
-  In your playlists: "In your playlists"
-  Artist: "Artist"
-  Best match: "Best match"
-  Lists with the song: "Albums and playlists with this song"
-  Search results: "Search results"
-  New playlist: "New playlist"
-  Playlist name: "Name of the playlist"
-  Create: "Create"
-  Playlist created: "The playlist is ready"
-  Add to playlist: "Add to a playlist"
-  Remove from playlist: "Remove from the playlist"
-  Listen offline: "Listen offline"
-  Empty playlist: "No songs yet. Open the menu of a song and choose \"Add to a playlist\"."
-  No music playlists: "Your playlists of music will be here."
-  Playlists need account: "The playlists are kept in your account. Sign in to make one."
-  Song count: "Songs: {count}"
-  Songs saved: "{count} of {all} saved"
-  Small window: "Small window when the app is left"
-  Small window hint: "When off, only the sound of the video goes on. The controls stay in the notifications."
-  Double tap to seek: "Double tap to seek"
-  Search music: "Search songs, albums, artists"
-  Mix: "Mix"
-  Start mix: "Start a mix"
-  Play next: "Play next"
-  Add to queue: "Add to the queue"
-  Added to queue: "Added to the queue"
-  Go to artist: "Go to the artist"
-  Go to album: "Go to the album"
-  Show all: "Show all"
-  Songs: "Songs"
-  Albums: "Albums"
-  Artists: "Artists"
-  Shuffle: "Shuffle"
-  Repeat off: "Repeat: off"
-  Repeat all: "Repeat: all songs"
-  Repeat one: "Repeat: this song"
-  Show clip: "Show the music video"
-  Has clip: "Has a music video"
-  Clip does not load: "The music video did not load"
-  Clip autoplay: "Start the music video by itself"
-  Clip autoplay hint: "It takes the place of the cover 5 seconds after the song starts. That is 3–4 MB more for each song. When off, the sign on the cover starts it."
-  Previous song: "Previous song"
-  Next song: "Next song"
-  Up next: "Up next"
-  Playing from: "Playing from"
-  Open player: "Open the player"
-  Place in the song: "Place in the song"
-  Nothing found: "Nothing found"
-  YouTube Music does not answer: "YouTube Music does not answer"
-  Song does not play: "The song does not play"
-  Music blocked: "YouTube gives no music to your internet address now. Wait a few hours or change the address."
-  Voice-over account refused: "Yandex: ordinary voice. The live voices need an account, and Yandex did not accept yours. Sign out and sign in again."
-  Voice-over no answer: "Yandex did not answer{refusal}. The translation may be ready. Check your internet connection. If a VPN is on, try without it or choose another country."
-  Quality now: "now {quality}"
-  Open video: "Open the video"
-  Play: "Play"
-  Pause: "Pause"
-  Video previews in the lists: "Video previews in the lists"
-  Auto like: "Like videos automatically"
-  Auto like hint: "When you have watched the chosen part of a video, it gets a like in your YouTube account. Skipped parts do not count. A video that you have rated yourself is not changed. Works after you sign in to YouTube."
-  Auto like percent: "Like a video after this part of it"
-  Autoplay shorts: "Play the next short automatically"
-  Autoplay shorts hint: "When a short ends, the next one starts. When this is off, the short repeats. Each short is a separate request to YouTube."
-  Video previews: "Video previews under the mouse"
-  Video previews hint: "Each preview is a separate request to YouTube. After many requests YouTube can block your IP address from watching for some time."
-  Turn on the sound: "Turn on the sound"
-  Preparing: "Preparing…"
-  Ready: "Ready"
-  The video could not be prepared: "The video could not be prepared"
-  Turn off the sound: "Turn off the sound"
-  Check for updates: "Check for updates"
-  Checking for updates: "Checking. A new version is downloaded at once…"
-  No updates: "You have the latest version"
-  Update found: "Version {version} is ready to install"
-  Install update: "Update and restart"
-  Update check failed: "The check failed. Look at your connection and try again"
-  Download: "Download"
-  Downloading: "Downloading"
-  Downloaded: "Saved in the downloads folder"
-  Download failed: "The download failed"
-  Recognise song: "Find the song that plays nearby"
-  Listening: "Listening…"
-  Listening hint: "Hold the phone closer to the music"
-  Song not recognised: "Song not found"
-  Song not recognised hint: "Go closer to the music and tap again"
-  No microphone: "Allow the microphone in the settings of the phone"
-  Recognition failed: "Shazam did not answer. Tap to try again"
-  Open YouTube links here: "Open YouTube links in TiviTube"
-  Open in player: "Open in the default player"
-  Show in folder: "Show in folder"
-  Sound only: "Sound only"
-  Based on: Built with
+  No connection: No connection. The video goes on by itself when it is back
+  Slow connection: 'Slow connection: {quality}p for now. The quality comes back with the speed'
+  Full quality failed: The full quality did not load (error {code}), so the video plays in 360p
+  YouTube gives 360p: YouTube gives this video only in 360p now
+  My playlists: My playlists
+  In your playlists: In your playlists
+  Artist: Artist
+  Best match: Best match
+  Lists with the song: Albums and playlists with this song
+  Search results: Search results
+  New playlist: New playlist
+  Playlist created: The playlist is ready
+  Add to playlist: Add to a playlist
+  Remove from playlist: Remove from the playlist
+  Empty playlist: No songs yet. Open the menu of a song and choose "Add to a playlist".
+  Playlists need account: The playlists are kept in your account. Sign in to make one.
+  Song count: 'Songs: {count}'
+  Mix: Mix
+  Start mix: Start a mix
+  Play next: Play next
+  Add to queue: Add to the queue
+  Added to queue: Added to the queue
+  Go to artist: Go to the artist
+  Go to album: Go to the album
+  Show all: Show all
+  Songs: Songs
+  Albums: Albums
+  Artists: Artists
+  Shuffle: Shuffle
+  Repeat off: 'Repeat: off'
+  Repeat all: 'Repeat: all songs'
+  Repeat one: 'Repeat: this song'
+  Clip does not load: The music video did not load
+  Clip autoplay: Start the music video by itself
+  Previous song: Previous song
+  Next song: Next song
+  Up next: Up next
+  Place in the song: Place in the song
+  Nothing found: Nothing found
+  YouTube Music does not answer: YouTube Music does not answer
+  Song does not play: The song does not play
+  Music blocked: YouTube gives no music to your internet address now. Wait a few hours or change the address.
+  Voice-over account refused: 'Yandex: ordinary voice. The live voices need an account, and Yandex did not accept yours. Sign out and sign in again.'
+  Voice-over no answer: Yandex did not answer{refusal}. The translation may be ready. Check your internet connection. If a VPN is on, try without it or choose another country.
+  Play: Play
+  Pause: Pause
+  Preparing: Preparing…
+  Ready: Ready
+  The video could not be prepared: The video could not be prepared
+  Check for updates: Check for updates
+  No updates: You have the latest version
+  Update found: Version {version} is ready to install
+  Install update: Update and restart
+  Update check failed: The check failed. Look at your connection and try again
   Voice-over: Voice-over
-  Cast: 'Cast to a TV'
-  Choose TV: 'Choose a TV'
-  Searching TVs: 'Looking for TVs on your Wi-Fi…'
-  No TVs: 'No TV on your network. Check that the phone and the TV use the same network, or enter a code.'
-  TV code: 'Code of the TV'
-  TV code hint: 'YouTube on the TV shows the code under Settings > Link with TV code.'
-  Connect TV: 'Connect'
-  TV code wrong: 'No TV with this code'
-  TV connecting: 'Connecting…'
-  TV does not answer: 'The TV does not answer. Open YouTube on it and try again'
-  Plays on TV: 'Plays on {tv}'
-  TV gone: 'The TV is disconnected'
-  TV with Google Cast does not answer: 'The TV does not answer. Check that it is on and in the same network'
-  TV cannot play: 'The TV cannot play this video'
-  Through the phone: 'Google Cast, through the phone'
-  Through the phone note: 'The TV takes the video from the phone. Stay in the Wi-Fi and do not close the app.'
-  TV without 4K: 'The TV did not take 4K, so it gets HD'
-  TV volume: 'Volume of the TV'
-  Previous video: 'Previous video'
-  Next video: 'Next video'
-  Stop casting: 'Stop casting'
-  Position: 'Position in the video'
-  Country of the connection: Country where YouTube sees your connection
-  Yandex voice-over: "Yandex voice-over"
+  Previous video: Previous video
+  Next video: Next video
+  Position: Position in the video
   Original sound: Original sound
   Yandex translation: Yandex translation
   Yandex live voices: Yandex live voices
-  Yandex live voices only: "Yandex live voices (only Russian)"
-  Voice-over from: "Video language"
-  Voice-over to: "Translate into"
-  Voice-over detect: "Auto"
-  Voice-over same language: "The video is already in this language"
+  Voice-over from: Video language
+  Voice-over to: Translate into
+  Voice-over detect: Auto
+  Voice-over same language: The video is already in this language
   Original volume: Original volume
   Voice volume: Voice volume
   Voice-over loading: 'Yandex: asking for a translation…'
@@ -1403,175 +120,131 @@ App:
   Voice-over live waiting: 'Yandex: ordinary translation. The live voices are ordered and turn on by themselves.'
   Voice-over ordinary: 'Yandex: ordinary voice'
   Voice-over needs account: 'Yandex: ordinary voice. Live voices need an account.'
-  Yandex account: Yandex account
   Yandex account hint: Yandex gives some of the live voices only to signed-in people
   Yandex sign in: Sign in to Yandex
   Yandex wrong code: Yandex did not take the code. Check it or sign in again.
-  Yandex code hint: 'Check that the right Yandex account is open in the browser, allow the access and enter the code that Yandex shows'
-  Yandex refused:
-    Question: 'Did Yandex show an error?'
-    Account: 'Probably another Yandex account is open in the browser. Change to the right one and try again.'
-    Again: 'Try again'
-    Own app: 'If the account is right, create your own app at Yandex. Type: sign-in of users, platform: web services, data: only the user avatar. Paste the Redirect URI from the clipboard: the button copies it.'
-    Create button: 'Create an app'
-    Client id: 'Paste the ClientID of the app, then enter the token above in place of the code'
-    Get token: 'Get a token'
-  Next short: Next video
-  Previous short: Previous video
   Shorts error: Could not load Shorts
-  Search: "Search"
-  Home: "Home"
-  Library: "You"
-  Subscriptions: "Subscriptions"
-  History: "History"
-  Playlists: "Playlists"
-  Watch later: "Watch later"
-  Liked videos: "Liked videos"
-  Explore: "Explore"
-  All: "All"
-  Music: "Music"
-  Gaming: "Gaming"
-  News: "News"
-  Sports: "Sports"
-  Live: "Live"
-  Sign in: "Sign in"
-  Sign out: "Sign out"
-  Show more: "Show more"
-  Show fewer: "Show fewer"
-  Retry: "Try again"
-  Load error: "The page could not be loaded"
-  Empty: "Nothing here yet"
-  Sign in title: "Sign in to YouTube"
+  Search: Search
+  Home: Home
+  Subscriptions: Subscriptions
+  History: History
+  Playlists: Playlists
+  Watch later: Watch later
+  Liked videos: Liked videos
+  All: All
+  Music: Music
+  Gaming: Gaming
+  News: News
+  Sports: Sports
+  Live: Live
+  Sign in: Sign in
+  Sign out: Sign out
+  Retry: Try again
+  Load error: The page could not be loaded
+  Empty: Nothing here yet
+  Sign in title: Sign in to YouTube
   Sign in steps:
-    - "Open the page on your phone or in the browser on this computer"
-    - "Enter the code"
-    - "Choose your account and allow access"
-  Sign in note: "Google shows the app as \"YouTube on TV\", as this is the sign-in of the TV app. The app does not see your password."
-  Open sign in page: "Open the page"
-  Copy code: "Copy the code"
-  Copied: "Copied"
-  New code: "New code"
-  No sign in code: "YouTube did not send a code. Check the internet connection or the VPN and try again."
-  Sign in slow: "YouTube takes long to answer. Check the internet connection or the VPN."
-  Sign in failed: "The sign-in did not work. Get a new code and try again."
-  Sign in expired: "The code has expired."
-  Sign in denied: "The access was not allowed."
-  Sign in hint: "Sign in to like videos, comment and subscribe"
-  Sign in for page: "Sign in to see this page"
-  Account error: "YouTube did not accept the change"
-  Write a comment: "Add a comment…"
-  Write a reply: "Add a reply…"
-  Send: "Send"
-  Reply: "Reply"
-  Replies count: "{count} reply | {count} replies"
-  Just now: "just now"
-  Comment sent: "Comment sent"
-  Comment error: "The comment could not be sent"
-  Delete: "Delete"
-  Delete comment question: "Delete the comment for good?"
-  Comment deleted: "Comment deleted"
-  Filters: "Filters"
-  Settings: "Settings"
-  Create playlist: "New playlist"
-  Local playlists: "Playlists on this phone"
+    - Open the page on your phone or in the browser on this computer
+    - Enter the code
+    - Choose your account and allow access
+  Sign in note: Google shows the app as "YouTube on TV", as this is the sign-in of the TV app. The app does not see your password.
+  New code: New code
+  No sign in code: YouTube did not send a code. Check the internet connection or the VPN and try again.
+  Sign in slow: YouTube takes long to answer. Check the internet connection or the VPN.
+  Sign in failed: The sign-in did not work. Get a new code and try again.
+  Sign in expired: The code has expired.
+  Sign in denied: The access was not allowed.
+  Sign in for page: Sign in to see this page
+  Account error: YouTube did not accept the change
+  Settings: Settings
   Like: Like
   Dislike: Dislike
   Not interested: Not interested
   Not interested taken: YouTube will use this for your recommendations
-  Not interested error: 'YouTube did not take "Not interested"'
   Do not recommend channel: Don't recommend this channel
-  Recommend channel: Recommend this channel again
-  Channel not recommended: '{channel} will not be recommended any more. Click to undo'
-  Share: Share
   Save: Save
-  More: More
-  Open Shorts: Open Shorts
   Added: Added
   Removed: Removed
   Save to: Save to…
   Description: Description
-  Likes: Likes
-  Views: Views
-  On this computer: Playlists on this phone
-  Watch again: Watch again
   TV:
-    New version: "New version {version}"
-    Update: "Update"
-    Update hint: "The app downloads it and closes. Then open the app again"
-    Later: "Later"
-    Update loads: "The new version is loading…"
-    Update failed: "The update failed. Try again in Settings"
+    New version: New version {version}
+    Update: Update
+    Update hint: The app downloads it and closes. Then open the app again
+    Later: Later
+    Update loads: The new version is loading…
+    Update failed: The update failed. Try again in Settings
     Yandex steps:
-      - "Point the camera of your phone at the QR code"
-      - "Check that the right Yandex account is open on the phone and allow the access. Yandex shows a code"
-      - "Enter the code here"
-    Yandex sign out: "Sign out of Yandex"
-    Yandex signed in: "You are signed in to Yandex"
-    Search: "Search"
-    Library: "Library"
-    Unknown link: "TiviTube cannot open this link"
-    Subscribe: "Subscribe"
-    Subscribed: "Subscribed"
-    To channel: "Go to the channel"
-    Quality: "Quality"
-    Auto: "Auto"
-    Captions: "Subtitles"
-    Off: "Off"
-    Audio track: "Audio track"
-    Speed: "Speed"
-    Normal speed: "Normal"
-    Skip sponsors: "Skip sponsors in videos"
-    Skip sponsors hint: "SponsorBlock: the places are marked by other viewers"
-    Music videos: "Music videos"
-    Cover: "Cover"
-    Video of the song: "Video"
-    Video is loading: "The video is loading…"
-    No video: "This song has no video"
-    Clip autoplay hint: "The video takes the place of the cover 5 seconds after the start of a song. The button “Video” starts it too."
-    Play all: "Play all"
-    Account: "Account"
-    Playback: "Playback"
-    About: "About the app"
-    Play the next video: "Play the next video by itself"
-    Play the next video hint: "Playlists always go on by themselves"
-    Scan: "Scan the code with your phone, or open the page:"
-    Cancel: "Cancel"
-    Space: "Space"
-    Clear: "Clear"
-    Erase: "Erase"
-    Signs: "Numbers and signs"
-    Alphabet: "Alphabet"
-    More: "More"
-    Voice search: "Voice search"
-    Listening: "Listening…"
-    Voice permission: "Voice search needs the microphone. Allow it in the settings of the TV: Apps → TiviTube → Permissions"
-    Voice silence: "Nothing was heard. Press the microphone and speak"
-    Voice error: "Voice search does not work now (error {error}). You can type the text"
+      - Point the camera of your phone at the QR code
+      - Check that the right Yandex account is open on the phone and allow the access. Yandex shows a code
+      - Enter the code here
+    Yandex sign out: Sign out of Yandex
+    Yandex signed in: You are signed in to Yandex
+    Search: Search
+    Library: Library
+    Unknown link: TiviTube cannot open this link
+    Subscribe: Subscribe
+    Subscribed: Subscribed
+    To channel: Go to the channel
+    Quality: Quality
+    Auto: Auto
+    Captions: Subtitles
+    'Off': 'Off'
+    Audio track: Audio track
+    Speed: Speed
+    Normal speed: Normal
+    Skip sponsors: Skip sponsors in videos
+    Skip sponsors hint: 'SponsorBlock: the places are marked by other viewers'
+    Music videos: Music videos
+    Cover: Cover
+    Video of the song: Video
+    Video is loading: The video is loading…
+    No video: This song has no video
+    Clip autoplay hint: The video takes the place of the cover 5 seconds after the start of a song. The button “Video” starts it too.
+    Play all: Play all
+    Account: Account
+    Playback: Playback
+    About: About the app
+    Play the next video: Play the next video by itself
+    Play the next video hint: Playlists always go on by themselves
+    Scan: 'Scan the code with your phone, or open the page:'
+    Cancel: Cancel
+    Space: Space
+    Clear: Clear
+    Erase: Erase
+    Signs: Numbers and signs
+    Alphabet: Alphabet
+    More: More
+    Voice search: Voice search
+    Listening: Listening…
+    Voice permission: 'Voice search needs the microphone. Allow it in the settings of the TV: Apps → TiviTube → Permissions'
+    Voice silence: Nothing was heard. Press the microphone and speak
+    Voice error: Voice search does not work now (error {error}). You can type the text
     Rows:
-      Recommended: "Recommended"
-      Recommended for you: "Recommended for you"
-      Continue watching: "Continue watching"
-      Trending: "Trending"
-      Popular: "Popular"
-      Popular videos: "Popular videos"
-      Videos: "Videos"
-      Playlists: "Playlists"
-      Channels: "Channels"
-      Popular uploads: "Popular uploads"
-      Uploads: "Uploads"
-      Live now: "Live now"
-      Latest videos: "Latest videos"
-      Popular channels: "Popular channels"
-      All videos: "All videos"
-      Past live streams: "Past live streams"
-      Upcoming live streams: "Upcoming live streams"
-      Most relevant: "Most relevant"
-      Today: "Today"
-      Yesterday: "Yesterday"
-      This week: "This week"
-      This month: "This month"
-      Older: "Older"
-      Watch again: "Watch again"
-      Music: "Music"
-      Gaming: "Gaming"
-      Sports: "Sports"
+      Recommended: Recommended
+      Recommended for you: Recommended for you
+      Continue watching: Continue watching
+      Trending: Trending
+      Popular: Popular
+      Popular videos: Popular videos
+      Videos: Videos
+      Playlists: Playlists
+      Channels: Channels
+      Popular uploads: Popular uploads
+      Uploads: Uploads
+      Live now: Live now
+      Latest videos: Latest videos
+      Popular channels: Popular channels
+      All videos: All videos
+      Past live streams: Past live streams
+      Upcoming live streams: Upcoming live streams
+      Most relevant: Most relevant
+      Today: Today
+      Yesterday: Yesterday
+      This week: This week
+      This month: This month
+      Older: Older
+      Watch again: Watch again
+      Music: Music
+      Gaming: Gaming
+      Sports: Sports

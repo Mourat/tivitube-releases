@@ -3,7 +3,6 @@ import { test } from 'node:test'
 
 import { Innertube, YT } from 'youtubei.js'
 
-import { subscribersOf } from '../src/renderer/helpers/api/owner.js'
 import { parseTvPage, parseTvRows } from '../src/renderer/helpers/api/tv-parser.js'
 import { answer, source } from './offline/answers.mjs'
 
@@ -60,17 +59,14 @@ test('a made-up video has the form that YouTube.js reads', async () => {
   assert.equal(video.basic_info.duration, 60)
   assert.equal(video.streaming_data.adaptive_formats.length, 6)
   assert.equal(video.watch_next_feed.length, 30)
-  assert.equal(subscribersOf(video.secondary_info.owner), '1.2M subscribers')
   assert.match(video.secondary_info.owner.author.best_thumbnail.url, /testvid0102/)
 })
 
-test('a video of two channels has a stack of pictures, and the subscribers in the list of its channels', async () => {
+test('a video of two channels has a stack of pictures', async () => {
   const { owner } = (await loadVideo('testvid0103')).secondary_info
 
   assert.equal(owner.author.best_thumbnail, undefined)
   assert.equal(owner.avatar_stack.avatars.length, 2)
-  assert.match(subscribersOf(owner), /5\.26K subscribers/)
-  assert.equal(subscribersOf(undefined), '')
 })
 
 test('the made-up comments, their replies and the search', async () => {

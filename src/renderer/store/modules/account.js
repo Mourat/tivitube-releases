@@ -3,16 +3,13 @@ import { getTvPage, setSubscribed, TV_PAGES } from '../../helpers/api/account'
 const state = {
   account: { signedIn: false },
   /** @type {{id: string, name: string, thumbnail: string}[]} */
-  accountChannels: [],
-  /** @type {{playlistId: string, title: string}[] | null} */
-  accountPlaylists: null
+  accountChannels: []
 }
 
 const getters = {
   getAccount: (state) => state.account,
   getSignedIn: (state) => state.account.signedIn,
-  getAccountChannels: (state) => state.accountChannels,
-  getAccountPlaylists: (state) => state.accountPlaylists ?? []
+  getAccountChannels: (state) => state.accountChannels
 }
 
 const actions = {
@@ -40,20 +37,6 @@ const actions = {
     }
   },
 
-  /** Only the first time, the list seldom changes */
-  async loadAccountPlaylists({ commit, state }) {
-    if (state.accountPlaylists || !state.account.signedIn) { return }
-
-    commit('setAccountPlaylists', [])
-    try {
-      const { playlists } = await getTvPage(TV_PAGES.PLAYLISTS)
-      commit('setAccountPlaylists', playlists.filter(({ playlistId }) => /^PL/.test(playlistId)))
-    } catch (error) {
-      console.error(error)
-      commit('setAccountPlaylists', null)
-    }
-  },
-
   /** @param {{channel: {id: string, name: string, thumbnail: string}, subscribed: boolean}} payload */
   async updateAccountSubscription({ commit, state }, { channel, subscribed }) {
     await setSubscribed(channel.id, subscribed)
@@ -66,10 +49,6 @@ const actions = {
 const mutations = {
   setAccount(state, account) {
     state.account = account
-  },
-
-  setAccountPlaylists(state, playlists) {
-    state.accountPlaylists = playlists
   },
 
   setAccountChannels(state, channels) {

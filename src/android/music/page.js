@@ -1,4 +1,4 @@
-/** What a page of the music shows and plays, without its look: the phone and the TV have pages of their own */
+/** What a page of the music shows and plays, without its look. The pages are in src/tv */
 
 import { computed, onBeforeUnmount, ref, shallowRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -6,9 +6,9 @@ import { useI18n } from 'vue-i18n'
 import store from '../../renderer/store/index'
 
 import { showToast } from '../../renderer/helpers/utils'
-import { offline } from '../offline/offline'
 import { getMorePage, getMusicPage, searchMore, searchMusic } from './api'
 import { colorOfCover } from './cover'
+import { kept } from './kept'
 import { playList, playMix, playSongs } from './player'
 import { loadPlaylistsOnce, songsOf as songsOfPlaylist } from './playlists'
 import { findSong, isSameSong, listsWithSong, ownSongs, withClips } from './search-order'
@@ -17,8 +17,6 @@ const HOME = 'FEmusic_home'
 
 /** @param {import('./parse').Shelf} shelf */
 export const songsOf = (shelf) => shelf.items.filter(({ type }) => type === 'song')
-/** Songs with their covers, not videos @param {import('./parse').Shelf} shelf */
-export const isSongs = (shelf) => shelf.items.length > 0 && songsOf(shelf).length === shelf.items.length && !shelf.items[0].picture.includes('i.ytimg.com')
 
 /** @param {{ id: string, params?: string, query: string, kind?: string }} props `kind` belongs to the search */
 export function useMusicPage(props) {
@@ -55,7 +53,7 @@ export function useMusicPage(props) {
       if (props.query) { props.kind ? tint(null) : orderSearch(current) }
     } catch (reason) {
       console.error(reason)
-      if (current === run) { error.value = offline.network.online ? `${t('App.YouTube Music does not answer')}: ${reason.message}` : t('App.No internet') }
+      if (current === run) { error.value = `${t('App.YouTube Music does not answer')}: ${reason.message}` }
     }
     if (current === run) { isLoading.value = false }
   }
@@ -76,7 +74,7 @@ export function useMusicPage(props) {
   async function orderSearch(current) {
     const [all, ...others] = shelves.value
     const shelf = (title, items, more) => ({ title, strapline: '', items, isRow: false, more: null, ...more })
-    const ownItems = ownSongs(props.query, [...new Map(Object.values(offline.playlists).flatMap(songsOfPlaylist).map(song => [song.videoId, song])).values()])
+    const ownItems = ownSongs(props.query, [...new Map(Object.values(kept.playlists).flatMap(songsOfPlaylist).map(song => [song.videoId, song])).values()])
     const [{ items: own }] = withClips([{ items: ownItems }, ...shelves.value])
     const ownShelf = own.length > 0 ? [shelf(t('App.In your playlists'), own)] : []
     const found = all ? findSong(props.query, all.items) : null
@@ -117,7 +115,7 @@ export function useMusicPage(props) {
 
   const isHome = computed(() => !props.id && !props.query && !props.params)
   const isSignedIn = computed(() => store.getters.getSignedIn)
-  const ownPlaylists = computed(() => Object.values(offline.playlists).map((playlist) => ({
+  const ownPlaylists = computed(() => Object.values(kept.playlists).map((playlist) => ({
     type: 'page',
     to: `/music/playlist/${playlist.id}`,
     title: playlist.title,
@@ -125,7 +123,7 @@ export function useMusicPage(props) {
     picture: songsOfPlaylist(playlist)[0]?.picture ?? ''
   })))
   watch([isHome, isSignedIn], ([home, signedIn]) => {
-    if (home && signedIn && offline.network.online) { loadPlaylistsOnce() }
+    if (home && signedIn) { loadPlaylistsOnce() }
   }, { immediate: true })
 
   async function loadMore() {

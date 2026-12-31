@@ -1,4 +1,4 @@
-import store from '../store/index'
+const SERVER = 'https://sponsor.ajay.app'
 
 async function getVideoHash(videoId) {
   const videoIdBuffer = new TextEncoder().encode(videoId)
@@ -11,7 +11,7 @@ async function getVideoHash(videoId) {
 }
 
 /**
- * @typedef {'sponsor' | 'selfpromo' | 'interaction' | 'intro' | 'outro' | 'preview' | 'music_offtopic' | 'filler'} SponsorBlockCategory
+ * @typedef {'sponsor' | 'selfpromo'} SponsorBlockCategory
  */
 
 /**
@@ -33,7 +33,7 @@ async function getVideoHash(videoId) {
  */
 export async function sponsorBlockSkipSegments(videoId, categories) {
   const videoIdHashPrefix = await getVideoHash(videoId)
-  const requestUrl = `${store.getters.getSponsorBlockUrl}/api/skipSegments/${videoIdHashPrefix}?categories=${JSON.stringify(categories)}`
+  const requestUrl = `${SERVER}/api/skipSegments/${videoIdHashPrefix}?categories=${JSON.stringify(categories)}`
 
   try {
     const response = await fetch(requestUrl)
@@ -55,54 +55,6 @@ export async function sponsorBlockSkipSegments(videoId, categories) {
       .flatMap((result) => result.videoID === videoId ? result.segments : emptyArray)
   } catch (error) {
     console.error('failed to fetch SponsorBlock segments', requestUrl, error)
-    throw error
-  }
-}
-
-export async function deArrowData(videoId) {
-  const videoIdHashPrefix = await getVideoHash(videoId)
-  const requestUrl = `${store.getters.getSponsorBlockUrl}/api/branding/${videoIdHashPrefix}`
-
-  try {
-    const response = await fetch(requestUrl)
-
-    // 404 means that there are no segments registered for the video
-    if (response.status === 404) {
-      return undefined
-    }
-
-    const json = await response.json()
-    return json[videoId] ?? undefined
-  } catch (error) {
-    console.error('failed to fetch DeArrow data', requestUrl, error)
-    throw error
-  }
-}
-
-export async function deArrowThumbnail(videoId, timestamp) {
-  let requestUrl = `${store.getters.getDeArrowThumbnailGeneratorUrl}/api/v1/getThumbnail?videoID=` + videoId
-  if (timestamp != null) {
-    requestUrl += `&time=${timestamp}`
-  }
-
-  try {
-    const response = await fetch(requestUrl)
-
-    // 204 means that there are no thumbnails found for the video
-    if (response.status === 204) {
-      return undefined
-    }
-
-    if (response.ok) {
-      return response.url
-    }
-
-    // this usually means that a thumbnail was not generated on the server yet so we'll log the error but otherwise ignore it.
-    const json = await response.json()
-    console.error(json)
-    return undefined
-  } catch (error) {
-    console.error('failed to fetch DeArrow data', requestUrl, error)
     throw error
   }
 }

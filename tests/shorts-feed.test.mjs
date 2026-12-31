@@ -57,54 +57,12 @@ test('a place that YouTube does not know any more gives a new feed', async () =>
   await assert.rejects((await startApp()).getNearShort(undefined, 1, {}), /Shorts: 400/)
 })
 
-test('the first short is ready before the user opens the page, and is asked for once', async () => {
+test('the page goes on after the last short that was seen, also after one from another page', async () => {
   const app = await startApp()
-  const loaded = []
-  const load = async id => { loaded.push(id); return { info: { playability_status: { status: 'OK' } } } }
-  app.prepareFirstShort({}, load)
-  app.prepareFirstShort({}, load)
-  assert.equal(await app.getNearShort(undefined, 1, {}), 'a')
-  assert.deepEqual([loaded, asked], [['a'], ['new']])
-  assert.ok(app.getPreloadedShort('a'))
-
-  // Back on the page later: the one after the last that was seen
   assert.equal(await app.getNearShort('a', 1, {}), 'b')
   assert.equal(await app.getNearShort('b', 1, {}), 'c')
   assert.equal(await app.getNearShort(undefined, 1, {}), 'c')
-})
-
-test('a short from another page is followed by the one that is ready', async () => {
-  const app = await startApp()
-  app.prepareFirstShort({}, async () => ({ info: {} }))
-  await new Promise(resolve => setTimeout(resolve))
-  assert.equal(await app.getNearShort('x', 1, {}), 'a')
-})
-
-test('without an answer at the start the page asks again', async () => {
-  delete feed.new
-  const app = await startApp()
-  app.prepareFirstShort({}, async () => {})
-  feed.new = [['a'], 'one']
-  await new Promise(resolve => setTimeout(resolve))
-  assert.equal(await app.getNearShort(undefined, 1, {}), 'a')
-})
-
-test('shorts of a hidden channel are left out in both directions, except those that the user opens', async () => {
-  const app = await startApp()
-  const hidden = new Set(['bad'])
-  const load = async id => ({ info: { basic_info: { channel_id: id === 'b' || id === 'd' ? 'bad' : 'good' } } })
-  assert.equal(await app.getNearShort('x', 1, {}, hidden), 'a')
-  assert.equal(await app.getNearShort('a', 1, {}, hidden), 'b')
-
-  // The channel is known only after the short has loaded
-  await app.preloadShort('b', load)
-  assert.equal(await app.getNearShort('a', 1, {}, hidden), 'c')
-  assert.equal(await app.getNearShort('c', -1, {}, hidden), 'a')
-  app.setShortChannel('d', 'bad')
-  assert.equal(await app.getNearShort('c', 1, {}, hidden), 'e')
-  assert.equal(await app.getNearShort('a', 1, {}, new Set()), 'b')
-
-  assert.deepEqual([app.isOpenedByUser('x'), app.isOpenedByUser('a')], [true, false])
+  assert.equal(await app.getNearShort('x', 1, {}), 'd')
 })
 
 test('with an account the feed is its own, and a new one at each start', async () => {
@@ -116,8 +74,8 @@ test('with an account the feed is its own, and a new one at each start', async (
     return { entries: entries.map(videoId => ({ command: { reelWatchEndpoint: { videoId } } })), continuation: next }
   }
   const app = await startApp()
-  assert.equal(await app.getNearShort(undefined, 1, {}, undefined, ask), 'p')
-  assert.equal(await app.getNearShort('p', 1, {}, undefined, ask), 'q')
+  assert.equal(await app.getNearShort(undefined, 1, {}, ask), 'p')
+  assert.equal(await app.getNearShort('p', 1, {}, ask), 'q')
   assert.deepEqual([asked, places], [[], [null, '1']])
   assert.equal(saved.shortsContinuation, undefined)
 
@@ -130,8 +88,8 @@ test('without the feed of the account there is the general one, and YouTube is n
   let requests = 0
   const refuse = async () => { requests++; throw new Error('400') }
   const app = await startApp()
-  assert.equal(await app.getNearShort(undefined, 1, {}, undefined, refuse), 'a')
-  assert.equal(await app.getNearShort('a', 1, {}, undefined, refuse), 'b')
+  assert.equal(await app.getNearShort(undefined, 1, {}, refuse), 'a')
+  assert.equal(await app.getNearShort('a', 1, {}, refuse), 'b')
   assert.equal(requests, 1)
 })
 
@@ -140,5 +98,5 @@ test('ads are left out', async () => {
     { command: { reelWatchEndpoint: { videoId: 'ad', adClientParams: { isAd: true } } } },
     { command: { reelWatchEndpoint: { videoId: 'p' } } }
   ] })
-  assert.equal(await (await startApp()).getNearShort(undefined, 1, {}, undefined, ask), 'p')
+  assert.equal(await (await startApp()).getNearShort(undefined, 1, {}, ask), 'p')
 })

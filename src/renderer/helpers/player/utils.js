@@ -2,31 +2,10 @@ import shaka from 'shaka-player'
 import i18n from '../../i18n/index'
 import { sponsorBlockSkipSegments } from '../sponsorblock'
 import { MIME_TYPE_CODECS_REGEX } from '../utils'
-import { KeyboardShortcuts } from '../../../constants.js'
 
 /** @typedef {import('../sponsorblock').SponsorBlockCategory} SponsorBlockCategory */
 
 const RequestType = shaka.net.NetworkingEngine.RequestType
-
-/** @type {Map<string, string>} */
-export const PLAYER_LOCALE_MAPPINGS = new Map(process.env.SHAKA_LOCALE_MAPPINGS)
-
-/*
-  Mapping of Shaka localization keys for control labels to FreeTube shortcuts.
-  See: https://github.com/shaka-project/shaka-player/blob/main/ui/locales/en.json
-*/
-export const SHAKA_CONTROL_KEYS_TO_SHORTCUTS = {
-  MUTE: KeyboardShortcuts.VIDEO_PLAYER.GENERAL.MUTE,
-  UNMUTE: KeyboardShortcuts.VIDEO_PLAYER.GENERAL.MUTE,
-  PLAY: KeyboardShortcuts.VIDEO_PLAYER.PLAYBACK.PLAY,
-  PAUSE: KeyboardShortcuts.VIDEO_PLAYER.PLAYBACK.PLAY,
-  PICTURE_IN_PICTURE: KeyboardShortcuts.VIDEO_PLAYER.GENERAL.PICTURE_IN_PICTURE,
-  ENTER_PICTURE_IN_PICTURE: KeyboardShortcuts.VIDEO_PLAYER.GENERAL.PICTURE_IN_PICTURE,
-  EXIT_PICTURE_IN_PICTURE: KeyboardShortcuts.VIDEO_PLAYER.GENERAL.PICTURE_IN_PICTURE,
-  CAPTIONS: KeyboardShortcuts.VIDEO_PLAYER.GENERAL.CAPTIONS,
-  FULL_SCREEN: KeyboardShortcuts.VIDEO_PLAYER.GENERAL.FULLSCREEN,
-  EXIT_FULL_SCREEN: KeyboardShortcuts.VIDEO_PLAYER.GENERAL.FULLSCREEN
-}
 
 /**
  * @param {shaka.util.Error} error
@@ -91,17 +70,6 @@ export function logShakaError(error, context, videoId, details) {
 export async function getSponsorBlockSegments(videoId, categories) {
   const segments = await sponsorBlockSkipSegments(videoId, categories)
 
-  if (segments.length === 0) {
-    return {
-      segments: [],
-      averageDuration: 0
-    }
-  }
-
-  const averageDuration = segments.reduce((accumulator, segment) => {
-    return accumulator + segment.videoDuration
-  }, 0) / segments.length
-
   const mappedSegments = segments.map(({ category, segment: [startTime, endTime], UUID }) => {
     return {
       uuid: UUID,
@@ -113,10 +81,7 @@ export async function getSponsorBlockSegments(videoId, categories) {
 
   mappedSegments.sort((a, b) => a.startTime - b.startTime)
 
-  return {
-    segments: mappedSegments,
-    averageDuration
-  }
+  return mappedSegments
 }
 
 /**
@@ -126,20 +91,8 @@ export function translateSponsorBlockCategory(category) {
   switch (category) {
     case 'sponsor':
       return i18n.global.t('Video.Sponsor Block category.sponsor')
-    case 'intro':
-      return i18n.global.t('Video.Sponsor Block category.intro')
-    case 'outro':
-      return i18n.global.t('Video.Sponsor Block category.outro')
-    case 'recap':
-      return i18n.global.t('Video.Sponsor Block category.recap')
     case 'selfpromo':
       return i18n.global.t('Video.Sponsor Block category.self-promotion')
-    case 'interaction':
-      return i18n.global.t('Video.Sponsor Block category.interaction')
-    case 'music_offtopic':
-      return i18n.global.t('Video.Sponsor Block category.music offtopic')
-    case 'filler':
-      return i18n.global.t('Video.Sponsor Block category.filler')
     default:
       console.error(`Unknown translation for SponsorBlock category ${category}`)
       return category

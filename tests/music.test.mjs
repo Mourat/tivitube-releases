@@ -2,8 +2,9 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 
 import { mainColor } from '../src/android/music/cover-color.js'
+import { isMusicTitle, withMark, withoutMark } from '../src/android/music/mark.js'
 import { parseMusicPage, parseQueue, resizePicture } from '../src/android/music/parse.js'
-import { nextIndex, shuffleAfter, swipeStep, unshuffle, withoutKnown } from '../src/android/music/queue.js'
+import { nextIndex, shuffleAfter, unshuffle, withoutKnown } from '../src/android/music/queue.js'
 import { findSong, listsWithSong, ownSongs, withClips } from '../src/android/music/search-order.js'
 import { musicPage, musicQueue, musicSearch } from './offline/music.mjs'
 
@@ -112,12 +113,6 @@ test('colour of a cover: a small strong part wins, a grey cover stays grey', () 
   assert.equal(mainColor([]).saturation, 0)
 })
 
-test('swipe over the cover', () => {
-  assert.deepEqual([swipeStep(-200, 900, 384), swipeStep(200, 900, 384)], [1, -1], 'long and slow')
-  assert.deepEqual([swipeStep(-60, 100, 384), swipeStep(60, 100, 384)], [1, -1], 'short and quick')
-  assert.deepEqual([swipeStep(-60, 900, 384), swipeStep(15, 10, 384), swipeStep(0, 0, 384)], [0, 0, 0], 'not meant')
-})
-
 test('size of a cover', () => {
   assert.equal(resizePicture('https://yt3.googleusercontent.com/a=w226-h226-l90-rj', 1080), 'https://yt3.googleusercontent.com/a=w1080-h1080-l90-rj')
   assert.equal(resizePicture('https://i.ytimg.com/vi/a/hq.jpg', 1080), 'https://i.ytimg.com/vi/a/hq.jpg')
@@ -129,4 +124,12 @@ test('songs with a music video', () => {
   assert.equal(clipOf('testvid0005'), 'testvid0005', 'YouTube says it')
   assert.equal(clipOf('testvid0004'), undefined)
   assert.equal(clipOf('testvid0001'), 'testvid0031', 'the track with its cover gets the video of the same song')
+})
+
+test('the mark is put before the name and taken away', () => {
+  assert.equal(withMark(' Дорога '), '♪ Дорога')
+  assert.equal(isMusicTitle(withMark('x')), true)
+  assert.equal(isMusicTitle('Music ♪'), false)
+  assert.equal(withoutMark('♪Дорога'), 'Дорога')
+  assert.equal(withoutMark('Видео'), 'Видео')
 })

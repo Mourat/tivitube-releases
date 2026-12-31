@@ -3,21 +3,6 @@ const API = 'https://www.youtube.com/youtubei/v1/reel/reel_watch_sequence?pretty
 /** Ids of the shorts of this tab, in the order the user goes through them */
 const queue = []
 
-/** The channel of a short, once it is known: the feed names only that of the first short of an answer */
-const channels = new Map()
-
-/** Shorts from a link or a page of a channel. These are shown even when their channel is hidden */
-const openedByUser = new Set()
-
-/**
- * @param {string} id
- * @param {string} channelId
- */
-export function setShortChannel(id, channelId) { channels.set(id, channelId) }
-
-/** @param {string} id */
-export function isOpenedByUser(id) { return openedByUser.has(id) }
-
 /** A new feed always starts with the same popular shorts, so the next start of the app goes on from the last place */
 const PLACE = 'shortsContinuation'
 let continuation = null
@@ -32,9 +17,6 @@ const unseenKey = () => isAccountFeed ? 'shortsUnseenOfAccount' : 'shortsUnseen'
 
 /** The last short that the user has seen: the page without an address goes on after it */
 let last
-
-/** @type {Promise<string | undefined> | null} the short that waits for the user, see prepareFirstShort() */
-let first = null
 
 /** @returns {Promise<string[]>} */
 async function loadGeneralPage() {
@@ -65,11 +47,6 @@ async function loadGeneralPage() {
 }
 
 function readPage(data) {
-  for (const { command } of data.entries ?? []) {
-    const video = command?.reelWatchEndpoint?.unserializedPrefetchData?.playerResponse?.videoDetails
-    if (video?.channelId) { setShortChannel(video.videoId, video.channelId) }
-  }
-
   // The answer for an account comes from YouTube's TV app, with its own place for the next page
   continuation = data.continuation ?? data.continuationEndpoint?.continuationCommand?.token ?? null
   return (data.entries ?? [])
@@ -102,7 +79,6 @@ function changeFeed(current) {
   isAccountFeed = !isAccountFeed
   isAccountRefused = false
   continuation = null
-  first = null
   queue.length = queue.indexOf(current) + 1
 }
 
@@ -110,65 +86,33 @@ function changeFeed(current) {
  * @param {string} [current] without it: the first short to show
  * @param {1 | -1} step
  * @param {Record<string, object>} watched the history by id: these are left out while there are others
- * @param {Set<string>} [hidden] ids of the channels that are left out
  * @param {((continuation: string | null) => Promise<object>) | null} [askAccount] with it: the feed of the account
  * @returns {Promise<string | undefined>}
  */
-export async function getNearShort(current, step, watched, hidden, askAccount) {
+export async function getNearShort(current, step, watched, askAccount) {
   if (Boolean(askAccount) !== isAccountFeed) { changeFeed(current) }
 
-  if (!current && first) {
-    const ready = first
-    first = null
-    try { return await ready } catch { /* the usual way then */ }
-  }
-
-  // A short from another page comes before the one that is ready
-  if (current && !queue.includes(current)) {
-    openedByUser.add(current)
-    first ? queue.unshift(current) : queue.push(current)
-  }
-  if (current) {
-    first = null
-    last = current
-  }
+  // A short from another page
+  if (current && !queue.includes(current)) { queue.push(current) }
+  if (current) { last = current }
 
   if (!current && queue.length === 0) {
     queue.push(...JSON.parse(localStorage.getItem(unseenKey()) ?? '[]').filter(id => !watched[id]))
     if (queue.length > 0) { return queue[0] }
   }
 
-  let index = queue.indexOf(current ?? last) + step
+  const index = queue.indexOf(current ?? last) + step
   const seen = []
-  const passHidden = () => { while (hidden?.has(channels.get(queue[index]))) { index += step } }
-  passHidden()
   // The first answers hold a single short, and all of an answer can be watched, so one request can be too little
   for (let i = 0; index >= queue.length && i < 5; i++) {
     const ids = askAccount && !isAccountRefused ? await loadAccountPage(askAccount) : await loadGeneralPage()
     for (const id of ids) { (watched[id] ? seen : queue).push(id) }
-    passHidden()
   }
   // A watched one is better than nothing
-  if (index >= queue.length) {
-    queue.push(...seen)
-    passHidden()
-  }
+  if (index >= queue.length) { queue.push(...seen) }
 
   if (step === 1) { localStorage.setItem(unseenKey(), JSON.stringify(queue.slice(index))) }
   return queue[index]
-}
-
-/**
- * Gets the first short ready while the user looks at another page
- * @param {Record<string, object>} watched
- * @param {(id: string) => Promise<object>} load
- * @param {Set<string>} [hidden]
- * @param {(continuation: string | null) => Promise<object>} [askAccount]
- */
-export function prepareFirstShort(watched, load, hidden, askAccount) {
-  if (first || queue.length > 0) { return }
-  first = getNearShort(undefined, 1, watched, hidden, askAccount)
-  first.then(id => { if (id) { preloadShort(id, load) } }, () => { first = null })
 }
 
 /** @param {string} videoId */
@@ -202,11 +146,7 @@ export async function preloadShort(id, load) {
 
   // More than one is kept, so that a step back does not ask for the same one again
   if (preloaded.size >= 4) { preloaded.delete(preloaded.keys().next().value) }
-  const info = load(id).then((video) => {
-    const channelId = video?.info?.basic_info?.channel_id
-    if (channelId) { setShortChannel(id, channelId) }
-    return video
-  })
+  const info = load(id)
   const short = { time: Date.now(), info }
   preloaded.set(id, short)
 

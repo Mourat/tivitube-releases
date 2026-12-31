@@ -8,21 +8,6 @@ export function qualityOf(width, height) {
 }
 
 /**
- * What the picture really has, when that is not the quality that the menu names. The sizes that YouTube tells can be a
- * few lines off.
- * @param {{ videoWidth: number, videoHeight: number }} video
- * @param {{ width: number, height: number } | undefined} chosen
- * @returns {string} empty when the menu is right or nothing is shown yet
- */
-export function differentQuality({ videoWidth, videoHeight }, chosen) {
-  const shown = qualityOf(videoWidth, videoHeight)
-  if (shown === 0) { return '' }
-
-  const expected = chosen ? qualityOf(chosen.width, chosen.height) : 0
-  return Math.abs(shown - expected) > expected * 0.05 ? `${shown}p` : ''
-}
-
-/**
  * The mark on the button of the settings, as on YouTube
  * @param {{ videoWidth: number, videoHeight: number }} video
  * @returns {string} empty for less than HD

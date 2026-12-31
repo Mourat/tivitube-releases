@@ -163,7 +163,6 @@ const orders = createOrders(askYandex, {
 
 /** Waits until Yandex has the translation, also when the video is closed */
 export const orderTranslation = orders.add
-export const getTranslationOrder = orders.getChoice
 
 function askYandex(video) {
   return translate(sessionFetch, { ...video, token: getAccount()?.token })

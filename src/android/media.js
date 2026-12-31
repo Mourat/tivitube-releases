@@ -1,6 +1,6 @@
 /**
  * WebView has no media controls of its own, so this stands in for `navigator.mediaSession`:
- * the player uses it as in a browser, and Android shows the video on the lock screen and in the notifications.
+ * the player uses it as in a browser, and Android passes the keys of the remote to it.
  */
 
 import { listen, send } from './bridge'
@@ -12,23 +12,6 @@ let playbackState = 'none'
 let position = {}
 let scheduled = false
 let last = ''
-/** While a TV plays: its volume @type {{ volume: number } | null} */
-let remote = null
-/** The setting: a playing video goes into a small window when the app is left */
-let hasSmallWindow = true
-
-/** @param {boolean} value */
-export function setSmallWindow(value) {
-  hasSmallWindow = value
-  update()
-}
-
-/** @param {{ volume: number, relay: boolean } | null} value */
-export function setRemote(value) {
-  remote = value
-  update()
-}
-
 /** A song has no page with a player @type {{ state: object, handlers: Record<string, (details: object) => void> } | null} */
 let music = null
 
@@ -37,7 +20,7 @@ let music = null
  * @param {Record<string, (details: object) => void>} handlers
  */
 export function setMusic(state, handlers) {
-  music = state && { state: { ...state, actions: Object.keys(handlers), speed: 1, sound: true }, handlers }
+  music = state && { state: { ...state, actions: Object.keys(handlers), speed: 1 }, handlers }
   update()
 }
 
@@ -47,7 +30,7 @@ function update() {
   queueMicrotask(() => {
     scheduled = false
     const video = document.querySelector('video.player')
-    const isOpen = (video !== null || remote !== null) && playbackState !== 'none'
+    const isOpen = video !== null && playbackState !== 'none'
     const state = music?.state ?? (isOpen
       ? {
           playing: playbackState === 'playing',
@@ -55,11 +38,9 @@ function update() {
           artist: metadata?.artist ?? '',
           picture: metadata?.artwork?.[0]?.src ?? '',
           actions: [...actions.keys()],
-          position: position.position ?? video?.currentTime ?? 0,
+          position: position.position ?? video.currentTime,
           duration: Number.isFinite(position.duration) ? position.duration : undefined,
-          speed: remote ? 1 : video.playbackRate,
-          smallWindow: hasSmallWindow,
-          ...remote ?? { width: video.videoWidth, height: video.videoHeight }
+          speed: video.playbackRate
         }
       : null)
 
