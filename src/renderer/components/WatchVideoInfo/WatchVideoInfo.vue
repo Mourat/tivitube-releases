@@ -624,15 +624,23 @@ const likeTimer = setInterval(() => {
 
 onBeforeUnmount(() => clearInterval(likeTimer))
 
-watch([signedIn, () => props.id], async ([isSignedIn, id]) => {
+watch([signedIn, () => props.id], async ([isSignedIn, id], _before, onCleanup) => {
+  let isGone = false
+  onCleanup(() => { isGone = true })
   likeStatus.value = 'INDIFFERENT'
   canLikeItself = false
   if (!isSignedIn) { return }
 
   store.dispatch('loadAccountPlaylists')
+  if (props.isShort) {
+    // Not for a short that is only passed by: many requests make YouTube block the address
+    await new Promise(resolve => setTimeout(resolve, 3000))
+    if (isGone || likeStatus.value !== 'INDIFFERENT') { return }
+  }
+
   try {
     const status = await getLikeStatus(id)
-    if (id === props.id) {
+    if (!isGone) {
       likeStatus.value = status
       canLikeItself = status === 'INDIFFERENT'
     }

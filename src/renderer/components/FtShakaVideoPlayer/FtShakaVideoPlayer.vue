@@ -811,7 +811,9 @@ function getPlayerConfig(format, useAutoQuality = false) {
     // YouTube uses these values and they seem to work well in FreeTube too,
     // so we might as well use them
     streaming: {
-      bufferingGoal: 180,
+      // Many shorts are left after a few seconds. Loaded to the end, each would cost YouTube's server a dozen requests
+      // for nothing, and many requests make it block the address
+      bufferingGoal: props.isShort ? 20 : 180,
       rebufferingGoal: 0.02,
       bufferBehind: 300
     },
