@@ -16,6 +16,11 @@ export function getVoiceLanguage(chosen, locale) {
   return [chosen, own].find(language => VOICES.includes(language)) ?? 'en'
 }
 
+/** For a video in the language of the voice: nobody needs a translation from Russian into Russian @param {string} spoken */
+export function getOtherVoice(spoken) {
+  return VOICES.find(language => language !== spoken)
+}
+
 /**
  * @param {string} language
  * @param {string} locale of the app

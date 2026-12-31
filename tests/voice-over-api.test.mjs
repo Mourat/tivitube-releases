@@ -3,7 +3,7 @@ import test from 'node:test'
 
 import { decodeTranslation, encodeAudio, encodeRequest, parseToken, sign, translate } from '../src/main/voice-over-api.js'
 import { createOrders } from '../src/main/voice-over-orders.js'
-import { getLanguageName, getVoiceLanguage } from '../src/renderer/helpers/player/voice-languages.js'
+import { getLanguageName, getOtherVoice, getVoiceLanguage } from '../src/renderer/helpers/player/voice-languages.js'
 
 // The bytes come from a script that the live service answered on 2026-12-24
 const REQUEST = '1a1c68747470733a2f2f796f7574752e62652f61697263417275766e4b6b28013100000000008091403801720272757801800102'
@@ -126,6 +126,9 @@ test('the voice speaks the language of the app when Yandex can', () => {
   assert.equal(getVoiceLanguage('', 'en-GB'), 'en')
   assert.equal(getVoiceLanguage('', 'fr-FR'), 'en')
   assert.equal(getVoiceLanguage('ru', 'fr-FR'), 'ru')
+  // A video in the language of the voice is translated into another one
+  assert.equal(getOtherVoice('ru'), 'en')
+  assert.equal(getOtherVoice('en'), 'ru')
   assert.equal(getLanguageName('kk', 'ru'), 'Казахский')
 })
 

@@ -288,7 +288,7 @@ import { connectToShort, getShortPicture, replaceGreyPicture } from '../renderer
 import { findShort } from '../renderer/helpers/api/shorts-feed'
 import { qualityMark, qualityOf } from '../renderer/helpers/player/shown-quality'
 import { deduplicateAudioTracks } from '../renderer/helpers/player/utils'
-import { getLanguageName, getVoiceLanguage, LIVE_VOICE, SPOKEN, VOICES } from '../renderer/helpers/player/voice-languages'
+import { getLanguageName, getOtherVoice, getVoiceLanguage, LIVE_VOICE, SPOKEN, VOICES } from '../renderer/helpers/player/voice-languages'
 import { useVoiceOver } from '../renderer/helpers/player/voice-over'
 import { formatDurationAsTimestamp, formatNumber, showToast } from '../renderer/helpers/utils'
 import { focusIn } from './focus'
@@ -330,6 +330,8 @@ export default {
     voiceMode: 'off',
     /** The language of the video, empty when Yandex has to find it out. Also only for this video */
     voiceFrom: '',
+    /** Only for this video, when it is in the usual language of the voice */
+    voiceInto: '',
     /** Of the player, asked again when a panel opens */
     tracks: { qualities: [], quality: 0, isAuto: false, captions: [], audio: [] },
     sponsorSegments: [],
@@ -361,7 +363,7 @@ export default {
         more: this.t('App.TV.More')
       }[this.panel]
     },
-    voiceTo() { return getVoiceLanguage(this.$store.getters.getVoiceOverLanguage, this.$i18n.locale) },
+    voiceTo() { return this.voiceInto || getVoiceLanguage(this.$store.getters.getVoiceOverLanguage, this.$i18n.locale) },
     voiceChoice() { return [this.voiceMode, this.voiceFrom, this.voiceTo] },
     panelOptions() {
       const { qualities, quality, isAuto, captions, audio } = this.tracks
@@ -415,10 +417,10 @@ export default {
             this.voice.state.needsAccount && { label: this.t('App.Yandex sign in'), icon: 'yt-translate', hasMore: true, choose: () => this.$router.push('/yandex') }
           ].filter(Boolean)
         case 'voiceFrom':
-          return ['', ...SPOKEN.filter(language => language !== this.voiceTo)].map(language => ({
+          return ['', ...SPOKEN].map(language => ({
             label: nameOf(language),
             isChosen: language === this.voiceFrom,
-            choose: back(() => { this.voiceFrom = language }, 'voice')
+            choose: back(() => this.setSpokenLanguage(language), 'voice')
           }))
         case 'voiceTo':
           return VOICES.map(language => ({
@@ -444,6 +446,7 @@ export default {
     videoId() {
       this.voiceMode = 'off'
       this.voiceFrom = ''
+      this.voiceInto = ''
       this.voice.stop()
       this.likeStatus = null
       this.sponsorSegments = []
@@ -541,7 +544,14 @@ export default {
     },
 
     /** The next videos get this language too @param {string} language */
+    setSpokenLanguage(language) {
+      this.voiceFrom = language
+      if (this.voiceTo !== language) { return }
+      this.voiceInto = getOtherVoice(language)
+      if (this.voiceMode === 'live' && this.voiceInto !== LIVE_VOICE) { this.voiceMode = 'yandex' }
+    },
     setVoiceLanguage(language) {
+      this.voiceInto = ''
       if (this.voiceFrom === language) { this.voiceFrom = '' }
       if (this.voiceMode === 'live' && language !== LIVE_VOICE) { this.voiceMode = 'yandex' }
       this.$store.dispatch('updateVoiceOverLanguage', language)

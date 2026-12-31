@@ -179,7 +179,7 @@ const languages = computed(() => {
     {
       label: t('App.Voice-over from'),
       value: from.value,
-      options: [{ value: '', name: t('App.Voice-over detect') }, ...withNames(SPOKEN.filter(language => language !== to.value))],
+      options: [{ value: '', name: t('App.Voice-over detect') }, ...withNames(SPOKEN)],
       update: (language) => { from.value = language }
     },
     { label: t('App.Voice-over to'), value: to.value, options: withNames(VOICES), update: (language) => { to.value = language } }
