@@ -21,6 +21,15 @@ export const hasSabr = (videoInfo) => !!(videoInfo.streaming_data?.server_abr_st
 export const hasAddresses = (videoInfo) => !hasSabr(videoInfo) && !!videoInfo.streaming_data?.adaptive_formats[0]?.url
 
 /**
+ * For what loads a whole track: a download, the sound for a translation
+ * @param {import('youtubei.js').IParsedResponse} videoInfo whose formats have addresses of their own
+ * @returns {{ formats: (import('googlevideo/shared-types').SabrFormat & { url: string })[] }} like `SabrData`, without an address for all
+ */
+export const getFiles = (videoInfo) => ({
+  formats: videoInfo.streaming_data.adaptive_formats.map(format => ({ ...buildSabrFormat(format), url: format.url }))
+})
+
+/**
  * @param {import('youtubei.js').IParsedResponse} videoInfo
  * @param {string} poToken
  * @param {import('../../views/Watch/Watch').SabrData['clientInfo']} clientInfo

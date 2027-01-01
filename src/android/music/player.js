@@ -140,8 +140,7 @@ function handleError(error) {
   const { videoId } = song.value
   forgetSound(videoId)
   const tried = retried.id === videoId ? retried.times : 0
-  const canAsk = store.getters.getPlayWithAccount && store.getters.getSignedIn
-  const again = isForbidden(error) ? notePieceRefused({ fromAccount: isFromAccount(), tried, canAsk }) : tried === 0
+  const again = isForbidden(error) ? notePieceRefused({ fromAccount: isFromAccount(), tried }) : tried === 0
   if (!(error instanceof SongError) && again) {
     retried = { id: videoId, times: tried + 1 }
     open(music.index, music.position)

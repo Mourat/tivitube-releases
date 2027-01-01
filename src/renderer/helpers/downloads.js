@@ -51,11 +51,51 @@ export async function loadSound(videoId, sabrData) {
   }
 }
 
+/** YouTube sends a whole file slowly, and its parts at full speed */
+const PART = 5_000_000
+
+/**
+ * @param {import('googlevideo/shared-types').SabrFormat & { url: string }} format
+ * @param {AbortSignal} signal
+ * @returns {ReadableStream<Uint8Array>}
+ */
+function openFile({ url, contentLength }, signal) {
+  const size = contentLength || Infinity
+  let at = 0
+  return new ReadableStream({
+    async pull(controller) {
+      const end = Math.min(at + PART, size) - 1
+      const response = await fetch(url, { headers: { Range: `bytes=${at}-${end}` }, signal })
+      if (!response.ok) { throw new Error(`Answer ${response.status}`) }
+      const data = new Uint8Array(await response.arrayBuffer())
+      // Without the header the whole file comes at once
+      const isLast = response.status === 200 || at + data.length >= size || data.length < PART
+      at += data.length
+      if (data.length > 0) { controller.enqueue(data) }
+      if (isLast) { controller.close() }
+    }
+  }, { highWaterMark: 1 })
+}
+
+/** The same for formats that have addresses of their own, as the account gets them */
+function createFileStream() {
+  const loading = new AbortController()
+  return {
+    abort: () => loading.abort(),
+    start: ({ videoFormat, audioFormat, enabledTrackTypes }) => ({
+      videoStream: enabledTrackTypes === EnabledTrackTypes.AUDIO_ONLY ? null : openFile(videoFormat, loading.signal),
+      audioStream: openFile(audioFormat, loading.signal)
+    })
+  }
+}
+
 /**
  * @param {string} videoId
  * @param {import('../views/Watch/Watch').SabrData} sabrData
  */
 export function createStream(videoId, sabrData) {
+  if (!sabrData.url) { return createFileStream() }
+
   return new SabrStream({
     videoId,
     // Without this wrapper the browser refuses the call

@@ -10,7 +10,7 @@
  *
  * OFFLINE_SPEED=<file with a number> sends the video as YouTube does, at so many kbit/s, see sabr.mjs.
  * OFFLINE_FORBIDDEN=<file with a number> refuses so many pieces of the next videos with 403. The word
- * "session" in it refuses all that were asked for without the account.
+ * "session" in it refuses all that were asked for without the account, "account" all the others.
  * OFFLINE_SLOW=<part of an address> answers there only after 15 s. OFFLINE_REFUSED=1 refuses every video
  * that is asked for without the account.
  * OFFLINE_UPDATE=<package file, named as on the download page> offers it as version 99.0.0.

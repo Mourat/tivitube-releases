@@ -11,6 +11,7 @@ function isForbidden({ host, pathname, searchParams }) {
   if (!file || !(host === 'offline.googlevideo.com' || (host === 'media.test' && !pathname.startsWith('/sound')))) { return false }
   const text = readFileSync(file, 'utf8').trim()
   if (text === 'session') { return !searchParams.has('locked') }
+  if (text === 'account') { return searchParams.has('locked') }
   const left = Number(text)
   if (left > 0) { writeFileSync(file, String(left - 1)) }
   return left > 0

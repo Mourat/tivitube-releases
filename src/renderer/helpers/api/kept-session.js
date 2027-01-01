@@ -6,7 +6,7 @@ let until = 0
 /**
  * What a page of YouTube has told once, as in a browser with an open tab. The next videos then need a single request
  * instead of a page, a new proof of the browser and a request
- * @param {{ ytConfig: object, playerId: string | undefined }} session
+ * @param {{ ytConfig: object, playerId: string | undefined, attestation?: object }} session `attestation`: the proof of the browser is not made yet
  */
 export function keepSession(session, now = Date.now()) {
   kept = session
@@ -29,17 +29,15 @@ export const isRefused = ({ status, reason }) => status === 'LOGIN_REQUIRED' && 
 /**
  * A refusal mostly belongs to the session, for example after many videos in a short time: with a new page YouTube gives the video.
  * Asks once more, never oftener, because the address itself may be blocked
- * @template {{ isFromAccount?: boolean, info: { playability_status: { status: string, reason?: string } } }} Video
- * @param {(session: object | null, withAccount: boolean) => Promise<Video>} request without a session it loads a page and keeps
- *   the new session. `withAccount`: a refusal may be asked again with the account
+ * @template {{ info: { playability_status: { status: string, reason?: string } } }} Video
+ * @param {(session: object | null) => Promise<Video>} request without a session it loads a page and keeps the new session
  * @returns {Promise<Video>}
  */
 export async function askWithSession(request) {
   const session = getKeptSession()
   if (session) {
     try {
-      // A new session did not help the last time either, so it is not tried for each video
-      const video = await request(session, !!session.needsAccount)
+      const video = await request(session)
       if (!isRefused(video.info.playability_status)) { return video }
     } catch (error) {
       console.warn('The kept session does not work any more', error)
@@ -49,8 +47,7 @@ export async function askWithSession(request) {
   }
 
   const next = getKeptSession()
-  const video = await request(next, true)
-  if (video.isFromAccount && kept) { kept.needsAccount = true }
+  const video = await request(next)
   if (isRefused(video.info.playability_status) && (!next || kept === next)) { forgetSession() }
   return video
 }

@@ -1,31 +1,13 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 
-import { isAccountFirst, loadWithAccount, notePieceRefused, unlockAddresses } from '../src/renderer/helpers/api/account-video.js'
-import { askWithSession, getKeptSession, keepSession } from '../src/renderer/helpers/api/kept-session.js'
+import { isAccountAllowed, loadWithAccount, notePieceRefused, unlockAddresses } from '../src/renderer/helpers/api/account-video.js'
 
 const ask = async (answer) => {
   const requests = []
   globalThis.window = { ftElectron: { accountRequest: async (...request) => { requests.push(request); return answer() } } }
   return [await loadWithAccount('testvid0001', 20000), requests]
 }
-
-test('the account is asked after a new session, and then at once for an hour', async () => {
-  const refused = { info: { playability_status: { status: 'LOGIN_REQUIRED', reason: 'Sign in to confirm you’re not a bot' } } }
-  const given = { isFromAccount: true, info: { playability_status: { status: 'OK' } } }
-  const calls = []
-  const request = async (session, withAccount) => {
-    calls.push([session ? 'kept' : 'new', !!withAccount])
-    if (!session) { keepSession({ ytConfig: {} }) }
-    return withAccount ? given : refused
-  }
-  keepSession({ ytConfig: {} })
-  assert.equal(await askWithSession(request), given)
-  assert.deepEqual(calls.splice(0), [['kept', false], ['new', true]])
-  assert.ok(getKeptSession())
-  assert.equal(await askWithSession(request), given)
-  assert.deepEqual(calls, [['kept', true]])
-})
 
 test('the files with an address are taken, with one request', async () => {
   const [answer, requests] = await ask(() => ({
@@ -50,15 +32,30 @@ test('each address is unlocked once', async () => {
   assert.equal(format.signature_cipher, undefined)
 })
 
-test('refused pieces: a new session, then the account for an hour, and not again after it was refused too', () => {
-  const session = { fromAccount: false, canAsk: true }
-  assert.equal(notePieceRefused({ ...session, tried: 0 }, 0), true)
-  assert.equal(isAccountFirst(1), false)
-  assert.equal(notePieceRefused({ ...session, tried: 1, canAsk: false }, 0), false)
-  assert.equal(isAccountFirst(1), false)
-  assert.equal(notePieceRefused({ ...session, tried: 1 }, 0), true)
-  assert.equal(isAccountFirst(1), true)
-  assert.equal(isAccountFirst(3600_001), false)
-  assert.equal(notePieceRefused({ fromAccount: true, canAsk: true, tried: 2 }, 0), false)
-  assert.equal(isAccountFirst(1), false)
+test('refused pieces: a new session, then an hour without the account, and then no more', () => {
+  assert.equal(notePieceRefused({ fromAccount: true, tried: 0 }, 0), true)
+  assert.equal(isAccountAllowed(1), true)
+  assert.equal(notePieceRefused({ fromAccount: false, tried: 1 }, 0), false)
+  assert.equal(isAccountAllowed(1), true)
+  assert.equal(notePieceRefused({ fromAccount: true, tried: 1 }, 0), true)
+  assert.equal(isAccountAllowed(1), false)
+  assert.equal(isAccountAllowed(3600_000), true)
+  assert.equal(notePieceRefused({ fromAccount: false, tried: 2 }, 0), false)
+})
+
+test('a live stream needs its list', async () => {
+  const live = (streamingData) => () => ({ playabilityStatus: { status: 'OK' }, videoDetails: { isLive: true }, streamingData })
+  assert.equal((await ask(live({ adaptiveFormats: [{ url: 'x' }] })))[0], null)
+  assert.ok((await ask(live({ hlsManifestUrl: 'x' })))[0])
+})
+
+test('when the account does not get a video without ads, it is asked for in the usual way from then on', async () => {
+  const sent = []
+  globalThis.window = { ftElectron: { accountRequest: async (_path, { params }) => {
+    sent.push(params)
+    return params ? { playabilityStatus: { status: 'UNPLAYABLE' } } : { playabilityStatus: { status: 'OK' }, streamingData: { adaptiveFormats: [{ url: 'x' }] } }
+  } } }
+  assert.ok(await loadWithAccount('testvid0001', 20000, 'no ads'))
+  assert.ok(await loadWithAccount('testvid0002', 20000, 'no ads'))
+  assert.deepEqual(sent, ['no ads', undefined, undefined])
 })

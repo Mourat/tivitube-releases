@@ -195,8 +195,8 @@ App:
     Audio track: Звуковая дорожка
     Speed: Скорость
     Normal speed: Обычная
-    Play with account: Запрашивать видео через аккаунт при отказе YouTube
-    Play with account hint: 'Когда YouTube принимает вас за робота. Он может ограничить аккаунт, который так используют'
+    Play with account: Смотреть через аккаунт YouTube
+    Play with account hint: 'Иначе YouTube может принять вас за робота и не дать видео'
     Skip sponsors: Пропускать рекламу внутри видео
     Skip sponsors hint: 'SponsorBlock: места отмечают другие зрители'
     Music videos: Клипы

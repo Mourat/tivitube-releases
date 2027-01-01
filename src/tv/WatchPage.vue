@@ -328,7 +328,7 @@ export default {
   beforeRouteLeave: Watch.beforeRouteLeave,
   setup(props, context) {
     const { proxy } = getCurrentInstance()
-    const voice = useVoiceOver(() => proxy.$refs.player?.getVideo(), () => proxy.videoTitle, () => proxy.isLive ? null : proxy.sabrData)
+    const voice = useVoiceOver(() => proxy.$refs.player?.getVideo(), () => proxy.videoTitle, () => proxy.isLive ? null : proxy.sabrData ?? proxy.files)
     return { ...Watch.setup(props, context), voice, getShortPicture, replaceGreyPicture }
   },
   data: () => ({
