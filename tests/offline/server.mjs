@@ -1,8 +1,18 @@
+import { readFileSync, writeFileSync } from 'node:fs'
 import { createServer } from 'node:https'
 import { setTimeout } from 'node:timers/promises'
 
 import { answer } from './answers.mjs'
 import { lounge } from './lounge.mjs'
+
+/** @param {URL} url @returns {boolean} whether this piece is one of those that OFFLINE_FORBIDDEN still refuses */
+function isForbidden({ host, pathname }) {
+  const file = process.env.OFFLINE_FORBIDDEN
+  if (!file || !(host === 'offline.googlevideo.com' || (host === 'media.test' && !pathname.startsWith('/sound')))) { return false }
+  const left = Number(readFileSync(file, 'utf8'))
+  if (left > 0) { writeFileSync(file, String(left - 1)) }
+  return left > 0
+}
 
 /**
  * Stands in for every address the app asks
@@ -12,6 +22,11 @@ export function offlineServer(certificate) {
   return createServer(certificate, async (request, response) => {
     const url = new URL(request.url, `https://${request.headers.host}`)
     const chunks = await Array.fromAsync(request)
+    if (request.method !== 'OPTIONS' && isForbidden(url)) {
+      console.log(403, url.host + url.pathname)
+      response.writeHead(403, { 'Access-Control-Allow-Origin': request.headers.origin ?? '*' })
+      return response.end()
+    }
     if (url.host === 'offline.googlevideo.com' && request.method === 'POST') {
       response.writeHead(200, { 'Access-Control-Allow-Origin': request.headers.origin ?? '*', 'Content-Type': 'application/vnd.yt-ump' })
       return (await import('./sabr.mjs')).stream(url, Buffer.concat(chunks), response)

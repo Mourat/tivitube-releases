@@ -883,7 +883,7 @@ export default defineComponent({
             return
           case 403:
             // The addresses of a video belong to one IP address, and another VPN server has another
-            if (this.activeFormat === 'dash' && this.sabrData && this.reopenAfterFailure(error)) { return }
+            if (this.activeFormat === 'dash' && this.reopenAfterFailure(error)) { return }
             this.saveWatchProgress()
 
             if (new Date() > this.streamingDataExpiryDate) {
@@ -933,6 +933,7 @@ export default defineComponent({
         video: this.videoId,
         time: Math.round(this.getTimestamp()),
         code: error?.code,
+        sabr: !!this.sabrData,
         reason: String(error?.data?.[1]?.message ?? error?.data?.[1]),
         then: again ? 'reopened' : 'gave up'
       })
@@ -969,7 +970,7 @@ export default defineComponent({
         switch (this.activeFormat) {
           case 'dash':
             // One bad session with YouTube, and the video would stay at 360p
-            if (this.sabrData && this.reopenAfterFailure(error)) { break }
+            if (this.reopenAfterFailure(error)) { break }
             console.error('Unable to play DASH formats. Reverting to legacy formats...')
             showToast(this.t('App.Full quality failed', { code: error?.code }), 7000)
             this.enableLegacyFormat()

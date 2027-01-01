@@ -658,9 +658,10 @@ async function doRequest(
       operationInputs.requestType,
     )
   } else {
-    const severity = response.status === 401 || response.status === 403
-      ? ShakaError.Severity.CRITICAL
-      : ShakaError.Severity.RECOVERABLE
+    const isForbidden = response.status === 401 || response.status === 403
+    // The video is opened again then, and the same session would be refused again
+    if (isForbidden) { forgetSession() }
+    const severity = isForbidden ? ShakaError.Severity.CRITICAL : ShakaError.Severity.RECOVERABLE
 
     throw new ShakaError(
       severity,
