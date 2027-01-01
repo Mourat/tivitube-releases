@@ -11,11 +11,12 @@
       alt=""
     >
     <div class="about">
-      <img
+      <MusicCover
         v-if="picture"
-        :src="resizePicture(picture, 720)"
-        alt=""
-      >
+        class="cover"
+        :pictures="isMixed ? songs.map(song => song.picture) : [picture]"
+        :size="720"
+      />
       <h1 dir="auto">
         {{ title }}
       </h1>
@@ -60,7 +61,7 @@
           <template v-else>{{ index + 1 }}</template>
         </span>
         <img
-          v-if="item.picture !== picture"
+          v-if="isMixed || item.picture !== picture"
           :src="resizePicture(item.picture, 120)"
           loading="lazy"
           alt=""
@@ -68,7 +69,7 @@
         <span class="words">
           <span dir="auto">{{ item.title }}</span>
           <span
-            v-if="item.picture !== picture"
+            v-if="isMixed || item.picture !== picture"
             class="line"
             dir="auto"
           >{{ item.artist }}</span>
@@ -85,6 +86,8 @@ import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 import { computed, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
+
+import MusicCover from './MusicCover.vue'
 
 import { pageAddress } from '../android/music/addresses'
 import { resizePicture } from '../android/music/parse'
@@ -108,6 +111,8 @@ const props = defineProps({
     type: String,
     default: ''
   },
+  /** A playlist of the user: its cover is made of those of the songs */
+  isMixed: Boolean,
   /** @type {import('vue').PropType<import('../android/music/parse').Song[]>} */
   songs: {
     type: Array,
@@ -169,11 +174,11 @@ onMounted(() => { focusIn(document.querySelector('.musicList .tracks')) })
   position: absolute;
 }
 
-.about > img {
+.cover {
+  background: rgb(255 255 255 / 10%);
   block-size: 50rem;
   border-radius: 1.8rem;
   inline-size: 50rem;
-  object-fit: cover;
 }
 
 h1 {

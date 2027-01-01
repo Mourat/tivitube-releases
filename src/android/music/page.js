@@ -120,7 +120,8 @@ export function useMusicPage(props) {
     to: `/music/playlist/${playlist.id}`,
     title: playlist.title,
     subtitle: playlist.songs.length > 0 ? t('App.Song count', { count: playlist.songs.length }) : '',
-    picture: songsOfPlaylist(playlist)[0]?.picture ?? ''
+    picture: '',
+    pictures: songsOfPlaylist(playlist).map(({ picture }) => picture)
   })))
   watch([isHome, isSignedIn], ([home, signedIn]) => {
     if (home && signedIn) { loadPlaylistsOnce() }

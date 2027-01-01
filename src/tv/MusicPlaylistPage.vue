@@ -3,6 +3,7 @@
     :title="playlist?.title ?? ''"
     :subtitle="songs.length > 0 ? t('App.Song count', { count: songs.length }) : ''"
     :picture="songs[0]?.picture"
+    is-mixed
     :songs="songs"
     @play="start({ index: songs.indexOf($event) })"
     @play-all="start({ isShuffled: $event })"

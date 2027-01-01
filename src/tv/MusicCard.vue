@@ -12,12 +12,12 @@
       class="picture"
       :class="{ isRound: item.isArtist }"
     >
-      <img
-        v-if="item.picture"
-        :src="resizePicture(item.picture, 400)"
-        loading="lazy"
-        alt=""
-      >
+      <MusicCover
+        v-if="item.pictures || item.picture"
+        class="cover"
+        :pictures="item.pictures ?? [item.picture]"
+        :size="400"
+      />
       <span
         v-else
         class="state"
@@ -51,8 +51,9 @@ import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 import { computed } from 'vue'
 import { useRouter } from 'vue-router'
 
+import MusicCover from './MusicCover.vue'
+
 import { pageAddress } from '../android/music/addresses'
-import { resizePicture } from '../android/music/parse'
 import { isGoing, song } from '../android/music/player'
 import { openCardMenu } from './card-menu'
 
@@ -117,12 +118,10 @@ function openMenu(event) {
   outline: 0.8rem solid #f1f1f1;
 }
 
-.picture img {
-  block-size: 100%;
+.cover {
   border-radius: inherit;
-  inline-size: 100%;
+  font-size: 7.2rem;
   inset: 0;
-  object-fit: cover;
   position: absolute;
 }
 

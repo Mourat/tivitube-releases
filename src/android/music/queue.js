@@ -52,3 +52,12 @@ export function withoutKnown(known, songs) {
   const ids = new Set(known.flatMap(({ videoId, soundId }) => [videoId, soundId]))
   return songs.filter(({ videoId }) => !ids.has(videoId) && ids.add(videoId))
 }
+
+/** As many squares as fill a square, none smaller than a third of it: a cover is never cut or stretched (owner's wish) */
+const COVER_SIZES = [9, 6, 4, 1]
+
+/** A playlist shows its first songs, always the same ones, so that it can be recognised @param {string[]} pictures */
+export function coverOf(pictures) {
+  const known = pictures.filter(Boolean)
+  return known.slice(0, COVER_SIZES.find(size => known.length >= size))
+}

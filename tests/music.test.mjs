@@ -4,7 +4,7 @@ import { test } from 'node:test'
 import { mainColor } from '../src/android/music/cover-color.js'
 import { isMusicTitle, withMark, withoutMark } from '../src/android/music/mark.js'
 import { parseMusicPage, parseQueue, resizePicture } from '../src/android/music/parse.js'
-import { asSound, asVideo, nextIndex, shuffleAfter, unshuffle, withoutKnown } from '../src/android/music/queue.js'
+import { asSound, asVideo, coverOf, nextIndex, shuffleAfter, unshuffle, withoutKnown } from '../src/android/music/queue.js'
 import { findSong, listsWithSong, ownSongs, withClips } from '../src/android/music/search-order.js'
 import { musicPage, musicQueue, musicSearch } from './offline/music.mjs'
 
@@ -144,4 +144,11 @@ test('the mark is put before the name and taken away', () => {
   assert.equal(isMusicTitle('Music ♪'), false)
   assert.equal(withoutMark('♪Дорога'), 'Дорога')
   assert.equal(withoutMark('Видео'), 'Видео')
+})
+
+test('the cover of a playlist has as many songs as squares can fill', () => {
+  const songs = [...'abcdefghijkl']
+  const shown = [1, 2, 3, 4, 5, 6, 7, 8, 9, 12].map(count => coverOf(songs.slice(0, count)).length)
+  assert.deepEqual(shown, [1, 1, 1, 4, 4, 6, 6, 6, 9, 9])
+  assert.deepEqual(coverOf(['', undefined]), [])
 })

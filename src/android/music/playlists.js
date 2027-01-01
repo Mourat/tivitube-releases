@@ -33,9 +33,18 @@ export async function loadPlaylistsOnce() {
   isListKnown = true
   try {
     await loadPlaylists()
+    await loadNewPlaylists()
   } catch (error) {
     isListKnown = false
     console.error('The playlists of music did not come', error)
+  }
+}
+
+/** Those that were made on another device: without their songs they have no cover. One after another */
+async function loadNewPlaylists() {
+  for (const { id, songs } of Object.values(kept.playlists)) {
+    if (songs.length > 0) { continue }
+    try { await loadPlaylist(id) } catch (error) { console.warn('The new playlist did not come', id, error) }
   }
 }
 
