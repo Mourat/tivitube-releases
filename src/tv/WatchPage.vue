@@ -299,6 +299,7 @@ import ShortsControls from './ShortsControls.vue'
 import SubscribeButton from './SubscribeButton.vue'
 
 import { blockChannel, canBlockChannel, getLikeStatus, markNotInterested, setLikeStatus } from '../renderer/helpers/api/account'
+import { forgetLikeStatuses, getKnownLikeStatus } from '../renderer/helpers/api/like-status'
 import { connectToShort, getShortPicture, replaceGreyPicture } from '../renderer/helpers/api/shorts'
 import { findShort } from '../renderer/helpers/api/shorts-feed'
 import { getKnownVideo } from '../renderer/helpers/known-videos'
@@ -467,7 +468,7 @@ export default {
       this.voiceFrom = ''
       this.voiceInto = ''
       this.voice.stop()
-      this.likeStatus = null
+      this.likeStatus = getKnownLikeStatus(this.videoId) ?? null
       this.sponsorSegments = []
       this.nextLine = 0
       this.panel = null
@@ -482,6 +483,7 @@ export default {
     hasNoVideo(hasNoVideo) { if (hasNoVideo) { this.hide() } }
   },
   mounted() {
+    this.likeStatus = getKnownLikeStatus(this.videoId) ?? null
     window.addEventListener('keydown', this.handleKey, { capture: true })
     window.addEventListener('keyup', this.dropKey, { capture: true })
     this.clock = setInterval(this.readTime, 250)
@@ -667,7 +669,10 @@ export default {
     // #region The account
 
     async readLikeStatus() {
-      if (!this.$store.getters.getSignedIn) { return }
+      if (!this.$store.getters.getSignedIn) {
+        forgetLikeStatuses()
+        return
+      }
       const { videoId } = this
       try {
         const status = await getLikeStatus(videoId)
@@ -683,13 +688,14 @@ export default {
         showToast(this.t('App.Sign in for page'))
         return
       }
+      const { videoId } = this
       const from = this.likeStatus ?? 'INDIFFERENT'
       this.likeStatus = from === status ? 'INDIFFERENT' : status
       try {
-        await setLikeStatus(this.videoId, this.likeStatus)
+        await setLikeStatus(videoId, this.likeStatus)
       } catch (error) {
         console.error(error)
-        this.likeStatus = from
+        if (videoId === this.videoId) { this.likeStatus = from }
         showToast(this.t('App.Account error'))
       }
     },

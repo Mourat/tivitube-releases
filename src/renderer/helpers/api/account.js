@@ -1,6 +1,7 @@
 import i18n from '../../i18n/index'
 import { calculatePublishedDate } from '../utils'
 import { isMusicTitle } from '../../../android/music/mark'
+import { changeLikeStatus, readLikeStatus } from './like-status'
 import { findAll, parseAddToPlaylist, parseFeedbackTokens, parseChannelHeader, parseLikeStatus, parseNotInterested, parsePlaylistInfo, parseTvPage, parseTvRows } from './tv-parser'
 
 /** The pages of YouTube's TV app. Those above the line need an account. */
@@ -65,7 +66,7 @@ export async function getTvRecommendations(videoId) {
 
 /** @param {string} videoId */
 export async function getLikeStatus(videoId) {
-  return parseLikeStatus(await window.ftElectron.accountRequest('next', { videoId })) ?? 'INDIFFERENT'
+  return readLikeStatus(videoId, async () => parseLikeStatus(await window.ftElectron.accountRequest('next', { videoId })))
 }
 
 /** The videos of the pages so far, by id: with these YouTube takes "Not interested" and "Don't recommend channel" for the account */
@@ -96,7 +97,7 @@ function convert(data) {
 export async function setLikeStatus(videoId, to) {
   // YouTube takes back a dislike with the same request as a like
   const action = { LIKE: 'like', DISLIKE: 'dislike', INDIFFERENT: 'removelike' }[to]
-  await window.ftElectron.accountRequest(`like/${action}`, { target: { videoId } })
+  await changeLikeStatus(videoId, to, () => window.ftElectron.accountRequest(`like/${action}`, { target: { videoId } }))
 }
 
 /** @param {string | null} continuation */
