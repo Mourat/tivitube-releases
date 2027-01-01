@@ -62,6 +62,8 @@ export function answer(url, body, range) {
   // The sign-in to Yandex: a code with a 0 is wrong
   if (hostname === 'oauth.yandex.ru') { return /code=\w*0/.test(body) ? { status: 400, ...json({ error: 'bad_verification_code' }) } : json({ access_token: 'offline', expires_in: 3600 }) }
   if (hostname === 'login.yandex.ru') { return json({ login: 'offline-tester' }) }
+  // An address for the account works only unlocked, and without the token of the session that has no account
+  if (hostname === 'media.test' && searchParams.has('locked') && (searchParams.get('sig') !== 'enilffo' || searchParams.has('pot'))) { return { status: 403 } }
   if (hostname === 'media.test') { return media(files[pathname.slice(1)], range) }
 
   if (hostname === 'www.youtube.com') {
@@ -119,14 +121,14 @@ export function answer(url, body, range) {
     }
     if (pathname === '/' || pathname === '/watch') { return { headers: { 'Content-Type': 'text/html' }, body: watchPage(searchParams.get('v')) } }
     if (pathname === '/vm.js') { return { body: KEY_MAKER } }
-    if (pathname.endsWith('/base.js')) { return { body: '(function(g){var a=1;g.a=a})({});' } }
+    if (pathname.endsWith('/base.js')) { return { body: PLAYER } }
     if (pathname.endsWith('/GenerateIT')) { return json(['b2ZmbGluZQ']) }
-    if (pathname.endsWith('/player')) { return json(playerAnswer(JSON.parse(body).videoId)) }
+    if (pathname.endsWith('/player')) { return json(playerAnswer(JSON.parse(body))) }
     // The next videos of a session, in one request
     if (pathname.endsWith('/get_watch')) {
-      const { playerRequest: { videoId } } = JSON.parse(body)
+      const { playerRequest: { videoId }, context } = JSON.parse(body)
       return json([
-        { responseType: 'STREAMING_WATCH_RESPONSE_TYPE_PLAYER_RESPONSE', playerResponse: playerAnswer(videoId) },
+        { responseType: 'STREAMING_WATCH_RESPONSE_TYPE_PLAYER_RESPONSE', playerResponse: playerAnswer({ videoId, context }) },
         { responseType: 'STREAMING_WATCH_RESPONSE_TYPE_WATCH_NEXT_RESPONSE', watchNextResponse: nextAnswer(videoId) }
       ])
     }
@@ -340,6 +342,12 @@ const channelLink = number => ({ browseEndpoint: { browseId: channelId(number), 
 const photo = id => ({ thumbnails: [48, 88].map(width => ({ url: `https://yt3.ggpht.com/${id}`, width, height: width })) })
 const isUpright = id => id.startsWith(shortId('').slice(0, 7))
 
+/** As little of YouTube's player as `youtubei.js` needs to unlock an address: the signature is turned round */
+const PLAYER = `(function(g){
+g.L=class{constructor(a){this.u=new URL(a)}set(k,v){this.u.searchParams.set(k,v)}get(k){return this.u.searchParams.get(k)}};
+var open=function(a,b="",c=""){a=new g.L(a,!0);a.set("alr","yes");c&&a.set(b,c.split("").reverse().join(""));return a};
+var start=function(){return {signatureTimestamp:20000}};g.o=open;g.s=start})(_yt_player);`
+
 /** The real page starts a program that proves a browser, this one gives any key at once */
 const KEY_MAKER = `window.keyMaker = { a: (program, ready) => {
   ready((done, [, , makers]) => { makers.push(() => id => id); done('offline') })
@@ -351,7 +359,7 @@ function watchPage(id) {
     INNERTUBE_API_KEY: 'offline',
     INNERTUBE_API_VERSION: 'v1',
     INNERTUBE_CONTEXT: { client: { hl: 'en', gl: 'US', clientName: 'WEB', clientVersion: '2.20261215.01.00', visitorData: VISITOR_DATA, osName: 'Windows', osVersion: '10.0' } },
-    PLAYER_JS_URL: '/s/player/0ff11ne0/player_es6.vflset/en_US/base.js'
+    PLAYER_JS_URL: '/s/player/0ff11ne1/player_es6.vflset/en_US/base.js'
   }
   const challenge = { R: { bgChallenge: {
     interpreterUrl: { privateDoNotAccessOrElseTrustedResourceUrlWrappedValue: 'https://www.youtube.com/vm.js' }, program: 'offline', globalName: 'keyMaker'
@@ -367,11 +375,13 @@ export const QUALITIES = [
   [136, 720, 1280, 60_000, 2_200_000], [137, 1080, 1920, 90_000, 4_400_000], [264, 1440, 2560, 120_000, 10_000_000]
 ]
 
-function playerAnswer(id) {
-  if (process.env.OFFLINE_REFUSED) { return { playabilityStatus: { status: 'LOGIN_REQUIRED', reason: 'Sign in to confirm you’re not a bot' } } }
+function playerAnswer({ videoId: id, context }) {
+  // The account, which asks as the TV app, gets what the others are refused. Its formats have locked addresses
+  const isAccount = context.client.clientName === 'TVHTML5'
+  if (process.env.OFFLINE_REFUSED && !isAccount) { return { playabilityStatus: { status: 'LOGIN_REQUIRED', reason: 'Sign in to confirm you’re not a bot' } } }
 
   const number = Number(id.slice(7))
-  if (id === process.env.OFFLINE_REFUSED_ID) { return { playabilityStatus: { status: 'LOGIN_REQUIRED', reason: 'Sign in to confirm you’re not a bot' } } }
+  if (id === process.env.OFFLINE_REFUSED_ID && !isAccount) { return { playabilityStatus: { status: 'LOGIN_REQUIRED', reason: 'Sign in to confirm you’re not a bot' } } }
   // The music video of song 12
   if (number === 512) { return { playabilityStatus: { status: 'UNPLAYABLE', reason: 'Not available in your country' } } }
   const paragraphs = Array.from({ length: 12 }, (_, index) => `Line ${index + 1} of the description.`)
@@ -380,7 +390,7 @@ function playerAnswer(id) {
   const format = (itag, name, rest) => {
     const { url, init, index } = source(name)
     return {
-      itag, url: `${url}&itag=${itag}`, initRange: range(init), indexRange: range(index), lastModified: '1700000000000000',
+      itag, ...isAccount ? { signatureCipher: `s=offline&sp=sig&url=${encodeURIComponent(`${url}&itag=${itag}&locked=1`)}` } : { url: `${url}&itag=${itag}` }, initRange: range(init), indexRange: range(index), lastModified: '1700000000000000',
       contentLength: String(files[name].length), approxDurationMs: '60000', projectionType: 'RECTANGULAR', ...rest
     }
   }

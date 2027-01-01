@@ -87,7 +87,14 @@ const options = computed(() => {
           : { label: t('App.Sign in'), icon: 'yt-person-circle', hasMore: true, choose: () => router.push('/sign-in') },
         yandex.value.signedIn
           ? { label: t('App.TV.Yandex sign out'), note: yandex.value.login, icon: 'yt-translate', choose: signOutOfYandex }
-          : { label: t('App.Yandex sign in'), note: t('App.Yandex account hint'), icon: 'yt-translate', hasMore: true, choose: () => router.push('/yandex') }
+          : { label: t('App.Yandex sign in'), note: t('App.Yandex account hint'), icon: 'yt-translate', hasMore: true, choose: () => router.push('/yandex') },
+        {
+          label: t('App.TV.Play with account'),
+          note: t('App.TV.Play with account hint'),
+          icon: 'yt-person-circle',
+          isChosen: store.getters.getPlayWithAccount,
+          choose: () => store.dispatch('updatePlayWithAccount', !store.getters.getPlayWithAccount)
+        }
       ]
     }
     case 'playback':

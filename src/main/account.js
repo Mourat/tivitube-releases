@@ -21,12 +21,12 @@ const CLIENT = {
   webpSupport: false,
   animatedWebpSupport: true
 }
-/** For the history: this older client takes the `signatureTimestamp` of the web player, the new one has a player of its own */
-const HISTORY_CLIENT = { clientName: 'TVHTML5', clientVersion: '5.20260901', hl: 'en' }
-const HISTORY_HEADERS = {
+/** For the history and for videos: this older client takes the `signatureTimestamp` of the web player, the new one has a player of its own */
+const OLDER_CLIENT = { clientName: 'TVHTML5', clientVersion: '5.20260901', hl: 'en' }
+const OLDER_HEADERS = {
   'User-Agent': 'Mozilla/5.0 (DirectFB; Linux x86_64) Cobalt/4.13031-qa (unlike Gecko) Starboard/1',
   'X-Youtube-Client-Name': '7',
-  'X-Youtube-Client-Version': HISTORY_CLIENT.clientVersion
+  'X-Youtube-Client-Version': OLDER_CLIENT.clientVersion
 }
 const ALLOWED_ENDPOINTS = [
   'browse',
@@ -35,11 +35,16 @@ const ALLOWED_ENDPOINTS = [
   'playlist/get_add_to_playlist', 'playlist/create', 'browse/edit_playlist',
   'comment/create_comment', 'comment/create_comment_reply', 'comment/perform_comment_action',
   'reel/reel_watch_sequence', 'reel/reel_item_watch', 'feedback',
-  'next'
+  'next', 'player'
 ]
 /** For new playlists: YouTube refuses them from the TV app, and the site takes no token of a TV sign-in */
 const EMBEDDED_CLIENT = { clientName: 'TVHTML5_SIMPLY_EMBEDDED_PLAYER', clientVersion: '2.0', hl: 'en' }
 const EMBEDDED_HEADERS = { 'X-Youtube-Client-Name': '85', 'X-Youtube-Client-Version': EMBEDDED_CLIENT.clientVersion }
+/** Endpoints that do not work as the newest TV app */
+const OTHER_CLIENTS = {
+  'playlist/create': [EMBEDDED_CLIENT, EMBEDDED_HEADERS],
+  player: [OLDER_CLIENT, OLDER_HEADERS]
+}
 /** Endpoints that also answer without an account */
 const PUBLIC_ENDPOINTS = ['browse', 'next']
 
@@ -303,11 +308,11 @@ export async function accountRequest(endpoint, body) {
   const headers = await authorization()
   if (!headers.Authorization && !PUBLIC_ENDPOINTS.includes(endpoint)) { throw new Error('Not signed in') }
 
-  const isEmbedded = endpoint === 'playlist/create'
+  const [client, clientHeaders] = OTHER_CLIENTS[endpoint] ?? [CLIENT]
   const { ok, status, data } = await post(`${YOUTUBE}/youtubei/v1/${endpoint}?prettyPrint=false`, {
     ...body,
-    context: { client: { ...isEmbedded ? EMBEDDED_CLIENT : CLIENT, gl: app.getLocaleCountryCode() || 'US' } }
-  }, { ...headers, ...isEmbedded && EMBEDDED_HEADERS })
+    context: { client: { ...client, gl: app.getLocaleCountryCode() || 'US' } }
+  }, { ...headers, ...clientHeaders })
   if (!ok) { throw new Error(`${endpoint} answered ${status}: ${data.error?.message ?? ''}`) }
 
   const newCountry = readCountry(data.responseContext?.visitorData)
@@ -358,8 +363,8 @@ async function startWatching(videoId, from, length, signatureTimestamp, headers)
     contentCheckOk: true,
     racyCheckOk: true,
     playbackContext: { contentPlaybackContext: { html5Preference: 'HTML5_PREF_WANTS', signatureTimestamp } },
-    context: { client: HISTORY_CLIENT }
-  }, { ...headers, ...HISTORY_HEADERS })
+    context: { client: OLDER_CLIENT }
+  }, { ...headers, ...OLDER_HEADERS })
 
   const playback = data.playbackTracking?.videostatsPlaybackUrl?.baseUrl
   const watchtime = data.playbackTracking?.videostatsWatchtimeUrl?.baseUrl

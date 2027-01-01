@@ -8,6 +8,7 @@ const state = {
   clipAutoplay: false,
   defaultQuality: '1080',
   playNextVideo: false,
+  playWithAccount: true,
   useSponsorBlock: true,
   // Of the translation. Empty: the language of the app
   voiceOverLanguage: '',

@@ -29,15 +29,17 @@ export const isRefused = ({ status, reason }) => status === 'LOGIN_REQUIRED' && 
 /**
  * A refusal mostly belongs to the session, for example after many videos in a short time: with a new page YouTube gives the video.
  * Asks once more, never oftener, because the address itself may be blocked
- * @template {{ info: { playability_status: { status: string, reason?: string } } }} Video
- * @param {(session: object | null) => Promise<Video>} request without a session it loads a page and keeps the new session
+ * @template {{ isFromAccount?: boolean, info: { playability_status: { status: string, reason?: string } } }} Video
+ * @param {(session: object | null, withAccount: boolean) => Promise<Video>} request without a session it loads a page and keeps
+ *   the new session. `withAccount`: a refusal may be asked again with the account
  * @returns {Promise<Video>}
  */
 export async function askWithSession(request) {
   const session = getKeptSession()
   if (session) {
     try {
-      const video = await request(session)
+      // A new session did not help the last time either, so it is not tried for each video
+      const video = await request(session, !!session.needsAccount)
       if (!isRefused(video.info.playability_status)) { return video }
     } catch (error) {
       console.warn('The kept session does not work any more', error)
@@ -47,7 +49,8 @@ export async function askWithSession(request) {
   }
 
   const next = getKeptSession()
-  const video = await request(next)
+  const video = await request(next, true)
+  if (video.isFromAccount && kept) { kept.needsAccount = true }
   if (isRefused(video.info.playability_status) && (!next || kept === next)) { forgetSession() }
   return video
 }

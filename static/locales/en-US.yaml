@@ -86,6 +86,7 @@ App:
   YouTube Music does not answer: YouTube Music does not answer
   Song does not play: The song does not play
   Music blocked: YouTube gives no music to your internet address now. Wait a few hours or change the address.
+  Sign in to watch: YouTube takes you for a robot and gives nothing without a sign-in. Sign in to your YouTube account, this usually helps.
   Music refused: YouTube refuses this song. Trying again in a few seconds.
   Voice-over account refused: 'Yandex: ordinary voice. The live voices need an account, and Yandex did not accept yours. Sign out and sign in again.'
   Voice-over no answer: Yandex did not answer{refusal}. The translation may be ready. Check your internet connection. If a VPN is on, try without it or choose another country.
@@ -195,6 +196,8 @@ App:
     Audio track: Audio track
     Speed: Speed
     Normal speed: Normal
+    Play with account: Use the account when YouTube refuses a video
+    Play with account hint: 'When YouTube takes the app for a robot. It can limit an account that is used this way'
     Skip sponsors: Skip sponsors in videos
     Skip sponsors hint: 'SponsorBlock: the places are marked by other viewers'
     Music videos: Music videos

@@ -2,6 +2,7 @@
 
 import { computed, shallowReactive, watch } from 'vue'
 
+import store from '../../renderer/store/index'
 import i18n from '../../renderer/i18n/index'
 import { showToast } from '../../renderer/helpers/utils'
 import { setMusic } from '../media'
@@ -159,7 +160,7 @@ function handleError(error) {
   closeSound()
   music.isLoading = music.isPlaying = false
   if (error.isBlocked) {
-    showToast(t('App.Music blocked'))
+    showToast(store.getters.getSignedIn ? t('App.Music blocked') : t('App.Sign in to watch'))
   } else if (error instanceof SongError && ++failures < FAILURES && music.index + 1 < music.songs.length) {
     open(music.index + 1)
   } else {
