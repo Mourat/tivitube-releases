@@ -126,9 +126,9 @@ export function answer(url, body, range) {
     if (pathname.endsWith('/player')) { return json(playerAnswer(JSON.parse(body))) }
     // The next videos of a session, in one request
     if (pathname.endsWith('/get_watch')) {
-      const { playerRequest: { videoId }, context } = JSON.parse(body)
+      const { playerRequest: { videoId, params }, context } = JSON.parse(body)
       return json([
-        { responseType: 'STREAMING_WATCH_RESPONSE_TYPE_PLAYER_RESPONSE', playerResponse: playerAnswer({ videoId, context }) },
+        { responseType: 'STREAMING_WATCH_RESPONSE_TYPE_PLAYER_RESPONSE', playerResponse: playerAnswer({ videoId, params, context }) },
         { responseType: 'STREAMING_WATCH_RESPONSE_TYPE_WATCH_NEXT_RESPONSE', watchNextResponse: nextAnswer(videoId) }
       ])
     }
@@ -375,13 +375,15 @@ export const QUALITIES = [
   [136, 720, 1280, 60_000, 2_200_000], [137, 1080, 1920, 90_000, 4_400_000], [264, 1440, 2560, 120_000, 10_000_000]
 ]
 
-function playerAnswer({ videoId: id, context }) {
+function playerAnswer({ videoId: id, params, context }) {
   // The account, which asks as the TV app, gets what the others are refused. Its formats have locked addresses
   const isAccount = context.client.clientName === 'TVHTML5'
   if (process.env.OFFLINE_REFUSED && !isAccount) { return { playabilityStatus: { status: 'LOGIN_REQUIRED', reason: 'Sign in to confirm you’re not a bot' } } }
 
   const number = Number(id.slice(7))
   if (id === process.env.OFFLINE_REFUSED_ID && !isAccount) { return { playabilityStatus: { status: 'LOGIN_REQUIRED', reason: 'Sign in to confirm you’re not a bot' } } }
+  // YouTube may refuse requests without ads one day
+  if (id === 'testvid0033' && params) { return { playabilityStatus: { status: 'UNPLAYABLE', reason: 'Not without ads' } } }
   // The music video of song 12
   if (number === 512) { return { playabilityStatus: { status: 'UNPLAYABLE', reason: 'Not available in your country' } } }
   const paragraphs = Array.from({ length: 12 }, (_, index) => `Line ${index + 1} of the description.`)
