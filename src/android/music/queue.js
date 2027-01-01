@@ -41,8 +41,14 @@ export function nextIndex(index, length, repeat, hasEnded = false) {
   return repeat === 'all' && length > 0 ? 0 : -1
 }
 
-/** @param {{ videoId: string }[]} known @param {{ videoId: string }[]} songs */
+/** The song as its music video. That is another recording, so its sound stays known @param {import('./parse').Song} song */
+export const asVideo = (song) => song.clipId && song.clipId !== song.videoId ? { ...song, videoId: song.clipId, soundId: song.videoId } : song
+
+/** Back from a video that YouTube does not give @param {import('./parse').Song} song */
+export const asSound = (song) => ({ ...song, videoId: song.soundId, soundId: undefined, clipId: '' })
+
+/** @param {{ videoId: string, soundId?: string }[]} known @param {{ videoId: string }[]} songs */
 export function withoutKnown(known, songs) {
-  const ids = new Set(known.map(({ videoId }) => videoId))
+  const ids = new Set(known.flatMap(({ videoId, soundId }) => [videoId, soundId]))
   return songs.filter(({ videoId }) => !ids.has(videoId) && ids.add(videoId))
 }

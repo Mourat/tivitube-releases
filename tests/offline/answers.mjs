@@ -371,6 +371,8 @@ function playerAnswer(id) {
   if (process.env.OFFLINE_REFUSED) { return { playabilityStatus: { status: 'LOGIN_REQUIRED', reason: 'Sign in to confirm you’re not a bot' } } }
 
   const number = Number(id.slice(7))
+  // The music video of song 12
+  if (number === 512) { return { playabilityStatus: { status: 'UNPLAYABLE', reason: 'Not available in your country' } } }
   const paragraphs = Array.from({ length: 12 }, (_, index) => `Line ${index + 1} of the description.`)
   const file = isUpright(id) ? 'upright.mp4' : 'wide.mp4'
   const range = places => { const [start, end] = places.split('-'); return { start, end } }

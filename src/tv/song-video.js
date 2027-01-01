@@ -20,7 +20,7 @@ const TICK = 250
 const wait = (time) => new Promise(resolve => setTimeout(resolve, time))
 const once = (target, name) => new Promise(resolve => target.addEventListener(name, resolve, { once: true }))
 
-/** @type {Map<string, string>} song and its video, empty: it has none */
+/** @type {Map<string, Promise<string>>} song and its video, empty: it has none */
 const found = new Map()
 
 /**
@@ -29,17 +29,23 @@ const found = new Map()
  * @returns {Promise<string>} empty: there is none
  */
 export async function findVideo(song) {
-  if (song.clipId) { return song.clipId }
-  if (!found.has(song.videoId)) {
-    const { songs } = await getSongMix(song.videoId)
-    let clipId = songs.find(({ videoId }) => videoId === song.videoId)?.clipId
-    if (!clipId) {
-      const { shelves } = await searchMusic(`${song.artist} ${song.title}`)
-      clipId = shelves.flatMap(({ items }) => items).find(item => item.clipId && isSameSong(item, song))?.clipId
-    }
-    found.set(song.videoId, clipId ?? '')
+  const { clipId, videoId } = song
+  if (clipId) { return clipId }
+  if (!found.has(videoId)) {
+    const search = searchVideo(song)
+    found.set(videoId, search)
+    search.catch(() => found.delete(videoId))
   }
-  return found.get(song.videoId)
+  return found.get(videoId)
+}
+
+/** @param {import('./parse').Song} song */
+async function searchVideo(song) {
+  const { songs } = await getSongMix(song.videoId)
+  const { clipId } = songs.find(({ videoId }) => videoId === song.videoId) ?? {}
+  if (clipId) { return clipId }
+  const { shelves } = await searchMusic(`${song.artist} ${song.title}`)
+  return shelves.flatMap(({ items }) => items).find(item => item.clipId && isSameSong(item, song))?.clipId ?? ''
 }
 
 /** @param {import('../android/tracks').Source} source */

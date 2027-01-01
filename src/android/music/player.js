@@ -6,8 +6,9 @@ import i18n from '../../renderer/i18n/index'
 import { showToast } from '../../renderer/helpers/utils'
 import { setMusic } from '../media'
 import { hasVideo, isMusicPage, pageRoute } from '../../tv/navigation'
+import { findVideo } from '../../tv/song-video'
 import { getMix, getMoreSongs, getSongMix } from './api'
-import { nextIndex, shuffleAfter, unshuffle, withoutKnown } from './queue'
+import { asSound, asVideo, nextIndex, shuffleAfter, unshuffle, withoutKnown } from './queue'
 import {
   closeSound, forgetSound, getDuration, getPosition, isSoundOpen, listenToSound, pauseSound, playSound, prepareSound, resumeSound, seekSound, SongError
 } from './sound'
@@ -34,6 +35,8 @@ export const music = shallowReactive({
   /** The page of the list, empty for a mix */
   from: '',
   isOpen: false,
+  /** The user wants the music videos instead of the covers: for every song, until the player is closed. See clip.js */
+  isVideo: false,
   isPlaying: false,
   isLoading: false,
   position: 0,
@@ -64,16 +67,48 @@ let retried = null
 let refusals = 0
 /** Belongs to one list: the answers for an earlier one are dropped */
 let list = 0
+/** The same for a song that is being opened */
+let opening = 0
 
 const { t } = i18n.global
 
+/** @param {Song} old @param {Song} item */
+function replace(old, item) {
+  if (old === item) { return }
+  const change = (one) => one === old ? item : one
+  original = original.map(change)
+  music.songs = music.songs.map(change)
+}
+
+/** An empty `clipId` says that the song has no video: each is asked for once @param {Song} item */
+async function learnVideo(item) {
+  if (item.clipId !== undefined) { return item }
+  const clipId = await findVideo(item).catch((error) => {
+    console.warn('Not known whether the song has a video', error)
+    return ''
+  })
+  const known = { ...item, clipId }
+  replace(item, known)
+  return known
+}
+
 /** @param {number} index @param {number} [position] @param {number} [wait] */
 async function open(index, position = 0, wait = 0) {
+  const current = ++opening
   music.index = index
   music.position = position
   music.duration = 0
   music.isLoading = true
   hasVideo.value = false
+  if (music.isVideo && song.value.clipId === undefined) {
+    closeSound()
+    await new Promise(resolve => setTimeout(resolve, wait))
+    if (current !== opening) { return }
+    wait = 0
+    await learnVideo(song.value)
+    if (current !== opening || !music.isLoading) { return }
+  }
+  if (music.isVideo) { replace(song.value, asVideo(song.value)) }
   const { videoId } = song.value
   try {
     if (!await playSound(videoId, position, wait)) { return }
@@ -105,6 +140,12 @@ function handleError(error) {
 
   if (error.isBlocked && refusals < REFUSED_WAITS.length) {
     open(music.index, music.position, REFUSED_WAITS[refusals++])
+    return
+  }
+
+  if (error instanceof SongError && !error.isBlocked && song.value.soundId) {
+    replace(song.value, asSound(song.value))
+    open(music.index, music.position)
     return
   }
 
@@ -225,13 +266,17 @@ export async function playVersion(id) {
   const { source } = await prepareSound(id)
   if (song.value !== current) { return false }
 
-  const other = { ...current, videoId: id, clipId: id }
-  original = original.map(item => item === current ? other : item)
-  music.songs = music.songs.with(music.index, other)
+  replace(current, asVideo({ ...current, clipId: id }))
   resetTries()
   const { duration } = source?.info.basic_info ?? {}
   open(music.index, !duration || music.position < duration - 10 ? music.position : 0)
   return true
+}
+
+/** @param {Song} next */
+async function prepare(next) {
+  const { videoId } = music.isVideo ? asVideo(await learnVideo(next)) : next
+  await prepareSound(videoId)
 }
 
 /** One song on or back: a user who looks for a song passes over several @param {number} index */
@@ -281,7 +326,7 @@ listenToSound({
     music.position = getPosition()
     const next = music.songs[nextIndex(music.index, music.songs.length, music.repeat, true)]
     // A failure says so when its turn comes
-    if (next && next !== song.value && music.position > PREPARE_AFTER) { prepareSound(next.videoId).catch(() => {}) }
+    if (next && next !== song.value && music.position > PREPARE_AFTER) { prepare(next).catch(() => {}) }
   },
   ended: () => {
     const index = nextIndex(music.index, music.songs.length, music.repeat, true)

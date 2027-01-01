@@ -20,8 +20,6 @@ const COVER_TIME = 5000
 export const clip = shallowReactive({
   /** The song that has one */
   id: '',
-  /** For this song, until the player is closed */
-  isWanted: false,
   isShown: false
 })
 export const hasClip = computed(() => !!song.value && clip.id === song.value.videoId)
@@ -54,20 +52,20 @@ let hasFailed = false
 
 export function wantClip() {
   hasFailed = false
-  clip.isWanted = true
+  music.isVideo = true
 }
 
 export function failClip() {
   hasFailed = true
-  clip.isWanted = false
+  music.isVideo = false
 }
 
-// The player opens with the cover each time (owner's wish)
-watch([() => song.value?.videoId, () => music.isOpen], () => { clip.isWanted = false })
+// The player opens with the cover each time, and the next song keeps the video (owner's wishes)
+watch(() => music.isOpen, () => { music.isVideo = false })
 
 watch(() => store.getters.getClipAutoplay && music.isOpen && isClipGoing.value && !music.isLoading && hasClip.value ? song.value.videoId : '', (id, _, onCleanup) => {
   if (!id || hasFailed) { return }
-  const timer = setTimeout(() => { clip.isWanted = true }, COVER_TIME)
+  const timer = setTimeout(() => { music.isVideo = true }, COVER_TIME)
   onCleanup(() => clearTimeout(timer))
 })
 

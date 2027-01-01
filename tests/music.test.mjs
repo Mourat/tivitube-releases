@@ -4,7 +4,7 @@ import { test } from 'node:test'
 import { mainColor } from '../src/android/music/cover-color.js'
 import { isMusicTitle, withMark, withoutMark } from '../src/android/music/mark.js'
 import { parseMusicPage, parseQueue, resizePicture } from '../src/android/music/parse.js'
-import { nextIndex, shuffleAfter, unshuffle, withoutKnown } from '../src/android/music/queue.js'
+import { asSound, asVideo, nextIndex, shuffleAfter, unshuffle, withoutKnown } from '../src/android/music/queue.js'
 import { findSong, listsWithSong, ownSongs, withClips } from '../src/android/music/search-order.js'
 import { musicPage, musicQueue, musicSearch } from './offline/music.mjs'
 
@@ -103,6 +103,17 @@ test('order of the queue', () => {
   assert.deepEqual(unshuffle([...shuffled, added], songs), [...songs, added])
   assert.deepEqual([nextIndex(3, 4, 'off'), nextIndex(3, 4, 'all'), nextIndex(1, 4, 'one', true), nextIndex(1, 4, 'one')], [-1, 0, 1, 2])
   assert.deepEqual(withoutKnown(songs, [songs[0], added, added]), [added])
+})
+
+test('a song becomes its video, and the same again when the video is refused', () => {
+  const song = { videoId: 'sound', clipId: 'video', title: 'A' }
+  const video = asVideo(song)
+  assert.deepEqual([video.videoId, video.soundId], ['video', 'sound'])
+  assert.equal(asVideo(video), video)
+  assert.deepEqual([asSound(video).videoId, asVideo(asSound(video)).videoId], ['sound', 'sound'])
+  const plain = { videoId: 'sound', clipId: '' }
+  assert.equal(asVideo(plain), plain)
+  assert.deepEqual(withoutKnown([video], [song]), [], 'a mix does not bring it again')
 })
 
 test('colour of a cover: a small strong part wins, a grey cover stays grey', () => {

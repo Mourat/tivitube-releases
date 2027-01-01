@@ -2,7 +2,7 @@
   <div
     v-if="song"
     class="watch musicPlayer"
-    :class="{ hasPanel: panel, hasClip: clip.isShown }"
+    :class="{ hasPanel: panel, hasClip: isVideoPage }"
     data-column
   >
     <div class="screen">
@@ -19,7 +19,7 @@
           >
         </Transition>
         <SongVideo
-          v-if="hasClip && clip.isWanted"
+          v-if="hasClip && music.isVideo"
           :id="song.videoId"
           :key="song.videoId"
         />
@@ -53,8 +53,8 @@
                 type="button"
                 @click="toggleVideo"
               >
-                <FontAwesomeIcon :icon="['fas', clip.isWanted ? 'images' : 'yt-music-video']" />
-                {{ isFinding || clip.isWanted && !clip.isShown ? t('App.TV.Video is loading') : clip.isWanted ? t('App.TV.Cover') : t('App.TV.Video of the song') }}
+                <FontAwesomeIcon :icon="['fas', isVideoOn ? 'images' : 'yt-music-video']" />
+                {{ isFinding || isVideoOn && !clip.isShown ? t('App.TV.Video is loading') : isVideoOn ? t('App.TV.Cover') : t('App.TV.Video of the song') }}
               </button>
               <button
                 v-for="{ label, icon, act } in tools"
@@ -140,7 +140,7 @@
 
 <script setup>
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 
@@ -172,6 +172,11 @@ const router = useRouter()
 /** @type {import('vue').ShallowRef<{ title: string, options: object[] } | null>} */
 const panel = shallowRef(null)
 const isFinding = ref(false)
+/** False for a song without a video: the next one may have one again */
+const isVideoOn = computed(() => music.isVideo && (music.isLoading || !!song.value?.clipId || hasClip.value))
+/** The layout stays between two videos, else it would jump twice */
+const isVideoPage = ref(false)
+watch([() => clip.isShown, isVideoOn], ([isShown, isOn]) => { isVideoPage.value = isShown || (isOn && isVideoPage.value) })
 /** @type {import('vue').Ref<number | null>} */
 const wanted = ref(null)
 const position = computed(() => wanted.value ?? music.position)
@@ -214,8 +219,8 @@ function openQueue() {
 
 /** The cover, or the video of the song. Another recording brings its own sound */
 async function toggleVideo() {
-  if (clip.isWanted) {
-    clip.isWanted = false
+  if (isVideoOn.value) {
+    music.isVideo = false
     return
   }
   if (isFinding.value) { return }
@@ -223,15 +228,13 @@ async function toggleVideo() {
   const current = song.value
   isFinding.value = true
   try {
-    const id = hasClip.value ? current.clipId ?? current.videoId : await findVideo(current)
+    const id = hasClip.value ? current.clipId || current.videoId : await findVideo(current)
     if (song.value !== current) { return }
     if (!id) {
       showToast(t('App.TV.No video'))
       return
     }
     if (id !== current.videoId && !await playVersion(id)) { return }
-    // A new song begins with its cover, see clip.js
-    await nextTick()
     clip.id = id
     wantClip()
   } catch (error) {
@@ -243,9 +246,9 @@ async function toggleVideo() {
 }
 
 // It starts by itself, see clip.js
-watch(() => clip.isWanted && song.value?.clipId && song.value.clipId !== song.value.videoId, (isOther) => {
+watch(() => music.isVideo && song.value?.clipId && song.value.clipId !== song.value.videoId, (isOther) => {
   if (!isOther) { return }
-  clip.isWanted = false
+  music.isVideo = false
   toggleVideo()
 })
 
