@@ -85,6 +85,7 @@ App:
   YouTube Music does not answer: YouTube Music does not answer
   Song does not play: The song does not play
   Music blocked: YouTube gives no music to your internet address now. Wait a few hours or change the address.
+  Music refused: YouTube refuses this song. Trying again in a few seconds.
   Voice-over account refused: 'Yandex: ordinary voice. The live voices need an account, and Yandex did not accept yours. Sign out and sign in again.'
   Voice-over no answer: Yandex did not answer{refusal}. The translation may be ready. Check your internet connection. If a VPN is on, try without it or choose another country.
   Play: Play
