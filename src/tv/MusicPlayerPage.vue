@@ -155,6 +155,7 @@ import { resizePicture } from '../android/music/parse'
 import {
   hasNext, isGoing, music, playAt, playMix, playNext, playPrevious, playVersion, seek, song, togglePlay, toggleRepeat, toggleShuffle
 } from '../android/music/player'
+import { SongError } from '../android/music/sound'
 import { focusIn } from './focus'
 import { loadSongLists } from './music'
 import { findVideo } from './song-video'
@@ -239,7 +240,7 @@ async function toggleVideo() {
     wantClip()
   } catch (error) {
     console.warn('No video', current.videoId, error)
-    showToast(t('App.Clip does not load'))
+    showToast(error instanceof SongError ? t('App.Clip refused') : t('App.Clip does not load'))
   } finally {
     isFinding.value = false
   }

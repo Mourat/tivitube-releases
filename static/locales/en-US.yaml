@@ -76,6 +76,7 @@ App:
   Repeat all: 'Repeat: all songs'
   Repeat one: 'Repeat: this song'
   Clip does not load: The music video did not load
+  Clip refused: YouTube does not give this music video. The song plays with its cover.
   Clip autoplay: Start the music video by itself
   Previous song: Previous song
   Next song: Next song

@@ -76,6 +76,7 @@ App:
   Repeat all: 'Повтор: все песни'
   Repeat one: 'Повтор: эта песня'
   Clip does not load: Клип не загрузился
+  Clip refused: YouTube не отдаёт этот клип. Играет песня с обложкой.
   Clip autoplay: Включать клип песни автоматически
   Previous song: Предыдущая песня
   Next song: Следующая песня
