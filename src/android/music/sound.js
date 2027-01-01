@@ -47,11 +47,11 @@ export const getSource = async (id) => (await prepared.get(id)?.sound)?.source
 
 /** @returns {Promise<Sound>} */
 async function loadSound(id) {
-  const { info, poToken, clientInfo } = await getLocalVideoInfo(id)
+  const { info, poToken, clientInfo, isFromAccount } = await getLocalVideoInfo(id)
   const { status, reason } = info.playability_status
   if (status === 'OK' && hasAddresses(info)) {
     const list = await info.toDash({ format_filter: format => format.has_video })
-    return { uri: `data:application/dash+xml;charset=UTF-8,${encodeURIComponent(list)}`, type: 'application/dash+xml', source: { info } }
+    return { uri: `data:application/dash+xml;charset=UTF-8,${encodeURIComponent(list)}`, type: 'application/dash+xml', source: { info }, isFromAccount }
   }
   if (status !== 'OK' || !hasSabr(info)) { throw new SongError(reason ?? status, isRefused(info.playability_status)) }
 
@@ -89,6 +89,7 @@ let player = null
 let stream = null
 let run = 0
 let isOpen = false
+let fromAccount = false
 const noSize = computed(() => 0)
 
 /**
@@ -128,7 +129,9 @@ export async function playSound(id, position = 0, wait = 0) {
     await new Promise(resolve => setTimeout(resolve, wait))
     if (current !== run) { return false }
   }
+  fromAccount = false
   const sound = await prepareSound(id)
+  if (current === run) { fromAccount = !!sound.isFromAccount }
   // Both have one address scheme, and a video that leaves takes it with itself
   while (document.querySelector('video.player')) { await new Promise(resolve => setTimeout(resolve, 50)) }
   if (current !== run) { return false }
@@ -153,6 +156,9 @@ export async function playSound(id, position = 0, wait = 0) {
   await audio.play()
   return true
 }
+
+/** Whether the song that was opened last came through the account */
+export const isFromAccount = () => fromAccount
 
 /** The addresses do not work any more @param {string} id */
 export function forgetSound(id) { prepared.delete(id) }

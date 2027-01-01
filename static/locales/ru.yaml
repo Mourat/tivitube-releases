@@ -85,6 +85,7 @@ App:
   Nothing found: Ничего не найдено
   YouTube Music does not answer: YouTube Music не отвечает
   Song does not play: Песня не воспроизводится
+  Video blocked: YouTube сейчас не отдаёт это видео (ошибка {code}). Подождите немного или смените интернет-адрес.
   Music blocked: YouTube сейчас не отдаёт музыку вашему интернет-адресу. Подождите несколько часов или смените адрес.
   Sign in to watch: YouTube принимает вас за робота и ничего не даёт без входа. Войдите в свой аккаунт YouTube, обычно это помогает.
   Music refused: YouTube не отдаёт песню. Через несколько секунд попробую ещё раз.

@@ -1,3 +1,26 @@
+import { forgetSession } from './kept-session.js'
+
+const HOUR = 60 * 60 * 1000
+let accountFirstUntil = 0
+
+/** @returns {boolean} whether the account is asked also when YouTube does not refuse the video itself */
+export const isAccountFirst = (now = Date.now()) => now < accountFirstUntil
+
+/**
+ * YouTube can say that a video is fine and then refuse its pieces (403). A new session mostly helps. When it did not,
+ * the account goes first for an hour, unless its pieces are refused too
+ * @param {{ fromAccount: boolean, tried: number, canAsk: boolean }} state `tried`: new sessions for this video, `canAsk`: signed in, and the setting is on
+ * @returns {boolean} whether the next try has a chance
+ */
+export function notePieceRefused({ fromAccount, tried, canAsk }, now = Date.now()) {
+  forgetSession()
+  if (fromAccount) { accountFirstUntil = 0 }
+  if (tried === 0) { return true }
+  if (fromAccount || !canAsk || tried > 1) { return false }
+  accountFirstUntil = now + HOUR
+  return true
+}
+
 /**
  * Asks for a refused video once more, now with the account
  * @param {string} videoId

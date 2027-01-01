@@ -85,6 +85,7 @@ App:
   Nothing found: Nothing found
   YouTube Music does not answer: YouTube Music does not answer
   Song does not play: The song does not play
+  Video blocked: YouTube does not give this video now (error {code}). Wait a little or change the internet address.
   Music blocked: YouTube gives no music to your internet address now. Wait a few hours or change the address.
   Sign in to watch: YouTube takes you for a robot and gives nothing without a sign-in. Sign in to your YouTube account, this usually helps.
   Music refused: YouTube refuses this song. Trying again in a few seconds.

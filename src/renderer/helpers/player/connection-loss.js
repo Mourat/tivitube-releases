@@ -13,6 +13,9 @@ const reasonOf = ({ data }) => String(data[1]?.message ?? data[1])
 export const isConnectionLost = (error) => error.category === NETWORK && error.code === HTTP_ERROR &&
   !/^(Invalid PO token|SABR Error|Empty response|Incomplete segment)/.test(reasonOf(error))
 
+/** YouTube has given the address of this piece, and refuses the piece */
+export const isForbidden = (error) => error?.code === BAD_HTTP_STATUS && error.data[1] === 403
+
 /** Whether YouTube answers at all. The answer is empty */
 export const isNetworkThere = () => fetch('https://www.youtube.com/generate_204', { mode: 'no-cors', cache: 'no-store' }).then(() => true, () => false)
 

@@ -5,6 +5,7 @@ import shaka from 'shaka-player'
 import FtShakaVideoPlayer from '../../components/FtShakaVideoPlayer/FtShakaVideoPlayer.vue'
 import WatchVideoPlaylist from '../../components/WatchVideoPlaylist/WatchVideoPlaylist.vue'
 import { formatNumber, getLocalesWithFallback, showToast } from '../../helpers/utils'
+import { notePieceRefused } from '../../helpers/api/account-video'
 import {
   getLocalVideoInfo,
   mapLocalLegacyFormat,
@@ -12,7 +13,7 @@ import {
   parseLocalWatchNextVideo
 } from '../../helpers/api/local'
 import { getSabrData, getSabrFormats, hasSabr, loadSabrStart } from '../../helpers/player/sabr-start'
-import { isConnectionLost, networkIsBack, noteFailure } from '../../helpers/player/connection-loss'
+import { isConnectionLost, isForbidden, networkIsBack, noteFailure } from '../../helpers/player/connection-loss'
 import { sortCaptions } from '../../helpers/player/utils'
 import { MANIFEST_TYPE_SABR } from '../../helpers/player/SabrManifestParser'
 import { useI18n } from 'vue-i18n'
@@ -114,6 +115,7 @@ export default defineComponent({
       // error handling/messages
       /** @type {string|null} */
       errorMessage: null,
+      isFromAccount: false,
       videoGenreIsMusic: false,
       /** @type {Date|null} */
       streamingDataExpiryDate: null,
@@ -307,7 +309,8 @@ export default defineComponent({
         const videoInfo = await getLocalVideoInfo(this.videoId)
         if (run !== this.loadRun) { return }
 
-        const { info: result, poToken, clientInfo, adEndTimeUnixMs } = videoInfo
+        const { info: result, poToken, clientInfo, adEndTimeUnixMs, isFromAccount } = videoInfo
+        this.isFromAccount = !!isFromAccount
         this.signatureTimestamp = videoInfo.signatureTimestamp
 
         const playabilityStatus = result.playability_status
@@ -883,11 +886,9 @@ export default defineComponent({
               return
             }
 
-            if (this.videoGenreIsMusic) {
-              this.errorMessage = '[BAD_HTTP_STATUS: 403] Potential causes: IP block, streaming URL deciphering failed or music video geo-block'
-            } else {
-              this.errorMessage = '[BAD_HTTP_STATUS: 403] Potential causes: IP block or streaming URL deciphering failed'
-            }
+            this.errorMessage = this.$store.getters.getSignedIn
+              ? this.t('App.Video blocked', { code: this.isFromAccount ? '403-A' : '403' })
+              : this.t('App.Sign in to watch')
             return
         }
       } else if (error.code === Code.VIDEO_ERROR) {
@@ -911,8 +912,8 @@ export default defineComponent({
     },
 
     /**
-     * A new session with YouTube, at the same place of the video. Not more than one in 5 minutes, or three when
-     * nothing answered: 360p would not come either then
+     * A new session with YouTube, at the same place of the video. Not more than one in 5 minutes, one more with the account when
+     * YouTube refuses the pieces, or three when nothing answered: 360p would not come either then
      * @param {import('shaka-player/dist/shaka-player.ui').default.util.Error} [error]
      * @returns {boolean} whether the video is opened again
      */
@@ -920,12 +921,15 @@ export default defineComponent({
       const isLost = !!error && isConnectionLost(error)
       this.reopenings = this.reopenings.filter(({ id, at }) => id === this.videoId && Date.now() - at < 300_000)
       const tried = this.reopenings.length
-      const again = tried < (isLost ? 3 : 1)
+      const again = isForbidden(error)
+        ? notePieceRefused({ fromAccount: this.isFromAccount, tried, canAsk: this.$store.getters.getPlayWithAccount && this.$store.getters.getSignedIn })
+        : tried < (isLost ? 3 : 1)
       noteFailure({
         video: this.videoId,
         time: Math.round(this.getTimestamp()),
         code: error?.code,
         sabr: !!this.sabrData,
+        account: this.isFromAccount,
         reason: String(error?.data?.[1]?.message ?? error?.data?.[1]),
         then: again ? 'reopened' : 'gave up'
       })

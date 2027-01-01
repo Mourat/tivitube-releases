@@ -6,10 +6,12 @@ import { answer } from './answers.mjs'
 import { lounge } from './lounge.mjs'
 
 /** @param {URL} url @returns {boolean} whether this piece is one of those that OFFLINE_FORBIDDEN still refuses */
-function isForbidden({ host, pathname }) {
+function isForbidden({ host, pathname, searchParams }) {
   const file = process.env.OFFLINE_FORBIDDEN
   if (!file || !(host === 'offline.googlevideo.com' || (host === 'media.test' && !pathname.startsWith('/sound')))) { return false }
-  const left = Number(readFileSync(file, 'utf8'))
+  const text = readFileSync(file, 'utf8').trim()
+  if (text === 'session') { return !searchParams.has('locked') }
+  const left = Number(text)
   if (left > 0) { writeFileSync(file, String(left - 1)) }
   return left > 0
 }

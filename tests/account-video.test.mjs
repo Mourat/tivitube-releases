@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 
-import { loadWithAccount, unlockAddresses } from '../src/renderer/helpers/api/account-video.js'
+import { isAccountFirst, loadWithAccount, notePieceRefused, unlockAddresses } from '../src/renderer/helpers/api/account-video.js'
 import { askWithSession, getKeptSession, keepSession } from '../src/renderer/helpers/api/kept-session.js'
 
 const ask = async (answer) => {
@@ -48,4 +48,17 @@ test('each address is unlocked once', async () => {
   await unlockAddresses({ adaptive_formats: [format] }, {})
   assert.equal(format.url, 'open')
   assert.equal(format.signature_cipher, undefined)
+})
+
+test('refused pieces: a new session, then the account for an hour, and not again after it was refused too', () => {
+  const session = { fromAccount: false, canAsk: true }
+  assert.equal(notePieceRefused({ ...session, tried: 0 }, 0), true)
+  assert.equal(isAccountFirst(1), false)
+  assert.equal(notePieceRefused({ ...session, tried: 1, canAsk: false }, 0), false)
+  assert.equal(isAccountFirst(1), false)
+  assert.equal(notePieceRefused({ ...session, tried: 1 }, 0), true)
+  assert.equal(isAccountFirst(1), true)
+  assert.equal(isAccountFirst(3600_001), false)
+  assert.equal(notePieceRefused({ fromAccount: true, canAsk: true, tried: 2 }, 0), false)
+  assert.equal(isAccountFirst(1), false)
 })
