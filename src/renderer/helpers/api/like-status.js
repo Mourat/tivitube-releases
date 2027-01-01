@@ -1,29 +1,49 @@
 /**
- * How the user rated the videos of this run. A video that is shown again has its mark at once, and needs no new request.
+ * How the user rated the videos. A video that is shown again has its mark at once, and needs no new request.
  * This file has no imports, so that the tests can use it without a build.
  */
 
 /** @typedef {'LIKE' | 'DISLIKE' | 'INDIFFERENT'} LikeStatus */
 
-/** @type {Map<string, LikeStatus>} */
-const known = new Map()
+/** The last ratings given here stay after a reload: YouTube can take a while to tell them */
+const STORE = 'likeStatuses'
+const MOST = 500
+
+/** What YouTube told. Not stored: the user can rate a video in another place @type {Map<string, LikeStatus>} */
+const told = new Map()
+
+/** @returns {Map<string, LikeStatus>} of all tabs */
+const readGiven = () => new Map(JSON.parse(localStorage.getItem(STORE) ?? '[]'))
+
+/** @param {string} videoId @param {LikeStatus | undefined} status */
+function saveGiven(videoId, status) {
+  const given = readGiven()
+  given.delete(videoId)
+  if (status) { given.set(videoId, status) }
+  localStorage.setItem(STORE, JSON.stringify([...given].slice(-MOST)))
+}
 
 /** @param {string} videoId */
-export const getKnownLikeStatus = (videoId) => known.get(videoId)
+export const getKnownLikeStatus = (videoId) => readGiven().get(videoId) ?? told.get(videoId)
 
 /** Another account has other ones */
-export const forgetLikeStatuses = () => known.clear()
+export function forgetLikeStatuses() {
+  told.clear()
+  localStorage.removeItem(STORE)
+}
 
 /**
  * @param {string} videoId
  * @param {() => Promise<LikeStatus | undefined>} ask
  */
 export async function readLikeStatus(videoId, ask) {
-  if (known.has(videoId)) { return known.get(videoId) }
+  const known = getKnownLikeStatus(videoId)
+  if (known) { return known }
+
   const status = await ask()
+  if (status) { told.set(videoId, status) }
   // The user can rate the video while this waits
-  if (status && !known.has(videoId)) { known.set(videoId, status) }
-  return known.get(videoId) ?? 'INDIFFERENT'
+  return getKnownLikeStatus(videoId) ?? 'INDIFFERENT'
 }
 
 /**
@@ -32,12 +52,12 @@ export async function readLikeStatus(videoId, ask) {
  * @param {() => Promise<void>} send
  */
 export async function changeLikeStatus(videoId, to, send) {
-  const from = known.get(videoId)
-  known.set(videoId, to)
+  const from = readGiven().get(videoId)
+  saveGiven(videoId, to)
   try {
     await send()
   } catch (error) {
-    if (from) { known.set(videoId, from) } else { known.delete(videoId) }
+    saveGiven(videoId, from)
     throw error
   }
 }

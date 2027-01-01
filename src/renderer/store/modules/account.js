@@ -1,4 +1,5 @@
 import { getTvPage, setSubscribed, TV_PAGES } from '../../helpers/api/account'
+import { forgetLikeStatuses } from '../../helpers/api/like-status'
 
 const state = {
   account: { signedIn: false },
@@ -17,6 +18,7 @@ const actions = {
     window.ftElectron.handleAccountChanged((account) => {
       const wasSignedIn = state.account.signedIn
       commit('setAccount', account)
+      if (wasSignedIn && !account.signedIn) { forgetLikeStatuses() }
       if (account.signedIn !== wasSignedIn) { dispatch('loadAccountChannels') }
     })
 

@@ -75,7 +75,13 @@ export function answer(url, body, range) {
     }
     if (pathname === '/o/oauth2/token') { return json({ error: 'authorization_pending' }) }
     // The only three that YouTube has. Any other name is a 404
-    if (/\/like\/(?:like|dislike|removelike)$/.test(pathname)) { return json({}) }
+    if (/\/like\/(?:like|dislike|removelike)$/.test(pathname)) {
+      const status = { like: 'LIKE', dislike: 'DISLIKE', removelike: 'INDIFFERENT' }[pathname.split('/').at(-1)]
+      const { videoId } = JSON.parse(body).target
+      console.log('rated', videoId, status)
+      RATINGS.set(videoId, status)
+      return json({})
+    }
     if (pathname.endsWith('/reel_watch_sequence')) {
       const { continuation, context } = JSON.parse(body)
       return json(context.client.clientName === 'WEB' ? sequence(continuation) : accountSequence(continuation))
@@ -329,9 +335,13 @@ function accountSequence(continuation = '0') {
   return { entries: [AD, ...ids.map(number => ({ command: { reelWatchEndpoint: { videoId: shortId(number) } } }))], continuation: String(page + 1) }
 }
 
+/** Only the answer about a short tells how the user rated it, as with the real one */
+const RATINGS = new Map()
+
 function shortMenu(id) {
   const feedbackEndpoint = { feedbackToken: `not-interested-${id}` }
-  return { overlay: { items: [{ compactLinkRenderer: { icon: { iconType: 'NOT_INTERESTED' }, serviceEndpoint: { commandExecutorCommand: { commands: [{ feedbackEndpoint }] } } } }] } }
+  const likeButton = { likeButtonRenderer: { target: { videoId: id }, likeStatus: RATINGS.get(id) ?? 'INDIFFERENT' } }
+  return { likeButton, overlay: { items: [{ compactLinkRenderer: { icon: { iconType: 'NOT_INTERESTED' }, serviceEndpoint: { commandExecutorCommand: { commands: [{ feedbackEndpoint }] } } } }] } }
 }
 
 // --- YouTube's site: the video, its comments and the search

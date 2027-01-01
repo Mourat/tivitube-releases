@@ -4,7 +4,6 @@
     :class="kind"
     type="button"
     @click="open"
-    @longpress="prepare"
     @menu="openMenu"
   >
     <span
@@ -23,10 +22,6 @@
         class="badge"
         :class="{ live: item.liveNow }"
       >{{ badge }}</span>
-      <span
-        v-if="prepared"
-        class="badge prepared"
-      >{{ prepared.isReady ? t('App.Ready') : t('App.Preparing') }}</span>
       <span
         v-if="watched"
         class="watched"
@@ -58,11 +53,9 @@ import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 
 import store from '../renderer/store/index'
-import { loadVideo } from '../renderer/helpers/api/load-video'
 import { getShortPicture, replaceGreyPicture } from '../renderer/helpers/api/shorts'
 import { rememberVideo } from '../renderer/helpers/known-videos'
-import { preparedVideos, prepareVideo } from '../renderer/helpers/prepare-video'
-import { formatDurationAsTimestamp, formatNumber, getRelativeTimeFromDate, showToast } from '../renderer/helpers/utils'
+import { formatDurationAsTimestamp, formatNumber, getRelativeTimeFromDate } from '../renderer/helpers/utils'
 import { openCardMenu } from './card-menu'
 
 const props = defineProps({
@@ -139,21 +132,6 @@ function open() {
       break
     default:
       router.push(path)
-  }
-}
-
-const prepared = computed(() => preparedVideos.get(props.item.videoId))
-
-/** A long press lets the video wait in the background as long as YouTube wants @param {Event} event */
-async function prepare(event) {
-  const { videoId, liveNow, isUpcoming } = props.item
-  if (!videoId || liveNow || isUpcoming) { return }
-  event.preventDefault()
-  try {
-    await prepareVideo(videoId, loadVideo)
-  } catch (error) {
-    console.warn('The video could not be prepared', error)
-    showToast(t('App.The video could not be prepared'))
   }
 }
 
@@ -250,10 +228,6 @@ function openMenu() {
   inset: auto 1.2rem 1.2rem auto;
   padding-inline: 1rem;
   position: absolute;
-}
-
-.badge.prepared {
-  inset: auto auto 1.2rem 1.2rem;
 }
 
 .badge.live {

@@ -93,8 +93,6 @@ App:
   Play: Play
   Pause: Pause
   Preparing: Preparing…
-  Ready: Ready
-  The video could not be prepared: The video could not be prepared
   Check for updates: Check for updates
   No updates: You have the latest version
   Update found: Version {version} is ready to install

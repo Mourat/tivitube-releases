@@ -20,7 +20,6 @@
 - Search by voice or with the keyboard on the screen.
 - Quality up to 4K. A red mark on the settings button shows what is on the screen right now.
 - SponsorBlock skips the sponsor parts inside videos. Other viewers have marked them.
-- A long press on a video prepares it in the background. It then starts at once.
 - Shorts over the full height, with a light beside the video in its colours.
 
 ### Music

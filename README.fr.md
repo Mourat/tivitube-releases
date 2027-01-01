@@ -20,7 +20,6 @@
 - Recherche vocale ou avec le clavier à l’écran.
 - Qualité jusqu’en 4K. Une marque rouge sur le bouton des réglages indique ce qui s’affiche en ce moment.
 - SponsorBlock saute les passages sponsorisés dans les vidéos. D’autres spectateurs les ont signalés.
-- Un appui long sur une vidéo la prépare en arrière-plan. Elle démarre ensuite aussitôt.
 - Les Shorts sur toute la hauteur, avec une lumière aux couleurs de la vidéo.
 
 ### Musique

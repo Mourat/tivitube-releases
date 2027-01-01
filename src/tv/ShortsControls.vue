@@ -32,7 +32,10 @@
         type="button"
         @click="emit('describe')"
       >
-        <span dir="auto">{{ title }}</span>
+        <span
+          :class="{ grey: !title }"
+          dir="auto"
+        >{{ title }}</span>
       </button>
       <button
         class="item"
@@ -44,7 +47,14 @@
           :src="channel.thumbnail"
           alt=""
         >
-        <span dir="auto">{{ channel.name }}</span>
+        <span
+          v-else-if="!channel.name"
+          class="grey round"
+        />
+        <span
+          :class="{ grey: !channel.name }"
+          dir="auto"
+        >{{ channel.name }}</span>
       </button>
       <SubscribeButton
         v-slot="{ isSubscribed }"
@@ -228,6 +238,19 @@ function move(event, step) {
   -webkit-line-clamp: 3;
   overflow-wrap: anywhere;
   white-space: normal;
+}
+
+.item .grey {
+  block-size: 3.6rem;
+  border-radius: 0.9rem;
+  display: block;
+  inline-size: 30rem;
+}
+
+.item .grey.round {
+  block-size: 5.4rem;
+  border-radius: 50%;
+  inline-size: 5.4rem;
 }
 
 .item img {

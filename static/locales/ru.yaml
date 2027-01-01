@@ -93,8 +93,6 @@ App:
   Play: Воспроизвести
   Pause: Пауза
   Preparing: Готовится…
-  Ready: Готово
-  The video could not be prepared: Не удалось подготовить видео
   Check for updates: Проверить обновления
   No updates: У вас последняя версия
   Update found: Версия {version} готова к установке

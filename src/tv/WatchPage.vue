@@ -299,8 +299,8 @@ import ShortsControls from './ShortsControls.vue'
 import SubscribeButton from './SubscribeButton.vue'
 
 import { blockChannel, canBlockChannel, getLikeStatus, markNotInterested, setLikeStatus } from '../renderer/helpers/api/account'
-import { forgetLikeStatuses, getKnownLikeStatus } from '../renderer/helpers/api/like-status'
-import { connectToShort, getShortPicture, replaceGreyPicture } from '../renderer/helpers/api/shorts'
+import { getKnownLikeStatus } from '../renderer/helpers/api/like-status'
+import { getShortPicture, replaceGreyPicture } from '../renderer/helpers/api/shorts'
 import { findShort } from '../renderer/helpers/api/shorts-feed'
 import { getKnownVideo } from '../renderer/helpers/known-videos'
 import { qualityMark, qualityOf } from '../renderer/helpers/player/shown-quality'
@@ -651,7 +651,6 @@ export default {
       // The next video of a list came after the person had left the app
       if (document.documentElement.classList.contains('isHidden')) { this.$refs.player.pause() }
       this.stay()
-      if (this.isShort) { this.prepareNextShort() }
     },
 
     handleEnd() {
@@ -669,13 +668,10 @@ export default {
     // #region The account
 
     async readLikeStatus() {
-      if (!this.$store.getters.getSignedIn) {
-        forgetLikeStatuses()
-        return
-      }
+      if (!this.$store.getters.getSignedIn) { return }
       const { videoId } = this
       try {
-        const status = await getLikeStatus(videoId)
+        const status = await getLikeStatus(videoId, this.isShort)
         if (videoId === this.videoId) { this.likeStatus = status }
       } catch (error) {
         console.error(error)
@@ -715,16 +711,6 @@ export default {
 
     // #region Shorts
 
-    async prepareNextShort() {
-      try {
-        const { videoId } = this
-        const next = await findShort(videoId, 1)
-        if (next && videoId === this.videoId) { this.preloadShort(next) }
-      } catch (error) {
-        console.error(error)
-      }
-    },
-
     /** YouTube shows fewer of these, and the next short comes. @param {(videoId: string) => Promise<void>} tell */
     async leaveShort(tell) {
       this.panel = null
@@ -745,7 +731,6 @@ export default {
       try {
         const id = await findShort(this.videoId, step)
         if (id) {
-          connectToShort(id).catch(console.error)
           await this.$router.replace(`/shorts/${id}`)
         }
       } catch (error) {

@@ -3,11 +3,22 @@ import { test } from 'node:test'
 
 import { changeLikeStatus, forgetLikeStatuses, getKnownLikeStatus, readLikeStatus } from '../src/renderer/helpers/api/like-status.js'
 
+const saved = {}
+Object.defineProperty(globalThis, 'localStorage', {
+  value: {
+    getItem: key => saved[key] ?? null,
+    setItem: (key, value) => { saved[key] = value },
+    removeItem: key => { delete saved[key] }
+  }
+})
+
 const send = async () => {}
 
 test('a rating is known when the video is shown again', async () => {
   await changeLikeStatus('a', 'LIKE', send)
   assert.equal(getKnownLikeStatus('a'), 'LIKE')
+  // After a reload
+  assert.deepEqual(JSON.parse(saved.likeStatuses), [['a', 'LIKE']])
   forgetLikeStatuses()
   assert.equal(getKnownLikeStatus('a'), undefined)
 })

@@ -65,8 +65,19 @@ export async function getTvRecommendations(videoId) {
 }
 
 /** @param {string} videoId */
-export async function getLikeStatus(videoId) {
-  return readLikeStatus(videoId, async () => parseLikeStatus(await window.ftElectron.accountRequest('next', { videoId })))
+function askAboutShort(videoId) {
+  return window.ftElectron.accountRequest('reel/reel_item_watch', { disablePlayerResponse: true, params: 'CA8%3D', playerRequest: { videoId } })
+}
+
+/**
+ * @param {string} videoId
+ * @param {boolean} isShort
+ */
+export async function getLikeStatus(videoId, isShort) {
+  return readLikeStatus(videoId, async () => {
+    // The answer for long videos does not tell it for a short
+    return (isShort && parseLikeStatus(await askAboutShort(videoId))) || parseLikeStatus(await window.ftElectron.accountRequest('next', { videoId }))
+  })
 }
 
 /** The videos of the pages so far, by id: with these YouTube takes "Not interested" and "Don't recommend channel" for the account */
@@ -111,11 +122,7 @@ export function canMarkNotInterested(videoId) { return Boolean(feedbackTokens.ge
 
 /** @param {string} videoId */
 export async function markNotInterested(videoId) {
-  const token = feedbackTokens.get(videoId)?.notInterested ?? parseNotInterested(await window.ftElectron.accountRequest('reel/reel_item_watch', {
-    disablePlayerResponse: true,
-    params: 'CA8%3D',
-    playerRequest: { videoId }
-  }))
+  const token = feedbackTokens.get(videoId)?.notInterested ?? parseNotInterested(await askAboutShort(videoId))
   if (!token) { throw new Error('The menu of the short has no "Not interested"') }
   await sendFeedback(token)
 }
