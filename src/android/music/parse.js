@@ -188,7 +188,7 @@ function parseItem(name, item) {
       // "Song • Queen" in a search: the name is not always a link
       artist: (([first, second]) => second ?? first)(getText(others[0]).split(' • ')),
       // On the page of an artist: title, artist, plays, album, without links
-      album: columns.length === 4 ? getText(columns[3]) : undefined,
+      album: columns.length === 4 && !TIME.test(getText(columns[3])) ? getText(columns[3]) : undefined,
       menu: item.menu,
       isClip: isClip(item)
     }

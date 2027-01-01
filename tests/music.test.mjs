@@ -24,6 +24,7 @@ test('album: the tracks take the artist and the picture of the album', () => {
   const [track] = tracks.items
   assert.deepEqual([track.number, track.duration, track.artist, track.subtitle], ['1', '3:01', 'Artist 1', '11 M plays'])
   assert.match(track.picture, /^https/)
+  assert.equal(track.album, undefined, 'the last column is the time')
   assert.equal(tracks.items.length, 11, 'a track without a video is left out')
   assert.equal(others.title, 'Other versions')
 })
