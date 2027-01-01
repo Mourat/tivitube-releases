@@ -6,9 +6,9 @@
   >
     <div class="screen">
       <img
-        v-if="isShort && !videoPlayerLoaded"
+        v-if="isShort ? !videoPlayerLoaded : isWaiting"
         class="cover"
-        :src="getShortPicture(videoId)"
+        :src="isShort ? getShortPicture(videoId) : knownVideo.picture"
         alt=""
         @load="replaceGreyPicture"
       >
@@ -37,12 +37,41 @@
         @player-reload-requested="onSabrReloadRequested"
       />
     </div>
-    <span
-      v-if="isLoading && !isShort"
-      class="spinner"
-    />
+    <!-- What the list has shown about the video, and the places of the buttons -->
     <div
-      v-else-if="hasNoVideo"
+      v-if="isWaiting && !isShown"
+      class="controls waiting"
+      aria-busy="true"
+    >
+      <header>
+        <h1 dir="auto">
+          {{ knownVideo.title }}
+        </h1>
+        <p dir="auto">
+          {{ knownVideo.views }}
+        </p>
+      </header>
+      <span class="bar grey" />
+      <div class="buttons">
+        <span class="round grey" />
+        <span class="pill grey" />
+        <span class="pill grey" />
+        <span class="space" />
+        <span
+          v-for="i in 3"
+          :key="i"
+          class="round grey"
+        />
+        <span class="space" />
+        <span
+          v-for="i in 4"
+          :key="i"
+          class="round grey"
+        />
+      </div>
+    </div>
+    <div
+      v-if="hasNoVideo"
       class="message"
       data-column
     >
@@ -90,12 +119,12 @@
       data-column
       @focusin="isList = !!$event.target.closest('.next')"
     >
-      <header v-if="!isLoading">
+      <header>
         <h1 dir="auto">
-          {{ videoTitle }}
+          {{ videoTitle || knownVideo.title }}
         </h1>
         <p dir="auto">
-          {{ [channelName, videoMetrics].filter(Boolean).join(' • ') }}
+          {{ isLoading ? knownVideo.views : [channelName, videoMetrics].filter(Boolean).join(' • ') }}
         </p>
       </header>
       <div class="times">
@@ -138,6 +167,7 @@
           @click="$router.push(`/channel/${channelId}`)"
         >
           <img
+            v-if="channelThumbnail"
             :src="channelThumbnail"
             alt=""
           >
@@ -271,6 +301,7 @@ import SubscribeButton from './SubscribeButton.vue'
 import { blockChannel, canBlockChannel, getLikeStatus, markNotInterested, setLikeStatus } from '../renderer/helpers/api/account'
 import { connectToShort, getShortPicture, replaceGreyPicture } from '../renderer/helpers/api/shorts'
 import { findShort } from '../renderer/helpers/api/shorts-feed'
+import { getKnownVideo } from '../renderer/helpers/known-videos'
 import { qualityMark, qualityOf } from '../renderer/helpers/player/shown-quality'
 import { deduplicateAudioTracks } from '../renderer/helpers/player/utils'
 import { getLanguageName, getOtherVoice, getVoiceLanguage, LIVE_VOICE, SPOKEN, VOICES } from '../renderer/helpers/player/voice-languages'
@@ -325,6 +356,9 @@ export default {
   }),
   computed: {
     hasNoVideo() { return !this.isLoading && !!(this.errorMessage || (this.isUpcoming && this.playabilityStatus !== 'OK')) },
+    knownVideo() { return getKnownVideo(this.videoId) },
+    /** The video has no picture of its own yet */
+    isWaiting() { return !this.isShort && !this.hasNoVideo && !this.videoPlayerLoaded },
     channel() { return { id: this.channelId, name: this.channelName, thumbnail: this.channelThumbnail } },
     shortLikes() { return this.videoLikeCount ? formatNumber(this.videoLikeCount, { notation: 'compact' }) : '' },
     rates() {

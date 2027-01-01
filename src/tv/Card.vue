@@ -53,13 +53,14 @@
 </template>
 
 <script setup>
-import { computed } from 'vue'
+import { computed, watchEffect } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 
 import store from '../renderer/store/index'
 import { loadVideo } from '../renderer/helpers/api/load-video'
 import { getShortPicture, replaceGreyPicture } from '../renderer/helpers/api/shorts'
+import { rememberVideo } from '../renderer/helpers/known-videos'
 import { preparedVideos, prepareVideo } from '../renderer/helpers/prepare-video'
 import { formatDurationAsTimestamp, formatNumber, getRelativeTimeFromDate, showToast } from '../renderer/helpers/utils'
 import { openCardMenu } from './card-menu'
@@ -114,6 +115,11 @@ const lines = computed(() => {
 
   const date = published && !liveNow ? getRelativeTimeFromDate(published) : ''
   return [author ?? channelName, [views, date].filter(Boolean).join(' • ')].filter(Boolean)
+})
+
+watchEffect(() => {
+  const { videoId, title } = props.item
+  if (props.kind === 'video') { rememberVideo(videoId, { title, views: lines.value.join(' • '), picture: picture.value }) }
 })
 
 function open() {
