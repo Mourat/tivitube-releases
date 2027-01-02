@@ -70,6 +70,45 @@
         />
       </div>
     </div>
+    <!-- The end of a video -->
+    <div
+      v-if="offer"
+      class="end"
+      data-row
+    >
+      <div
+        class="others"
+        data-column
+      >
+        <Card
+          v-for="video in offer.others"
+          :key="video.videoId"
+          :item="video"
+          kind="video"
+        />
+      </div>
+      <!-- It starts by itself -->
+      <div
+        ref="upNext"
+        class="upNext"
+        data-column
+      >
+        <strong>{{ t('App.TV.Starts in', { seconds: offer.left }) }}</strong>
+        <Card
+          :item="offer.video"
+          kind="video"
+          :playlist-id="offer.isOfPlaylist ? playlistId : ''"
+        />
+        <button
+          class="round"
+          type="button"
+          :aria-label="t('App.TV.Cancel')"
+          @click="refuseOffer"
+        >
+          <FontAwesomeIcon :icon="['fas', 'xmark']" />
+        </button>
+      </div>
+    </div>
     <div
       v-if="hasNoVideo"
       class="message"
@@ -127,20 +166,6 @@
           {{ isLoading ? knownVideo.views : [channelName, videoMetrics].filter(Boolean).join(' • ') }}
         </p>
       </header>
-      <!-- At the end of a video: it starts by itself -->
-      <div
-        v-if="offer"
-        class="upNext"
-        data-column
-      >
-        <strong>{{ t('App.TV.Up next in', { seconds: offer.left }) }}</strong>
-        <Card
-          :key="offer.video.videoId"
-          :item="offer.video"
-          kind="video"
-          :playlist-id="offer.isOfPlaylist ? playlistId : ''"
-        />
-      </div>
       <div class="times">
         <span>{{ formatTime(time.position) }}</span>
         <span>{{ isLive ? t('Video.Live') : formatTime(time.duration) }}</span>
@@ -369,7 +394,7 @@ export default {
     /** Of the player, asked again when a panel opens */
     tracks: { qualities: [], quality: 0, isAuto: false, captions: [], audio: [] },
     sponsorSegments: [],
-    /** The next video and the seconds until it starts @type {{ video: object, isOfPlaylist: boolean, left: number } | null} */
+    /** The next video and the seconds until it starts @type {{ video: object, isOfPlaylist: boolean, left: number, others: object[] } | null} */
     offer: null,
     /** @type {'LIKE' | 'DISLIKE' | 'INDIFFERENT' | null} null: not asked for yet */
     likeStatus: null
@@ -525,7 +550,10 @@ export default {
     /** Before src/tv/focus.js. Without the controls the arrows belong to the video @param {KeyboardEvent} event */
     handleKey(event) {
       // Who looks around gets the whole time again
-      if (this.offer) { this.offer.left = NEXT_AFTER }
+      if (this.offer) {
+        this.offer.left = NEXT_AFTER
+        return
+      }
       if (this.panel || this.hasNoVideo || document.querySelector('.cardMenu')) { return }
       this.stay()
 
@@ -685,16 +713,28 @@ export default {
       const ofPlaylist = this.$refs.watchVideoPlaylist?.getFollowing()
       const video = ofPlaylist ?? (this.$store.getters.getPlayNextVideo ? this.getNext() : null)
       if (!video) {
-        this.show(this.recommendedVideos.length > 0 ? '.next' : '.play')
+        this.showOthers()
         return
       }
 
       this.dropOffer()
-      this.offer = { video, isOfPlaylist: !!ofPlaylist, left: NEXT_AFTER }
+      this.panel = null
+      this.hide()
+      this.stopOfferBack = closeWithBack(this.refuseOffer)
+      const others = new Map([...this.endVideos, ...this.recommendedVideos].map(other => [other.videoId, other]))
+      others.delete(video.videoId)
+      this.offer = { video, isOfPlaylist: !!ofPlaylist, left: NEXT_AFTER, others: [...others.values()].slice(0, 2) }
       this.offerTimer = setInterval(this.countDown, 1000)
-      await this.show('.upNext')
-      // The controls were there already
-      if (!this.isList && !this.panel) { focusIn(this.$refs.controls?.querySelector('.upNext')) }
+      await this.$nextTick()
+      focusIn(this.$refs.upNext)
+    },
+
+    /** The videos to go on with */
+    showOthers() { this.show(this.recommendedVideos.length > 0 ? '.next' : '.play') },
+
+    refuseOffer() {
+      this.dropOffer()
+      this.showOthers()
     },
 
     countDown() {
@@ -713,6 +753,7 @@ export default {
 
     dropOffer() {
       clearInterval(this.offerTimer)
+      this.stopOfferBack?.()
       this.offer = null
     },
 

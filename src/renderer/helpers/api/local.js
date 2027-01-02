@@ -1504,6 +1504,19 @@ export function mapLocalLegacyFormat(format) {
   }
 }
 
+/**
+ * The videos that the author shows at the end. Not every video has them
+ * @param {import('youtubei.js').YTNodes.Endscreen | undefined} endscreen
+ */
+export function parseEndVideos(endscreen) {
+  return (endscreen?.elements ?? [])
+    .filter(({ style, endpoint }) => style === 'VIDEO' && endpoint.payload.videoId)
+    .map(({ title, endpoint, thumbnail_overlays: overlays }) => {
+      const length = overlays?.find(({ type }) => type === 'ThumbnailOverlayTimeStatus')?.text
+      return { videoId: endpoint.payload.videoId, title: title.text, lengthSeconds: /^[\d:]+$/.test(length) ? Utils.timeToSeconds(length) : 0 }
+    })
+}
+
 /** @param {import('youtubei.js').YTNodes.CompactVideo | import('youtubei.js').YTNodes.LockupView} video */
 export function parseLocalWatchNextVideo(video) {
   if (video.is(YTNodes.LockupView)) { return parseLockupView(video) }

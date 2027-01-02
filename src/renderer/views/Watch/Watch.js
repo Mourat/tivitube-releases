@@ -10,6 +10,7 @@ import {
   getLocalVideoInfo,
   mapLocalLegacyFormat,
   parseLocalTextRuns,
+  parseEndVideos,
   parseLocalWatchNextVideo
 } from '../../helpers/api/local'
 import { getFiles, getSabrData, getSabrFormats, hasSabr, loadSabrStart } from '../../helpers/player/sabr-start'
@@ -98,6 +99,8 @@ export default defineComponent({
       recommendedVideos: [],
       /** The video that YouTube would play next */
       offeredVideo: null,
+      /** The author's own choice for the end */
+      endVideos: [],
       watchingPlaylist: false,
       playlistId: '',
       playlistType: '',
@@ -263,6 +266,7 @@ export default defineComponent({
       this.vrProjection = null
       this.recommendedVideos = []
       this.offeredVideo = null
+      this.endVideos = []
       this.playabilityStatus = ''
       this.adEndTimeUnixMs = 0
       this.errorMessage = null
@@ -333,6 +337,7 @@ export default defineComponent({
           // place watched recommended videos last
           .sort(this.sortWatchedVideosLast) ?? []
 
+        this.endVideos = parseEndVideos(result.endscreen)
         const offered = result.player_overlays?.autoplay
         this.offeredVideo = offered?.video_id ? { videoId: offered.video_id, title: offered.video_title?.text, author: offered.author?.name } : null
 

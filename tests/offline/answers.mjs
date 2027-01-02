@@ -430,6 +430,14 @@ function playerAnswer({ videoId: id, params, context }) {
       audioTracks: [{ captionTrackIndices: [0, 1] }], translationLanguages: [], defaultAudioTrackIndex: 0
     } } },
     ...process.env.OFFLINE_SPEED && { playerConfig: { mediaCommonConfig: { mediaUstreamerRequestConfig: { videoPlaybackUstreamerConfig: 'AAAA' } } } },
+    // As with real authors, not every video has its own end
+    endscreen: number % 2 === 0
+      ? { endscreenRenderer: { startMs: '40000', elements: [7, 8].map((add, i) => ({ endscreenElementRenderer: {
+        style: 'VIDEO', left: 0.02, top: 0.15 + i * 0.4, width: 0.32, aspectRatio: 1.78, startMs: '40000', endMs: '60000', id: String(i), title: text(pick(TITLES, number + add)),
+        image: photo(videoId(number + add)), endpoint: { watchEndpoint: { videoId: videoId(number + add) } },
+        thumbnailOverlays: [{ thumbnailOverlayTimeStatusRenderer: { text: text('36:54'), style: 'DEFAULT' } }]
+      } })) } }
+      : undefined,
     streamingData: {
       expiresInSeconds: '21600',
       ...process.env.OFFLINE_SPEED && { serverAbrStreamingUrl: `https://offline.googlevideo.com/videoplayback?file=${file}` },
