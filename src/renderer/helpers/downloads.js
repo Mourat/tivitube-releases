@@ -1,6 +1,8 @@
 import { SabrStream } from 'googlevideo/sabr-stream'
 import { EnabledTrackTypes } from 'googlevideo/utils'
 
+import { openFile } from './open-file'
+
 /** @param {import('googlevideo/shared-types').SabrFormat} format */
 const isMp4 = (format) => /^(?:video|audio)\/mp4/.test(format.mimeType ?? '') && !format.isDrc
 
@@ -44,37 +46,15 @@ export async function loadSound(videoId, sabrData) {
       enabledTrackTypes: EnabledTrackTypes.AUDIO_ONLY,
       isPostLiveDvr: false
     })
-    return new Uint8Array(await new Response(audioStream).arrayBuffer())
+    // Not through a Response: it hides the answer of YouTube behind "Failed to fetch"
+    const reader = audioStream.getReader()
+    const parts = []
+    for (let part = await reader.read(); !part.done; part = await reader.read()) { parts.push(part.value) }
+    return new Uint8Array(await new Blob(parts).arrayBuffer())
   } catch (error) {
     stream.abort()
     throw error
   }
-}
-
-/** YouTube sends a whole file slowly, and its parts at full speed */
-const PART = 5_000_000
-
-/**
- * @param {import('googlevideo/shared-types').SabrFormat & { url: string }} format
- * @param {AbortSignal} signal
- * @returns {ReadableStream<Uint8Array>}
- */
-function openFile({ url, contentLength }, signal) {
-  const size = contentLength || Infinity
-  let at = 0
-  return new ReadableStream({
-    async pull(controller) {
-      const end = Math.min(at + PART, size) - 1
-      const response = await fetch(url, { headers: { Range: `bytes=${at}-${end}` }, signal })
-      if (!response.ok) { throw new Error(`Answer ${response.status}`) }
-      const data = new Uint8Array(await response.arrayBuffer())
-      // Without the header the whole file comes at once
-      const isLast = response.status === 200 || at + data.length >= size || data.length < PART
-      at += data.length
-      if (data.length > 0) { controller.enqueue(data) }
-      if (isLast) { controller.close() }
-    }
-  }, { highWaterMark: 1 })
 }
 
 /** The same for formats that have addresses of their own, as the account gets them */

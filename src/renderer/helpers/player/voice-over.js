@@ -14,7 +14,7 @@ const MAX_CHECKS = 40
 const RETRY_PAUSE = 2000
 const VIDEO_EVENTS = ['play', 'playing', 'pause', 'waiting', 'seeking', 'ratechange', 'volumechange']
 
-/** The translations that Yandex is asked for, by video, voice and languages. They go on when another video is opened @type {Map<string, Promise<boolean>>} */
+/** The translations that Yandex is asked for, by video, voice and languages. They go on when another video is opened @type {Map<string, Promise<boolean | { noSound: string }>>} */
 const orders = new Map()
 const orderKey = ({ videoId, isLive, from, to }) => [videoId, isLive, from, to].join(' ')
 
@@ -26,8 +26,9 @@ const orderKey = ({ videoId, isLive, from, to }) => [videoId, isLive, from, to].
  */
 export function useVoiceOver(getVideo, getTitle, getSabrData) {
   /**
+   * `noSound`: YouTube did not give the sound that Yandex needs, `refusal` has its answer.
    * `silent`: Yandex did not answer or refused the address of the person, `refusal` has the step and its answer
-   * @type {{status: 'off' | 'loading' | 'waiting' | 'playing' | 'same' | 'unavailable' | 'failed' | 'silent', isLive: boolean, needsAccount: boolean, isAccountRefused: boolean, awaitsLive: boolean, refusal: string}}
+   * @type {{status: 'off' | 'loading' | 'waiting' | 'playing' | 'same' | 'unavailable' | 'failed' | 'noSound' | 'silent', isLive: boolean, needsAccount: boolean, isAccountRefused: boolean, awaitsLive: boolean, refusal: string}}
    */
   const state = reactive({ status: 'off', isLive: false, needsAccount: false, isAccountRefused: false, awaitsLive: false, refusal: '' })
 
@@ -69,8 +70,9 @@ export function useVoiceOver(getVideo, getTitle, getSabrData) {
       .then(audio => waitForYandex({ ...video, title, audio }))
       .catch(error => {
         console.error('Yandex did not get the sound', error)
-        showToast(i18n.global.t('App.Translation failed'))
-        return false
+        const noSound = ` (${error.message})`
+        showToast(i18n.global.t('App.Voice-over no sound', { refusal: noSound }))
+        return { noSound }
       })
       .finally(() => orders.delete(orderKey(video)))
     orders.set(orderKey(video), result)
@@ -89,13 +91,20 @@ export function useVoiceOver(getVideo, getTitle, getSabrData) {
   /**
    * @param {number} currentRun
    * @param {{videoId: string, duration: number, isLive: boolean, from: string, to: string}} video
-   * @param {Promise<boolean>} result
+   * @param {Promise<boolean | { noSound: string }>} result
    */
   async function follow(currentRun, video, result) {
     // The ordinary voice may play until the live ones are ready
     if (!voiceFile) { state.status = 'waiting' }
-    await result
-    if (currentRun === run) { request(currentRun, video, { mayOrder: false }) }
+    const { noSound } = await result
+    if (currentRun !== run) { return }
+
+    if (noSound) {
+      state.awaitsLive = false
+      if (!voiceFile) { Object.assign(state, { status: 'noSound', refusal: noSound }) }
+    } else {
+      request(currentRun, video, { mayOrder: false })
+    }
   }
 
   /**
