@@ -212,7 +212,7 @@ App:
     About: About the app
     Play the next video: Play the next video by itself
     Play the next video hint: The video that YouTube would choose starts 10 seconds after the end. Playlists always go on by themselves.
-    Starts in: Starts in {seconds}
+    Up next in: Up next in {seconds} s
     Scan: 'Scan the code with your phone, or open the page:'
     Cancel: Cancel
     Space: Space

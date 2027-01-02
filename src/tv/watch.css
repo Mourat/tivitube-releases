@@ -217,81 +217,41 @@
 
 .watch .next .card .title { font-size: 3rem; }
 
-/* The end of a video, measured from a photo of YouTube's own TV app */
-.watch .end {
-  background: linear-gradient(to left, rgb(0 0 0 / 75%), transparent 35%);
-  display: flex;
-  inset: 0;
-  justify-content: space-between;
-  padding-inline: 6rem;
-  position: absolute;
-}
-
-.watch .others {
-  --card: 62rem;
-
-  display: flex;
-  flex-direction: column;
-  gap: 6rem;
-  justify-content: center;
-}
-
-.watch .others .card { position: relative; }
-.watch .others .picture { margin: 0; }
-
-.watch .others .picture::after {
-  background: linear-gradient(rgb(0 0 0 / 70%), transparent 60%);
-  border-radius: inherit;
-  content: '';
-  inset: 0;
-  position: absolute;
-}
-
-.watch .others .title {
-  color: #fff;
-  font-size: 3rem;
-  inset-block: 1.6rem auto;
-  inset-inline: 2rem;
-  max-inline-size: none;
-  position: absolute;
-  text-align: start;
-}
-
-.watch .others .line { display: none; }
-
+/* On the right above the time. In the list of videos it goes up and stays */
 .watch .upNext {
-  --card: 40rem;
+  --card: 44rem;
 
-  align-items: center;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding-block-end: 8rem;
+  inset-block: auto 44.4rem;
+  inset-inline: auto 9.6rem;
+  transform-origin: 100% 0;
 }
 
+/* The timer is on the picture */
 .watch .upNext strong {
-  font: 500 2.6rem/3.6rem Roboto, sans-serif;
-  margin-block-end: 1.8rem;
+  background: rgb(0 0 0 / 80%);
+  border-radius: 0.8rem;
+  color: #fff;
+  font: 500 2.6rem/4.4rem Roboto, sans-serif;
+  inset-block: 1.2rem auto;
+  inset-inline: 1.2rem auto;
+  padding-inline: 1.4rem;
+  position: absolute;
+  z-index: 1;
 }
-
-.watch .upNext .title {
-  -webkit-line-clamp: 1;
-  font-size: 2.6rem;
-  line-height: 3.6rem;
-}
-
-.watch .upNext .card { text-align: center; }
-.watch .upNext .line ~ .line { display: none; }
-.watch .upNext .round { margin-block-start: 1.6rem; }
 
 /* Down in the list the buttons leave their place to the videos */
 .watch .controls.isList {
   background: linear-gradient(rgb(0 0 0 / 30%), rgb(0 0 0 / 85%) 60%);
 }
 
-.watch .controls.isList > :not(.next) {
+.watch .controls.isList > :not(.next, .upNext) {
   opacity: 0;
   translate: 0 -40rem;
+}
+
+.watch .controls.isList .upNext {
+  scale: 0.8;
+  translate: 0 -12rem;
 }
 
 .watch .controls.isList .next {
