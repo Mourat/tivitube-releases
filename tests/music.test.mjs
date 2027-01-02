@@ -147,6 +147,7 @@ test('the official video of a song, not the one of a concert', () => {
   assert.equal(findClip({ ...song, title: 'Radio Ga Ga (Live)' }, items), 'live')
   assert.equal(findClip(song, [live]), 'live')
   assert.equal(findClip({ ...song, title: 'Queen' }, items), undefined)
+  assert.equal(findClip({ ...song, artist: 'Queen, David Bowie' }, items), 'official')
 })
 
 test('the best answer of a search is an official video too', () => {

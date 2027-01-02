@@ -17,7 +17,13 @@ function words(text) {
 const has = (text, part) => words(part).trim() !== '' && words(text).includes(words(part))
 
 /** @param {import('./parse').Song} a @param {import('./parse').Song} b */
-export const isSameSong = (a, b) => a.videoId === b.videoId || (nameOf(a) === nameOf(b) && words(a.artist) === words(b.artist))
+export const isSameSong = (a, b) => a.videoId === b.videoId || (nameOf(a) === nameOf(b) && hasSameArtist(a, b))
+
+/** The track may be of "Daft Punk, Julian Casablancas" and the video of "Daft Punk" @param {import('./parse').Song} a @param {import('./parse').Song} b */
+function hasSameArtist(a, b) {
+  const [some, others] = [a, b].map(({ artist }) => [artist, ...artist.split(/,|&| и | and /)].map(words))
+  return some.some(one => others.includes(one))
+}
 
 /** "Queen - Radio Ga Ga (Official Video)" of Queen is "Radio Ga Ga" @param {import('./parse').Song} song */
 function nameOf({ title, artist }) {
