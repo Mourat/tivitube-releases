@@ -13,6 +13,7 @@ import {
   parseLocalTextRuns,
   parseLocalWatchNextVideo
 } from '../../helpers/api/local'
+import { choosePoster } from '../../helpers/player/poster'
 import { getFiles, getSabrData, getSabrFormats, hasSabr, loadSabrStart } from '../../helpers/player/sabr-start'
 import { isConnectionLost, isForbidden, networkIsBack, noteFailure } from '../../helpers/player/connection-loss'
 import { sortCaptions } from '../../helpers/player/utils'
@@ -376,7 +377,10 @@ export default defineComponent({
           this.videoDescription = result.basic_info.short_description
         }
 
-        this.thumbnail = result.basic_info.thumbnail?.[0].url ?? `https://i.ytimg.com/vi/${this.videoId}/maxresdefault.jpg`
+        const shownId = this.videoId
+        choosePoster(shownId, result.basic_info.thumbnail?.[0], this.isShort, (url) => {
+          if (this.videoId === shownId) { this.thumbnail = url }
+        })
         this.videoLikeCount = isNaN(result.basic_info.like_count) ? 0 : result.basic_info.like_count
 
         this.isLive = !!result.basic_info.is_live
