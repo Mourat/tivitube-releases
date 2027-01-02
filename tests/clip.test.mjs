@@ -24,4 +24,7 @@ test('the quality of the video', () => {
   assert.equal(chooseClipFormat([format(1080, 1), format(360, 1), format(720, 1)], 720).height, 720)
   assert.equal(chooseClipFormat([{ ...format(1080, 1), width: 720, height: 1280 }], 720).height, 1280)
   assert.equal(chooseClipFormat([], 720), undefined)
+  const vp9 = lines => ({ ...format(lines, 1), mimeType: 'video/webm; codecs="vp9"' })
+  assert.equal(chooseClipFormat([vp9(1080), vp9(2160), format(360, 1)], 1080).height, 360, 'H.264 first')
+  assert.equal(chooseClipFormat([vp9(2160), vp9(1080)], 1080).height, 1080, 'VP9 when the other one does not play')
 })

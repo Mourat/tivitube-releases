@@ -413,6 +413,7 @@ function createWatchNextRequestBody(videoId) {
 
 /**
  * @param {string} id
+ * @param {boolean} [withAccount] false: YouTube refuses the files of the account
  * @returns {Promise<{
  *   info: import('youtubei.js').YT.VideoInfo,
  *   poToken: string | undefined,
@@ -426,16 +427,17 @@ function createWatchNextRequestBody(videoId) {
  *   signatureTimestamp: number
  * }>}
  */
-export async function getLocalVideoInfo(id) {
-  return await askWithSession((session) => requestVideoInfo(id, session))
+export async function getLocalVideoInfo(id, withAccount = isAccountAllowed()) {
+  return await askWithSession((session) => requestVideoInfo(id, session, withAccount))
 }
 
 /**
  * @param {string} id
- * @param {object | null} [session] from `kept-session.js`
+ * @param {object | null} session from `kept-session.js`
+ * @param {boolean} withAccount
  * @returns {ReturnType<typeof getLocalVideoInfo>}
  */
-async function requestVideoInfo(id, session) {
+async function requestVideoInfo(id, session, withAccount) {
   let responseTime
   let totalAdTimeMilliseconds = 0
 
@@ -475,7 +477,7 @@ async function requestVideoInfo(id, session) {
   )
 
   // Who is signed in gets the video with the account: YouTube often takes the others for robots
-  const answer = store.getters.getPlayWithAccount && isAccountAllowed()
+  const answer = store.getters.getPlayWithAccount && withAccount
     ? await loadWithAccount(id, player.signature_timestamp, noAdsParams)
     : null
   const isFromAccount = !!answer

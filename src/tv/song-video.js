@@ -3,12 +3,13 @@
  * The sound plays on its own as for every song, see src/android/music/sound.js. Here only the picture is loaded, and it follows the sound.
  */
 
+import { noteFailure } from '../renderer/helpers/player/connection-loss'
 import { getSabrFormats } from '../renderer/helpers/player/sabr-start'
 import { buildFormatId } from '../renderer/helpers/player/SabrManifestParser'
 import { searchMusic, getSongMix } from '../android/music/api'
 import { chooseClipFormat } from '../android/music/clip-rules'
 import { findClip } from '../android/music/search-order'
-import { getPosition, getSource as getKnown } from '../android/music/sound'
+import { getPosition, getSource as getKnown, SongError } from '../android/music/sound'
 import { getRequest, getSource, readTrack } from '../android/tracks'
 import { nextPiece, oldPieces, speedFor } from './song-video-rules'
 
@@ -16,6 +17,9 @@ import { nextPiece, oldPieces, speedFor } from './song-video-rules'
 const LINES = 1080
 /** In milliseconds */
 const TICK = 250
+
+/** The pauses before the next tries while there is no connection */
+const BREAKS = [1000, 2000, 5000, 10_000, 20_000, 30_000]
 
 const wait = (time) => new Promise(resolve => setTimeout(resolve, time))
 const once = (target, name) => new Promise(resolve => target.addEventListener(name, resolve, { once: true }))
@@ -48,16 +52,17 @@ async function searchVideo(song) {
   return findClip(song, shelves.flatMap(({ items }) => items)) ?? ''
 }
 
-/** @param {import('../android/tracks').Source} source */
-async function openTrack(source) {
-  const { duration, formats } = getSabrFormats(source.info)
+/** @param {import('../android/tracks').Source} source @param {string} without a kind of file that does not play */
+async function openTrack(source, without) {
+  const { duration, formats: all } = getSabrFormats(source.info)
+  const formats = without ? all.filter(({ mimeType }) => !mimeType.startsWith(without)) : all
   const format = chooseClipFormat(formats, LINES)
   const sound = formats.find(({ mimeType }) => mimeType.startsWith('audio'))
-  if (!format || !sound) { throw new Error('No picture that every device plays') }
+  if (!format || !sound) { throw new SongError('No picture that every device plays') }
   const ids = [sound, format].map(buildFormatId)
   // With a session of its own: a refusal must not stop the music
   const request = getRequest(source, ids)
-  return { ...await readTrack(format, ids[1], 'video', duration, request), request }
+  return { ...await readTrack(format, ids[1], 'video', duration, request), request, source }
 }
 
 /**
@@ -65,10 +70,47 @@ async function openTrack(source) {
  * @param {string} id of the video, whose sound plays
  * @param {AbortSignal} signal ends it
  * @param {() => void} onShown the first picture is there
+ * @param {string} [without] a kind of file that this video does not play in, as "video/mp4"
  * @returns {Promise<void>} when it has ended. Fails when YouTube does not give the video
  */
-export async function followSound(video, id, signal, onShown) {
-  let track = await openTrack(await getKnown(id) ?? await getSource(id))
+export async function followSound(video, id, signal, onShown, without = '') {
+  let source = await getKnown(id)
+  let refusals = 0
+  let breaks = 0
+  let withAccount
+
+  /**
+   * What the next try needs. Fails when another one would only bring a block
+   * @param {Error} error
+   */
+  const recover = async (error) => {
+    if (signal.aborted || error instanceof SongError) { throw error }
+    const isLost = error instanceof TypeError && error.message === 'Failed to fetch'
+    if (isLost && breaks < BREAKS.length) {
+      await wait(BREAKS[breaks++])
+      return
+    }
+    // YouTube ends a session sometimes. When a new one is refused too, the last try goes the other way
+    const isLast = refusals > 0
+    if (isLost || refusals > 1 || (isLast && !source?.isFromAccount)) { throw error }
+    noteFailure({ video: id, time: Math.round(getPosition()), code: error.code, account: !!source?.isFromAccount, reason: error.message, then: isLast ? 'without the account' : 'new session' })
+    refusals++
+    if (isLast) { withAccount = false }
+    source = null
+  }
+
+  const open = async () => {
+    while (true) {
+      try {
+        source ??= await getSource(id, withAccount)
+        return await openTrack(source, without)
+      } catch (error) {
+        await recover(error)
+      }
+    }
+  }
+
+  let track = await open()
   const media = new MediaSource()
   const address = URL.createObjectURL(media)
   video.src = address
@@ -81,7 +123,7 @@ export async function followSound(video, id, signal, onShown) {
   }
   await change(() => buffer.appendBuffer(track.init))
 
-  const { pieces } = track
+  let { pieces } = track
   const loaded = new Set()
   let isShown = false
   const timer = setInterval(() => {
@@ -99,8 +141,19 @@ export async function followSound(video, id, signal, onShown) {
   }, TICK)
 
   try {
-    let isRenewed = false
     while (!signal.aborted) {
+      if (video.error) { throw video.error }
+      if (track.source !== source) {
+        const before = track
+        track = await open()
+        if (signal.aborted) { return }
+        if (track.format.itag !== before.format.itag) {
+          ({ pieces } = track)
+          loaded.clear()
+          buffer.changeType(track.format.mimeType)
+          await change(() => buffer.appendBuffer(track.init))
+        }
+      }
       const time = getPosition()
       const next = nextPiece(pieces, loaded, time)
       if (next < 0) {
@@ -111,12 +164,9 @@ export async function followSound(video, id, signal, onShown) {
       try {
         const { startByte, endByte } = pieces[next]
         data = await track.request(pieces[next].getUris()[0], startByte, endByte)
-        isRenewed = false
+        refusals = breaks = 0
       } catch (error) {
-        // YouTube ends a session sometimes. More tries would only bring a block
-        if (isRenewed || signal.aborted) { throw error }
-        isRenewed = true
-        track = await openTrack(await getSource(id))
+        await recover(error)
         continue
       }
       if (signal.aborted) { return }

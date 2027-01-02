@@ -51,7 +51,7 @@ async function loadSound(id) {
   const { status, reason } = info.playability_status
   if (status === 'OK' && hasAddresses(info)) {
     const list = await info.toDash({ format_filter: format => format.has_video })
-    return { uri: `data:application/dash+xml;charset=UTF-8,${encodeURIComponent(list)}`, type: 'application/dash+xml', source: { info }, isFromAccount }
+    return { uri: `data:application/dash+xml;charset=UTF-8,${encodeURIComponent(list)}`, type: 'application/dash+xml', source: { info, isFromAccount }, isFromAccount }
   }
   if (status !== 'OK' || !hasSabr(info)) { throw new SongError(reason ?? status, isRefused(info.playability_status)) }
 

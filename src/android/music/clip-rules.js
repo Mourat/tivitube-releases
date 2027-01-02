@@ -32,12 +32,17 @@ export function isMoving(pictures) {
 }
 
 /**
+ * VP9 only when there is no H.264
  * @template {{ mimeType: string, width: number, height: number }} T
  * @param {T[]} formats
  * @param {number} lines the most that the screen can show
  * @returns {T | undefined}
  */
 export function chooseClipFormat(formats, lines) {
-  const pictures = picturesOf(formats)
+  let pictures = picturesOf(formats)
+  if (pictures.length === 0) {
+    // Not the ones in HDR
+    pictures = formats.filter(({ mimeType }) => /^video\/webm; codecs="vp(?:9"|09\.00)/.test(mimeType)).sort((a, b) => linesOf(a) - linesOf(b))
+  }
   return pictures.findLast(picture => linesOf(picture) <= lines) ?? pictures[0]
 }
