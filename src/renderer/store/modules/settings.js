@@ -6,6 +6,8 @@ import { DBSettingHandlers } from '../../../datastores/handlers/index'
 const state = {
   // Off: a clip is 3-4 MB and several requests for each song
   clipAutoplay: false,
+  // 'system' or one of CONTENT_LANGUAGES
+  contentLanguage: 'system',
   defaultQuality: '1080',
   playNextVideo: false,
   playWithAccount: true,

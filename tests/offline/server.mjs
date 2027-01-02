@@ -4,6 +4,7 @@ import { setTimeout } from 'node:timers/promises'
 
 import { answer } from './answers.mjs'
 import { lounge } from './lounge.mjs'
+import { inLanguageOfRequest } from './russian.mjs'
 
 /** @param {URL} url @returns {boolean} whether this piece is one of those that OFFLINE_FORBIDDEN still refuses */
 function isForbidden({ host, pathname, searchParams }) {
@@ -47,6 +48,8 @@ export function offlineServer(certificate) {
       'Access-Control-Allow-Credentials': 'true',
       ...headers
     })
-    response.end(body)
+    response.end(typeof body === 'string' && url.host === 'www.youtube.com'
+      ? inLanguageOfRequest(body, Buffer.concat(chunks).toString(), request.headers['accept-language'])
+      : body)
   })
 }

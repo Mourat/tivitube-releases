@@ -142,7 +142,7 @@ function parseVideo(tile) {
   if (!getText(metadata?.title)) { return null }
 
   const lines = (metadata?.lines ?? []).map(line => {
-    return (line.lineRenderer?.items ?? []).map(item => getText(item.lineItemRenderer?.text).trim()).filter(Boolean)
+    return (line.lineRenderer?.items ?? []).map(item => getLine(item.lineItemRenderer?.text)).filter(Boolean)
   })
   const texts = lines.flat()
   const status = overlays.map(overlay => overlay.thumbnailOverlayTimeStatusRenderer).find(Boolean)
@@ -249,6 +249,12 @@ function uniqueBy(items, key) {
 function getText(text) {
   if (typeof text === 'string') { return text }
   return text?.simpleText ?? text?.runs?.map(run => run.text).join('') ?? ''
+}
+
+/** In other languages than English the views are only a number, "views" is said to screen readers */
+function getLine(text) {
+  const spoken = text?.accessibility?.accessibilityData?.label ?? ''
+  return / views$/.test(spoken) ? spoken : getText(text).trim()
 }
 
 function isViews(text) {

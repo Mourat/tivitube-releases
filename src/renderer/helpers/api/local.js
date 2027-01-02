@@ -4,7 +4,9 @@ import { parseLooseJSON } from 'bgutils-js/utils'
 import store from '../../store/index'
 import { isAccountAllowed, loadWithAccount, unlockAddresses } from './account-video'
 import { askWithSession, keepSession } from './kept-session'
+import { getContentLanguage, readInEnglish } from './content-language'
 import { PlayerCache } from './PlayerCache'
+import { toEnglish } from './to-english'
 import {
   CHANNEL_HANDLE_REGEX,
   calculatePublishedDate,
@@ -77,8 +79,10 @@ async function createSession({ withPlayer = false, clientType = undefined, gener
   if (withPlayer) {
     cache = new PlayerCache()
   }
+  const lang = await getContentLanguage()
 
   return await Session.create({
+    lang,
     // This setting is enabled by default and results in YouTube.js reusing the same session across different Session instances.
     // That behavior is highly undesirable for FreeTube, as we want to create a new session every time to limit tracking.
     enable_session_cache: false,
@@ -89,7 +93,7 @@ async function createSession({ withPlayer = false, clientType = undefined, gener
     client_type: clientType,
 
     // use browser fetch
-    fetch: (fetchFunc ?? ((input, init) => fetch(input, init))),
+    fetch: readInEnglish(lang, fetchFunc ?? ((input, init) => fetch(input, init))),
     cache,
     generate_session_locally: !!generateSessionLocally
   })
@@ -186,14 +190,14 @@ export async function getLocalSearchContinuation(page) {
 /**
  * @param {string} url
  * @param {string} kind
+ * @param {string} language
  */
-async function getHTMLPage(url, kind) {
+async function getHTMLPage(url, kind, language) {
   // This returns session/tracking cookies but they get removed in onHeadersReceived in the main process before they are saved by Electron
   const htmlResponse = await fetch(url,
     {
       headers: {
-        // We need to be able to parse the localised strings in the /next response data (e.g. view counts and published dates)
-        'Accept-Language': 'en-US',
+        'Accept-Language': language,
         // The "Cookie" header is forbidden by the fetch spec, so we set it as X-Cookie here
         // and then convert it to the Cookie header in the main process
         'X-Cookie': `PREF=tz=${Intl.DateTimeFormat().resolvedOptions().timeZone.replace('/', '.')}`
@@ -246,6 +250,7 @@ async function getHTMLPage(url, kind) {
  * @param {boolean} forceHomepage
  */
 async function getWatchHTMLWatchPage(videoId, fetchFunc, forceHomepage) {
+  const language = await getContentLanguage()
   let htmlPage, ytConfig, initialAttestationData
 
   // eslint-disable-next-line no-unassigned-vars
@@ -255,10 +260,10 @@ async function getWatchHTMLWatchPage(videoId, fetchFunc, forceHomepage) {
   let playerId
 
   if (forceHomepage || sessionStorage.getItem('playerHtmlHomepageFallback') === '1') {
-    ({ ytConfig, initialAttestationData, playerId } = await getHTMLPage('https://www.youtube.com', 'home'))
+    ({ ytConfig, initialAttestationData, playerId } = await getHTMLPage('https://www.youtube.com', 'home', language))
   } else {
     try {
-      ({ htmlPage, ytConfig, initialAttestationData, playerId } = await getHTMLPage(`https://www.youtube.com/watch?v=${videoId}&bpctr=9999999999&has_verified=1`, 'watch'))
+      ({ htmlPage, ytConfig, initialAttestationData, playerId } = await getHTMLPage(`https://www.youtube.com/watch?v=${videoId}&bpctr=9999999999&has_verified=1`, 'watch', language))
 
       // Using the player response from the HTML page leads to 403
       // There should be a way to use it with a different environment but I was not able to find how
@@ -283,7 +288,7 @@ async function getWatchHTMLWatchPage(videoId, fetchFunc, forceHomepage) {
       // not fatal if it is missing as we can retrieve it from Innertube ourselves
       if (nextResponseStr) {
         try {
-          nextResponse = JSON.parse(nextResponseStr)
+          nextResponse = toEnglish(JSON.parse(nextResponseStr), language)
         } catch (e) {
           console.warn('/next response extracted from the HTML page is invalid JSON', e)
         }
@@ -297,11 +302,11 @@ async function getWatchHTMLWatchPage(videoId, fetchFunc, forceHomepage) {
       // assuming that getting the watch page captcha once is a sign that it will continue happening
       sessionStorage.setItem('playerHtmlHomepageFallback', '1');
 
-      ({ ytConfig, initialAttestationData, playerId } = await getHTMLPage('https://www.youtube.com', 'home'))
+      ({ ytConfig, initialAttestationData, playerId } = await getHTMLPage('https://www.youtube.com', 'home', language))
     }
   }
 
-  const session = buildSessionFromYtConfig(ytConfig, fetchFunc)
+  const session = await buildSessionFromYtConfig(ytConfig, fetchFunc)
 
   return {
     ytConfig,
@@ -317,8 +322,11 @@ async function getWatchHTMLWatchPage(videoId, fetchFunc, forceHomepage) {
  * @param {object} ytConfig
  * @param {(input, init) => Promise<Response>} fetchFunc
  */
-function buildSessionFromYtConfig(ytConfig, fetchFunc) {
+async function buildSessionFromYtConfig(ytConfig, fetchFunc) {
+  const language = await getContentLanguage()
   const context = deepCopy(ytConfig.INNERTUBE_CONTEXT)
+  // A kept session can be older than the choice of the language
+  context.client.hl = language
 
   if (context.clickTracking) {
     delete context.clickTracking
@@ -351,7 +359,7 @@ function buildSessionFromYtConfig(ytConfig, fetchFunc) {
 
   return new Session(
     context, ytConfig.INNERTUBE_API_KEY, ytConfig.INNERTUBE_API_VERSION,
-    0, undefined, undefined, undefined, fetchFunc
+    0, undefined, undefined, undefined, readInEnglish(language, fetchFunc)
   )
 }
 
@@ -454,7 +462,7 @@ async function requestVideoInfo(id, session) {
   }
 
   const htmlExtracts = session
-    ? { session: buildSessionFromYtConfig(session.ytConfig, fetchFunc), playerId: session.playerId }
+    ? { session: await buildSessionFromYtConfig(session.ytConfig, fetchFunc), playerId: session.playerId }
     : await getWatchHTMLWatchPage(id, fetchFunc, false)
   responseTime = Date.now()
 

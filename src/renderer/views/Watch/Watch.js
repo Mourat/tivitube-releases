@@ -348,10 +348,8 @@ export default defineComponent({
           // place watched recommended videos last
           .sort(this.sortWatchedVideosLast) ?? []
 
-        // YouTube is asked in English, so the other title can be a translation of the author's own
-        const localisedTitle = result.primary_info?.title.text?.trim()
-        this.videoTitle = result.basic_info.title?.trim() || localisedTitle
-        const isTranslated = localisedTitle != null && localisedTitle !== this.videoTitle
+        // In the language of the setting, as in the lists. The other one is the author's own
+        this.videoTitle = result.primary_info?.title.text?.trim() || result.basic_info.title?.trim()
         const shownViewCount = result.primary_info?.view_count?.original_view_count
         // For a live stream only the shown number is right: how many people watch it now. It is 1 when the channel hides it.
         this.videoViewCount = result.basic_info.is_live
@@ -375,7 +373,7 @@ export default defineComponent({
           this.videoPublished = Date.parse(result.primary_info?.published) || 0
         }
 
-        if (result.secondary_info?.description.runs && !(isTranslated && result.basic_info.short_description)) {
+        if (result.secondary_info?.description.runs) {
           try {
             this.videoDescription = parseLocalTextRuns(result.secondary_info.description.runs, undefined, { looseChannelNameDetection: true })
           } catch (error) {

@@ -1,6 +1,7 @@
 import i18n from '../../i18n/index'
 import { calculatePublishedDate } from '../utils'
 import { isMusicTitle } from '../../../android/music/mark'
+import { accountRequest } from './content-language'
 import { changeLikeStatus, readLikeStatus } from './like-status'
 import { findAll, parseAddToPlaylist, parseFeedbackTokens, parseChannelHeader, parseLikeStatus, parseNotInterested, parsePlaylistInfo, parseTvPage, parseTvRows } from './tv-parser'
 
@@ -25,7 +26,7 @@ export const TV_PAGES = {
  * @param {string | null} [continuation]
  */
 export async function getTvPage(browseId, continuation = null) {
-  return convert(await window.ftElectron.accountRequest('browse', continuation ? { continuation } : { browseId }))
+  return convert(await accountRequest('browse', continuation ? { continuation } : { browseId }))
 }
 
 /**
@@ -34,7 +35,7 @@ export async function getTvPage(browseId, continuation = null) {
  * @param {string | null} [continuation] of the page or of one row
  */
 export async function getTvRows(browseId, continuation = null) {
-  const data = await window.ftElectron.accountRequest('browse', continuation ? { continuation } : { browseId })
+  const data = await accountRequest('browse', continuation ? { continuation } : { browseId })
   keepFeedbackTokens(data)
   const page = parseTvRows(data)
   page.rows.forEach(({ items }) => items.forEach(addDate))
@@ -49,7 +50,7 @@ export const PRIVATE_PLAYLISTS = { WL: 'Watch later', LL: 'Liked videos' }
  * @param {string} playlistId
  */
 export async function getAccountPlaylist(playlistId) {
-  const data = await window.ftElectron.accountRequest('browse', { browseId: `VL${playlistId}` })
+  const data = await accountRequest('browse', { browseId: `VL${playlistId}` })
   const page = convert(data)
   const info = parsePlaylistInfo(data)
   if (!info.title && page.videos.length === 0) { throw new Error('The account has no such playlist') }
@@ -61,12 +62,12 @@ export async function getAccountPlaylist(playlistId) {
 
 /** @param {string} videoId */
 export async function getTvRecommendations(videoId) {
-  return convert(await window.ftElectron.accountRequest('next', { videoId })).videos
+  return convert(await accountRequest('next', { videoId })).videos
 }
 
 /** @param {string} videoId */
 function askAboutShort(videoId) {
-  return window.ftElectron.accountRequest('reel/reel_item_watch', { disablePlayerResponse: true, params: 'CA8%3D', playerRequest: { videoId } })
+  return accountRequest('reel/reel_item_watch', { disablePlayerResponse: true, params: 'CA8%3D', playerRequest: { videoId } })
 }
 
 /**
@@ -76,7 +77,7 @@ function askAboutShort(videoId) {
 export async function getLikeStatus(videoId, isShort) {
   return readLikeStatus(videoId, async () => {
     // The answer for long videos does not tell it for a short
-    return (isShort && parseLikeStatus(await askAboutShort(videoId))) || parseLikeStatus(await window.ftElectron.accountRequest('next', { videoId }))
+    return (isShort && parseLikeStatus(await askAboutShort(videoId))) || parseLikeStatus(await accountRequest('next', { videoId }))
   })
 }
 
@@ -108,13 +109,13 @@ function convert(data) {
 export async function setLikeStatus(videoId, to) {
   // YouTube takes back a dislike with the same request as a like
   const action = { LIKE: 'like', DISLIKE: 'dislike', INDIFFERENT: 'removelike' }[to]
-  await changeLikeStatus(videoId, to, () => window.ftElectron.accountRequest(`like/${action}`, { target: { videoId } }))
+  await changeLikeStatus(videoId, to, () => accountRequest(`like/${action}`, { target: { videoId } }))
 }
 
 /** @param {string | null} continuation */
 export async function getAccountShorts(continuation) {
   // "CA8=" asks for a new feed that does not start from a certain short
-  return await window.ftElectron.accountRequest('reel/reel_watch_sequence', continuation ? { continuation } : { sequenceParams: 'CA8%3D' })
+  return await accountRequest('reel/reel_watch_sequence', continuation ? { continuation } : { sequenceParams: 'CA8%3D' })
 }
 
 /** @param {string} videoId of a video in the lists. Every short can be marked */
@@ -138,7 +139,7 @@ export async function blockChannel(videoId) { await sendFeedback(feedbackTokens.
 
 /** @param {string} token */
 async function sendFeedback(token) {
-  const { feedbackResponses } = await window.ftElectron.accountRequest('feedback', { feedbackTokens: [token] })
+  const { feedbackResponses } = await accountRequest('feedback', { feedbackTokens: [token] })
   if (feedbackResponses?.[0]?.isProcessed === false) { throw new Error('YouTube did not take the feedback') }
 }
 
@@ -147,7 +148,7 @@ async function sendFeedback(token) {
  * @param {boolean} subscribed
  */
 export async function setSubscribed(channelId, subscribed) {
-  await window.ftElectron.accountRequest(`subscription/${subscribed ? 'subscribe' : 'unsubscribe'}`, {
+  await accountRequest(`subscription/${subscribed ? 'subscribe' : 'unsubscribe'}`, {
     channelIds: [channelId],
     params: ''
   })
@@ -159,7 +160,7 @@ export async function setSubscribed(channelId, subscribed) {
  * @param {boolean} added
  */
 export async function setInPlaylist(playlistId, videoId, added) {
-  await window.ftElectron.accountRequest('browse/edit_playlist', {
+  await accountRequest('browse/edit_playlist', {
     playlistId,
     actions: [added
       ? { action: 'ACTION_ADD_VIDEO', addedVideoId: videoId }
@@ -177,7 +178,7 @@ export async function getPlaylistsForVideo(videoId) {
   return playlists.filter(({ title }) => !isMusicTitle(title))
 }
 
-const askPlaylists = async (videoId) => parseAddToPlaylist(await window.ftElectron.accountRequest('playlist/get_add_to_playlist', { videoIds: [videoId] }))
+const askPlaylists = async (videoId) => parseAddToPlaylist(await accountRequest('playlist/get_add_to_playlist', { videoIds: [videoId] }))
 
 /** The same for the playlists of music @param {string} videoId */
 export const getMusicPlaylists = async (videoId) => (await askPlaylists(videoId)).filter(({ title }) => isMusicTitle(title))
@@ -189,7 +190,7 @@ export const getMusicPlaylists = async (videoId) => (await askPlaylists(videoId)
  * @returns {Promise<string>} its id
  */
 export async function createPlaylist(title, videoIds) {
-  const [id] = findAll(await window.ftElectron.accountRequest('playlist/create', { title, privacyStatus: 'PRIVATE', ...videoIds.length > 0 && { videoIds } }), 'playlistId')
+  const [id] = findAll(await accountRequest('playlist/create', { title, privacyStatus: 'PRIVATE', ...videoIds.length > 0 && { videoIds } }), 'playlistId')
   if (!id) { throw new Error('YouTube did not name the new playlist') }
   return id
 }

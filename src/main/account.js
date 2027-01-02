@@ -15,7 +15,7 @@ const TV_USER_AGENT = 'Mozilla/5.0 (ChromiumStylePlatform) Cobalt/Version'
 const CLIENT = {
   clientName: 'TVHTML5',
   clientVersion: '7.20260901.15.00',
-  // The times ("2 hours ago") are parsed as English and translated in the interface, titles stay in their language
+  // accountRequest() puts the language of the user there, `to-english.js` reads the answers
   hl: 'en',
   tvAppInfo: { appQuality: 'TV_APP_QUALITY_FULL_ANIMATION', zylonLeftNav: true },
   webpSupport: false,
@@ -301,8 +301,9 @@ async function authorization() {
 /**
  * @param {string} endpoint
  * @param {object} body
+ * @param {string} [language] of the titles and of everything else in the answer
  */
-export async function accountRequest(endpoint, body) {
+export async function accountRequest(endpoint, body, language = 'en') {
   if (!ALLOWED_ENDPOINTS.includes(endpoint)) { throw new Error(`Not allowed: ${endpoint}`) }
 
   const headers = await authorization()
@@ -311,7 +312,7 @@ export async function accountRequest(endpoint, body) {
   const [client, clientHeaders] = OTHER_CLIENTS[endpoint] ?? [CLIENT]
   const { ok, status, data } = await post(`${YOUTUBE}/youtubei/v1/${endpoint}?prettyPrint=false`, {
     ...body,
-    context: { client: { ...client, gl: app.getLocaleCountryCode() || 'US' } }
+    context: { client: { ...client, hl: language, gl: app.getLocaleCountryCode() || 'US' } }
   }, { ...headers, ...clientHeaders })
   if (!ok) { throw new Error(`${endpoint} answered ${status}: ${data.error?.message ?? ''}`) }
 
