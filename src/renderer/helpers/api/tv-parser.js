@@ -251,10 +251,11 @@ function getText(text) {
   return text?.simpleText ?? text?.runs?.map(run => run.text).join('') ?? ''
 }
 
-/** In other languages than English the views are only a number, "views" is said to screen readers */
+/** In other languages than English the views are only a number, "views" is said to screen readers. In English they hear "358 thousand views" */
 function getLine(text) {
+  const shown = getText(text).trim().replace(/^watching: ?(.+)/, '$1 watching')
   const spoken = text?.accessibility?.accessibilityData?.label ?? ''
-  return / views$/.test(spoken) ? spoken : getText(text).trim()
+  return / views$/.test(spoken) && !/ views$/.test(shown) ? spoken : shown
 }
 
 function isViews(text) {

@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 
 import { parseAddToPlaylist, parseFeedbackTokens, parseLikeStatus, parseNotInterested, parsePlaylistInfo, parseTvPage, parseTvRows } from '../src/renderer/helpers/api/tv-parser.js'
+import { toEnglish } from '../src/renderer/helpers/api/to-english.js'
 
 const tile = (onSelectCommand, title, lines, extra = {}) => ({
   tileRenderer: {
@@ -40,6 +41,21 @@ test('reads a video', () => {
     isUpcoming: false,
     percentWatched: undefined
   })
+})
+
+test('reads the views as they are shown, and as they are spoken where the word is missing', () => {
+  const views = (shown, label, language) => {
+    const text = { ...typeof shown === 'string' ? { simpleText: shown } : { runs: shown.map(text => ({ text })) }, ...label && { accessibility: { accessibilityData: { label } } } }
+    const data = tile({ watchEndpoint: { videoId: 'a' } }, 'Title', [['Author'], []])
+    data.tileRenderer.metadata.tileMetadataRenderer.lines[1].lineRenderer.items.push({ lineItemRenderer: { text } })
+    return parseTvPage(toEnglish(data, language)).videos[0].viewCount
+  }
+
+  assert.equal(views('358K views', '358 thousand views', 'en'), 358000)
+  assert.equal(views('4.9M views', '4.9 million views', 'en'), 4900000)
+  assert.equal(views('7,3 тыс. просмотров', '7,3 тысячи просмотров', 'ru'), 7300)
+  assert.equal(views('85 тыс.', '85 тысяч просмотров', 'ru'), 85000)
+  assert.equal(views(['Зрителей: ', '133'], '', 'ru'), 133)
 })
 
 test('reads what stands beside a playlist', () => {
