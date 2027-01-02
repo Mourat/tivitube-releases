@@ -129,6 +129,8 @@ export function answer(url, body, range) {
     if (pathname === '/vm.js') { return { body: KEY_MAKER } }
     if (pathname.endsWith('/base.js')) { return { body: PLAYER } }
     if (pathname.endsWith('/GenerateIT')) { return json(['b2ZmbGluZQ']) }
+    // Tells which player YouTube uses now
+    if (pathname === '/iframe_api') { return { body: "var scriptUrl = 'https:\\/\\/www.youtube.com\\/s\\/player\\/0ff11ne0\\/www-widgetapi.vflset\\/www-widgetapi.js'" } }
     if (pathname.endsWith('/player')) { return json(playerAnswer(JSON.parse(body))) }
     // The next videos of a session, in one request
     if (pathname.endsWith('/get_watch')) {
@@ -139,10 +141,13 @@ export function answer(url, body, range) {
       ])
     }
     if (pathname === '/api/timedtext') { return { headers: { 'Content-Type': 'text/vtt' }, body: captions(searchParams.get('lang')) } }
-    if (pathname.endsWith('/search')) { return json(searchAnswer(JSON.parse(body).continuation)) }
+    if (pathname.endsWith('/search')) {
+      const { context, continuation } = JSON.parse(body)
+      return json(context.client.clientName === 'WEB' ? searchAnswer(continuation) : tvSearch(continuation))
+    }
     if (pathname.endsWith('/next')) {
       const { context, continuation, videoId } = JSON.parse(body)
-      if (context.client.clientName !== 'WEB') { return json(tvPage({})) }
+      if (context.client.clientName !== 'WEB') { return json(tvWatch(videoId)) }
       return json(continuation ? comments(continuation) : nextAnswer(videoId))
     }
     if (pathname.includes('/comment/')) { return json(writtenComment(pathname, JSON.parse(body))) }
@@ -518,6 +523,50 @@ function nextAnswer(id) {
     engagementPanels: [{ engagementPanelSectionListRenderer: {
       panelIdentifier: 'engagement-panel-comments-section', header: { engagementPanelTitleHeaderRenderer: { title: text('Comments'), contextualInfo: text('506') } }
     } }]
+  }
+}
+
+/** The form of a real answer. The second row does not belong to the results */
+function tvSearch(continuation = 'found1') {
+  const page = Number(continuation.slice(5))
+  const channel = { tileRenderer: {
+    contentType: 'TILE_CONTENT_TYPE_CHANNEL',
+    header: { tileHeaderRenderer: { thumbnail: { thumbnails: [{ url: '//yt3.ggpht.com/found' }] } } },
+    metadata: { tileMetadataRenderer: { title: text('Found channel'), lines: ['@found', '19.9K subscribers'].map(words => ({ lineRenderer: { items: [{ lineItemRenderer: { text: text(words) } }] } })) } },
+    onSelectCommand: { browseEndpoint: { browseId: channelId(1) } }
+  } }
+  const row = { items: [...page === 1 ? [channel] : [], ...numbers(page).map(number => tile(200 + number, false))], continuations: [{ nextContinuationData: { continuation: `found${page + 1}` } }] }
+  const shelf = list => ({ shelfRenderer: { content: { horizontalListRenderer: list } } })
+  return page === 1
+    ? { contents: { sectionListRenderer: { contents: [shelf(row), shelf({ items: [tile(900, false)], continuations: [{ nextContinuationData: { continuation: 'other' } }] })] } } }
+    : { continuationContents: { horizontalListContinuation: row } }
+}
+
+/** YouTube offers a video that does not stand among the recommendations */
+const offered = id => videoId(Number(id.slice(7)) + 400)
+
+/** What stands beside a video, as the TV app gets it */
+function tvWatch(id) {
+  const number = Number(id.slice(7))
+  const likeButton = { likeButtonRenderer: { likeStatus: number % 10 === 5 ? 'LIKE' : 'INDIFFERENT', likeCount: number * 7 } }
+  const panel = (panelIdentifier, header) => ({ engagementPanelSectionListRenderer: { panelIdentifier, header: { engagementPanelTitleHeaderRenderer: header }, content: {} } })
+  return {
+    contents: { singleColumnWatchNextResults: {
+      results: { results: { contents: [{ itemSectionRenderer: { contents: [{ videoMetadataRenderer: {
+        videoId: id,
+        title: { runs: [{ text: `${number}. ${pick(TITLES, number)}` }] },
+        description: { runs: [{ text: 'A description <b>of the TV</b>\nhttps://example.com/page\n0:20 Middle' }] },
+        dateText: text(`${number}d ago`),
+        publishedTimeText: text('Published on Jan 1, 2026'),
+        viewCount: { videoViewCountRenderer: { viewCount: text(views(number)), originalViewCount: String(number * 1234) } },
+        owner: { videoOwnerRenderer: owner(id) },
+        likeButton
+      } }] } }] } },
+      autoplay: { autoplay: { sets: [{ mode: 'NORMAL', autoplayVideoRenderer: { autonavEndpointRenderer: { endpoint: { watchEndpoint: { videoId: offered(id) } } } } }] } },
+      pivot: { sectionListRenderer: { contents: [{ shelfRenderer: { content: { horizontalListRenderer: { items: [tile(number, false), tile(7, true), ...numbers(2).map(other => tile(other, false))] } } } }] } }
+    } },
+    playerOverlays: { playerOverlayRenderer: { autoplay: { playerOverlayTvAutoplayRenderer: { title: text('Up next'), videoTitle: text('Offered by YouTube'), byline: text('Test Channel') } } } },
+    engagementPanels: [panel('video-description-ep-identifier', {}), panel('comment-item-section', { title: text('Comments'), contextualInfo: { runs: [{ text: '506' }] } })]
   }
 }
 

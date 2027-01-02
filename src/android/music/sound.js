@@ -47,7 +47,7 @@ export const getSource = async (id) => (await prepared.get(id)?.sound)?.source
 
 /** @returns {Promise<Sound>} */
 async function loadSound(id) {
-  const { info, poToken, clientInfo, isFromAccount } = await getLocalVideoInfo(id)
+  const { info, poToken, clientInfo, isFromAccount } = await getLocalVideoInfo(id, undefined, false)
   const { status, reason } = info.playability_status
   if (status === 'OK' && hasAddresses(info)) {
     const list = await info.toDash({ format_filter: format => format.has_video })

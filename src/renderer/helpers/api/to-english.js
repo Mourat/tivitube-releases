@@ -28,6 +28,7 @@ const LANGUAGES = {
       трек: 'songs',
       выпуск: 'episodes'
     },
+    months: { янв: 'Jan', фев: 'Feb', мар: 'Mar', апр: 'Apr', ма: 'May', июн: 'Jun', июл: 'Jul', авг: 'Aug', сен: 'Sep', окт: 'Oct', ноя: 'Nov', дек: 'Dec' },
     premiere: /^(?:премьера|запланирован)/i,
     exact: {
       'нет просмотров': 'No views',
@@ -62,6 +63,7 @@ const LANGUAGES = {
       chanson: 'songs',
       épisode: 'episodes'
     },
+    months: { janv: 'Jan', févr: 'Feb', mars: 'Mar', avr: 'Apr', mai: 'May', juin: 'Jun', juil: 'Jul', août: 'Aug', sept: 'Sep', oct: 'Oct', nov: 'Nov', déc: 'Dec' },
     premiere: /^(?:première|planifié|programmé|prévu)/i,
     exact: {
       'aucune vue': 'No views',
@@ -142,6 +144,10 @@ function translatePart(original, words) {
   if (unit) { return `${ago[1] ? 'Streamed ' : ''}${ago[2] ?? 1} ${unit}s ago${ago[4] ? ' (edited)' : ''}` }
 
   if (words.premiere.test(text)) { return `Premieres ${text}` }
+
+  const date = text.match(/^(?:[^\d]+ )?(\d{1,2})(?:er)? (\p{L}+)\.? (\d{4})(?: г\.?)?$/u)
+  const month = date && find(words.months, date[2])
+  if (month) { return `${month} ${date[1]}, ${date[3]}` }
 
   // "1,2 тыс. просмотров", "26 млн", "17 252 484 vues", "12 k de vues". Live, the word comes alone: " зрителей"
   const [, whole, tenths, rest] = text.match(/^(\d[\d ]*)(?:,(\d+))?(.*)$/) ?? [null, '', undefined, /^\s/.test(original) ? text : '']

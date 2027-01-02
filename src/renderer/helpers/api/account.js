@@ -3,7 +3,8 @@ import { calculatePublishedDate } from '../utils'
 import { isMusicTitle } from '../../../android/music/mark'
 import { accountRequest } from './content-language'
 import { changeLikeStatus, readLikeStatus } from './like-status'
-import { findAll, parseAddToPlaylist, parseFeedbackTokens, parseChannelHeader, parseLikeStatus, parseNotInterested, parsePlaylistInfo, parseTvPage, parseTvRows } from './tv-parser'
+import { findAll, parseAddToPlaylist, parseFeedbackTokens, parseChannelHeader, parseLikeStatus, parseNotInterested, parsePlaylistInfo, parseTvPage, parseTvRows, parseTvSearch } from './tv-parser'
+import { toWatchPage } from './tv-watch'
 
 /** The pages of YouTube's TV app. Those above the line need an account. */
 export const TV_PAGES = {
@@ -58,6 +59,34 @@ export async function getAccountPlaylist(playlistId) {
   // eslint-disable-next-line @intlify/vue-i18n/no-dynamic-keys
   const title = PRIVATE_PLAYLISTS[playlistId] ? i18n.global.t(`App.${PRIVATE_PLAYLISTS[playlistId]}`) : info.title
   return { ...page, ...info, title }
+}
+
+/** The store learns it a moment after the start, a restored video is faster */
+export const isSignedIn = async () => (await window.ftElectron.getAccount()).signedIn
+
+/**
+ * Everything that stands beside a video, in one request
+ * @param {string} videoId
+ */
+export async function getWatchPage(videoId) {
+  const data = await accountRequest('next', { videoId })
+  const page = toWatchPage(data)
+  if (!page) { throw new Error('YouTube tells nothing about the video') }
+
+  const recommendedVideos = convert(data).videos.filter(video => !video.isShort && video.videoId !== videoId)
+  return { ...page, recommendedVideos, likeStatus: parseLikeStatus(data) }
+}
+
+/** @param {string} query */
+export const search = async (query) => convertSearch(await accountRequest('search', { query }))
+
+/** @param {string} continuation */
+export const searchMore = async (continuation) => convertSearch(await accountRequest('search', { continuation }))
+
+function convertSearch(data) {
+  const { results, continuation } = parseTvSearch(data)
+  results.forEach(addDate)
+  return { results, continuationData: results.length > 0 ? continuation : null }
 }
 
 /** @param {string} videoId */

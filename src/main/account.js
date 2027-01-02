@@ -35,7 +35,7 @@ const ALLOWED_ENDPOINTS = [
   'playlist/get_add_to_playlist', 'playlist/create', 'browse/edit_playlist',
   'comment/create_comment', 'comment/create_comment_reply', 'comment/perform_comment_action',
   'reel/reel_watch_sequence', 'reel/reel_item_watch', 'feedback',
-  'next', 'player'
+  'next', 'player', 'search'
 ]
 /** For new playlists: YouTube refuses them from the TV app, and the site takes no token of a TV sign-in */
 const EMBEDDED_CLIENT = { clientName: 'TVHTML5_SIMPLY_EMBEDDED_PLAYER', clientVersion: '2.0', hl: 'en' }

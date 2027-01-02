@@ -9,7 +9,7 @@ import { createSabrSession, requestPiece } from '../renderer/helpers/player/Sabr
 
 /** @param {string} id @param {boolean} [withAccount] @returns {Promise<Source>} */
 export async function getSource(id, withAccount) {
-  const source = await getLocalVideoInfo(id, withAccount)
+  const source = await getLocalVideoInfo(id, withAccount, false)
   const { playability_status: playability, basic_info: basic } = source.info
   if (playability.status !== 'OK' || !(hasSabr(source.info) || hasAddresses(source.info))) { throw new Error(playability.reason ?? playability.status) }
   if (basic.is_live) { throw new Error('A live stream has no end') }

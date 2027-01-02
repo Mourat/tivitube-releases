@@ -3,7 +3,8 @@ import { test } from 'node:test'
 
 import { Innertube, YT } from 'youtubei.js'
 
-import { parseTvPage, parseTvRows } from '../src/renderer/helpers/api/tv-parser.js'
+import { parseTvPage, parseTvRows, parseTvSearch } from '../src/renderer/helpers/api/tv-parser.js'
+import { toWatchPage } from '../src/renderer/helpers/api/tv-watch.js'
 import { answer, source } from './offline/answers.mjs'
 
 test('the made-up Home has the form that the app reads', () => {
@@ -60,6 +61,32 @@ test('a made-up video has the form that YouTube.js reads', async () => {
   assert.equal(video.streaming_data.adaptive_formats.length, 6)
   assert.equal(video.watch_next_feed.length, 30)
   assert.match(video.secondary_info.owner.author.best_thumbnail.url, /testvid0102/)
+})
+
+const askTv = (endpoint, body) => JSON.parse(answer(new URL(`https://www.youtube.com/youtubei/v1/${endpoint}`), JSON.stringify({ context: { client: { clientName: 'TVHTML5' } }, ...body })).body)
+
+test('YouTube.js reads the page of a video that the account got', async () => {
+  const { page, likes, next } = toWatchPage(askTv('next', { videoId: 'testvid0102' }))
+  const video = new YT.VideoInfo([await innertube.actions.execute('/player', { videoId: 'testvid0102' }), { data: page }], innertube.actions, 'offline')
+
+  assert.equal(likes, 714)
+  assert.deepEqual(next, { videoId: 'testvid0502', title: 'Offered by YouTube', author: 'Test Channel' })
+  assert.equal(video.primary_info.title.text, video.basic_info.title)
+  assert.equal(video.primary_info.view_count.original_view_count, 102 * 1234)
+  assert.equal(video.primary_info.published.text, 'Jan 1, 2026')
+  assert.match(video.secondary_info.description.text, /^A description/)
+  assert.match(video.secondary_info.owner.author.best_thumbnail.url, /testvid0102/)
+  assert.equal(video.page[1].engagement_panels[0].header.contextual_info.text, '506')
+  assert.equal(toWatchPage({}), null)
+})
+
+test('a search with the account leaves out the rows below the results', () => {
+  const first = parseTvSearch(askTv('search', { query: 'x' }))
+  assert.deepEqual(first.results[0], { type: 'channel', id: first.results[0].id, name: 'Found channel', thumbnail: '//yt3.ggpht.com/found' })
+  assert.equal(first.results.length, 31)
+  const second = parseTvSearch(askTv('search', { continuation: first.continuation }))
+  assert.equal(second.results.length, 30)
+  assert.equal(second.continuation, 'found3')
 })
 
 test('a video of two channels has a stack of pictures', async () => {

@@ -6,6 +6,7 @@ import FtShakaVideoPlayer from '../../components/FtShakaVideoPlayer/FtShakaVideo
 import WatchVideoPlaylist from '../../components/WatchVideoPlaylist/WatchVideoPlaylist.vue'
 import { formatNumber, getLocalesWithFallback, showToast } from '../../helpers/utils'
 import { notePieceRefused } from '../../helpers/api/account-video'
+import { noteLikeStatus } from '../../helpers/api/like-status'
 import {
   getLocalVideoInfo,
   mapLocalLegacyFormat,
@@ -324,17 +325,20 @@ export default defineComponent({
 
         this.adEndTimeUnixMs = adEndTimeUnixMs
 
-        this.recommendedVideos = result.watch_next_feed
+        // For a short this answer does not tell it
+        if (!this.isShort) { noteLikeStatus(this.videoId, videoInfo.likeStatus) }
+
+        this.recommendedVideos = (videoInfo.recommendedVideos ?? result.watch_next_feed
           ?.filter((item) => {
             return item.type === 'CompactVideo' ||
               (item.type === 'LockupView' && (item.content_type === 'VIDEO' || item.content_type === 'STATION'))
           })
-          .map(parseLocalWatchNextVideo).filter(_ => _)
+          .map(parseLocalWatchNextVideo).filter(_ => _))
           // place watched recommended videos last
-          .sort(this.sortWatchedVideosLast) ?? []
+          ?.sort(this.sortWatchedVideosLast) ?? []
 
         const offered = result.player_overlays?.autoplay
-        this.offeredVideo = offered?.video_id ? { videoId: offered.video_id, title: offered.video_title?.text, author: offered.author?.name } : null
+        this.offeredVideo = videoInfo.offeredVideo ?? (offered?.video_id ? { videoId: offered.video_id, title: offered.video_title?.text, author: offered.author?.name } : null)
 
         // In the language of the setting, as in the lists. The other one is the author's own
         this.videoTitle = result.primary_info?.title.text?.trim() || result.basic_info.title?.trim()

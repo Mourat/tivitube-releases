@@ -72,6 +72,22 @@ export function parseTvRows(data) {
   }
 }
 
+/**
+ * Videos, playlists and channels in the order of YouTube. Below the results stand rows that do not belong to them,
+ * so a row counts only until there are enough
+ * @returns {{results: object[], continuation: string | null}}
+ */
+export function parseTvSearch(data) {
+  const shelves = findAll(data, 'shelfRenderer')
+  const results = []
+  let row = data
+  for (row of shelves.length > 0 ? shelves : [data]) {
+    results.push(...findAll(row, 'tileRenderer').map(tile => parsePlaylist(tile) ?? parseChannel(tile) ?? parseVideo(tile)).filter(Boolean))
+    if (results.length >= 10) { break }
+  }
+  return { results: uniqueBy(results.map(result => ({ key: result.videoId ?? result.playlistId ?? result.id, result })), 'key').map(({ result }) => result), continuation: findToken(row, false) }
+}
+
 /** What stands above the rows of a channel */
 export function parseChannelHeader(data) {
   const header = findAll(data, 'channelHeaderRenderer')[0]
@@ -246,7 +262,7 @@ function uniqueBy(items, key) {
   return [...new Map(items.map(item => [item[key], item])).values()]
 }
 
-function getText(text) {
+export function getText(text) {
   if (typeof text === 'string') { return text }
   return text?.simpleText ?? text?.runs?.map(run => run.text).join('') ?? ''
 }

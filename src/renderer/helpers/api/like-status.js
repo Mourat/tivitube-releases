@@ -26,6 +26,11 @@ function saveGiven(videoId, status) {
 /** @param {string} videoId */
 export const getKnownLikeStatus = (videoId) => readGiven().get(videoId) ?? told.get(videoId)
 
+/** What came with another answer needs no request of its own @param {string} videoId @param {LikeStatus | undefined} status */
+export function noteLikeStatus(videoId, status) {
+  if (status) { told.set(videoId, status) }
+}
+
 /** Another account has other ones */
 export function forgetLikeStatuses() {
   told.clear()
