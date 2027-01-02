@@ -301,7 +301,7 @@ async function authorization() {
 /**
  * @param {string} endpoint
  * @param {object} body
- * @param {string} [language] of the titles and of everything else in the answer
+ * @param {string | null} [language] of the titles and of everything else in the answer. With null YouTube chooses it
  */
 export async function accountRequest(endpoint, body, language = 'en') {
   if (!ALLOWED_ENDPOINTS.includes(endpoint)) { throw new Error(`Not allowed: ${endpoint}`) }
@@ -312,7 +312,7 @@ export async function accountRequest(endpoint, body, language = 'en') {
   const [client, clientHeaders] = OTHER_CLIENTS[endpoint] ?? [CLIENT]
   const { ok, status, data } = await post(`${YOUTUBE}/youtubei/v1/${endpoint}?prettyPrint=false`, {
     ...body,
-    context: { client: { ...client, hl: language, gl: app.getLocaleCountryCode() || 'US' } }
+    context: { client: { ...client, hl: language ?? undefined, gl: app.getLocaleCountryCode() || 'US' } }
   }, { ...headers, ...clientHeaders })
   if (!ok) { throw new Error(`${endpoint} answered ${status}: ${data.error?.message ?? ''}`) }
 

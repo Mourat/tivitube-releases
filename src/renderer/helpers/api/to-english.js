@@ -99,6 +99,14 @@ export function toEnglish(data, language) {
   return data
 }
 
+/** @param {object} data an answer with videos @returns {string} the language of its dates, English when it is unknown */
+export function languageOf(data) {
+  const text = JSON.stringify(data).replaceAll(/[\u00A0\u202F]/g, ' ')
+  const count = pattern => text.match(pattern)?.length ?? 0
+  const found = [['en', count(/\d \w+ ago"/g)], ['ru', count(/ назад"/g)], ['fr', count(/"(?:\p{L}+ )?il y a \d/giu)]]
+  return found.reduce((best, next) => next[1] > best[1] ? next : best)[0]
+}
+
 function walk(object, words) {
   for (const [key, value] of Object.entries(object)) {
     if (WRITTEN_BY_PEOPLE.has(key) || (key === 'content' && 'commentId' in object)) { continue }

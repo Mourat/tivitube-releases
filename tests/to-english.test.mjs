@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 
-import { toEnglish } from '../src/renderer/helpers/api/to-english.js'
+import { languageOf, toEnglish } from '../src/renderer/helpers/api/to-english.js'
 
 const check = (language, pairs) => {
   for (const [text, english] of pairs) { assert.equal(toEnglish({ simpleText: text }, language).simpleText, english, text) }
@@ -33,4 +33,12 @@ test('everything else stays as it is', () => {
   const titles = { title: { simpleText: '2 года назад' }, overlayMetadata: { primaryText: { content: 'Новое' } }, properties: { commentId: 'a', content: { content: '5 лет назад' } } }
   assert.deepEqual(toEnglish(structuredClone(titles), 'ru'), titles)
   assert.deepEqual(toEnglish({ text: '2 года назад', no: null, n: 1 }, 'de'), { text: '2 года назад', no: null, n: 1 })
+})
+
+test('the language that YouTube chose is read from the dates', () => {
+  const answer = (...dates) => dates.map(simpleText => ({ title: 'Long ago', date: { simpleText } }))
+  assert.equal(languageOf(answer('3\u00A0дня назад', '1 day ago', '2 года назад')), 'ru')
+  assert.equal(languageOf(answer('il y a 3\u00A0jours', 'Diffusé il y a 2 ans')), 'fr')
+  assert.equal(languageOf(answer('3 days ago')), 'en')
+  assert.equal(languageOf(answer('vor 3 Tagen')), 'en')
 })

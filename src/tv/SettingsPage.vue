@@ -43,7 +43,6 @@ import { useRoute, useRouter } from 'vue-router'
 import Options from './Options.vue'
 
 import store from '../renderer/store/index'
-import { CONTENT_LANGUAGES } from '../renderer/helpers/api/to-english'
 import { showToast } from '../renderer/helpers/utils'
 import { sponsorOption } from './settings'
 
@@ -78,12 +77,6 @@ const volumeOptions = (current, action) => VOLUMES.map(value => ({
   isChosen: value === current,
   choose: () => store.dispatch(action, value)
 }))
-
-/** @param {string} language its name in the language itself */
-function nameOfLanguage(language) {
-  const name = new Intl.DisplayNames([language], { type: 'language' }).of(language)
-  return name[0].toUpperCase() + name.slice(1)
-}
 
 const options = computed(() => {
   switch (part.value) {
@@ -130,8 +123,9 @@ const options = computed(() => {
         choose: () => store.dispatch('updateDefaultQuality', value)
       }))
     case 'titles':
-      return ['system', ...CONTENT_LANGUAGES].map(value => ({
-        label: value === 'system' ? t('App.TV.As in the TV') : nameOfLanguage(value),
+      return [['system', t('App.TV.As in the TV')], ['account', t('App.TV.As in the account')]].map(([value, label]) => ({
+        label,
+        note: value === 'account' && !store.getters.getSignedIn ? t('App.TV.Needs sign-in') : '',
         isChosen: value === store.getters.getContentLanguage,
         choose: () => store.dispatch('updateContentLanguage', value)
       }))

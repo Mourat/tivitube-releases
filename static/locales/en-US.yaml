@@ -197,6 +197,8 @@ App:
     Normal speed: Normal
     Language of titles: Language of titles
     As in the TV: As in the TV
+    As in the account: As in the YouTube account
+    Needs sign-in: Sign in to YouTube for this
     Play with account: Watch with the YouTube account
     Play with account hint: 'Else YouTube can take the app for a robot and give no videos'
     Skip sponsors: Skip sponsors in videos

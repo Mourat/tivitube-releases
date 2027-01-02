@@ -1,14 +1,41 @@
 import i18n from '../../i18n/index'
 import store from '../../store/index'
 import { getSystemLocale } from '../utils'
-import { CONTENT_LANGUAGES, toEnglish } from './to-english'
+import { CONTENT_LANGUAGES, languageOf, toEnglish } from './to-english'
+
+const DAY = 24 * 60 * 60 * 1000
+/** @type {Promise<string> | null} */
+let asking = null
 
 /** In which YouTube gives the titles. English when the app cannot read the answers in the wanted language */
 export async function getContentLanguage() {
-  const choice = store.getters.getContentLanguage
-  const locale = { system: await getSystemLocale(), app: i18n.global.locale.value }[choice] ?? choice
+  const source = store.getters.getContentLanguage
+  if (source === 'account' && store.getters.getSignedIn) {
+    asking ??= getAccountLanguage().finally(() => { asking = null })
+    const language = await asking
+    if (language) { return language }
+  }
+
+  const locale = source === 'app' ? i18n.global.locale.value : await getSystemLocale()
   const [language] = locale.split(/[-_]/)
   return CONTENT_LANGUAGES.includes(language) ? language : 'en'
+}
+
+/** YouTube does not name the language of an account. Asked in no language it chooses one itself, once a day is enough */
+async function getAccountLanguage() {
+  const { handle, name } = store.getters.getAccount
+  const owner = handle || name
+  const kept = JSON.parse(localStorage.getItem('accountLanguage'))
+  if (kept?.owner === owner && Date.now() - kept.time < DAY) { return kept.language }
+
+  try {
+    const language = languageOf(await window.ftElectron.accountRequest('browse', { browseId: 'default' }, null))
+    localStorage.setItem('accountLanguage', JSON.stringify({ owner, language, time: Date.now() }))
+    return language
+  } catch (error) {
+    console.error('The language of the account could not be read', error)
+    return null
+  }
 }
 
 /**

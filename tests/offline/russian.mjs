@@ -10,7 +10,8 @@ const UNITS = { minute: 'мин.', hour: 'ч', day: 'дн.', week: 'нед.', mo
  * @param {string} [header] Accept-Language
  */
 export function inLanguageOfRequest(text, body, header = '') {
-  const asked = body.match(/"hl":"([\w-]+)"/)?.[1] ?? header
+  // The made-up account is a Russian one
+  const asked = body ? body.match(/"hl":"([\w-]+)"/)?.[1] ?? 'ru' : header
   if (asked !== 'ru') { return text }
 
   return text
