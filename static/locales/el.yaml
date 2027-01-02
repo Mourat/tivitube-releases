@@ -35,8 +35,5 @@ Change Format:
 This video is unavailable because of missing formats. This can happen due to country unavailability.: Αυτό το βίντεο δεν είναι διαθέσιμο λόγω έλλειψης μορφών. Αυτό μπορεί να συμβαίνει λόγω μη διαθεσιμότητας του βίντεο στη χώρα σας.
 Playing Next Video: Αναπαραγωγή του επόμενου βίντεο
 Playing Previous Video: Αναπαραγωγή προηγούμενου βίντεο
-Playing Next Video Interval: Αναπαραγωγή επόμενου βίντεο άμεσα. Κάντε κλικ για ακύρωση. | Αναπαραγωγή επόμενου βίντεο σε {nextVideoInterval} δευτερόλεπτο. Κάντε κλικ για ακύρωση. | Αναπαραγωγή επόμενου βίντεο σε {nextVideoInterval} δευτερόλεπτα. Κάντε κλικ για ακύρωση.
-Canceled next video autoplay: Η αναπαραγωγή του επόμενου βίντεο έχει ακυρωθεί
-Autoplay Interruption Timer: Η αυτόματη αναπαραγωγή ακυρώθηκε λόγω {autoplayInterruptionIntervalHours} ωρών αδράνειας
 The playlist has ended. Enable loop to continue playing: Η λίστα αναπαραγωγής έχει τελειώσει. Ενεργοποιήστε τη λειτουργία επανάληψης για συνέχιση της αναπαραγωγής
 Moments Ago: στιγμές πριν

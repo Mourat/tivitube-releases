@@ -36,8 +36,5 @@ Change Format:
 This video is unavailable because of missing formats. This can happen due to country unavailability.: Este vídeo não está disponível devido à falta de formatos. Isto pode acontecer devido à indisponibilidade do país.
 Playing Next Video: A reproduzir o próximo vídeo
 Playing Previous Video: A reproduzir o vídeo anterior
-Playing Next Video Interval: A reproduzir o próximo vídeo imediatamente. Clique para cancelar. | A reproduzir o próximo vídeo em {nextVideoInterval} segundo. Clique para cancelar. | A reproduzir o próximo vídeo em {nextVideoInterval} segundos. Clique para cancelar.
-Canceled next video autoplay: Reprodução automática cancelada
-Autoplay Interruption Timer: Reprodução automática cancelada devido a {autoplayInterruptionIntervalHours} horas de inatividade
 The playlist has ended. Enable loop to continue playing: A playlist acabou. Habilite o modo de repetição para continuar reproduzindo
 Moments Ago: momentos atrás

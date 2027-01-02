@@ -36,8 +36,5 @@ Change Format:
 This video is unavailable because of missing formats. This can happen due to country unavailability.: Nid yw'r fideo hwn ar gael oherwydd fformatau coll. Gall hyn ddigwydd oherwydd nad yw gwlad ar gael.
 Playing Next Video: Yn Chwarae'r Fideo Nesaf
 Playing Previous Video: Yn Chwarae'r Fideo Blaenorol
-Playing Next Video Interval: Chwarae'r fideo nesaf mewn dim o dro. Cliciwch i ddiddymu. | Yn chwarae'r fideo nesaf ymhen {nextVideoInterval} eiliad. Cliciwch i ddiddymu. | Yn chwarae'r fideo nesaf ymhen {nextVideoInterval} eiliad. Cliciwch i ddiddymu.
-Canceled next video autoplay: Wedi diddymu awtochwarae fideo nesaf
-Autoplay Interruption Timer: Diddymwyd awtochwarae oherwydd {autoplayInterruptionIntervalHours} awr o heb ei ddefnyddio
 The playlist has ended. Enable loop to continue playing: Mae'r rhestr chwarae wedi dod i ben.  Galluogwch gylchu i barhau i chwarae
 Moments Ago: eiliad yn ôl

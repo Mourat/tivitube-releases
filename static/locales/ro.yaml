@@ -36,8 +36,5 @@ Change Format:
 This video is unavailable because of missing formats. This can happen due to country unavailability.: Acest videoclip nu este disponibil din cauza lipsei de formate. Acest lucru se poate întâmpla din cauza indisponibilității țării.
 Playing Next Video: Se redă următorul videoclip
 Playing Previous Video: Se redă videoclipul anterior
-Playing Next Video Interval: Se redară următorul videoclip în cel mai scurt timp. Faceți clic pentru a anula. | Se redă următorul videoclip în {nextVideoInterval} secundă. Faceți clic pentru a anula. | Se redă următorul videoclip în {nextVideoInterval} secunde. Faceți clic pentru a anula.
-Canceled next video autoplay: S-a anulat redarea automată a următorului videoclip
-Autoplay Interruption Timer: Redarea automată anulată din cauza a {autoplayInterruptionIntervalHours} ore de inactivitate
 The playlist has ended. Enable loop to continue playing: Lista de redare s-a încheiat.  Activați bucla pentru a continua redarea
 Moments Ago: acum câteva momente

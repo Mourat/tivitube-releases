@@ -36,8 +36,5 @@ Change Format:
 This video is unavailable because of missing formats. This can happen due to country unavailability.: Kuna vajalikke vorminguid ei leidu, siis see video pole saadaval. Niisugune viga võib juhtuda ka maapiirangute tõttu.
 Playing Next Video: Esitan järgmist videot
 Playing Previous Video: Esitan eelmist videot
-Playing Next Video Interval: Kohe esitan järgmist videot. Tühistamiseks klõpsi. | {nextVideoInterval} sekundi möödumisel esitan järgmist videot. Tühistamiseks klõpsi. | {nextVideoInterval} sekundi möödumisel esitan järgmist videot. Tühistamiseks klõpsi.
-Canceled next video autoplay: Tühistasin järgmise video automaatse esituse
-Autoplay Interruption Timer: Automaatne esitamine katkes peale {autoplayInterruptionIntervalHours} tundi jõudeolekut
 The playlist has ended. Enable loop to continue playing: Esitusloend on läbi. Esituse jätkamiseks luba lugude kordamine
 Moments Ago: hetk tagasi

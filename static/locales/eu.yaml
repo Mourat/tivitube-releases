@@ -36,8 +36,5 @@ Change Format:
 This video is unavailable because of missing formats. This can happen due to country unavailability.: Bideo hau ez dago erabilgarri, zenbait formatu eskas baitira. Honakoa zure herrialdean erabilgarri ez dagoelako gerta daiteke.
 Playing Next Video: Hurrengo bideoa erreproduzitzen
 Playing Previous Video: Aurreko bideoa erreproduzitzen
-Playing Next Video Interval: Denbora gutxi barru hurrengo bideoa erreproduzituko da. Klikatu deuseztatzeko. | Hurrengo bideoa {nextVideoInterval} segundu barru erreproduzitzen. Klikatu deuseztatzeko. | Hurrengo bideoa {nextVideoInterval} segundu barru erreproduzitzen. Klikatu deuseztatzeko.
-Canceled next video autoplay: Hurrengo bideoa automatikoki erreproduzituko da
-Autoplay Interruption Timer: Erreprodukzio automatikoa bertan behera utzi da {autoplayInterruptionIntervalHours} orduz geldirik egon delako
 The playlist has ended. Enable loop to continue playing: Erreprodukzio-zerrenda bukatu da. Etengabeko erreprodukzioa aktibatu erreproduzitzen jarraitzeko
 Moments Ago: duela momentu batzuk

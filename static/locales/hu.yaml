@@ -36,8 +36,5 @@ Change Format:
 This video is unavailable because of missing formats. This can happen due to country unavailability.: Ez a videó hiányzó formátumok miatt nem érhető el. Ez az ország nem elérhetősége miatt következhet be.
 Playing Next Video: Következő videó lejátszása
 Playing Previous Video: Előző videó lejátszása
-Playing Next Video Interval: A következő videó lejátszása folyamatban van. Kattintson a megszakításhoz. | A következő videó lejátszása {nextVideoInterval} másodperc múlva. Kattintson a megszakításhoz. | A következő videó lejátszása {nextVideoInterval} másodperc múlva. Kattintson a megszakításhoz.
-Canceled next video autoplay: A következő videó automatikus lejátszásának megszakítása
-Autoplay Interruption Timer: Az automatikus lejátszás {autoplayInterruptionIntervalHours} óra inaktivitás miatt meg lett szakítva
 The playlist has ended. Enable loop to continue playing: A lejátszási lista véget ért. Engedélyezze a folyamatos lejátszást a lejátszás folytatásához
 Moments Ago: épp most

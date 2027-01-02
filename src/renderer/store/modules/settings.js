@@ -9,7 +9,7 @@ const state = {
   // Where it comes from: 'system' or 'account'
   contentLanguage: 'system',
   defaultQuality: '1080',
-  playNextVideo: false,
+  playNextVideo: true,
   playWithAccount: true,
   useSponsorBlock: true,
   // Of the translation. Empty: the language of the app

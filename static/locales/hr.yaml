@@ -36,8 +36,5 @@ Change Format:
 This video is unavailable because of missing formats. This can happen due to country unavailability.: Ovaj video nije dostupan zbog nedostajućih formata. Uzrok tome može biti nedostupnost u zemlji.
 Playing Next Video: Reprodukcija sljedećeg videa
 Playing Previous Video: Reprodukcija prethodnog videa
-Playing Next Video Interval: Trenutna reprodukcija sljedećeg videa. Pritisni za prekid. | Reprodukcija sljedećeg videa za {nextVideoInterval} sekunde. Pritisni za prekid. | Reprodukcija sljedećeg videa za {nextVideoInterval} sekundi. Pritisni za prekid.
-Canceled next video autoplay: Automatska reprodukcija sljedećeg videa je prekinuta
-Autoplay Interruption Timer: Automatska reprodukcija je prekinuta zbog {autoplayInterruptionIntervalHours} sata neaktivnosti
 The playlist has ended. Enable loop to continue playing: Dosegnut je kraj zbirke. Aktiviraj ponavljanje za nastavljanje reprodukcije
 Moments Ago: nedavno

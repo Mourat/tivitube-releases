@@ -31,8 +31,5 @@ Change Format:
 This video is unavailable because of missing formats. This can happen due to country unavailability.: Hierdie video is onbeskikbaar vanweë ontbrekende formate. Dit kan gebeur weens video-onbeskikbaarheid in u land.
 Playing Next Video: Speel volgende video af
 Playing Previous Video: Speel vorige video af
-Playing Next Video Interval: Volgende video word afgespeel. Klik om te kanselleer. | Volgende video word oor {nextVideoInterval} sekond afgespeel. Klik om te kanselleer. | Volgende video word oor {nextVideoInterval} sekondes afgespeel. Klik om te kanselleer.
-Canceled next video autoplay: Outomatiese afspeel is gekanselleer
-Autoplay Interruption Timer: Outo-afspeel is gekanselleer weens {autoplayInterruptionIntervalHours} uur van onaktiwiteit
 The playlist has ended. Enable loop to continue playing: Die afspeellys is klaar.  Aktiveer lusafspeel in te bly afspeel
 Moments Ago: oomblikke gelede

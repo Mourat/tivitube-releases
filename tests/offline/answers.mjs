@@ -512,6 +512,9 @@ function nextAnswer(id) {
       ] } },
       secondaryResults: { secondaryResults: { results: numbers(2).map(lockup) } }
     } },
+    playerOverlays: { playerOverlayRenderer: { autoplay: { playerOverlayAutoplayRenderer: {
+      title: text('Up next'), videoId: videoId(numbers(2)[4]), videoTitle: text(pick(TITLES, numbers(2)[4])), byline: text(pick(AUTHORS, numbers(2)[4])), countDownSecs: 8, background: photo(videoId(numbers(2)[4]))
+    } } } },
     engagementPanels: [{ engagementPanelSectionListRenderer: {
       panelIdentifier: 'engagement-panel-comments-section', header: { engagementPanelTitleHeaderRenderer: { title: text('Comments'), contextualInfo: text('506') } }
     } }]

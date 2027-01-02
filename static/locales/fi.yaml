@@ -36,8 +36,5 @@ Change Format:
 This video is unavailable because of missing formats. This can happen due to country unavailability.: Tämä video ei ole saatavilla puuttuvien formaattien takia. Tämä voi tapahtua koska video ei ole saatavilla maassasi.
 Playing Next Video: Seuraavan videon toistaminen
 Playing Previous Video: Edellisen videon toistaminen
-Playing Next Video Interval: Seuraava video alkaa. Klikkaa peruuttaaksesi. |Seuraava video alkaa {nextVideoInterval} sekunnin kuluttua. Klikkaa peruuttaaksesi. | Seuraava video alkaa {nextVideoInterval} sekunnin kuluttua. Klikkaa peruuttaaksesi.
-Canceled next video autoplay: Peruttiin seuraavan videon toistaminen
-Autoplay Interruption Timer: Automaattinen toisto keskeytetty johtuen {autoplayInterruptionIntervalHours} tunnin inaktiivisuudesta
 The playlist has ended. Enable loop to continue playing: Soittolista on pääättynyt. Ota silmukka käyttöön jatkaaksesi toistoa
 Moments Ago: hetki sitten

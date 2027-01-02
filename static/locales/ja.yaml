@@ -36,8 +36,5 @@ Change Format:
 This video is unavailable because of missing formats. This can happen due to country unavailability.: この動画は、動画形式の情報が利用できないため再生できません。再生が許可されていない国で発生します。
 Playing Next Video: 次の動画を再生
 Playing Previous Video: 前の動画を再生
-Playing Next Video Interval: すぐに次の動画を再生します。クリックするとキャンセル。|次の動画を {nextVideoInterval} 秒で再生します。クリックするとキャンセル。|次の動画を {nextVideoInterval} 秒で再生します。クリックするとキャンセル。
-Canceled next video autoplay: 次の動画の自動再生をキャンセルしました
-Autoplay Interruption Timer: '{autoplayInterruptionIntervalHours} 時間の無操作状態が続いたため、自動再生をキャンセルしました'
 The playlist has ended. Enable loop to continue playing: 再生リストが終了しました。再生を続けるにはループを有効にしてください
 Moments Ago: たった今

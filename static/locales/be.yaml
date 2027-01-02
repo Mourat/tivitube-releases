@@ -32,8 +32,5 @@ Change Format:
 This video is unavailable because of missing formats. This can happen due to country unavailability.: Гэта відэа недаступнае з-за адсутнасці фарматаў. Гэта можа адбыцца з-за недаступнасці краіны.
 Playing Next Video: Прайграванне наступнага відэа
 Playing Previous Video: Прайграванне папярэдняга відэа
-Playing Next Video Interval: Прайграванне наступнага відэа ў самыя кароткія тэрміны. Націсніце, каб адмяніць. | Прайграванне наступнага відэа праз {nextVideoInterval} секунды. Націсніце, каб адмяніць. | Прайграванне наступнага відэа праз {nextVideoInterval} секунд. Націсніце, каб адмяніць.
-Canceled next video autoplay: Аўтапрайграванне наступнага відэа адменена
-Autoplay Interruption Timer: Аўтапрайграванне адменена з-за {autoplayInterruptionIntervalHours} гадзін бяздзейнасці
 The playlist has ended. Enable loop to continue playing: Плэй-ліст скончыўся.  Каб працягнуць прайграванне, уключыце цыкл
 Moments Ago: толькі што

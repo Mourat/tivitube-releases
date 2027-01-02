@@ -36,8 +36,5 @@ Change Format:
 This video is unavailable because of missing formats. This can happen due to country unavailability.: Це відео недоступне через відсутність форматів. Це може статися через недоступність країни.
 Playing Next Video: Відтворення наступного відео
 Playing Previous Video: Відтворення попереднього відео
-Playing Next Video Interval: Відтворення наступного відео в будь-який час. Клацніть, щоб скасувати. | Відтворення наступного відео через {nextVideoInterval} секунду. Клацніть, щоб скасувати. | Відтворення наступного відео через {nextVideoInterval} секунд. Клацніть, щоб скасувати.
-Canceled next video autoplay: Скасовано автовідтворення наступного відео
-Autoplay Interruption Timer: Автозапуск скасовано через {autoplayInterruptionIntervalHours} годин бездіяльності
 The playlist has ended. Enable loop to continue playing: Список відтворення завершився. Увімкніть повторення, щоб продовжити відтворення
 Moments Ago: щойно

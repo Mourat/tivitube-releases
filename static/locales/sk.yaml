@@ -36,8 +36,5 @@ Change Format:
 This video is unavailable because of missing formats. This can happen due to country unavailability.: Toto video nie je dostupné kvôli chýbajúcim formátom. Toto sa môže stať kvôli nedostupnosti krajiny.
 Playing Next Video: Prehrávanie nasledujúceho videa
 Playing Previous Video: Prehrávanie predchádzajúceho videa
-Playing Next Video Interval: Prehrávanie ďalšieho videa okamžite. Kliknite pre zrušenie. | Prehrávanie ďalšieho videa o {nextVideoInterval} sekundu. Kliknite pre zrušenie. | Prehrávanie ďalšieho videa o {nextVideoInterval} sekúnd. Kliknite pre zrušenie.
-Canceled next video autoplay: Zrušené automatické prehrávanie ďalšieho videa
-Autoplay Interruption Timer: Automatické prehrávanie zrušené kvôli {autoplayInterruptionIntervalHours} hodinám nečinnosti
 The playlist has ended. Enable loop to continue playing: Playlist skončil.   Povolte slučku pre pokračovanie prehrávania
 Moments Ago: pred chvíľou

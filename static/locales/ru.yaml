@@ -37,9 +37,6 @@ Change Format:
 This video is unavailable because of missing formats. This can happen due to country unavailability.: Это видео недоступно из-за отсутствия форматов. Это может произойти из-за региональных ограничений.
 Playing Next Video: Воспроизведение следующего видео
 Playing Previous Video: Воспроизведение предыдущего видео
-Playing Next Video Interval: Воспроизведение следующего видео без задержки. Нажмите для отмены. | Воспроизведение следующего видео через {nextVideoInterval} сек. Нажмите для отмены. | Воспроизведение следующего видео через {nextVideoInterval} сек. Нажмите для отмены.
-Canceled next video autoplay: Отменено автовоспроизведение следующего видео
-Autoplay Interruption Timer: Автоигра отменена из-за {autoplayInterruptionIntervalHours} часов бездействия
 The playlist has ended. Enable loop to continue playing: Плейлист закончился. Включите повторение, чтобы продолжить воспроизведение
 Moments Ago: несколько минут назад
 App:
@@ -214,7 +211,8 @@ App:
     Playback: Воспроизведение
     About: О приложении
     Play the next video: Включать следующее видео автоматически
-    Play the next video hint: Плейлисты всегда идут подряд
+    Play the next video hint: Через 10 секунд после конца начинается видео, которое предлагает YouTube. Плейлисты всегда идут подряд.
+    Up next in: Следующее через {seconds} с
     Scan: 'Наведите камеру телефона на код или откройте страницу:'
     Cancel: Отмена
     Space: Пробел

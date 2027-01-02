@@ -36,8 +36,5 @@ Change Format:
 This video is unavailable because of missing formats. This can happen due to country unavailability.: 沒有這個影片因為缺少格式。這個可能發生由於國家不可用。
 Playing Next Video: 將播放下一影片
 Playing Previous Video: 將播放上一影片
-Playing Next Video Interval: 馬上播放下一個影片。點擊取消。| 播放下一個影片的時間為{nextVideoInterval}秒。點擊取消。| 播放下一個影片的時間為{nextVideoInterval}秒。點擊取消。
-Canceled next video autoplay: 取消自動播放下一部影片
-Autoplay Interruption Timer: 自動播放因 {autoplayInterruptionIntervalHours} 小時未活動而取消
 The playlist has ended. Enable loop to continue playing: 播放清單已播放完畢。 開啟循環播放來繼續播放
 Moments Ago: 不久前

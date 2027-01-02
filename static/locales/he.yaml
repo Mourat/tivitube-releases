@@ -35,8 +35,5 @@ Change Format:
 This video is unavailable because of missing formats. This can happen due to country unavailability.: חסרות תצורות לסרטון הזה. הדבר יכול להיגרם בגלל חוסר זמינות למדינה.
 Playing Next Video: הסרטון הבא מתנגן
 Playing Previous Video: הסרטון הקודם מתנגן
-Playing Next Video Interval: הסרטון הבא יתחיל מייד. לחיצה לביטול. | הסרטון הבא יתנגן בעוד שנייה. לחיצה לביטול. | הסרטון הבא יתנגן בעוד {nextVideoInterval} שניות. לחיצה לביטול.
-Canceled next video autoplay: ניגון הסרטון הבא אוטומטית בוטל
-Autoplay Interruption Timer: ניגון אוטומטי בוטל עקב {autoplayInterruptionIntervalHours} שעות של חוסר פעילות
 The playlist has ended. Enable loop to continue playing: רשימת הנגינה הסתיימה.  יש להפעיל לולאה כדי להמשיך לנגן
 Moments Ago: לפני מס׳ רגעים

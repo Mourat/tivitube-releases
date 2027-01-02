@@ -35,8 +35,5 @@ Change Format:
 This video is unavailable because of missing formats. This can happen due to country unavailability.: یہ ویڈیو غائب فارمیٹس کی وجہ سے دستیاب نہیں ہے۔ یہ ملک کی عدم دستیابی کی وجہ سے ہوسکتا ہے۔
 Playing Next Video: اگلا ویڈیو چل رہا ہے
 Playing Previous Video: پچھلا ویڈیو چل رہا ہے
-Playing Next Video Interval: اگلی ویڈیو بغیر کسی وقت چلائی جا رہی ہے۔ منسوخ کرنے کے لیے کلک کریں۔ | اگلی ویڈیو {nextVideoInterval} سیکنڈ میں چلائی جا رہی ہے۔ منسوخ کرنے کے لیے کلک کریں۔ | اگلی ویڈیو {nextVideoInterval} سیکنڈ میں چلائی جا رہی ہے۔ منسوخ کرنے کے لیے کلک کریں۔
-Canceled next video autoplay: اگلا ویڈیو آٹو پلے منسوخ کر دی گئی
-Autoplay Interruption Timer: آٹو پلے {autoplayInterruptionIntervalHours} گھنٹے تک غیر فعال رہنے کی وجہ سے منسوخ کر دیا گیا
 The playlist has ended. Enable loop to continue playing: پلے لسٹ ختم ہو گئی ہے۔ فعال کھیل جاری رکھنے کے لیے لوپ
 Moments Ago: تھوڑی دیر پہلے

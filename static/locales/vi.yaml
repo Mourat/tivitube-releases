@@ -36,8 +36,5 @@ Change Format:
 This video is unavailable because of missing formats. This can happen due to country unavailability.: Video này không có sẵn vì thiếu mất định dạng. Đây có thể xảy ra do giới hạn quốc gia.
 Playing Next Video: Phát video tiếp theo
 Playing Previous Video: Phát video trước
-Playing Next Video Interval: Phát video tiếp theo ngay lập tức. Nhấn vào để hủy. | Phát video tiếp theo sau {nextVideoInterval} giây nữa. Nhấn vào để hủy. | Phát video tiếp theo sau {nextVideoInterval} giây. Nhấn vào để hủy.
-Canceled next video autoplay: Bỏ tự động phát video tiếp theo
-Autoplay Interruption Timer: Tự động phát bị hủy do không có hành động trong {autoplayInterruptionIntervalHours} giờ
 The playlist has ended. Enable loop to continue playing: Danh sách phát đã kết thúc. Bật lặp lại để tiếp tục phát
 Moments Ago: vừa xong

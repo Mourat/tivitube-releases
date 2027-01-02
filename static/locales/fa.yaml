@@ -32,8 +32,5 @@ Change Format:
 This video is unavailable because of missing formats. This can happen due to country unavailability.: این ویدیو به دلیل عدم وجود قالب در دسترس نیست. این ممکن است به دلیل در دسترس نبودن کشور اتفاق بیفتد.
 Playing Next Video: پخش ویدیوی بعدی
 Playing Previous Video: پخش ویدیوی قبلی
-Playing Next Video Interval: پخش ویدیوی بعدی در کمترین زمان برای لغو کلیک کنید. | پخش ویدیوی بعدی در {nextVideoInterval} ثانیه دیگر. برای لغو کلیک کنید. | پخش ویدیوی بعدی در {nextVideoInterval} ثانیه. برای لغو کلیک کنید.
-Canceled next video autoplay: پخش خودکار ویدیوی بعدی لغو شد
-Autoplay Interruption Timer: پخش خودکار به دلیل {autoplayInterruptionIntervalHours} ساعت عدم فعالیت لغو شد
 The playlist has ended. Enable loop to continue playing: لیست پخش به پایان رسیده است. حلقه را برای ادامه بازی فعال کنید
 Moments Ago: لحظاتی پیش

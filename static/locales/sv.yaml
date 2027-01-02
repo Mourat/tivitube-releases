@@ -36,8 +36,5 @@ Change Format:
 This video is unavailable because of missing formats. This can happen due to country unavailability.: Den här videon är inte tillgänglig eftersom det saknas format som kan spelas upp. Det kan bero på att videon inte är tillgänglig i ditt land.
 Playing Next Video: Spelar upp nästa video
 Playing Previous Video: Spelar upp föregående video
-Playing Next Video Interval: Nästa video spelas upp strax. Klicka för att avbryta. | Nästa video spelas upp om {nextVideoInterval} sekund. Klicka för att avbryta. | Nästa video spelas upp om {nextVideoInterval} sekunder. Klicka för att avbryta.
-Canceled next video autoplay: Automatisk uppspelning av nästa video avbröts
-Autoplay Interruption Timer: Den automatiska uppspelningen avbröts efter {autoplayInterruptionIntervalHours} h utan aktivitet
 The playlist has ended. Enable loop to continue playing: Spellistan är slut. Aktivera upprepning för att fortsätta spela
 Moments Ago: För några ögonblick sedan

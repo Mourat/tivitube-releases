@@ -36,10 +36,6 @@ import { useI18n } from 'vue-i18n'
 
 const MANIFEST_TYPE_DASH = 'application/dash+xml'
 const MANIFEST_TYPE_HLS = 'application/x-mpegurl'
-/** Nobody may be there any more when so much time has passed since the last key */
-const AUTOPLAY_HOURS = 3
-/** In seconds */
-const NEXT_VIDEO_WAIT = 5
 
 export default defineComponent({
   name: 'Watch',
@@ -100,6 +96,8 @@ export default defineComponent({
       /** @type {'EQUIRECTANGULAR' | 'EQUIRECTANGULAR_THREED_TOP_BOTTOM' | 'MESH'| null} */
       vrProjection: null,
       recommendedVideos: [],
+      /** The video that YouTube would play next */
+      offeredVideo: null,
       watchingPlaylist: false,
       playlistId: '',
       playlistType: '',
@@ -108,9 +106,6 @@ export default defineComponent({
       // This should never be saved into history
       /** @type {number|null} */
       oneTimeTimestamp: null,
-      playNextTimeout: null,
-      blockVideoAutoplay: false,
-      autoplayInterruptionTimeout: null,
       playabilityStatus: '',
       adEndTimeUnixMs: 0,
 
@@ -131,9 +126,6 @@ export default defineComponent({
   computed: {
     historyEntry: function () {
       return this.$store.getters.getHistoryCacheById[this.videoId]
-    },
-    autoplayEnabled: function () {
-      return this.watchingPlaylist || this.$store.getters.getPlayNextVideo
     },
     /** The line above the description, for example "1.2M views  Dec 25, 2026" */
     videoMetrics: function () {
@@ -207,8 +199,6 @@ export default defineComponent({
       clearInterval(this.progressTimer)
       this.handleRouteChange()
       window.removeEventListener('beforeunload', this.saveWatchProgress)
-      document.removeEventListener('keydown', this.resetAutoplayInterruptionTimeout)
-      document.removeEventListener('click', this.resetAutoplayInterruptionTimeout)
 
       if (this.$refs.player) {
         await this.destroyPlayer()
@@ -272,6 +262,7 @@ export default defineComponent({
       this.captions = []
       this.vrProjection = null
       this.recommendedVideos = []
+      this.offeredVideo = null
       this.playabilityStatus = ''
       this.adEndTimeUnixMs = 0
       this.errorMessage = null
@@ -284,11 +275,6 @@ export default defineComponent({
 
       this.getVideoInformationLocal()
 
-      document.removeEventListener('keydown', this.resetAutoplayInterruptionTimeout)
-      document.removeEventListener('click', this.resetAutoplayInterruptionTimeout)
-      document.addEventListener('keydown', this.resetAutoplayInterruptionTimeout)
-      document.addEventListener('click', this.resetAutoplayInterruptionTimeout)
-
       window.addEventListener('beforeunload', this.saveWatchProgress)
       clearInterval(this.progressTimer)
       this.progressTimer = setInterval(() => {
@@ -299,7 +285,6 @@ export default defineComponent({
           this.saveWatchProgress()
         }
       }, 5000)
-      this.resetAutoplayInterruptionTimeout()
     },
 
     getVideoInformationLocal: async function () {
@@ -347,6 +332,9 @@ export default defineComponent({
           .map(parseLocalWatchNextVideo).filter(_ => _)
           // place watched recommended videos last
           .sort(this.sortWatchedVideosLast) ?? []
+
+        const offered = result.player_overlays?.autoplay
+        this.offeredVideo = offered?.video_id ? { videoId: offered.video_id, title: offered.video_title?.text, author: offered.author?.name } : null
 
         // In the language of the setting, as in the lists. The other one is the author's own
         this.videoTitle = result.primary_info?.title.text?.trim() || result.basic_info.title?.trim()
@@ -771,71 +759,6 @@ export default defineComponent({
       }
 
       this.saveWatchProgress()
-      if (!this.autoplayEnabled) {
-        return
-      }
-
-      if (this.blockVideoAutoplay) {
-        showToast(this.t('Autoplay Interruption Timer', AUTOPLAY_HOURS, { autoplayInterruptionIntervalHours: AUTOPLAY_HOURS }), 3_600_000)
-        this.resetAutoplayInterruptionTimeout()
-        return
-      }
-
-      if (this.watchingPlaylist && this.$refs.watchVideoPlaylist?.shouldStopDueToPlaylistEnd) {
-        // Let `watchVideoPlaylist` handle end of playlist, no countdown needed
-        this.$refs.watchVideoPlaylist.playNextVideo()
-        return
-      }
-
-      let nextVideoId = null
-      if (!this.watchingPlaylist) {
-        nextVideoId = this.recommendedVideos[0]?.videoId
-        if (!nextVideoId) {
-          return
-        }
-      }
-
-      this.playNextTimeout = setTimeout(() => {
-        const player = this.$refs.player
-
-        if (player?.isPaused()) {
-          if (this.watchingPlaylist) {
-            this.$refs.watchVideoPlaylist.playNextVideo()
-          } else {
-            this.$router.push({
-              path: `/watch/${nextVideoId}`
-            })
-            showToast(this.t('Playing Next Video'))
-          }
-        }
-        this.playNextTimeout = null
-      }, NEXT_VIDEO_WAIT * 1000)
-
-      if (NEXT_VIDEO_WAIT > 0) {
-        // No countdown for 0s interval
-        showToast(
-          ({ remainingMs }) => {
-            const countDownTimeLeftInSecond = remainingMs / 1000
-            return this.t('Playing Next Video Interval', { nextVideoInterval: countDownTimeLeftInSecond }, countDownTimeLeftInSecond)
-          },
-          // So that we don't see last countdown text like 0/N
-          NEXT_VIDEO_WAIT * 1000,
-          this.abortAutoplayCountdown,
-        )
-      }
-    },
-
-    // Skip to the next video if in a playlist
-    // else next recommended video if autoplay enabled
-    handleSkipToNext: function () {
-      if (this.watchingPlaylist) {
-        this.$refs.watchVideoPlaylist?.playNextVideo()
-      } else if (this.recommendedVideos.length > 0) {
-        this.$router.push({
-          path: `/watch/${this.recommendedVideos[0].videoId}`
-        })
-        showToast(this.t('Playing Next Video'))
-      }
     },
 
     // Skip to the previous video in a playlist
@@ -843,17 +766,7 @@ export default defineComponent({
       this.$refs.watchVideoPlaylist?.playPreviousVideo()
     },
 
-    abortAutoplayCountdown: function (hideToast = false) {
-      clearTimeout(this.playNextTimeout)
-      this.playNextTimeout = null
-
-      if (!hideToast) {
-        showToast(this.t('Canceled next video autoplay'))
-      }
-    },
-
     handleRouteChange: function () {
-      this.abortAutoplayCountdown(true)
       this.saveWatchProgress()
     },
 
@@ -1088,12 +1001,6 @@ export default defineComponent({
 
     getTimestamp: function () {
       return Math.floor(this.getWatchedProgress())
-    },
-
-    resetAutoplayInterruptionTimeout() {
-      clearTimeout(this.autoplayInterruptionTimeout)
-      this.autoplayInterruptionTimeout = setTimeout(() => { this.blockVideoAutoplay = true }, AUTOPLAY_HOURS * 3_600_000)
-      this.blockVideoAutoplay = false
     },
 
     updatePlaybackRate(newRate) {

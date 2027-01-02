@@ -36,8 +36,5 @@ Change Format:
 This video is unavailable because of missing formats. This can happen due to country unavailability.: Ten film jest niedostępny z powodu brakujących formatów. Przyczyną może być blokada regionalna.
 Playing Next Video: Odtwarzanie następnego filmu
 Playing Previous Video: Odtwórz poprzedni film
-Playing Next Video Interval: Odtwarzanie kolejnego filmu już za chwilę. Wciśnij aby przerwać. | Odtwarzanie kolejnego filmu za {nextVideoInterval} sekundę. Wciśnij aby przerwać. | Odtwarzanie kolejnego filmu za {nextVideoInterval} sekund. Wciśnij aby przerwać.
-Canceled next video autoplay: Anulowano odtworzenie następnego filmu
-Autoplay Interruption Timer: Automatyczne odtwarzanie zostało anulowane, z powodu {autoplayInterruptionIntervalHours} godzin(y) braku aktywności
 The playlist has ended. Enable loop to continue playing: Playlista się zakończyła. Włącz zapętlanie by kontynuować odtwarzanie
 Moments Ago: chwilę temu

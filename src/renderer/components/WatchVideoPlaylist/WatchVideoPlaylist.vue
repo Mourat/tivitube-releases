@@ -129,8 +129,8 @@ function playPreviousVideo() {
 }
 
 defineExpose({
+  getFollowing: () => playlistItems.value[index.value + 1],
   playNextVideo,
   playPreviousVideo,
-  shouldStopDueToPlaylistEnd: isLast,
 })
 </script>

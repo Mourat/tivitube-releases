@@ -127,6 +127,20 @@
           {{ isLoading ? knownVideo.views : [channelName, videoMetrics].filter(Boolean).join(' • ') }}
         </p>
       </header>
+      <!-- At the end of a video: it starts by itself -->
+      <div
+        v-if="offer"
+        class="upNext"
+        data-column
+      >
+        <strong>{{ t('App.TV.Up next in', { seconds: offer.left }) }}</strong>
+        <Card
+          :key="offer.video.videoId"
+          :item="offer.video"
+          kind="video"
+          :playlist-id="offer.isOfPlaylist ? playlistId : ''"
+        />
+      </div>
       <div class="times">
         <span>{{ formatTime(time.position) }}</span>
         <span>{{ isLive ? t('Video.Live') : formatTime(time.duration) }}</span>
@@ -310,10 +324,13 @@ import { useVoiceOver } from '../renderer/helpers/player/voice-over'
 import { formatDurationAsTimestamp, formatNumber, showToast } from '../renderer/helpers/utils'
 import { focusIn } from './focus'
 import { closeWithBack } from './navigation'
+import { chooseNext, noteOpened } from './next-video'
 import { loadLists } from './playlists'
 import { sponsorOption, voiceOptions, voiceStatus } from './settings'
 
 const HIDE_AFTER = 4000
+/** Seconds until the next video starts */
+const NEXT_AFTER = 10
 const SEEK_STEP = 10
 /** Only the last place of a held arrow is asked for: every one costs a request */
 const SEEK_PAUSE = 400
@@ -352,6 +369,8 @@ export default {
     /** Of the player, asked again when a panel opens */
     tracks: { qualities: [], quality: 0, isAuto: false, captions: [], audio: [] },
     sponsorSegments: [],
+    /** The next video and the seconds until it starts @type {{ video: object, isOfPlaylist: boolean, left: number } | null} */
+    offer: null,
     /** @type {'LIKE' | 'DISLIKE' | 'INDIFFERENT' | null} null: not asked for yet */
     likeStatus: null
   }),
@@ -464,6 +483,7 @@ export default {
   },
   watch: {
     videoId() {
+      this.opened()
       this.voiceMode = 'off'
       this.voiceFrom = ''
       this.voiceInto = ''
@@ -483,6 +503,7 @@ export default {
     hasNoVideo(hasNoVideo) { if (hasNoVideo) { this.hide() } }
   },
   mounted() {
+    this.opened()
     this.likeStatus = getKnownLikeStatus(this.videoId) ?? null
     window.addEventListener('keydown', this.handleKey, { capture: true })
     window.addEventListener('keyup', this.dropKey, { capture: true })
@@ -492,6 +513,7 @@ export default {
     window.removeEventListener('keydown', this.handleKey, { capture: true })
     window.removeEventListener('keyup', this.dropKey, { capture: true })
     clearInterval(this.clock)
+    this.dropOffer()
     clearTimeout(this.hideTimer)
     clearTimeout(this.seekTimer)
     this.hide()
@@ -502,6 +524,8 @@ export default {
 
     /** Before src/tv/focus.js. Without the controls the arrows belong to the video @param {KeyboardEvent} event */
     handleKey(event) {
+      // Who looks around gets the whole time again
+      if (this.offer) { this.offer.left = NEXT_AFTER }
       if (this.panel || this.hasNoVideo || document.querySelector('.cardMenu')) { return }
       this.stay()
 
@@ -653,10 +677,59 @@ export default {
       this.stay()
     },
 
-    handleEnd() {
+    async handleEnd() {
       this.handlePlayerEnded()
-      // The videos to go on with
-      if (!this.isShort && !this.autoplayEnabled) { this.show(this.recommendedVideos.length > 0 ? '.next' : '.play') }
+      if (this.isShort) { return }
+
+      // After the last video of a playlist come other ones
+      const ofPlaylist = this.$refs.watchVideoPlaylist?.getFollowing()
+      const video = ofPlaylist ?? (this.$store.getters.getPlayNextVideo ? this.getNext() : null)
+      if (!video) {
+        this.show(this.recommendedVideos.length > 0 ? '.next' : '.play')
+        return
+      }
+
+      this.dropOffer()
+      this.offer = { video, isOfPlaylist: !!ofPlaylist, left: NEXT_AFTER }
+      this.offerTimer = setInterval(this.countDown, 1000)
+      await this.show('.upNext')
+      // The controls were there already
+      if (!this.isList && !this.panel) { focusIn(this.$refs.controls?.querySelector('.upNext')) }
+    },
+
+    countDown() {
+      // Played again or moved back
+      if (!this.$refs.player?.getVideo()?.ended) {
+        this.dropOffer()
+        return
+      }
+      if (document.documentElement.classList.contains('isHidden')) { return }
+      if (--this.offer.left > 0) { return }
+
+      // Back leads to the page where the person chose a video, also after a whole night
+      const { video, isOfPlaylist } = this.offer
+      this.$router.replace({ path: `/watch/${video.videoId}`, query: isOfPlaylist ? { playlistId: this.playlistId, playlistType: this.playlistType } : {} })
+    },
+
+    dropOffer() {
+      clearInterval(this.offerTimer)
+      this.offer = null
+    },
+
+    getNext() { return chooseNext(this.offeredVideo, this.recommendedVideos) },
+
+    opened() {
+      this.dropOffer()
+      if (!this.isShort) { noteOpened(this.videoId) }
+    },
+
+    handleSkipToNext() {
+      if (this.watchingPlaylist) {
+        this.$refs.watchVideoPlaylist?.playNextVideo()
+      } else {
+        const video = this.getNext()
+        if (video) { this.$router.push(`/watch/${video.videoId}`) }
+      }
     },
 
     percent(seconds) { return `${this.time.duration ? Math.min(100, seconds / this.time.duration * 100) : 0}%` },

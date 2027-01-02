@@ -36,8 +36,5 @@ Change Format:
 This video is unavailable because of missing formats. This can happen due to country unavailability.: Video ini tidak tersedia karena format hilang. Ini bisa terjadi karena dibatasi berdasarkan wilayah.
 Playing Next Video: Memutar Video Berikutnya
 Playing Previous Video: Memutar Video Sebelumnya
-Playing Next Video Interval: Langsung putar video berikutnya. Klik untuk membatalkan. | Putar video berikutnya dalam {nextVideoInterval} detik. Klik untuk membatalkan. | Putar video berikutnya dalam {nextVideoInterval} detik. Klik untuk membatalkan.
-Canceled next video autoplay: Putar-otomatis video berikutnya dibatalkan
-Autoplay Interruption Timer: Putar otomatis dibatalkan karena {autoplayInterruptionIntervalHours} jam tidak aktif
 The playlist has ended. Enable loop to continue playing: Daftar putar telah berakhir. Ulangi untuk melanjutkan pemutaran
 Moments Ago: beberapa saat yang lalu

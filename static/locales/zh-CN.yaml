@@ -36,8 +36,5 @@ Change Format:
 This video is unavailable because of missing formats. This can happen due to country unavailability.: 没有这个视频因为缺少格式。这个可能发生由于国家不可用。
 Playing Next Video: 将播放下一视频
 Playing Previous Video: 将播放上一视频
-Playing Next Video Interval: 马上播放下一个视频。单击取消。| {nextVideoInterval} 秒内播放下个视频。单击取消。 | {nextVideoInterval} 秒内播放下个视频。单击取消。
-Canceled next video autoplay: 取消的自动播放下一视频
-Autoplay Interruption Timer: 由于 {autoplayInterruptionIntervalHours} 小时不活跃，自动播放被取消
 The playlist has ended. Enable loop to continue playing: 播放列表已结束。 允许循环播放以继续播放
 Moments Ago: 片刻前

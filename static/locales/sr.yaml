@@ -32,8 +32,5 @@ Change Format:
 This video is unavailable because of missing formats. This can happen due to country unavailability.: Овај видео снимак је недоступан, јер недостају формати. То се може догодити због недоступности државе.
 Playing Next Video: Пуштање следећег видео снимка
 Playing Previous Video: Пуштање претходног видео снимка
-Playing Next Video Interval: Пуштање следећег видео снимка убрзо. Кликнути за отказивање. | Пушта се следећи видео снимак за {nextVideoInterval} секунду. Кликнути за отказивање. | Пушта се следећи видео за {nextVideoInterval} секунди. Кликнути за отказивање.
-Canceled next video autoplay: Отказано аутоматско пуштање следећег видео снимка
-Autoplay Interruption Timer: Аутоплеј је отказан због {autoplayInterruptionIntervalHours} сати неактивности
 The playlist has ended. Enable loop to continue playing: Плејлиста је завршена. Омогућите понављање да бисте наставили пуштање
 Moments Ago: пре неколико тренутака

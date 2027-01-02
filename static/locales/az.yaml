@@ -36,8 +36,5 @@ Change Format:
 This video is unavailable because of missing formats. This can happen due to country unavailability.: Bu video formatların olmaması səbəbindən əlçatmazdır. Bu, ölkə əlçatmaz olduğu üçün baş verə bilər.
 Playing Next Video: Növbəti Videonu Oynadır
 Playing Previous Video: Əvvəlki Videonu Oynadır
-Playing Next Video Interval: Növbəti videonu dərhal oynadır. Ləğv etmək üçün klikləyin. | Növbəti videonu {nextVideoInterval} saniyədə oynadır. Ləğv etmək üçün klikləyin. | Növbəti videonu {nextVideoInterval} saniyədə oynadır. Ləğv etmək üçün klikləyin.
-Canceled next video autoplay: Növbəti videonun avtomatik oynadılması ləğv edildi
-Autoplay Interruption Timer: '{autoplayInterruptionIntervalHours} saat fəaliyyətsizlik səbəbi ilə avtomatik oynatma ləğv edildi'
 The playlist has ended. Enable loop to continue playing: Pleylist bitdi.  Oynatmağa davam etmək üçün təkrarlanmanı aktivləşdir
 Moments Ago: bir az əvvəl

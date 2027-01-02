@@ -37,9 +37,6 @@ Change Format:
 This video is unavailable because of missing formats. This can happen due to country unavailability.: This video is unavailable because of missing formats. This can happen due to country unavailability.
 Playing Next Video: Playing Next Video
 Playing Previous Video: Playing Previous Video
-Playing Next Video Interval: Playing next video in no time. Click to cancel. | Playing next video in {nextVideoInterval} second. Click to cancel. | Playing next video in {nextVideoInterval} seconds. Click to cancel.
-Canceled next video autoplay: Canceled next video autoplay
-Autoplay Interruption Timer: Autoplay canceled due to {autoplayInterruptionIntervalHours} hours of inactivity
 The playlist has ended. Enable loop to continue playing: The playlist has ended.  Enable loop to continue playing
 Moments Ago: moments ago
 App:
@@ -214,7 +211,8 @@ App:
     Playback: Playback
     About: About the app
     Play the next video: Play the next video by itself
-    Play the next video hint: Playlists always go on by themselves
+    Play the next video hint: The video that YouTube would choose starts 10 seconds after the end. Playlists always go on by themselves.
+    Up next in: Up next in {seconds} s
     Scan: 'Scan the code with your phone, or open the page:'
     Cancel: Cancel
     Space: Space

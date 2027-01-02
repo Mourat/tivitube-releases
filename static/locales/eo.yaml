@@ -36,8 +36,5 @@ Change Format:
 This video is unavailable because of missing formats. This can happen due to country unavailability.: Tiu ĉi videaĵo ne disponeblas pro mankantaj videaĵoformoj. Tio ĉi povas okazi pro blokado de specifaj landoj.
 Playing Next Video: Ludado de la sekva videaĵo
 Playing Previous Video: Ludado de la malsekva videaĵo
-Playing Next Video Interval: Tuja ludado de la sekva videaĵo. Alklaku por nuligi. | Ludado de la sekva videaĵo en {nextVideoInterval} sekundo. Alklaku por nuligi. | Ludado de la sekva videaĵo en {nextVideoInterval} sekundoj. Alklaku por nuligi.
-Canceled next video autoplay: Nuligis aŭtomatan ludadon de la sekva videaĵo
-Autoplay Interruption Timer: Aŭtomata ludado nuligita pro {autoplayInterruptionIntervalHours} horoj de malaktiveco
 The playlist has ended. Enable loop to continue playing: La ludlisto finiĝis.  Ŝaltu la ripetadon por ade ludi
 Moments Ago: momentoj antaŭe

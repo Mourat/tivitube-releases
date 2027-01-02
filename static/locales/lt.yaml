@@ -21,6 +21,4 @@ Change Format:
 This video is unavailable because of missing formats. This can happen due to country unavailability.: Šis vaizdo įrašas nepasiekiamas, nes trūksta formatų. Tai gali nutikti dėl to, kad šalis yra nepasiekiama.
 Playing Next Video: Leidžiamas sekantis vaizdo įrašas
 Playing Previous Video: Leidžiamas ankstesnis vaizdo įrašas
-Playing Next Video Interval: Greitai bus paleistas kitas vaizdo įrašas. Spustelėkite norėdami atšaukti. | Kitas vaizdo įrašas paleidžiamas po {nextVideoInterval} sek. Spustelėkite, jei norite atšaukti. | Kitas vaizdo įrašas bus paleidžiamas po {nextVideoInterval} sek. Spustelėkite norėdami atšaukti.
-Canceled next video autoplay: Atšauktas sekančio vaizdo įrašo automatinis paleidimas
 The playlist has ended. Enable loop to continue playing: Grojaraštis baigėsi.  Įgalinkite grojimą ciklu, kad galėtumėte žiūrėti toliau

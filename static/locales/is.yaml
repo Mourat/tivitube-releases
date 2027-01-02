@@ -36,8 +36,5 @@ Change Format:
 This video is unavailable because of missing formats. This can happen due to country unavailability.: Þetta myndskeiðer ekki tiltækt vegna þess að það vantar skráasnið. Þetta getur gest ef þau eru ekki tiltæk í viðkomandi landi.
 Playing Next Video: Spila næsta myndskeið
 Playing Previous Video: Spila fyrra myndskeið
-Playing Next Video Interval: Spila næsta myndskeið strax. Smelltu til að hætta við. | Spila næsta myndskeið eftir {nextVideoInterval} sekúndu. Smelltu til að hætta við. | Spila næsta myndskeið eftir {nextVideoInterval} sekúndur. Smelltu til að hætta við.
-Canceled next video autoplay: Hætti við sjálfvirka afspilun næsta myndskeiðs
-Autoplay Interruption Timer: Hætt sjálfvirkri spilun vegna {autoplayInterruptionIntervalHours} klst án aðgerða
 The playlist has ended. Enable loop to continue playing: Spilunarlistinn er kominn út á enda. Virkjaðu óendanlega endurtekningu til að halda afspilun áfram
 Moments Ago: rétt áðan

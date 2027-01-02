@@ -34,8 +34,5 @@ Change Format:
 This video is unavailable because of missing formats. This can happen due to country unavailability.: வடிவங்கள் காணாமல் போனதால் இந்த வீடியோ கிடைக்கவில்லை. நாடு கிடைக்காததால் இது நிகழலாம்.
 Playing Next Video: அடுத்த வீடியோவை வாசித்தல்
 Playing Previous Video: முந்தைய வீடியோவை வாசித்தல்
-Playing Next Video Interval: எந்த நேரத்திலும் அடுத்த வீடியோவை இயக்குகிறது. ரத்து செய்ய சொடுக்கு செய்க. | அடுத்த வீடியோவை {nextVideoInterval} இரண்டாவதாக இயக்குகிறது. ரத்து செய்ய சொடுக்கு செய்க. | அடுத்த வீடியோவை {nextVideoInterval} வினாடிகளில் வாசித்தல். ரத்து செய்ய சொடுக்கு செய்க.
-Canceled next video autoplay: அடுத்த வீடியோ ஆட்டோபிளே ரத்து செய்யப்பட்டது
-Autoplay Interruption Timer: '{autoplayInterruptionIntervalHours} மணிநேர செயலற்ற தன்மை காரணமாக ஆட்டோபிளே ரத்து செய்யப்பட்டது'
 The playlist has ended. Enable loop to continue playing: பிளேலிச்ட் முடிந்தது. தொடர்ந்து விளையாடுவதற்கு லூப் இயக்கவும்
 Moments Ago: தருணங்களுக்கு முன்பு

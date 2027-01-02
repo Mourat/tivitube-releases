@@ -35,8 +35,5 @@ Change Format:
 This video is unavailable because of missing formats. This can happen due to country unavailability.: هذا الفيديو غير متاح الآن لعدم وجود ملفات فيديو . هذا قد يكون بسبب أن الفيديو غير متاح في بلدك.
 Playing Next Video: جاري تشغيل الفيديو التالي
 Playing Previous Video: جاري تشغيل الفيديو السابق
-Playing Next Video Interval: سيتم تشغيل الفيديو التالي على الفور.| إضغط للإلغاء.| سيبدأ الفيديو التالي في {nextVideoInterval} ثانية.| إضغط للإلغاء.
-Canceled next video autoplay: تم إلغاء التشغيل التلقائي للفيديو التالي
-Autoplay Interruption Timer: تم إلغاء التشغيل التلقائي بسبب {autoplayInterruptionIntervalHours} ساعات من عدم النشاط
 The playlist has ended. Enable loop to continue playing: انتهت قائمة التشغيل. قم بتمكن التكرار لمواصلة التشغيل
 Moments Ago: منذ لحظات

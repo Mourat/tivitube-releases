@@ -36,8 +36,5 @@ Change Format:
 This video is unavailable because of missing formats. This can happen due to country unavailability.: Видеото не е достъпно поради липсващи формати. Това може да се дължи на ограничен достъп за страната.
 Playing Next Video: Пускане на следващото видео
 Playing Previous Video: Пускане на предишното видео
-Playing Next Video Interval: Пускане на следващото видео веднага. Щракнете за отказ. | Пускане на следващото видео след {nextVideoInterval} секунда. Щракнете за отказ. | Пускане на следващото видео след {nextVideoInterval} секунди. Щракнете за отказ.
-Canceled next video autoplay: Следващото видео е отказано
-Autoplay Interruption Timer: Автоматичното възпроизвеждане е отменено поради {autoplayInterruptionIntervalHours} час(а) неактивност
 The playlist has ended. Enable loop to continue playing: Плейлиста приключи. Включете повторението за да продължи
 Moments Ago: току що
