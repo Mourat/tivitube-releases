@@ -7,7 +7,7 @@ import { getSabrFormats } from '../renderer/helpers/player/sabr-start'
 import { buildFormatId } from '../renderer/helpers/player/SabrManifestParser'
 import { searchMusic, getSongMix } from '../android/music/api'
 import { chooseClipFormat } from '../android/music/clip-rules'
-import { isSameSong } from '../android/music/search-order'
+import { findClip } from '../android/music/search-order'
 import { getPosition, getSource as getKnown } from '../android/music/sound'
 import { getRequest, getSource, readTrack } from '../android/tracks'
 import { nextPiece, oldPieces, speedFor } from './song-video-rules'
@@ -45,7 +45,7 @@ async function searchVideo(song) {
   const { clipId } = songs.find(({ videoId }) => videoId === song.videoId) ?? {}
   if (clipId) { return clipId }
   const { shelves } = await searchMusic(`${song.artist} ${song.title}`)
-  return shelves.flatMap(({ items }) => items).find(item => item.clipId && isSameSong(item, song))?.clipId ?? ''
+  return findClip(song, shelves.flatMap(({ items }) => items)) ?? ''
 }
 
 /** @param {import('../android/tracks').Source} source */

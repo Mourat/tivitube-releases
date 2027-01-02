@@ -5,7 +5,7 @@ import { mainColor } from '../src/android/music/cover-color.js'
 import { isMusicTitle, withMark, withoutMark } from '../src/android/music/mark.js'
 import { parseMusicPage, parseQueue, resizePicture } from '../src/android/music/parse.js'
 import { asSound, asVideo, coverOf, nextIndex, shuffleAfter, unshuffle, withoutKnown } from '../src/android/music/queue.js'
-import { findSong, listsWithSong, ownSongs, withClips } from '../src/android/music/search-order.js'
+import { findClip, findSong, listsWithSong, ownSongs, withClips } from '../src/android/music/search-order.js'
 import { musicPage, musicQueue, musicSearch } from './offline/music.mjs'
 
 test('home: shelves of playlists, and the moods', () => {
@@ -136,6 +136,24 @@ test('songs with a music video', () => {
   assert.equal(clipOf('testvid0005'), 'testvid0005', 'YouTube says it')
   assert.equal(clipOf('testvid0004'), undefined)
   assert.equal(clipOf('testvid0001'), 'testvid0031', 'the track with its cover gets the video of the same song')
+})
+
+test('the official video of a song, not the one of a concert', () => {
+  const video = (clipId, title, artist = 'Queen') => ({ type: 'song', videoId: clipId, clipId, title, artist })
+  const live = video('live', 'Radio Ga Ga (Live in Budapest)')
+  const items = [live, video('other', 'Radio Ga Ga', 'Dream Queen'), video('official', 'Queen - Radio Ga Ga (Official Video)')]
+  const song = { type: 'song', videoId: 'sound', title: 'Radio Ga Ga', artist: 'Queen' }
+  assert.equal(findClip(song, items), 'official')
+  assert.equal(findClip({ ...song, title: 'Radio Ga Ga (Live)' }, items), 'live')
+  assert.equal(findClip(song, [live]), 'live')
+  assert.equal(findClip({ ...song, title: 'Queen' }, items), undefined)
+})
+
+test('the best answer of a search is an official video too', () => {
+  const answer = musicSearch({ query: 'Phoenix' })
+  const card = JSON.stringify(answer).replace('"watchEndpoint":{', '"watchEndpoint":{"watchEndpointMusicSupportedConfigs":{"watchEndpointMusicConfig":{"musicVideoType":"MUSIC_VIDEO_TYPE_OMV"}},')
+  const [first] = parseMusicPage(JSON.parse(card)).shelves[0].items
+  assert.equal(first.clipId, first.videoId)
 })
 
 test('the mark is put before the name and taken away', () => {

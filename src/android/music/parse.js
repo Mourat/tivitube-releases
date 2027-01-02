@@ -153,7 +153,8 @@ function parseCard(card) {
     runs: card.subtitle?.runs,
     picture: getPicture(card),
     // "Song • Queen": the name is not always a link
-    artist: getText(card.subtitle).split(' • ').filter(part => !TIME.test(part)).at(-1)
+    artist: getText(card.subtitle).split(' • ').filter(part => !TIME.test(part)).at(-1),
+    isClip: isClip(run?.navigationEndpoint ?? card.onTap)
   })
   return [first, ...findAll(card.contents, ITEMS).map(([name, item]) => parseItem(name, item))]
 }

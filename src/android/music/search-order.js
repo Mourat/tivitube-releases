@@ -17,7 +17,26 @@ function words(text) {
 const has = (text, part) => words(part).trim() !== '' && words(text).includes(words(part))
 
 /** @param {import('./parse').Song} a @param {import('./parse').Song} b */
-export const isSameSong = (a, b) => a.videoId === b.videoId || (words(a.title) === words(b.title) && words(a.artist) === words(b.artist))
+export const isSameSong = (a, b) => a.videoId === b.videoId || (nameOf(a) === nameOf(b) && words(a.artist) === words(b.artist))
+
+/** "Queen - Radio Ga Ga (Official Video)" of Queen is "Radio Ga Ga" @param {import('./parse').Song} song */
+function nameOf({ title, artist }) {
+  const [name, by] = [words(title), words(artist)]
+  return by.trim() && name.length > by.length && name.startsWith(by) ? name.slice(by.length - 1) : name
+}
+
+const ANOTHER_RECORDING = /\b(?:live|concert|remix|acoustic|instrumental|karaoke)\b/i
+
+/**
+ * @param {import('./parse').Song} song
+ * @param {(import('./parse').Song | import('./parse').Page)[]} items in the order of YouTube
+ * @returns {string | undefined} its music video. The one of a concert only when there is no other
+ */
+export function findClip(song, items) {
+  const clips = items.filter(item => item.clipId && isSameSong(item, song))
+  const isOther = ANOTHER_RECORDING.test(song.title)
+  return (clips.find(({ title }) => ANOTHER_RECORDING.test(title) === isOther) ?? clips[0])?.clipId
+}
 
 /**
  * A track with its cover has no video of its own, but the same page often has the music video of the song too
@@ -26,11 +45,10 @@ export const isSameSong = (a, b) => a.videoId === b.videoId || (words(a.title) =
  * @returns {T[]}
  */
 export function withClips(shelves) {
-  const nameOf = ({ title, artist }) => `${words(title)}|${words(artist)}`
-  const clips = new Map(shelves.flatMap(({ items }) => items).filter(({ clipId }) => clipId).map(song => [nameOf(song), song.clipId]))
+  const all = shelves.flatMap(({ items }) => items)
   return shelves.map(shelf => ({
     ...shelf,
-    items: shelf.items.map(item => item.type === 'song' && !item.clipId && clips.has(nameOf(item)) ? { ...item, clipId: clips.get(nameOf(item)) } : item)
+    items: shelf.items.map(item => item.type === 'song' && !item.clipId ? { ...item, clipId: findClip(item, all) } : item)
   }))
 }
 
